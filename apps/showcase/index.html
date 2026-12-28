@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Loghi, icone e mappe SVG italiane per sviluppatori. Open source." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Italia SVG — loghi, icone e mappe italiane</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('theme')
+        document.documentElement.dataset.theme =
+          saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

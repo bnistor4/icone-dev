@@ -1,0 +1,20 @@
+const camel = (s: string) => s.replace(/[-:]([a-z])/g, (_, c: string) => c.toUpperCase())
+
+export const componentName = (name: string, suffix: string) => {
+  const c = camel(`-${name}`)
+  return `${/^\d/.test(c) ? 'Svg' : ''}${c}${suffix}`
+}
+
+/** Wraps an SVG string in a React component that forwards its props to the root element */
+export function svgToJsx(svg: string, name: string): string {
+  const markup = svg
+    .replace(/ class=/g, ' className=')
+    .replace(/ (?!data-|aria-)([a-z]+(?:[-:][a-z]+)+)=/g, (_, attr: string) => ` ${camel(attr)}=`)
+    .replace(/^(<svg[^>]*)>/, '$1 {...props}>')
+    .replace(/></g, '>\n<')
+    .split('\n')
+    .map((line, i, all) => (i === 0 || i === all.length - 1 ? `    ${line}` : `      ${line}`))
+    .join('\n')
+
+  return `export function ${name}(props) {\n  return (\n${markup}\n  )\n}\n`
+}

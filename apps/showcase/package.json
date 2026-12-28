@@ -1,0 +1,18 @@
+{
+  "name": "@italia-svg/showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@italia-svg/brands": "0.1.0",
+    "@italia-svg/icons": "0.1.0",
+    "@italia-svg/maps": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
