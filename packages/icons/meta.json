@@ -1,0 +1,221 @@
+{
+  "moka": {
+    "title": "Moka",
+    "category": "Food",
+    "tags": [
+      "caffe",
+      "coffee",
+      "espresso"
+    ]
+  },
+  "espresso": {
+    "title": "Espresso",
+    "category": "Food",
+    "tags": [
+      "caffe",
+      "coffee",
+      "bar",
+      "tazzina"
+    ]
+  },
+  "pizza": {
+    "title": "Pizza",
+    "category": "Food",
+    "tags": [
+      "napoli",
+      "slice",
+      "spicchio"
+    ]
+  },
+  "gelato": {
+    "title": "Gelato",
+    "category": "Food",
+    "tags": [
+      "ice cream",
+      "cono"
+    ]
+  },
+  "pasta": {
+    "title": "Pasta",
+    "category": "Food",
+    "tags": [
+      "spaghetti",
+      "fork",
+      "forchetta"
+    ]
+  },
+  "wine": {
+    "title": "Vino",
+    "category": "Food",
+    "tags": [
+      "wine",
+      "calice",
+      "chianti"
+    ]
+  },
+  "olive": {
+    "title": "Oliva",
+    "category": "Food",
+    "tags": [
+      "olio",
+      "oil",
+      "olive"
+    ]
+  },
+  "lemon": {
+    "title": "Limone",
+    "category": "Food",
+    "tags": [
+      "lemon",
+      "amalfi",
+      "sicilia"
+    ]
+  },
+  "colosseum": {
+    "title": "Colosseo",
+    "category": "Landmarks",
+    "tags": [
+      "roma",
+      "rome",
+      "anfiteatro"
+    ]
+  },
+  "pisa-tower": {
+    "title": "Torre di Pisa",
+    "category": "Landmarks",
+    "tags": [
+      "pisa",
+      "tower",
+      "toscana"
+    ]
+  },
+  "duomo": {
+    "title": "Duomo",
+    "category": "Landmarks",
+    "tags": [
+      "firenze",
+      "cupola",
+      "chiesa",
+      "church"
+    ]
+  },
+  "gondola": {
+    "title": "Gondola",
+    "category": "Landmarks",
+    "tags": [
+      "venezia",
+      "venice",
+      "barca",
+      "boat"
+    ]
+  },
+  "vesuvio": {
+    "title": "Vulcano",
+    "category": "Landmarks",
+    "tags": [
+      "vesuvio",
+      "etna",
+      "volcano",
+      "napoli"
+    ]
+  },
+  "flag": {
+    "title": "Tricolore",
+    "category": "Culture",
+    "tags": [
+      "bandiera",
+      "italia",
+      "flag"
+    ]
+  },
+  "carnival-mask": {
+    "title": "Maschera",
+    "category": "Culture",
+    "tags": [
+      "carnevale",
+      "venezia",
+      "mask"
+    ]
+  },
+  "football": {
+    "title": "Calcio",
+    "category": "Culture",
+    "tags": [
+      "soccer",
+      "pallone",
+      "serie a"
+    ]
+  },
+  "scooter": {
+    "title": "Scooter",
+    "category": "Transport",
+    "tags": [
+      "motorino",
+      "moto",
+      "due ruote"
+    ]
+  },
+  "train": {
+    "title": "Treno",
+    "category": "Transport",
+    "tags": [
+      "ferrovia",
+      "alta velocita",
+      "train"
+    ]
+  },
+  "codice-fiscale": {
+    "title": "Codice Fiscale",
+    "category": "Fintech & PA",
+    "tags": [
+      "tessera sanitaria",
+      "tax code",
+      "card"
+    ]
+  },
+  "partita-iva": {
+    "title": "Partita IVA",
+    "category": "Fintech & PA",
+    "tags": [
+      "vat",
+      "tax",
+      "percento"
+    ]
+  },
+  "fattura": {
+    "title": "Fattura elettronica",
+    "category": "Fintech & PA",
+    "tags": [
+      "invoice",
+      "sdi",
+      "xml"
+    ]
+  },
+  "pec": {
+    "title": "PEC",
+    "category": "Fintech & PA",
+    "tags": [
+      "posta certificata",
+      "email",
+      "mail"
+    ]
+  },
+  "marca-da-bollo": {
+    "title": "Marca da bollo",
+    "category": "Fintech & PA",
+    "tags": [
+      "stamp",
+      "bollo",
+      "francobollo"
+    ]
+  },
+  "iban": {
+    "title": "IBAN",
+    "category": "Fintech & PA",
+    "tags": [
+      "bonifico",
+      "banca",
+      "bank"
+    ]
+  }
+}
