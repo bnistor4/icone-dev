@@ -1,0 +1,106 @@
+{
+  "arduino": {
+    "title": "Arduino",
+    "category": "Tech",
+    "tags": [
+      "elettronica",
+      "hardware",
+      "ivrea"
+    ],
+    "hex": "#00878F",
+    "source": "https://www.arduino.cc",
+    "guidelines": "https://www.arduino.cc/en/trademark"
+  },
+  "ducati": {
+    "title": "Ducati",
+    "category": "Motori",
+    "tags": [
+      "moto",
+      "bologna"
+    ],
+    "hex": "#CC0000",
+    "source": "https://brandlogos.net/ducati-logo-vector-svg-92931.html"
+  },
+  "ferrari": {
+    "title": "Ferrari",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "maranello"
+    ],
+    "hex": "#D40000",
+    "source": "https://www.ferrari.com"
+  },
+  "fiat": {
+    "title": "Fiat",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "torino"
+    ],
+    "hex": "#941711",
+    "source": "https://www.fcaci.com/x/FIATv15"
+  },
+  "fila": {
+    "title": "Fila",
+    "category": "Moda",
+    "tags": [
+      "sport",
+      "biella"
+    ],
+    "hex": "#002D62",
+    "source": "https://www.fila.com"
+  },
+  "fineco": {
+    "title": "Fineco",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank"
+    ],
+    "hex": "#00549F",
+    "source": "https://finecobank.com"
+  },
+  "iveco": {
+    "title": "IVECO",
+    "category": "Motori",
+    "tags": [
+      "camion",
+      "torino"
+    ],
+    "hex": "#1554FF",
+    "source": "https://www.iveco.com/global/welcome"
+  },
+  "lamborghini": {
+    "title": "Lamborghini",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "sant agata bolognese"
+    ],
+    "hex": "#B6A272",
+    "source": "https://www.lamborghini.com"
+  },
+  "maserati": {
+    "title": "Maserati",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "modena"
+    ],
+    "hex": "#0C2340",
+    "source": "https://www.stellantis.com/en/brands/maserati"
+  },
+  "vespa": {
+    "title": "Vespa",
+    "category": "Motori",
+    "tags": [
+      "scooter",
+      "piaggio",
+      "pontedera"
+    ],
+    "hex": "#85B09A",
+    "source": "https://www.piaggiogroup.com/en/archive/document/logo-guide",
+    "guidelines": "https://www.piaggiogroup.com/en/archive/document/logo-guide"
+  }
+}
