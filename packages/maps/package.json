@@ -1,0 +1,21 @@
+{
+  "name": "@italia-svg/maps",
+  "version": "0.1.0",
+  "description": "Interactive SVG maps of the Italian regions",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "svg", "LICENSE", "NOTICE.md"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/maps" }
+}
