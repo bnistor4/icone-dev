@@ -22,7 +22,8 @@ export function reactSnippet(svg: string, name: string): string {
   const jsx = svg
     .replace(/ class=/g, ' className=')
     .replace(/ (?!data-|aria-)([a-z]+(?:[-:][a-z]+)+)=/g, (_, attr: string) => ` ${camel(attr)}=`)
-    .replace(/ style="stroke:(var\(--italia-svg-map-stroke,\s*#fff\))"/g, (_, stroke: string) => ` style={{ stroke: '${stroke}' }}`)
+    .replace(/^(<svg\b[^>]*?) stroke="[^"]*" style="stroke:var\(--italia-svg-map-stroke,\s*#fff\)"/,
+      '$1 stroke="var(--italia-svg-map-stroke, #fff)"')
 
   return `import type { SVGProps } from 'react'
 

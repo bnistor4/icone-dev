@@ -122,11 +122,11 @@ describe('@italia-svg/mcp tools', () => {
     }
   })
 
-  it('keeps the standalone stroke and emits the map theme as a React style object', () => {
+  it('lets React props override the map stroke without an inline style', () => {
     const svg = italySvg()
     const component = reactSnippet(svg, 'ItalyMap')
-    expect(component).toContain('stroke="#fff" style={{ stroke: \'var(--italia-svg-map-stroke,#fff)\' }}')
-    expect(component).not.toContain('style="')
+    expect(component).toMatch(/<svg[^>]* stroke="var\(--italia-svg-map-stroke, #fff\)"[^>]* \{\.\.\.props\}>/)
+    expect(component).not.toContain(' style=')
   })
 
   it('returns a region by name or code', () => {
@@ -234,7 +234,10 @@ describe('scripts/generate-catalog.mjs', () => {
           const item = json('registry', `${registryName}.json`)
           expect(item.files[0].content).toContain(`viewBox="${svg.getAttribute('viewBox')}"`)
           expect(item.files[0].content).toContain(`d="${svg.querySelector('path')!.getAttribute('d')}"`)
-          if (svg.hasAttribute('style')) expect(item.files[0].content).toContain('style={{ stroke:')
+          if (svg.hasAttribute('style')) {
+            expect(item.files[0].content).toContain('stroke="var(--italia-svg-map-stroke, #fff)"')
+            expect(item.files[0].content).not.toContain(' style=')
+          }
         }
       }
     }
