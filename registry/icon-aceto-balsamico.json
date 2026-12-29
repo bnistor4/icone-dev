@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-aceto-balsamico",
+  "type": "registry:component",
+  "title": "Aceto balsamico",
+  "description": "Aceto balsamico (Food & DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Food & DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/aceto-balsamico-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AcetoBalsamicoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M10 3h4m-4 0v5l-4 5v5c0 2 2 3 6 3s6-1 6-3v-5l-4-5V3M6 13h12m-6 2-1 2a1 1 0 0 0 2 0z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-ied",
+  "type": "registry:component",
+  "title": "IED",
+  "description": "IED (Università): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Università"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ied-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. IED logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:IED_-_Istituto_Europeo_di_Design_Logo.svg\nexport function IedLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>IED</title>\n      <path d=\"M14.53 14.43h-1.54V9.46h1.54Z\"/>\n      <path d=\"M19 14.43h-3.73V9.46H19v1.15h-2.24v.72h1.82v1.1h-1.82v.81H19Z\"/>\n      <path d=\"M21.33 13.29c.2 0 .33.01.52-.09a1 1 0 0 0 .32-.33q.26-.45.24-.95c0-.34-.1-.77-.3-1.05-.25-.3-.48-.28-.83-.28h-.17v2.7Zm-1.75-3.83h1.83c.72 0 1.3.1 1.83.61.52.5.76 1.17.76 1.88 0 .66-.23 1.34-.69 1.8-.5.52-1.1.68-1.8.68h-1.93Z\"/>\n      <path d=\"M7.4 8.2a3.66 3.66 0 0 0-3.57 4.5l5.69-3.82a3.6 3.6 0 0 0-2.12-.67\"/>\n      <path d=\"M4.03 13.3q.36.85 1.07 1.42l4.19-4.95Z\"/>\n      <path d=\"M7.4 15.53a3.66 3.66 0 0 0 2.86-5.95L5.6 15.06q.8.46 1.79.47\"/>\n      <path d=\"M4.23 15.74a.3.3 0 1 0 .47.4l.9-1.08q-.26-.15-.5-.34Z\"/>\n      <path d=\"M1.09 14.55 4.24 8.2a.3.3 0 1 0-.55-.28L.03 15.31a.3.3 0 0 0 .45.39l3.55-2.4q-.12-.28-.2-.6Z\"/>\n      <path d=\"M11.17 8.09a.3.3 0 0 0-.4-.05l-1.25.84q.42.3.74.7l.92-1.09a.3.3 0 0 0 0-.4\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. IED logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:IED_-_Istituto_Europeo_di_Design_Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "IED logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:IED_-_Istituto_Europeo_di_Design_Logo.svg"
+  }
+}

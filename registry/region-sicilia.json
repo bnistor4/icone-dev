@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-sicilia",
+  "type": "registry:component",
+  "title": "Sicilia",
+  "description": "Sicilia (Isole): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Isole"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/sicilia-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function SiciliaRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"265.8 584.8 189.3 192.9\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-82\" data-name=\"Sicilia\" data-istat-code=\"19\" d=\"M316.6 618.4L312.6 615.8L310.8 612.9L309.6 608.6L306.8 613.1L304.9 612.8L303.5 615L300.2 615.5L296.9 618.8L296.3 622.1L294.3 625.8L295.6 628L293.5 633.4L294.8 635.9L294.9 638.6L296.4 640.5L302 643L305.3 647.7L309.5 646.5L314.2 646.3L318.4 646.9L320.7 648.9L321.9 651.5L329 651.7L332 654L337.3 660L341.3 662L345.1 664.8L348.7 664.8L353.9 669.5L354.1 670.6L358.6 673.4L362.2 673.7L364.3 675.9L367.7 676.8L369.9 675.9L374.3 675.8L378.2 676.6L383.9 679.1L389 684.1L392.7 689.9L395.5 696L402.8 697.6L405.4 700.1L410 701.2L414.3 699.5L418.6 701.8L421.1 701.2L424.7 704.6L427.7 702.5L425.5 696.7L426.4 692L428.6 687.8L431 685.3L433.6 684.4L435.9 681.8L434.2 679.4L435.5 676.2L432.6 675.5L430 670.5L431.2 664.5L426 663.4L425.3 660.3L425 653L426.5 649.6L429.6 646.7L429.5 643.1L431.6 638.4L431.3 635.5L435.8 629.3L435.6 628.5L445.3 615.3L449.7 604.5L453.1 602.9L446.5 601.3L443 604.2L435.3 606.9L432.8 606.3L429.4 610.3L425.8 612.3L422.6 610.4L419.2 610.3L416.5 607.9L415.3 609.1L410.1 610.4L408 609.7L404.8 613.7L402.5 615.5L398.7 616.2L394.4 617.9L392 617.5L389.1 619.1L382.8 619.3L378.3 618.3L374.1 618.8L372.5 617.4L368.3 618.2L362.8 621.1L358.3 621.9L353.6 620.1L348.1 616.3L347.6 613L343.3 614L339.3 611.9L339.4 608.5L337.1 605.9L330.6 609.3L326.6 607.9L323.9 611.3L325.1 614.4L319.6 617.7ZM269.2 692.7L267.8 695.1L271.1 699.1L272.8 699.2L274.1 695.8L272.1 693.6ZM418.8 586.8L416 587.5L415.8 589.7L418.9 591.4ZM298.4 773.6L301.7 775.7L302.7 774.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

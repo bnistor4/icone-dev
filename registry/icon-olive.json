@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-olive",
+  "type": "registry:component",
+  "title": "Oliva",
+  "description": "Oliva (Food & DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Food & DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/olive-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function OliveIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 4c7 0 12 3 14 9\"/>\n      <path d=\"M9 4.5c1.5-3 5-3.5 8-1.5-2 3-5.5 3.5-8 1.5z\"/>\n      <ellipse cx=\"8\" cy=\"14.5\" rx=\"3.5\" ry=\"4.5\"/>\n      <path d=\"M8 10l1-5.5\"/>\n      <ellipse cx=\"17\" cy=\"17.5\" rx=\"3.5\" ry=\"4.5\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

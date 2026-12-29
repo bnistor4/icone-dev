@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-trentino-trasporti",
+  "type": "registry:component",
+  "title": "Trentino Trasporti",
+  "description": "Trentino Trasporti (Trasporti): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Trasporti"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/trentino-trasporti-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Trentino Trasporti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trentino_Trasporti_Logo_2.svg\nexport function TrentinoTrasportiLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Trentino Trasporti</title>\n      <g transform=\"translate(-0.8246 -0.868) scale(0.0399383)\">\n      <path d=\"M249.2 236c10-4.9 69.2-24.7 132.6-2.1 63.4 22.5 66.5 64.1 66.7 67 .2 3.8 1.1 12.5-8.3 1.2-9.4-11.4-35.4-36.2-75.1-51.6-39.8-15.4-78.2-12.9-107.3-6.6-26.3 5.7-13.7-5.4-8.6-7.9\"/>\n      <path d=\"M288.8 281.5c57.6 1.9 93.6 27.2 107.1 39.3 13.4 12.1 7 16.8-1.9 10.6-8.8-6.2-58.6-36.6-108.2-32.4-49.7 4.2-79 20.6-102 43-33.2 32.2-36.5-6.6-21.8-17.4 33.5-24.8 64.3-45.2 126.8-43.1\"/>\n      <path d=\"M466.4 309.7c7.9 8 23.7 34.8 7.1 23.6-15.1-10.2-17.4-12.6-17.6-16.3-.2-5.5 3.1-14.8 10.5-7.3M441 327.4c3.5-8 8.2-.7 13.6 6.1s12.8 17.7 9.9 19.7-8.7-2.3-16.8-8.8c-8.6-7.1-10-9.5-6.7-17m-31.3 6.9c.4-7.8 4-14.3 12.3-2.5 6.8 9.6 16.1 22.9 12.6 23.2-7.1.6-25.3-12.4-24.9-20.7\"/>\n      <path d=\"M53.8 386.7v-7.2H20.9v7.2h11.4V419h10v-32.2h11.5zm26.7 5.6c0 4.3-2.4 5.7-8.3 5.7h-3.6v-11.5c1.3-.1 2.2-.1 3.5-.1 5.8 0 8.4 1 8.4 5.5zM92.6 419l-8.8-16c3.9-1.9 6.3-5 6.3-10.9v-.4c0-10.8-8.4-12.8-18.3-12.8-4.9 0-8.8.3-12.8.5V419h9.6v-14.1h5.9l8.1 14.1zm31.4 0v-7.2h-16.9v-9.6h15.8v-6.8h-15.8v-8.6H124v-7.2H97.1V419zm40 0v-39.5h-9v19c0 2.4.1 4.9.2 6.7h-.2c-.8-1.7-1.9-3.9-2.8-5.6l-11.5-20.1h-10.1V419h9v-19.5c0-2.1-.1-4.3-.2-6.4h.1c.8 1.8 1.8 3.7 2.8 5.4l11.4 20.5zm38-32.3v-7.2h-32.8v7.2h11.4V419h10v-32.2H202zm5.3-7.2h9.9V419h-9.9zm51.1 39.5v-39.5h-9v19c0 2.4.1 4.9.2 6.7h-.1c-.8-1.7-1.9-3.9-2.8-5.6l-11.5-20.1H225V419h9v-19.5c0-2.1-.1-4.3-.2-6.4h.1c.8 1.8 1.8 3.7 2.8 5.4l11.4 20.5zm31.1-17.8c0 8.4-2.8 10.9-7.4 10.9s-7.4-2.5-7.4-10.9v-4c0-8.2 2.7-10.9 7.4-10.9 4.8 0 7.4 2.7 7.4 10.9zm9.8.1v-4c0-13.7-7-18.6-17.2-18.6-10.1 0-17.2 4.9-17.2 18.6v4c0 13.6 7 18.6 17.2 18.6s17.2-5 17.2-18.6m47.5-14.6v-7.2H314v7.2h11.4V419h10v-32.2h11.4zm26.7 5.6c0 4.3-2.4 5.7-8.3 5.7h-3.6v-11.5c1.3-.1 2.2-.1 3.5-.1 5.8 0 8.4 1 8.4 5.5zm12.2 26.7-8.8-15.9c3.9-1.9 6.3-5 6.3-10.9v-.4c0-10.8-8.4-12.8-18.3-12.8-4.9 0-8.8.3-12.7.5V419h9.6v-14.1h5.9l8.1 14.1zm24.7-17.1h-8.5l2.8-10.5c.5-1.9.9-4 1.2-6h.4c.3 2 .7 4.1 1.2 6zm14.5 17.1-11.1-39.5h-15.4l-11 39.5h10.2l2.9-9.9h11.2l2.8 9.9zm32-11.1c0-6.2-3.1-9.3-9.7-12.1l-5.6-2.3c-3.6-1.5-4.5-2.3-4.5-4.3 0-2.7 2.1-3.5 6.2-3.5 4.4 0 7.9.3 11.5.6V380c-2.3-.5-6.8-1.3-12.1-1.3-10 0-15.4 3.1-15.4 10.9 0 6.5 3.5 9.3 9.1 11.7l5.7 2.4c3.7 1.6 4.7 2.5 4.7 4.7 0 3-1.9 4.3-6.3 4.3-5.2 0-8.8-.4-12.2-.6v6.5c2.5.6 8.1 1.3 13.3 1.3 9.7 0 15.3-3.9 15.3-12m27.8-15.5c0 4.5-2.7 5.6-8.2 5.6h-3.8v-11.5c1.1 0 2.5-.1 3.8-.1 5.5 0 8.2.8 8.2 5.4zm9.6 0v-.5c0-10.9-8.3-12.8-18.5-12.8-4.5 0-8.3.2-12.6.5V419h9.6v-13.5c1.5.1 2.7.1 4 .1 9.2-.1 17.5-2.1 17.5-13.2m28.9 8.8c0 8.4-2.8 10.9-7.4 10.9s-7.4-2.5-7.4-10.9v-4c0-8.2 2.7-10.9 7.4-10.9 4.8 0 7.4 2.7 7.4 10.9zm9.7.1v-4c0-13.7-7-18.6-17.2-18.6-10.1 0-17.2 4.9-17.2 18.6v4c0 13.6 7 18.6 17.2 18.6 10.3 0 17.2-5 17.2-18.6m28-9c0 4.3-2.4 5.7-8.3 5.7H549v-11.5c1.3-.1 2.2-.1 3.5-.1 5.8 0 8.4 1 8.4 5.5zM573 419l-8.8-15.9c3.9-1.9 6.3-5 6.3-10.9v-.4c0-10.8-8.4-12.8-18.3-12.8-4.9 0-8.8.3-12.8.5V419h9.6v-14.1h5.9L563 419zm32.8-32.3v-7.2H573v7.2h11.4V419h10v-32.2h11.4zm5.2-7.2h9.9V419H611z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Trentino Trasporti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trentino_Trasporti_Logo_2.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Trentino Trasporti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trentino_Trasporti_Logo_2.svg"
+  }
+}

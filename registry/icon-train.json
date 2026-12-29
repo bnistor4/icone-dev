@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-train",
+  "type": "registry:component",
+  "title": "Treno",
+  "description": "Treno (Trasporti & Segnaletica stradale): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Trasporti & Segnaletica stradale"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/train-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function TrainIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"5\" y=\"3\" width=\"14\" height=\"15\" rx=\"4\"/>\n      <path d=\"M5 11h14\"/>\n      <path d=\"M12 3v8\"/>\n      <circle cx=\"8.5\" cy=\"14.5\" r=\"0.5\"/>\n      <circle cx=\"15.5\" cy=\"14.5\" r=\"0.5\"/>\n      <path d=\"M8 18l-2 3\"/>\n      <path d=\"M16 18l2 3\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

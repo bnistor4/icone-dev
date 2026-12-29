@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-emergency",
+  "type": "registry:component",
+  "title": "EMERGENCY",
+  "description": "EMERGENCY (Sanità): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Sanità"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/emergency-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. EMERGENCY logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emergency_(NGO)_logo.svg\nexport function EmergencyLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>EMERGENCY</title>\n      <path d=\"M6.35 11.16h.82l.08-.38H5.92l-.52 2.44h1.36l.08-.38h-.85l.15-.7h.76l.08-.38h-.76Z\"/>\n      <path d=\"m9.32 10.78-.75 1.66h-.01l-.03-1.66h-.82l-.52 2.44h.5l.4-1.88.05 1.88h.49l.87-1.88-.4 1.88h.5l.52-2.44Z\"/>\n      <path d=\"M11 11.16h.81l.08-.38h-1.33l-.51 2.44h1.35l.08-.38h-.84l.15-.7h.75l.08-.38h-.75Z\"/>\n      <path d=\"M13.3 10.78h-.94l-.52 2.44h.5l.22-1.01h.13c.4 0 .32.25.25.54-.03.15-.08.32-.04.47h.5c-.03-.1.06-.56.1-.72.08-.44-.24-.46-.35-.48.34-.06.52-.29.58-.6.09-.41-.09-.64-.43-.64m-.1.7c-.03.15-.13.36-.33.36h-.23l.15-.68H13q.25-.01.2.32\"/>\n      <path d=\"M15.12 10.74c-.83 0-1 .63-1.12 1.24-.2.92-.18 1.28.68 1.28.2 0 .56-.06.7-.08l.27-1.24h-.79l-.08.38h.28l-.12.54-.26.04c-.29 0-.33-.13-.17-.9.1-.46.19-.9.5-.9.28 0 .27.2.22.43h.5c.14-.5-.1-.79-.6-.79\"/>\n      <path d=\"M16.8 11.16h.82l.08-.38h-1.33l-.52 2.44h1.36l.08-.38h-.85l.15-.7h.76l.08-.38h-.76Z\"/>\n      <path d=\"m19.16 12.47-.3-1.69h-.69l-.51 2.44h.47l.38-1.78.3 1.78h.66l.52-2.44h-.47Z\"/>\n      <path d=\"M21.28 10.74c-.84 0-.97.62-1.1 1.26s-.28 1.26.56 1.26c.48 0 .78-.21.92-.86h-.5c-.05.2-.1.5-.34.5-.29 0-.27-.28-.13-.9.13-.62.22-.9.51-.9q.22-.02.12.45h.5c.13-.52-.02-.8-.54-.8\"/>\n      <path d=\"m23.48 10.78-.6 1.03-.15-1.03h-.56l.3 1.6-.18.84h.51l.18-.85L24 10.78Z\"/>\n      <path d=\"M2.43 9.57a2.43 2.43 0 1 0 0 4.86 2.43 2.43 0 0 0 0-4.86m0 4.47a2.05 2.05 0 1 1 0-4.1 2.05 2.05 0 0 1 0 4.1\"/>\n      <path d=\"M1.2 10.78h2.45v.59H1.2Z\"/>\n      <path d=\"M1.2 11.7h1.86v.6H1.2Z\"/>\n      <path d=\"M1.2 12.63h2.45v.59H1.2Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. EMERGENCY logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emergency_(NGO)_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "EMERGENCY logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emergency_(NGO)_logo.svg"
+  }
+}

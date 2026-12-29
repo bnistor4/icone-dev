@@ -11,7 +11,7 @@
     "apps/*"
   ],
   "scripts": {
-    "build:packages": "npm run build -w @italia-svg/icons -w @italia-svg/brands -w @italia-svg/maps",
+    "build:packages": "npm run build -w @italia-svg/icons -w @italia-svg/brands -w @italia-svg/maps -w @italia-svg/mcp",
     "build": "npm run build:packages && npm run build -w @italia-svg/showcase",
     "predev": "npm run build:packages",
     "dev": "npm run dev -w @italia-svg/showcase",
@@ -19,6 +19,7 @@
     "typecheck": "npm run build:packages && tsc -p tsconfig.json",
     "test": "npm run build:packages && vitest run",
     "check": "npm run typecheck && vitest run && npm run build -w @italia-svg/showcase",
+    "generate:catalog": "npm run build:packages && node scripts/generate-catalog.mjs",
     "sync:brands": "node scripts/sync-brands.mjs",
     "sync:maps": "node scripts/build-maps.mjs"
   },

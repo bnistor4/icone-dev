@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-veneto",
+  "type": "registry:component",
+  "title": "Veneto",
+  "description": "Veneto (Nord-Est): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Nord-Est"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/veneto-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function VenetoRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"201.2 32 127 138.6\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-34\" data-name=\"Veneto\" data-istat-code=\"05\" d=\"M213.7 95L206.8 106.4L203.2 111.4L204.1 124.1L207.5 124.7L206 129L208.3 131.8L210.8 131.8L214 135.9L218.5 137.6L223.1 142.8L223.6 146L225.3 147.1L231 146.3L230.3 149.7L233.4 150.9L242.9 157.5L243.3 159L247.9 158.4L252.8 161.8L258.7 158.4L261.7 155.6L267.8 155.8L269.6 155L276 156.1L278.6 159.1L282.6 159.4L285.1 158L285.7 163.1L288.5 164.9L291.3 168.6L294.6 165L296.8 159.2L299 156.2L295.6 154.5L291.4 151.1L288.2 147.1L288.1 142.6L286.3 136.7L288 129L291.4 123.7L300.5 120.2L307.2 116.9L317.1 110.7L326.2 108.5L323.4 105.6L323.1 103.2L320.1 98.2L320.1 94.8L315.7 95.8L313.4 93.9L310 93.5L305 97.9L301.9 95L299.5 95.2L296.4 88.4L292.6 86.8L291.6 79.9L293.1 77L295.6 75.4L295.8 71.7L287.6 64.6L289.1 60L292 59.1L294.4 56.4L296.6 51.3L302.8 47L302.3 44.1L307.9 37.3L305.6 35.7L299.5 36.1L295.2 34L293.2 34.8L290.6 38.1L287.2 37.6L283 38.8L278.7 37.3L275.3 34.6L273.6 41.1L270.8 43.7L262.9 46.4L265 49L262.2 56.6L263.5 63.6L267.7 65.6L268.4 68.7L265.9 74.4L255.6 76.6L254.9 80.3L255.8 85.2L250.9 85.2L250.4 82.5L246.3 82.3L240.7 86.5L238.4 89.1L234.7 89L233.6 93.2L230.3 98.2L230.3 102.1L226.1 104.7L224.3 103.3L218.8 106.4L218 104.5L213.9 103.1L215.8 96.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

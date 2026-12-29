@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-passaggio-livello",
+  "type": "registry:component",
+  "title": "Passaggio a livello",
+  "description": "Passaggio a livello (Trasporti & Segnaletica stradale): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Trasporti & Segnaletica stradale"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/passaggio-livello-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function PassaggioLivelloIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M6 3l12 8m0-8L6 11m6 2v8m-6 0h12M3 15h5m8 0h5\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

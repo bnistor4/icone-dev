@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-vite-uva",
+  "type": "registry:component",
+  "title": "Grappolo d'uva",
+  "description": "Grappolo d'uva (Natura & Territorio): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Natura & Territorio"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/vite-uva-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function ViteUvaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 7c0-2 2-4 4-4M5 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zm9 0a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zM7 16a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zm5 0a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zm-1 5h2\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

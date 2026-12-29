@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-ampolla-olio",
+  "type": "registry:component",
+  "title": "Ampolla d'olio",
+  "description": "Ampolla d'olio (Agricoltura & Vino DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Agricoltura & Vino DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ampolla-olio-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AmpollaOlioIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M8 3h5m-4 0v5c0 2-4 3-4 8 0 3 2 5 5 5h2a5 5 0 0 0 5-5c0-5-5-6-5-8V3m1 5h4a2 2 0 0 1 0 4h-1M6 15c3 2 7 2 10 0\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

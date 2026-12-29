@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-etro",
+  "type": "registry:component",
+  "title": "Etro",
+  "description": "Etro (Moda): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Moda"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/etro-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Etro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Etro.svg\nexport function EtroLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Etro</title>\n      <g transform=\"translate(-0.4138 10.3448) scale(0.0413793)\">\n      <path d=\"M434.51 32.89c0 8.309-4.454 9.043-4.454 9.043 3.668 2.273 4.724 8.54 4.724 13.381v15.095h-10.497v-12.96c0-1.044.01-2.001.018-2.88.078-9.002.084-9.694-9.65-9.715h-.545l-87.35.225-.027 25.33h-9.47V9.429h86.322c4.164-.122 7.771-.186 10.896-.186 20.173-.004 20.143 2.68 20.05 10.922v.006a121 121 0 0 0-.013 1.847zm-9.784-1.848v-6.347c.35-5.54-2.667-6.28-12.931-6.28q-.246-.002-.492.002h-.752q-2.019.008-4.389.036c-2.415.022-5.112.05-8.12.05H326.73v16.96h79.418q2.354 0 4.371.013l.646.003h1.005l.262.002h.61c8.566-.009 11.685-.414 11.685-4.437zm165.23-6.647v.008a154 154 0 0 0-.062 3.938v20.607c0 1.58.018 3.047.03 4.408.155 15.844.168 17.401-23.964 17.401h-67.381c-15.036.004-21.658.004-24.562-3.28-2.29-2.585-2.272-7.208-2.245-15.47q.007-1.452.009-3.06V29.993c-.004-19.124-.004-20.614 17.378-20.626h.672c1.323.001 2.742.01 4.262.018 1.876.013 3.915.026 6.125.026h66.098c1.665-.06 3.217-.088 4.662-.092h.712c18.613.066 18.503 4.878 18.266 15.076m-10.471 27.577V29.785c-.022-1.76 0-3.255.017-4.527v-.006c.093-6.417.101-7.117-5.795-7.124q-.191-.002-.383.004h-.39c-.59.003-1.222.009-1.917.017-.9.01-1.898.022-3 .027l-65.633.009c-2.328 0-4.402-.022-6.248-.04a590 590 0 0 0-3.568-.026h-.518c-10.805.004-10.774 1.046-10.488 11.27v20.688c-.409 11.222 1.511 11.186 10.787 11.015 1.27-.022 2.68-.05 4.24-.05h69.477c1.252.003 2.39.013 3.423.026h.004q1.534.016 2.772.018h.409c6.78-.056 6.81-1.052 6.81-9.12zM280.045 9.367h-116.32V19.75h52.949v50.625h9.77V19.75h53.6zm-270.04.105h116v10.037H19.445v15.34h106.21v10.037H19.125v15.219h106.83V70.45H10.005z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Etro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Etro.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Etro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Etro.svg"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-gedi",
+  "type": "registry:component",
+  "title": "GEDI Gruppo Editoriale",
+  "description": "GEDI Gruppo Editoriale (Media): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Media"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/gedi-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg\nexport function GediLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>GEDI Gruppo Editoriale</title>\n      <path d=\"M7.6 14.28v-.9h.54c.32 0 .4-.09.4-.46V8.33c0-.36-.1-.46-.4-.46H7.6v-.9h6.24v2.84H13v-.56c0-.93-.43-1.38-1.13-1.38H10.7c-.3 0-.41.09-.41.46v1.8h.65c.3 0 .45-.24.45-.61l.01-.64h.78v3.5h-.78l-.01-.81q-.01-.57-.47-.55h-.63v1.92c0 .37.09.46.4.46h1.03c.9 0 1.36-.34 1.36-1.59v-.49h.85v2.96z\"/>\n      <path d=\"M17.57 6.99c1.14 0 1.89.25 2.48.69a3.7 3.7 0 0 1 1.43 2.95c0 1.22-.55 2.3-1.43 2.96-.59.43-1.33.69-2.48.69H15.3v-7.3zm2 2.06c-.4-.51-1-.82-1.85-.82H16.7v4.8h1.02c.86 0 1.43-.31 1.84-.82a2.64 2.64 0 0 0 0-3.16\"/>\n      <path d=\"M22.62 6.99H24v7.29h-1.38Z\"/>\n      <path d=\"M1.41 10.6a2.45 2.45 0 0 0 2.48 2.53c.67 0 1.2-.23 1.61-.57v-1.45H3.8V9.85h3.11V13a3.8 3.8 0 0 1-3.04 1.4A3.73 3.73 0 0 1 0 10.61a3.7 3.7 0 0 1 3.83-3.79c1.09 0 2 .41 2.66 1.05l-.9.97a2.5 2.5 0 0 0-1.77-.75 2.44 2.44 0 0 0-2.4 2.52\"/>\n      <path d=\"M.35 16.35c0 .3.23.55.54.55q.22 0 .36-.13v-.34H.84v-.27h.71v.72a.8.8 0 0 1-.66.3.8.8 0 0 1-.85-.83c0-.46.35-.83.83-.83q.36.01.58.23l-.2.22a.5.5 0 0 0-.38-.17c-.29 0-.52.24-.52.55\"/>\n      <path d=\"M2.26 16.44v.72h-.31v-1.61h.57a.5.5 0 0 1 .35.11q.14.13.14.33t-.14.34a.3.3 0 0 1-.15.08l.58.75h-.38l-.55-.72zm.25-.27q.14 0 .15-.05a.2.2 0 0 0 .06-.11.2.2 0 0 0-.06-.13q-.02-.05-.15-.05h-.25v.34z\"/>\n      <path d=\"M3.65 17.02q-.2-.18-.2-.54v-.93h.3v.94q0 .2.1.3t.27.1.27-.1q.1-.1.1-.3v-.94h.31v.93q-.01.34-.2.54a.7.7 0 0 1-.48.16 1 1 0 0 1-.47-.16\"/>\n      <path d=\"M5.54 16.5v.66h-.3v-1.61h.58q.29 0 .41.14.13.12.13.33 0 .2-.13.33-.12.15-.4.14zm.28-.28q.14 0 .2-.06t.05-.14a.2.2 0 0 0-.05-.14q-.06-.07-.2-.07h-.28v.4z\"/>\n      <path d=\"M6.98 16.5v.66h-.31v-1.61h.59q.29 0 .4.14.12.12.13.33 0 .2-.12.33c-.1.1-.2.14-.41.14zm.28-.28q.14 0 .19-.06t.05-.14a.2.2 0 0 0-.05-.14q-.05-.07-.2-.07h-.27v.4z\"/>\n      <path d=\"M8.88 15.52c.49 0 .83.37.83.83a.8.8 0 0 1-.83.83.8.8 0 0 1-.83-.83c.01-.46.35-.83.83-.83m0 1.38c.3 0 .53-.24.53-.55 0-.3-.22-.55-.53-.55-.3 0-.52.24-.52.55 0 .3.23.55.52.55\"/>\n      <path d=\"M11.04 15.83v.33h.49v.27h-.49v.45h.67v.28h-.97v-1.61h.96v.28Z\"/>\n      <path d=\"M12.57 15.55c.25 0 .4.05.55.15q.3.23.32.65a.8.8 0 0 1-.32.65q-.19.16-.55.16h-.5v-1.61zM13 16q-.12-.18-.4-.18h-.24v1.05h.23q.29 0 .41-.18a.5.5 0 0 0 .12-.35.6.6 0 0 0-.12-.34\"/>\n      <path d=\"M13.77 15.55h.3v1.6h-.3Z\"/>\n      <path d=\"M15.53 15.55v.28h-.4v1.33h-.31v-1.33h-.43v-.28Z\"/>\n      <path d=\"M16.54 15.52c.49 0 .84.37.84.83a.8.8 0 0 1-.84.83.8.8 0 0 1-.81-.83.8.8 0 0 1 .81-.83m0 1.38c.3 0 .53-.24.53-.55 0-.3-.22-.55-.53-.55-.3 0-.52.24-.52.55 0 .3.22.55.52.55\"/>\n      <path d=\"M18 16.44v.72h-.3v-1.61h.57a.5.5 0 0 1 .35.11q.14.13.14.33t-.14.34a.3.3 0 0 1-.16.08l.6.75h-.4l-.56-.72zm.26-.27q.13 0 .15-.05l.05-.11a.2.2 0 0 0-.05-.13q-.02-.05-.15-.05H18v.34z\"/>\n      <path d=\"M19.3 15.55h.31v1.6h-.3Z\"/>\n      <path d=\"m19.88 17.16.68-1.61h.22l.68 1.6h-.32l-.16-.36h-.64l-.15.35h-.3Zm.58-.64h.4l-.21-.48z\"/>\n      <path d=\"M21.71 15.55h.3v1.33h.67v.28h-.97Z\"/>\n      <path d=\"M23.32 15.83v.33h.49v.27h-.49v.45H24v.28h-.97v-1.61h.94v.28Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg"
+  }
+}

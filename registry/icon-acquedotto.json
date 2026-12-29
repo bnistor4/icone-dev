@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-acquedotto",
+  "type": "registry:component",
+  "title": "Acquedotto",
+  "description": "Acquedotto (Landmarks & Architettura): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Landmarks & Architettura"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/acquedotto-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AcquedottoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M2 4h20M2 9h20M4 4v5m5.33-5v5m5.34-5v5M20 4v5M3 21V9m9 12V9m9 12V9M3 17a4.5 5 0 0 1 9 0a4.5 5 0 0 1 9 0\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

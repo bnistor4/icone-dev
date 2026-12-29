@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-liguria",
+  "type": "registry:component",
+  "title": "Liguria",
+  "description": "Liguria (Nord-Ovest): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Nord-Ovest"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/liguria-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function LiguriaRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"45.2 174.8 131.7 66.5\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-42\" data-name=\"Liguria\" data-istat-code=\"07\" d=\"M58.1 219.6L55.7 221.7L54.9 225.6L51.8 226.9L50.6 230.7L47.2 233.3L49 238.7L52 238.2L56 239.3L61.7 236.3L70.6 234L75.7 231.5L80.8 227.1L80.3 225.1L83.6 220.5L83.6 218.3L85.7 214.2L93.5 210.3L94.3 204.8L97.7 201L109.9 194.2L113.8 194.4L115.7 195.7L125 197.4L129.1 198.8L131.5 202.4L134.4 200.2L140 203L144 207.1L146.2 207.1L149.4 209.5L153.7 214.6L155.4 214L158.9 217.5L163 219.8L166 218.2L170.1 221.2L172.8 220.7L174.9 218.3L174.2 215.8L171.1 215.2L170.8 212.6L165.1 208L164.6 205.2L160.4 202.8L156.3 198.4L152.6 194.2L144 193.9L146.8 190.3L147.2 187L143 182.4L138.8 183.3L137.1 181.5L132.2 181.1L129.7 183.9L124 179.2L122.8 177.4L118.7 176.8L117.3 180.6L118.2 184.4L110.5 187.2L108.2 183.5L103.2 183.2L101 188.4L92.4 188.5L92 190.4L83.5 188.1L82.1 191.6L82.6 195.7L79.3 198L77.7 200.7L75.6 208.8L77 210.2L75.7 213.8L72.9 215.5L66.6 216.6L61.2 214.2L58.3 216.6Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

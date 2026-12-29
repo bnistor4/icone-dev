@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-erg",
+  "type": "registry:component",
+  "title": "ERG",
+  "description": "ERG (Energia): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Energia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/erg-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. ERG logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:ERG_logo.svg\nexport function ErgLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>ERG</title>\n      <g transform=\"translate(0 9) scale(0.165228)\">\n      <defs>\n      <clipPath id=\"italia-svg-erg-a\" clipPathUnits=\"userSpaceOnUse\">\n      <path d=\"M0 0h595.276v841.89H0Z\"/>\n      </clipPath>\n      </defs>\n      <g clipPath=\"url(#italia-svg-erg-a)\" transform=\"matrix(1.33333 0 0 -1.33333 -590.817 118.224)\">\n      <path d=\"M520.249 78.847c-.355-1.554-.984-2.89-4.581-2.89h-7.651l1.336 5.825h7.652c3.596 0 3.518-1.663 3.163-3.218zm-1.454 7.335h-13.563l-1.004-4.4h.001l-4.655-20.413h5.124l2.311 10.162h5.678c3.666 0 4.974-1.595 4.741-3.496-.221-1.902-.847-6.666-.847-6.666h5.288s.28 2.312.713 6.613c.255 2.522-.44 4.706-2.178 5.595 2.579.831 4.339 2.204 5.041 5.27 1.083 4.769-1.446 7.335-6.65 7.335m-26.903-4.401h7.774l1.004 4.405h-8.423c-5.118 0-11.691-2.055-13.929-11.859l-.25-1.084c-.882-3.868-.519-6.868 1.071-8.929 1.505-1.948 4.016-2.94 7.446-2.94h8.43l1 4.41h-7.775c-2.23 0-3.781.551-4.625 1.643-.722.936-.972 2.33-.77 4.142h14.495l.999 4.379h-14.513c1.334 4.108 3.757 5.833 8.066 5.833m40.351-7.458c1.207 5.295 3.676 7.454 8.517 7.454h10.287l1.007 4.405h-11.007c-5.12 0-11.698-2.055-13.932-11.859l-.247-1.084c-1.719-7.541 1.388-11.869 8.516-11.869h11.012l1.007 4.41 2.313 10.165H538.33l-.998-4.38h6.188l-1.32-5.785h-5.093c-4.646 0-6.275 2.371-5.111 7.459z\"/>\n      <path d=\"M450.797 78.643a7.74 7.74 0 0 1-7.554-6.035s-.128-.502-.13-1.152c0 0 .329 1.152 4.779 1.152h11.131c3.614 0 6.748 2.5 7.551 6.023z\"/>\n      <path d=\"M463.635 88.668c-3.735 0-8.168-1.013-11.452-4.832h-.003s-.386-.402-.757-.921c0 0 .917.921 4.477.921h10.886a6.29 6.29 0 0 1 6.116 4.832z\"/>\n      <path d=\"M462.806 66.225h-10.818c-3.56 0-3.961.921-3.961.921.08-.519.242-.921.242-.921h-.001a7.5 7.5 0 0 1 .948-1.617c1.656-2.142 4.416-3.233 8.19-3.233h9.274a3.972 3.972 0 0 1-3.874 4.85\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. ERG logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:ERG_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "ERG logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:ERG_logo.svg"
+  }
+}

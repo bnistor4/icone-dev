@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cannolo",
+  "type": "registry:component",
+  "title": "Cannolo",
+  "description": "Cannolo (Food & DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Food & DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/cannolo-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function CannoloIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <g transform=\"rotate(-35 12 12)\">\n      <path d=\"M7.500 7h9v10h-9zM7.500 8C5 7 3 8.500 4 11c-2 1-1.500 4 .500 4c-.500 2 1.500 3 3 1M16.500 8c2.500-1 4.500.500 3.500 3c2 1 1.500 4-.500 4c.500 2-1.500 3-3 1\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

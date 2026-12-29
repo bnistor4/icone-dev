@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-rai2",
+  "type": "registry:component",
+  "title": "Rai 2",
+  "description": "Rai 2 (Media): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Media"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/rai2-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Rai 2 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg\nexport function Rai2Logo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Rai 2</title>\n      <g transform=\"translate(0 3.36) scale(0.0160297)\">\n      <mask id=\"italia-svg-rai2\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1497.223\" height=\"1078\">\n      <path d=\"M0 0h1078v1078H0z\" fill=\"#fff\"/>\n      <path d=\"M952 751H850V465h102zm-51.064-339.101c-31.248 0-56.916-25.668-56.916-56.916s25.668-56.915 56.916-56.915 56.916 25.668 56.916 56.915c0 31.248-25.667 56.916-56.916 56.916M338.133 749l-103.23-162H234v162H124V328h163.913c83.142 0 146.196 39.833 146.196 129.671 0 58.032-32.364 108.278-92.07 118.879L474.285 749zm-93.744-337H234v105h10.389c35.712 0 75.888-6.744 75.888-52.5S280.101 412 244.389 412M791 752H689v-32h-1.409c-18.031 29-53.531 41.673-87.34 41.673-85.649 0-145.942-71.573-145.942-154.405S513.615 453.43 599.265 453.43c33.245 0 67.734 12.39 89.734 37.747V463h102zM626.172 542.454c-41.698 0-65.927 29.863-65.927 65.363 0 36.626 24.229 64.801 65.927 64.801s65.928-28.175 65.928-64.801c0-35.5-24.23-65.363-65.928-65.363\" fill=\"#000\"/>\n      <path d=\"M1497.223 758.297h-297.97v-93.8c31.069-18.54 58.301-36.788 81.705-54.741q35.103-26.922 58.999-53.262 48.373-52.964 48.375-99.422 0-21.893-11.276-34.916-11.277-13.019-30.898-13.02c-13.473 0-24.111 5.576-31.92 16.718q-11.718 16.72-11.716 45.124v9.764H1196.59v-2.959c0-47.344 14.073-85.663 42.23-114.957q42.226-43.941 110.744-43.941 67.034.001 107.347 35.656c26.871 23.773 40.312 55.384 40.312 94.835q0 48.233-39.946 103.713c-26.631 36.986-66.383 76.097-119.247 117.323h71.312v-27.223h87.882z\" fill=\"#fff\"/>\n      </mask>\n      <path mask=\"url(#italia-svg-rai2)\" d=\"M0 0h1497.223v1078h-1497.223z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Rai 2 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Rai 2 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg"
+  }
+}

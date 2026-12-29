@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-fico-dindia",
+  "type": "registry:component",
+  "title": "Fico d'India",
+  "description": "Fico d'India (Natura & Territorio): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Natura & Territorio"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/fico-dindia-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FicoDindiaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <ellipse cx=\"10\" cy=\"16\" rx=\"4.5\" ry=\"6\"/>\n      <ellipse cx=\"16.5\" cy=\"8\" rx=\"3.5\" ry=\"5\" transform=\"rotate(35 16.500 8)\"/>\n      <ellipse cx=\"5.5\" cy=\"7\" rx=\"2.5\" ry=\"3.5\" transform=\"rotate(-30 5.500 7)\"/>\n      <path d=\"M9 14h.010m2 4h.010M17 7h.010\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

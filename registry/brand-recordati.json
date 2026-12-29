@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-recordati",
+  "type": "registry:component",
+  "title": "Recordati",
+  "description": "Recordati (Sanità): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Sanità"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/recordati-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Recordati logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Recordati.svg\nexport function RecordatiLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>Recordati</title>\n      <path d=\"M3.455 13.718 0 10.225v1.41l2.073 2.092Z\"/>\n      <path d=\"M1.728 13.718 0 11.97v1.747Z\"/>\n      <path d=\"m1.728 10.225 1.737 1.756-.72.681-2.409-2.437Z\"/>\n      <path d=\"M23.552 10.953H24v2.793h-.448Z\"/>\n      <path d=\"m6.677 13.727-.924-.925a.94.94 0 0 0 .877-.933.937.937 0 0 0-.934-.934H4.268v2.792h.448V12.4l1.326 1.326zm-1.961-1.373v-.971h.98c.271 0 .486.215.486.486 0 .27-.215.485-.486.485z\"/>\n      <path d=\"M6.873 13.755h1.672v-.448H7.32v-.738h1.046v-.448H7.321v-.738h1.224v-.448H6.873Z\"/>\n      <path d=\"m20.367 10.935-1.288 2.792h.494l.206-.448h1.42l.196.448h.494l-1.25-2.792zm-.383 1.905.514-1.12.495 1.12z\"/>\n      <path d=\"m16.707 13.727-.925-.925a.94.94 0 0 0 .878-.933.937.937 0 0 0-.934-.934h-1.429v2.792h.448V12.4l1.327 1.326zm-1.962-1.373v-.971h.981c.27 0 .486.215.486.486 0 .27-.215.485-.486.485z\"/>\n      <path d=\"M12.626 10.888c-.794 0-1.438.644-1.438 1.438s.644 1.448 1.438 1.448 1.438-.645 1.438-1.438c0-.794-.645-1.448-1.438-1.448m0 2.437a.996.996 0 0 1-.99-.99c0-.541.448-.99.99-.99.541 0 .99.449.99.99a.99.99 0 0 1-.99.99\"/>\n      <path d=\"M10.076 13.325a.987.987 0 0 1-.971-.99c0-.541.439-.99.971-.99.308 0 .589.14.775.393l.355-.271a1.4 1.4 0 0 0-1.13-.57c-.784 0-1.42.645-1.42 1.439 0 .793.636 1.438 1.42 1.438.458 0 .887-.224 1.158-.607l-.364-.262a.98.98 0 0 1-.794.42\"/>\n      <path d=\"M19.34 12.345c0-.775-.635-1.41-1.41-1.41h-.99v2.81h.99c.775 0 1.41-.625 1.41-1.4m-1.41.952h-.542v-1.914h.542a.96.96 0 0 1 .962.962c0 .523-.43.952-.962.952\"/>\n      <path d=\"M21.32 11.402h.803v2.344h.448v-2.344h.794v-.449H21.32Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Recordati logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Recordati.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Recordati logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Recordati.svg"
+  }
+}

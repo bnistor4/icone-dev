@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-sardegna",
+  "type": "registry:component",
+  "title": "Sardegna",
+  "description": "Sardegna (Isole): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Isole"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/sardegna-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function SardegnaRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"77 406.7 88.3 159.6\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-88\" data-name=\"Sardegna\" data-istat-code=\"20\" d=\"M90.6 459.5L92.3 465.2L91.4 469.8L93.9 470.2L96.4 473.4L95.1 481.9L96.9 486.3L94.9 488.6L92.2 489.7L92.1 497.8L94.4 499.5L97.5 497.9L99.8 500.7L99.5 505.2L97.4 510.4L95.5 507.4L94.7 515.6L95.8 517.7L94.8 521.3L91.4 527.1L92.8 528L91.1 532.7L94.1 537.8L90.6 541.7L93.5 549.4L89.8 550.1L90.5 554.5L92.9 559.3L94.3 558.4L95.9 552.7L98.7 552.6L100.9 554.3L100.5 556.3L103.3 560.1L102.7 563.4L105.7 562.9L108.2 560.5L113.9 564.3L117.4 562.3L122.7 557.2L124.4 552.8L122.5 548.5L124.1 545.3L127.6 542.7L129.1 544.3L133.6 541.8L136.9 542.7L143.7 548L149.8 547.8L150.6 540.5L152.1 537.7L151.9 534L154.2 526.8L153.6 524.1L154.8 519.1L154.5 513.8L155.8 510.6L155.4 506.7L156.8 501.6L156.1 498L156.3 492.9L158.7 486.7L156.4 484.8L153.7 480.2L153.2 475.5L156.1 469.9L160.2 466.4L163.3 457.4L161.6 456.2L159 450.3L159.5 447.6L157.8 445.8L157.9 443L155.5 440.6L155.3 436.1L150 431.6L151.6 428.6L148.4 424.6L148.2 423L150.4 419.2L148.2 416.1L145.6 417.7L140.2 412.7L137.1 413.8L135.6 410.8L133.3 409.3L130.1 410.8L130.5 414.7L127.6 417.5L122.7 418.2L121.2 420.7L116.7 424.6L113.9 429.3L110.7 431.9L107.7 431.8L103.8 434.2L101.2 437.1L94.8 438.2L93.1 437L88 436.7L83.9 432.2L80.6 441.7L79 444.1L82.3 446.9L81.6 450.2L84.6 454L87 453.2L89.1 459.2ZM88.2 418.5L86 419.5L86.4 422.1L88.5 422.9L89.6 420.5ZM143.1 408.7L140.7 411.4L143.9 412.2ZM87.7 544.3L83.3 547.1L85 549.7L87.8 549.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

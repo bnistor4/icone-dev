@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-scarpa-artigianale",
+  "type": "registry:component",
+  "title": "Scarpa artigianale",
+  "description": "Scarpa artigianale (Artigianato & Moda): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Artigianato & Moda"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/scarpa-artigianale-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function ScarpaArtigianaleIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M2 16c0-2 1-3 4-4l4-2 3-5 3 1v4h4l2-2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm0 0h20M6 12l2 4m3-6 2 1m0-4 2 1\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-air-dolomiti",
+  "type": "registry:component",
+  "title": "Air Dolomiti",
+  "description": "Air Dolomiti (Trasporti): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Trasporti"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/air-dolomiti-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Air Dolomiti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Air_Dolomiti_logo.svg\nexport function AirDolomitiLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Air Dolomiti</title>\n      <g transform=\"translate(0.0266 9.8463) scale(0.0527068)\">\n      <path fillRule=\"evenodd\" d=\"m125.527 63.206-12.46 19.402h7.654l12.283-19.402zm26.347 0v19.402h6.407V63.206zm18.868 0v19.402h-5.698V63.206zm14.063 0v19.402h-5.519V63.206zm50.199 0c-1.958 4.45-4.985 7.477-7.122 9.258-6.763 4.805-14.952 4.805-20.292 4.805h-14.24v5.34h17.266c7.12 0 14.42-1.78 19.048-4.805 6.407-4.094 9.79-9.614 11.57-14.598zm9.434 0c1.423 10.682 10.859 19.76 22.608 19.76 11.926 0 21.183-9.078 22.783-19.76h-5.694c-1.604 9.435-9.437 14.774-17.09 14.774-8.012 0-15.486-6.051-16.91-14.774zm53.936 0v19.402h-5.695V63.206zm2.85 0c1.423 10.682 10.856 19.76 22.605 19.76 11.929 0 21.183-9.078 22.786-19.76h-5.697c-1.6 9.435-9.434 14.774-16.911 14.774-8.188 0-15.665-6.051-17.089-14.774zm54.647 0v19.402h-5.517V63.206zm29.55 0v19.402h-5.695V63.206zm29.371 0v19.402h-5.517V63.206zm11.215 0v19.402h-5.518V63.206zm12.638 0v19.402h-5.517V63.206zm16.2 0v19.402h-5.696V63.206z\" clipRule=\"evenodd\"/>\n      <path fillRule=\"evenodd\" d=\"m133.004 63.206.356-.534h18.514v.534h6.407V25.468h-8.366l-24.388 37.738zm32.04 0V38.82h5.698v24.387zm14.242 0V38.82h5.519v6.408c2.847-6.23 7.832-7.12 12.46-7.477v5.875c-3.916.355-7.3 1.78-9.435 4.45-1.958 2.315-3.025 5.518-3.025 8.9v6.231zm61.947 0c1.424-3.916 1.78-7.477 1.78-9.791 0-7.12-3.027-18.334-13.35-24.744-4.628-3.025-11.928-4.805-19.048-4.805h-3.738l.179 4.984h.534c8.722 0 14.24 1.068 19.403 4.45 6.23 4.63 10.147 11.75 10.147 19.76 0 3.916-.89 7.297-2.136 10.146zm8.902 0c-.18-.89-.358-1.958-.358-2.849 0-11.57 9.437-18.157 17.269-18.157 7.652 0 17.443 6.054 17.443 17.624 0 1.245-.177 2.315-.354 3.382h5.694c.18-1.067.18-2.137.18-3.204 0-11.926-9.97-22.963-22.963-22.963-11.571 0-22.786 9.434-22.786 23.318 0 1.07 0 1.958.177 2.85zm42.544 0V25.468h5.695v37.738zm14.239 0c-.178-.89-.355-1.958-.355-2.849 0-11.57 9.434-18.157 17.444-18.157 7.477 0 17.268 6.054 17.268 17.624 0 1.245-.18 2.315-.357 3.382h5.697c.177-1.067.177-2.137.177-3.204 0-11.926-9.968-22.963-22.963-22.963-11.571 0-22.785 9.434-22.785 23.318 0 1.07 0 1.958.18 2.85zm43.436 0V38.82h5.517v5.161c2.493-3.916 6.943-6.23 11.926-6.23 6.41 0 11.749 3.027 14.776 8.367 3.382-5.518 8.544-8.367 14.777-8.367 10.322 0 17.442 7.3 17.442 18.87v6.586h-5.517v-5.874c0-9.435-4.628-14.596-11.925-14.596-7.479 0-11.93 5.161-11.93 14.596v5.874h-5.694v-5.874c0-9.435-4.45-14.596-11.93-14.596-7.297 0-11.925 5.161-11.925 14.596v5.874zm70.135 0V38.82h5.518v24.387zm12.639 0V25.468h5.517V38.82h5.697v5.161h-5.697v19.226zm16.021 0V38.82h5.696v24.387zm-312.23-5.874 14.955-23.32v23.32zm312.23-31.864h5.696v8.01h-5.696zm-28.66 0h5.518v8.01h-5.518zM165.044 23.51h5.698v9.968h-5.698z\" clipRule=\"evenodd\"/>\n      <path fillRule=\"evenodd\" d=\"M72.836-.878 38.658 38.285H-.504L33.674-.878zm0 81.886L38.658 42.022H-.504l34.178 38.986zm44.503-40.409-37.56-21.718-37.561 21.362 37.204 21.54z\" clipRule=\"evenodd\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Air Dolomiti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Air_Dolomiti_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Air Dolomiti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Air_Dolomiti_logo.svg"
+  }
+}

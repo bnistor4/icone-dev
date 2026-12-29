@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-banca-sistema",
+  "type": "registry:component",
+  "title": "Banca Sistema",
+  "description": "Banca Sistema (Finanza): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Finanza"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/banca-sistema-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Banca Sistema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Sistema_logo.svg\nexport function BancaSistemaLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Banca Sistema</title>\n      <g transform=\"translate(0 7.12) scale(0.0462671)\">\n      <path d=\"M82.548 0h24.76c18.89 0 29.73 6.4 29.73 19.21 0 6.51-3.96 11.88-11.36 15.49 9.7 4.96 13.53 9.09 13.53 18.38 0 14.77-12.25 21.48-30.88 21.48h-25.78Zm17.61 29.53h6.13c7.91 0 13.14-3.72 13.14-8.78 0-5.47-3.96-8.98-12.25-8.98h-7.02zm0 33.25h7.4c9.19 0 14.04-4.34 14.04-10.84 0-7.12-6.13-10.64-15.31-10.64h-6.13zm81.02-46.67h.26l8.55 30.15h-17.48l8.68-30.15zM170.198 0l-22.84 74.56h16.97l4.97-15.7h24.38l4.46 15.7h16.85L192.788 0Zm101.8 44.31-24.5-44.2h-19.27v74.56h16.08V26.54h.26l26.92 48.13h16.85V.11h-16.08v44.2zm45.75 7.85c0 8.04 4.47 10.25 11.49 10.25s11.49-2.21 11.49-10.25v-4.82h17.61v3.01c0 17.89-12 24.32-29.1 24.32s-29.1-6.43-29.1-24.32V24.42c0-17.89 12-24.32 29.1-24.32s29.1 6.43 29.1 24.32v.2h-17.61v-2.01c0-8.04-4.47-10.25-11.49-10.25s-11.49 2.21-11.49 10.25zm81.87-35.94h.26l8.55 30.15h-17.48l8.68-30.15zM388.648.11l-22.84 74.56h16.97l4.97-15.7h24.38l4.46 15.7h16.85L411.238.11z\"/>\n      <path d=\"M119.788 93.4h313.9v18.74h-313.9z\"/>\n      <path d=\"M45.828 154.21c-3.15-7.26-7.25-10.35-13.82-10.35s-10.4 3.2-10.4 8.43c0 11.63 42.14 12.48 42.14 36.61 0 13.24-11.63 21.99-31.47 21.99-15.32 0-27.23-6.51-32.29-21.67l18.61-3.09c2.19 9.29 9.03 12.6 14.64 12.6 6.56 0 11.63-3.41 11.63-9.18 0-14.51-42.14-14.74-42.14-36.3 0-13.23 10.12-21.56 29.68-21.56 16.84 0 27.09 7.8 30.37 18.68l-16.96 3.85zm36.55-22.66h18.88v79.43h-18.88zm83.4 22.66c-3.15-7.26-7.25-10.35-13.82-10.35s-10.4 3.2-10.4 8.43c0 11.63 42.14 12.48 42.14 36.61 0 13.24-11.63 21.99-31.47 21.99-15.32 0-27.23-6.51-32.29-21.67l18.61-3.09c2.19 9.29 9.03 12.6 14.64 12.6 6.56 0 11.63-3.41 11.63-9.18 0-14.51-42.14-14.74-42.14-36.3 0-13.23 10.12-21.56 29.68-21.56 16.84 0 27.09 7.8 30.37 18.68l-16.96 3.85zm50.44-9.24v66.01h18.88v-66.01h22.03v-13.42h-62.94v13.42zm109.73 66.01v-13.42h-34.2v-20.9h25.04v-13.42h-25.04v-18.27h32.84v-13.42h-51.72v79.43zm63.78-27.29-17.11-52.14h-26.4v79.43h16.14v-62.49h.27l20.12 62.49h14.23l20.12-62.49h.27v62.49h16.14v-79.43h-26.41l-17.1 52.14zm92.75-34.98h.28l9.16 32.12h-18.75zm-11.76-17.16-24.49 79.43h18.2l5.33-16.72h26.13l4.79 16.72h18.06l-23.81-79.43h-24.22z\"/>\n      <path d=\"M82.548 93.4h18.74v18.74h-18.74z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Banca Sistema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Sistema_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Banca Sistema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Sistema_logo.svg"
+  }
+}
