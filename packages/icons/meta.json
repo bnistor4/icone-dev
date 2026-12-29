@@ -556,7 +556,8 @@
       "strada",
       "viabilità",
       "motorway",
-      "highway"
+      "highway",
+      "transport"
     ]
   },
   "casello": {
@@ -566,7 +567,8 @@
       "pedaggio",
       "barriera",
       "toll booth",
-      "motorway"
+      "motorway",
+      "transport"
     ]
   },
   "ztl": {
@@ -576,7 +578,8 @@
       "accesso",
       "divieto",
       "limited traffic",
-      "zone"
+      "zone",
+      "transport"
     ]
   },
   "passaggio-livello": {
@@ -586,7 +589,8 @@
       "ferrovia",
       "barriera",
       "railway",
-      "crossing"
+      "crossing",
+      "transport"
     ]
   },
   "rotatoria": {
@@ -596,7 +600,8 @@
       "circolazione",
       "incrocio",
       "roundabout",
-      "traffic"
+      "traffic",
+      "transport"
     ]
   },
   "divieto-sosta": {
@@ -606,7 +611,8 @@
       "segnale",
       "sosta",
       "no parking",
-      "restriction"
+      "restriction",
+      "transport"
     ]
   },
   "strisce-pedonali": {
@@ -616,7 +622,8 @@
       "attraversamento",
       "pedone",
       "zebra crossing",
-      "pedestrian"
+      "pedestrian",
+      "transport"
     ]
   },
   "tram": {
@@ -626,7 +633,8 @@
       "binari",
       "città",
       "streetcar",
-      "transit"
+      "transit",
+      "transport"
     ]
   },
   "metropolitana": {
@@ -636,7 +644,8 @@
       "mezzi pubblici",
       "stazione",
       "subway",
-      "metro"
+      "metro",
+      "transport"
     ]
   },
   "traghetto": {
@@ -646,7 +655,8 @@
       "porto",
       "imbarco",
       "ferry",
-      "ship"
+      "ship",
+      "transport"
     ]
   },
   "vaporetto": {
@@ -656,7 +666,8 @@
       "venezia",
       "laguna",
       "water bus",
-      "boat"
+      "boat",
+      "transport"
     ]
   },
   "funivia": {
@@ -666,7 +677,8 @@
       "montagna",
       "impianto",
       "cable car",
-      "gondola lift"
+      "gondola lift",
+      "transport"
     ]
   },
   "bici-da-corsa": {
@@ -676,7 +688,8 @@
       "ciclismo",
       "giro",
       "road bike",
-      "cycling"
+      "cycling",
+      "transport"
     ]
   },
   "apecar": {
@@ -686,7 +699,8 @@
       "trasporto",
       "motocarro",
       "three wheeler",
-      "cargo"
+      "cargo",
+      "transport"
     ]
   },
   "semaforo": {
@@ -696,7 +710,8 @@
       "incrocio",
       "luci",
       "traffic light",
-      "signal"
+      "signal",
+      "transport"
     ]
   },
   "parcheggio-blu": {
@@ -706,7 +721,8 @@
       "sosta",
       "strisce blu",
       "paid parking",
-      "sign"
+      "sign",
+      "transport"
     ]
   },
   "teatro-opera": {
@@ -716,7 +732,8 @@
       "lirica",
       "palcoscenico",
       "opera",
-      "theatre"
+      "theatre",
+      "culture"
     ]
   },
   "mandolino": {
@@ -726,7 +743,8 @@
       "musica",
       "liuteria",
       "mandolin",
-      "strings"
+      "strings",
+      "culture"
     ]
   },
   "violino": {
@@ -736,7 +754,8 @@
       "archetto",
       "cremona",
       "violin",
-      "strings"
+      "strings",
+      "culture"
     ]
   },
   "cinema-pellicola": {
@@ -746,7 +765,8 @@
       "film",
       "cinecittà",
       "film strip",
-      "cinema"
+      "cinema",
+      "culture"
     ]
   },
   "scultura-classica": {
@@ -756,7 +776,8 @@
       "busto",
       "marmo",
       "sculpture",
-      "statue"
+      "statue",
+      "culture"
     ]
   },
   "tavolozza-arte": {
@@ -766,7 +787,8 @@
       "pittura",
       "colori",
       "palette",
-      "painting"
+      "painting",
+      "culture"
     ]
   },
   "libro-antico": {
@@ -776,7 +798,8 @@
       "biblioteca",
       "manoscritto",
       "book",
-      "manuscript"
+      "manuscript",
+      "culture"
     ]
   },
   "scudetto": {
@@ -786,7 +809,8 @@
       "campionato",
       "calcio",
       "shield",
-      "championship"
+      "championship",
+      "culture"
     ]
   },
   "trofeo-coppa": {
@@ -796,7 +820,8 @@
       "premio",
       "vittoria",
       "trophy",
-      "cup"
+      "cup",
+      "culture"
     ]
   },
   "fischietto": {
@@ -806,7 +831,8 @@
       "arbitro",
       "segnale",
       "whistle",
-      "referee"
+      "referee",
+      "culture"
     ]
   },
   "maglia-rosa": {
@@ -816,7 +842,8 @@
       "giro",
       "ciclismo",
       "jersey",
-      "cycling"
+      "cycling",
+      "culture"
     ]
   },
   "sci-alpino": {
@@ -826,7 +853,8 @@
       "neve",
       "discesa",
       "skiing",
-      "winter"
+      "winter",
+      "culture"
     ]
   },
   "vela-regata": {
@@ -836,7 +864,8 @@
       "barca",
       "vento",
       "sailing",
-      "regatta"
+      "regatta",
+      "culture"
     ]
   },
   "scherma": {
@@ -846,7 +875,8 @@
       "fioretto",
       "pedana",
       "fencing",
-      "foil"
+      "foil",
+      "culture"
     ]
   },
   "pallavolo": {
@@ -856,7 +886,8 @@
       "rete",
       "palla",
       "volleyball",
-      "sport"
+      "sport",
+      "culture"
     ]
   },
   "tennis": {
@@ -866,7 +897,8 @@
       "racchetta",
       "campo",
       "racket",
-      "ball"
+      "ball",
+      "culture"
     ]
   },
   "cipresso": {
@@ -1296,7 +1328,8 @@
     "tags": [
       "bandiera",
       "italia",
-      "flag"
+      "flag",
+      "culture"
     ]
   },
   "carnival-mask": {
@@ -1305,7 +1338,8 @@
     "tags": [
       "carnevale",
       "venezia",
-      "mask"
+      "mask",
+      "culture"
     ]
   },
   "football": {
@@ -1314,7 +1348,8 @@
     "tags": [
       "soccer",
       "pallone",
-      "serie a"
+      "serie a",
+      "culture"
     ]
   },
   "scooter": {
@@ -1324,7 +1359,8 @@
       "motorino",
       "moto",
       "due ruote",
-      "moped"
+      "moped",
+      "transport"
     ]
   },
   "train": {
@@ -1333,7 +1369,8 @@
     "tags": [
       "ferrovia",
       "alta velocita",
-      "train"
+      "train",
+      "transport"
     ]
   },
   "codice-fiscale": {
