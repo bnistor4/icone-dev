@@ -39,7 +39,7 @@ const svg = macroAreaSvg(islands.id, { fills: { 'IT-82': '#007a3d' } })
 
 ### Small-size silhouettes
 
-Use `variant: 'small'` (typed by `MapVariantOptions`) for standalone maps at icon sizes, e.g. 16–48px. Size the SVG by its longest dimension and preserve its aspect ratio.
+Use `variant: 'small'` (typed by `MapVariantOptions`) for standalone maps at icon sizes, especially 16px. The silhouettes sit in a square view box with optical padding.
 
 ```ts
 import { getRegion, macroAreaSvg, regionSvg } from '@italia-svg/maps'
@@ -49,7 +49,8 @@ const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' }
 ```
 
 - All 20 regions and five divisions have a small variant. The existing geometry is still the default (`variant: 'detailed'`); the national and React maps are unchanged. A custom region without a matching ISO code keeps its own geometry.
-- Small maps simplify boundaries and omit small islands and interior holes. Liguria and Puglia have slightly widened outlines, and the Isole variant brings Sicily and Sardinia closer together without changing their proportions. Small divisions merge their member regions into a single silhouette, preserving major disconnected land masses. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
+- Small maps depict the main landmass with rounded outlines, thicker narrow sections and compact proportions. Shapes and relative positions are intentionally exaggerated: Sud has a redrawn boot silhouette, and Isole places enlarged Sicily and Sardinia side by side. Use the detailed maps when geographical proportions or minor islands matter.
+- Small divisions have no internal borders. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
 - Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
 - To regenerate both sets from the pinned source, run `npm run sync:maps` from the repository root.
 

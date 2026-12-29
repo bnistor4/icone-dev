@@ -124,12 +124,6 @@ const simplify = async (commands, source) => {
 const smallRegions = await simplify('-simplify 1% weighted keep-shapes', input)
 const smallAreas = await simplify('-dissolve macroArea -simplify 1% weighted keep-shapes', JSON.stringify(tagged))
 
-const narrowRegions = smallRegions.filter(({ properties }) => ['07', '16'].includes(properties.reg_istat_code))
-const widenedRegions = await simplify(
-  `-buffer radius='reg_istat_code == "07" ? "5km" : "3km"' -simplify 20% weighted keep-shapes`,
-  JSON.stringify({ type: 'FeatureCollection', features: narrowRegions }),
-)
-
 const extent = (points) => {
   const xs = points.map(([x]) => x)
   const ys = points.map(([, y]) => y)
@@ -141,26 +135,106 @@ const ringArea = (ring) => Math.abs(ring.slice(1).reduce((sum, [x, y], i) => {
   return sum + px * y - py * x
 }, 0))
 
-const compactIslands = (rings) => {
-  const [sardegna, sicilia] = [...rings].sort((a, b) => extent(a)[0] - extent(b)[0])
-  const gap = extent(sicilia)[0] - extent(sardegna)[2]
-  return [sardegna, sicilia.map(([x, y]) => [x - Math.max(0, gap) / 2, y])]
+const mainRing = (geometry) => polygons(geometry)
+  .map(([ring]) => ring.map(mercator))
+  .sort((a, b) => ringArea(b) - ringArea(a))[0]
+
+const fitRing = (ring, x, y, w, h) => {
+  const [left, top, right, bottom] = extent(ring)
+  return ring.map(([px, py]) => [
+    x + (px - left) * w / (right - left),
+    y + (py - top) * h / (bottom - top),
+  ])
 }
 
-const smallGeometry = (geometry, compact = false) => {
-  const outerRings = polygons(geometry).map(([outer]) => outer.map(mercator))
-  const areas = outerRings.map(ringArea)
-  const largest = Math.max(...areas)
-  const majorRings = outerRings.filter((_, i) => areas[i] >= largest * 0.025)
-  const rings = compact && majorRings.length === 2 ? compactIslands(majorRings) : majorRings
-  const [left, top, right, bottom] = extent(rings.flat())
-  const scale = 100 / Math.max(right - left, bottom - top)
-  const round = (value) => Math.round(value * 10) / 10
-  const viewBox = [-4, -4, (right - left) * scale + 8, (bottom - top) * scale + 8].map(round).join(' ')
-  const path = rings.map((ring) => {
-    const points = ring.slice(0, -1).map(([x, y]) => `${round((x - left) * scale)} ${round((y - top) * scale)}`)
-    return `M${points.join('L')}Z`
-  }).join('')
+const weightBySlug = {
+  piemonte: 9,
+  'valle-d-aosta': 8,
+  'friuli-venezia-giulia': 10,
+  liguria: 18,
+  toscana: 9,
+  campania: 11,
+  puglia: 15,
+  calabria: 9,
+  sicilia: 9,
+  sardegna: 8,
+  'nord-ovest': 13,
+  'nord-est': 11,
+  centro: 10,
+}
+
+const dimensionsBySlug = {
+  liguria: [100, 79],
+  'emilia-romagna': [100, 74],
+  marche: [90, 100],
+  puglia: [100, 88],
+  calabria: [72, 100],
+  sicilia: [100, 76],
+  sardegna: [72, 100],
+}
+
+const southernBoot = [
+  [0, 14], [13, 1], [25, 3], [45, 22], [68, 24], [81, 37], [97, 53],
+  [100, 71], [91, 85], [80, 82], [71, 66], [63, 60], [69, 73], [60, 92], [42, 100],
+  [26, 96], [24, 85], [36, 70], [35, 62], [21, 57], [7, 38], [0, 14],
+]
+
+const islandSicily = [
+  [0, 34], [12, 13], [33, 13], [54, 22], [74, 9], [97, 0], [100, 26],
+  [85, 51], [96, 80], [93, 99], [69, 100], [48, 78], [17, 61], [0, 51], [0, 34],
+]
+
+const regionalRings = regions.map((region) => [
+  region.slug,
+  mainRing(smallRegions.find((f) => f.properties.reg_istat_code === region.istatCode).geometry),
+])
+const areaRings = macroAreaData.filter(({ id }) => id !== 'isole' && id !== 'sud').map(({ id }) => [
+  id, mainRing(smallAreas.find((f) => f.properties.macroArea === id).geometry),
+])
+const opticalInput = [...regionalRings, ...areaRings].map(([slug, ring], i) => {
+  const [left, top, right, bottom] = extent(ring)
+  const w = right - left
+  const h = bottom - top
+  const longest = Math.max(w, h)
+  // Separate local planar workspaces so the buffers never share edges.
+  const points = fitRing(ring, 1000 + i * 200, 1000, Math.max(86, 100 * w / longest), Math.max(86, 100 * h / longest))
+  return {
+    type: 'Feature',
+    properties: { slug, weight: weightBySlug[slug] ?? 6 },
+    geometry: { type: 'Polygon', coordinates: [points] },
+  }
+})
+const optical = await simplify(
+  '-simplify dp interval=3 keep-shapes -buffer radius=weight tolerance=5% -simplify dp interval=3 keep-shapes',
+  JSON.stringify({ type: 'FeatureCollection', features: opticalInput }),
+)
+const opticalRing = (slug) => {
+  const { geometry } = optical.find((f) => f.properties.slug === slug)
+  return polygons(geometry).map(([ring]) => ring).sort((a, b) => ringArea(b) - ringArea(a))[0]
+}
+
+const formatPoint = (p) => p.map((n) => Math.round(n * 10) / 10).join(' ')
+const toward = (a, b) => a.map((n, axis) => n + (b[axis] - n) * 0.24)
+const roundedPath = (ring) => {
+  const points = ring.slice(0, -1)
+  const corners = points.map((point, i) => {
+    const prev = points.at(i - 1)
+    const next = points[(i + 1) % points.length]
+    return [toward(point, prev), point, toward(point, next)].map(formatPoint)
+  })
+  return `M${corners.map(([entry, vertex, exit]) => `${entry}Q${vertex} ${exit}`).join('L')}Z`
+}
+
+const smallGeometry = (slug) => {
+  const [w, h] = dimensionsBySlug[slug] ?? [100, 100]
+  const rings = slug === 'isole'
+    ? [
+        fitRing(opticalRing('sardegna'), 0, 0, 46, 93),
+        fitRing(islandSicily, 49, 35, 51, 65),
+      ]
+    : [fitRing(slug === 'sud' ? southernBoot : opticalRing(slug), (100 - w) / 2, (100 - h) / 2, w, h)]
+  const viewBox = '-2 -2 104 104'
+  const path = rings.map(roundedPath).join('')
   return { viewBox, path }
 }
 
@@ -168,19 +242,12 @@ const compact = [
   {
     name: 'smallRegionData',
     dir: 'regions',
-    entries: regions.map((r) => {
-      const matches = (f) => f.properties.reg_istat_code === r.istatCode
-      const feature = widenedRegions.find(matches) ?? smallRegions.find(matches)
-      return [r.id, r.slug, r.name, r.istatCode, smallGeometry(feature.geometry)]
-    }),
+    entries: regions.map((r) => [r.id, r.slug, r.name, r.istatCode, smallGeometry(r.slug)]),
   },
   {
     name: 'smallMacroAreaData',
     dir: 'macro-areas',
-    entries: macroAreaData.map((area) => {
-      const feature = smallAreas.find((f) => f.properties.macroArea === area.id)
-      return [area.id, area.id, area.name, area.istatCode, smallGeometry(feature.geometry, area.id === 'isole')]
-    }),
+    entries: macroAreaData.map((area) => [area.id, area.id, area.name, area.istatCode, smallGeometry(area.id)]),
   },
 ]
 

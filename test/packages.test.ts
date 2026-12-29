@@ -220,15 +220,14 @@ describe('@italia-svg/maps', () => {
     expect(svg.getAttribute('fill')).toBe('currentColor')
     expect(svg.hasAttribute('stroke')).toBe(false)
     expect(svg.getAttribute('viewBox')).toBe(staticSvg.getAttribute('viewBox'))
-    const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number)
-    expect(Math.max(width, height)).toBe(108)
-    expect(Math.min(width, height)).toBeGreaterThan(8)
+    expect(svg.getAttribute('viewBox')).toBe('-2 -2 104 104')
     const paths = svg.querySelectorAll('path')
     expect(paths).toHaveLength(1)
     expect(paths[0].isEqualNode(staticSvg.querySelector('path'))).toBe(true)
     const path = paths[0].getAttribute('d')!
     expect(path).toMatch(/^M.+Z$/)
-    expect(path.length).toBeLessThan(outlinedPath.length)
+    expect(path.match(/Q/g)?.length).toBeGreaterThan(0)
+    expect(path.match(/Q/g)!.length).toBeLessThan(outlinedPath.match(/[ML]/g)!.length)
     return paths[0]
   }
 
