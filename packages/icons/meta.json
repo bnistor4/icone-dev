@@ -1426,5 +1426,425 @@
       "banca",
       "bank"
     ]
+  },
+  "stadio-calcio": {
+    "title": "Stadio di calcio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "stadio",
+      "impianto sportivo",
+      "tribune",
+      "football",
+      "soccer",
+      "stadium",
+      "arena"
+    ]
+  },
+  "var-calcio": {
+    "title": "VAR (Video Assistant Referee)",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "arbitraggio",
+      "revisione video",
+      "moviola",
+      "football",
+      "soccer",
+      "video review",
+      "video assistant referee"
+    ]
+  },
+  "maglia-calcio": {
+    "title": "Maglia da calcio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "maglia",
+      "divisa",
+      "completo sportivo",
+      "football",
+      "soccer",
+      "jersey",
+      "kit"
+    ]
+  },
+  "scarpino-calcio": {
+    "title": "Scarpino da calcio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "scarpa",
+      "tacchetti",
+      "scarpino",
+      "football",
+      "soccer",
+      "cleat",
+      "football boot"
+    ]
+  },
+  "guanti-portiere": {
+    "title": "Guanti da portiere",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "portiere",
+      "guanti",
+      "parata",
+      "football",
+      "soccer",
+      "goalkeeper",
+      "keeper gloves"
+    ]
+  },
+  "porta-calcio": {
+    "title": "Porta da calcio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "porta",
+      "rete",
+      "gol",
+      "football",
+      "soccer",
+      "goalpost",
+      "goal net"
+    ]
+  },
+  "curva-stadio": {
+    "title": "Curva stadio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "curva",
+      "tifoseria",
+      "gradinata",
+      "football",
+      "soccer",
+      "supporters",
+      "terrace"
+    ]
+  },
+  "cartellino-arbitro": {
+    "title": "Cartellino arbitrale",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "arbitro",
+      "ammonizione",
+      "espulsione",
+      "football",
+      "referee",
+      "yellow card",
+      "red card"
+    ]
+  },
+  "bandierina-calcio": {
+    "title": "Bandierina calcio d'angolo",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "bandierina",
+      "calcio d'angolo",
+      "corner",
+      "soccer",
+      "football",
+      "corner flag",
+      "corner kick"
+    ]
+  },
+  "tabellone-calcio": {
+    "title": "Tabellone calcio",
+    "category": "Cultura & Sport",
+    "tags": [
+      "calcio",
+      "tabellone",
+      "risultato",
+      "punteggio",
+      "football",
+      "soccer",
+      "scoreboard",
+      "score"
+    ]
+  },
+  "casco-ciclismo": {
+    "title": "Casco da ciclismo",
+    "category": "Cultura & Sport",
+    "tags": [
+      "ciclismo",
+      "casco",
+      "bici",
+      "Giro d'Italia",
+      "cycling",
+      "bike helmet",
+      "road cycling",
+      "bicycle"
+    ]
+  },
+  "borraccia-ciclismo": {
+    "title": "Borraccia da ciclismo",
+    "category": "Cultura & Sport",
+    "tags": [
+      "ciclismo",
+      "borraccia",
+      "idratazione",
+      "Giro d'Italia",
+      "cycling",
+      "water bottle",
+      "bike bottle",
+      "hydration"
+    ]
+  },
+  "traguardo-giro": {
+    "title": "Traguardo Giro",
+    "category": "Cultura & Sport",
+    "tags": [
+      "ciclismo",
+      "traguardo",
+      "Giro d'Italia",
+      "arrivo",
+      "cycling",
+      "finish line",
+      "finish arch",
+      "stage finish"
+    ]
+  },
+  "casco-motori": {
+    "title": "Casco da corsa",
+    "category": "Cultura & Sport",
+    "tags": [
+      "motori",
+      "casco integrale",
+      "visiera",
+      "automobilismo",
+      "motorsport",
+      "racing helmet",
+      "full face helmet",
+      "visor"
+    ]
+  },
+  "auto-formula": {
+    "title": "Monoposto da corsa",
+    "category": "Cultura & Sport",
+    "tags": [
+      "motori",
+      "monoposto",
+      "automobilismo",
+      "circuito",
+      "motorsport",
+      "formula car",
+      "open-wheel racing",
+      "race car"
+    ]
+  },
+  "bandiera-scacchi": {
+    "title": "Bandiera a scacchi",
+    "category": "Cultura & Sport",
+    "tags": [
+      "motori",
+      "bandiera a scacchi",
+      "traguardo",
+      "gara",
+      "motorsport",
+      "checkered flag",
+      "chequered flag",
+      "finish"
+    ]
+  },
+  "volante-corsa": {
+    "title": "Volante da corsa",
+    "category": "Cultura & Sport",
+    "tags": [
+      "motori",
+      "volante",
+      "automobilismo",
+      "sterzo",
+      "motorsport",
+      "racing wheel",
+      "steering wheel",
+      "race car"
+    ]
+  },
+  "campo-tennis": {
+    "title": "Campo da tennis",
+    "category": "Cultura & Sport",
+    "tags": [
+      "tennis",
+      "campo",
+      "doppio",
+      "servizio",
+      "tennis court",
+      "racket sport",
+      "doubles",
+      "service box"
+    ]
+  },
+  "maschera-sci": {
+    "title": "Maschera da sci",
+    "category": "Cultura & Sport",
+    "tags": [
+      "sci",
+      "maschera",
+      "occhiali",
+      "neve",
+      "ski goggles",
+      "snowboarding",
+      "skiing",
+      "winter sports"
+    ]
+  },
+  "timone-vela": {
+    "title": "Timone nautico",
+    "category": "Cultura & Sport",
+    "tags": [
+      "vela",
+      "timone",
+      "barca",
+      "navigazione",
+      "sailing",
+      "ship wheel",
+      "helm",
+      "nautical"
+    ]
+  },
+  "rete-pallavolo": {
+    "title": "Rete da pallavolo",
+    "category": "Cultura & Sport",
+    "tags": [
+      "pallavolo",
+      "rete",
+      "campo",
+      "volley",
+      "volleyball",
+      "volleyball net",
+      "court",
+      "team sport"
+    ]
+  },
+  "canestro-basket": {
+    "title": "Canestro da basket",
+    "category": "Cultura & Sport",
+    "tags": [
+      "basket",
+      "pallacanestro",
+      "canestro",
+      "tabellone",
+      "basketball",
+      "basketball hoop",
+      "backboard",
+      "court"
+    ]
+  },
+  "ciak-cinema": {
+    "title": "Ciak cinematografico",
+    "category": "Cultura & Sport",
+    "tags": [
+      "cinema",
+      "ciak",
+      "riprese",
+      "set cinematografico",
+      "film",
+      "clapperboard",
+      "film set",
+      "filmmaking"
+    ]
+  },
+  "proiettore-cinema": {
+    "title": "Proiettore cinematografico",
+    "category": "Cultura & Sport",
+    "tags": [
+      "cinema",
+      "proiettore",
+      "pellicola",
+      "proiezione",
+      "cinema projector",
+      "film projector",
+      "film reel",
+      "movie"
+    ]
+  },
+  "maschere-teatro": {
+    "title": "Maschere del teatro",
+    "category": "Cultura & Sport",
+    "tags": [
+      "teatro",
+      "maschere",
+      "commedia",
+      "tragedia",
+      "theatre",
+      "theater",
+      "drama masks",
+      "comedy and tragedy"
+    ]
+  },
+  "palco-opera": {
+    "title": "Palco d'opera",
+    "category": "Cultura & Sport",
+    "tags": [
+      "opera",
+      "palco",
+      "teatro lirico",
+      "balconata",
+      "opera house",
+      "opera box",
+      "theatre balcony",
+      "loge"
+    ]
+  },
+  "spartito-musicale": {
+    "title": "Spartito musicale",
+    "category": "Cultura & Sport",
+    "tags": [
+      "musica",
+      "spartito",
+      "pentagramma",
+      "note musicali",
+      "sheet music",
+      "score",
+      "music notation",
+      "musical note"
+    ]
+  },
+  "bacchetta-direttore": {
+    "title": "Bacchetta del direttore",
+    "category": "Cultura & Sport",
+    "tags": [
+      "musica",
+      "bacchetta",
+      "direttore d'orchestra",
+      "orchestra",
+      "conductor",
+      "conductor baton",
+      "conducting",
+      "symphony"
+    ]
+  },
+  "pianoforte-coda": {
+    "title": "Pianoforte a coda",
+    "category": "Cultura & Sport",
+    "tags": [
+      "musica",
+      "pianoforte",
+      "tastiera",
+      "pianoforte a coda",
+      "music",
+      "grand piano",
+      "keyboard",
+      "piano keys"
+    ]
+  },
+  "fisarmonica": {
+    "title": "Fisarmonica",
+    "category": "Cultura & Sport",
+    "tags": [
+      "musica",
+      "fisarmonica",
+      "mantice",
+      "strumento musicale",
+      "accordion",
+      "piano accordion",
+      "bellows",
+      "folk music"
+    ]
   }
 }
