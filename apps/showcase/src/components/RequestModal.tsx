@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { CONTACT_LINKEDIN, emailRequestUrl, issueRequestUrl, type IssueRequest } from '../lib/issueRequest'
+import { CONTACT_LINKEDIN, emailRequestUrl, issueRequestUrl, limitRequestName, requestFieldLimits, type IssueRequest } from '../lib/issueRequest'
 import { verticals } from '../lib/verticals'
 import { Toast, type Feedback } from './Toast'
 
@@ -14,7 +14,7 @@ export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const [kind, setKind] = useState<IssueRequest['kind']>('icon')
-  const [icon, setIcon] = useState({ name: initialName.trim(), category: '', description: '', reference: '' })
+  const [icon, setIcon] = useState({ name: limitRequestName(initialName), category: '', description: '', reference: '' })
   const [category, setCategory] = useState({ name: '', examples: '', description: '' })
   const request: IssueRequest = kind === 'icon' ? { kind, ...icon } : { kind, ...category }
 
@@ -57,7 +57,7 @@ export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
             <div className="request-fields" key={kind}>
               {kind === 'icon' ? <>
                 <label>Nome icona o brand
-                  <input required pattern={'.*\\S.*'} placeholder="Es. Fontanella pubblica" value={icon.name}
+                  <input required maxLength={requestFieldLimits.name} pattern={'.*\\S.*'} placeholder="Es. Fontanella pubblica" value={icon.name}
                     onChange={({ target }) => setIcon({ ...icon, name: target.value })} />
                 </label>
                 <label>Categoria <span>(facoltativa)</span>
@@ -68,22 +68,24 @@ export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
                   </select>
                 </label>
                 <label>Descrizione o caso d’uso <span>(facoltativo)</span>
-                  <textarea rows={2} value={icon.description} onChange={({ target }) => setIcon({ ...icon, description: target.value })} />
+                  <textarea rows={2} maxLength={requestFieldLimits.description} value={icon.description}
+                    onChange={({ target }) => setIcon({ ...icon, description: target.value })} />
                 </label>
                 <label>Link di riferimento <span>(facoltativo)</span>
-                  <input type="url" placeholder="https://…" value={icon.reference}
+                  <input type="url" maxLength={requestFieldLimits.reference} placeholder="https://…" value={icon.reference}
                     onChange={({ target }) => setIcon({ ...icon, reference: target.value })} />
                 </label>
               </> : <>
                 <label>Nome categoria
-                  <input required pattern={'.*\\S.*'} placeholder="Es. Mestieri italiani" value={category.name}
+                  <input required maxLength={requestFieldLimits.name} pattern={'.*\\S.*'} placeholder="Es. Mestieri italiani" value={category.name}
                     onChange={({ target }) => setCategory({ ...category, name: target.value })} />
                 </label>
                 <label>Icone di esempio <span>(facoltativo)</span>
-                  <textarea rows={2} value={category.examples} onChange={({ target }) => setCategory({ ...category, examples: target.value })} />
+                  <textarea rows={2} maxLength={requestFieldLimits.examples} value={category.examples}
+                    onChange={({ target }) => setCategory({ ...category, examples: target.value })} />
                 </label>
                 <label>Descrizione o caso d’uso <span>(facoltativo)</span>
-                  <textarea rows={2} value={category.description}
+                  <textarea rows={2} maxLength={requestFieldLimits.description} value={category.description}
                     onChange={({ target }) => setCategory({ ...category, description: target.value })} />
                 </label>
               </>}

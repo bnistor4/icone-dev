@@ -35,6 +35,25 @@ describe('request URLs', () => {
     })
   })
 
+  it('keeps even very long Unicode proposals under 4000 characters without cutting a character or a reference URL', () => {
+    const name = 'A' + '🛶'.repeat(10_000)
+    const description = '🗺 città & qualità? '.repeat(10_000)
+    const raw = issueRequestUrl({
+      kind: 'icon', name, category: 'Territorio', description, reference: 'https://example.org/' + 'a'.repeat(10_000),
+    })
+    const link = new URL(raw)
+    const expectedName = 'A' + '🛶'.repeat(59)
+    expect(raw.length).toBeLessThan(4000)
+    expect(link.searchParams.get('title')).toBe(`[Icona] ${expectedName}`)
+    expect(link.searchParams.get('name')).toBe(expectedName)
+    expect(link.searchParams.get('category')).toBe('Territorio')
+    const shortened = link.searchParams.get('description') ?? ''
+    expect(shortened.length).toBeGreaterThan(0)
+    expect(description.startsWith(shortened)).toBe(true)
+    expect(shortened).not.toMatch(/[\uD800-\uDBFF]$/)
+    expect(link.searchParams.has('reference')).toBe(false)
+  })
+
   it('builds a useful email draft when the form is still empty', () => {
     const link = new URL(emailRequestUrl({ kind: 'category', name: '', examples: '', description: '' }))
     expect(link.protocol + link.pathname).toBe('mailto:bnistor4@gmail.com')
