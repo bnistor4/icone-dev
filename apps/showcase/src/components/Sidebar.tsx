@@ -12,7 +12,7 @@ export type QuickLink = (typeof quickLinks)[number][0]
 
 const verticalIcons: Readonly<Record<Vertical, string>> = {
   'Pagamenti & PA': 'pagopa', Trasporti: 'tram', 'Food & DOP': 'pizza', Sport: 'trofeo-coppa', Territorio: 'colosseum',
-  'Media & Cultura': 'maschere-teatro', Sanità: 'stetoscopio', Finanza: 'iban', 'Marchi & Lifestyle': 'borsa-acquisti',
+  'Media & Cultura': 'maschere-teatro', Sanità: 'stetoscopio', Finanza: 'iban', 'Startup italiane': 'lampada-design', 'Marchi & Lifestyle': 'borsa-acquisti',
 }
 
 const glyph = (name: string) => <Svg svg={iconAssets.find((asset) => asset.name === name)?.svg ?? ''} className="glyph" />
