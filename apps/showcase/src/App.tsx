@@ -82,6 +82,10 @@ export function App() {
   const sidebarToggle = useRef<HTMLButtonElement>(null)
 
   useLayoutEffect(() => {
+    document.documentElement.dataset.boot = 'ready'
+  }, [])
+
+  useLayoutEffect(() => {
     appearanceRef.current = appearance
   }, [appearance])
   const getAppearance = useCallback(() => appearanceRef.current, [])
@@ -399,7 +403,7 @@ export function App() {
                 onClick={() => { syncCatalogColor(defaultAppearance.color); setAppearance(defaultAppearance) }}>↺</button>
             </div>}
           </section>
-          <div className="catalog-content" style={{
+          <div className="catalog-content" data-tab={tab} style={{
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>

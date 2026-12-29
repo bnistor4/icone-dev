@@ -20,9 +20,9 @@
 [data-fx-i='d'] .card:hover .chip-name { opacity: 1; transform: translate(-50%, 0); }
 [data-fx-i='d'] .card:hover .glyph { transform: translateY(-5px) scale(1.08); }
 
-[data-fx-r='b'] .card { animation: cdPopIn 320ms var(--ease-spring); }
-[data-fx-r='c'] .card { animation: cdBlurReveal 300ms var(--ease-out) backwards; animation-delay: calc(var(--tile-index) * 16ms); }
-[data-fx-r='d'] .card { animation: aicHeroRise 340ms ease-out backwards; animation-delay: calc(var(--tile-index) * 20ms); }
+[data-fx-r='b'] .card:nth-child(-n + 6) { animation: cdPopIn 320ms var(--ease-spring); }
+[data-fx-r='c'] .card:nth-child(-n + 6) { animation: cdBlurReveal 300ms var(--ease-out) backwards; animation-delay: calc(var(--tile-index) * 12ms); }
+[data-fx-r='d'] .card:nth-child(-n + 6) { animation: aicHeroRise var(--dur-hero) var(--ease-out) backwards; animation-delay: calc(var(--tile-index) * 12ms); }
 
 [data-fx-m='a'] .inspector[open] { animation: cdModalSpring 280ms var(--ease-spring); }
 [data-fx-m='b'] .inspector[open] { animation: cdModalBlur 240ms var(--ease-out); }

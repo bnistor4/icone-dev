@@ -143,7 +143,7 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
           ) : <section className="panel" aria-label="Regione selezionata">
             {selected ? (
               <>
-                <Svg svg={regionSvg(selected)} className="region-shape" />
+                <Svg key={selected.id} svg={regionSvg(selected)} className="region-shape" />
                 <h3>{selected.name}</h3>
                 <p className="meta">
                   ISO {selected.id} · ISTAT {selected.istatCode}

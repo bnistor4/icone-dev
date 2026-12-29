@@ -69,18 +69,52 @@
         ]
       }
     </script>
+    <script id="showcase-boot">
+      const bootPage = document.documentElement
+      if ('noModule' in HTMLScriptElement.prototype) {
+        bootPage.dataset.boot = 'loading'
+        const restoreBootFallback = () => {
+          if (bootPage.dataset.boot === 'loading') delete bootPage.dataset.boot
+        }
+        window.addEventListener('error', restoreBootFallback)
+        window.addEventListener('unhandledrejection', restoreBootFallback)
+        document.addEventListener('error', (event) => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') restoreBootFallback()
+        }, true)
+      }
+      try {
+        const saved = localStorage.getItem('theme')
+        bootPage.dataset.theme =
+          saved === 'graphite' || saved === 'dark' || saved === 'obsidian' ? 'graphite' : 'porcelain'
+      } catch {}
+    </script>
+    <style>
+      html { --boot-bg: #f4f4fa; --boot-ink: #1b1b1c; background: var(--boot-bg); color: var(--boot-ink); }
+      html[data-theme="graphite"] { --boot-bg: #0e0e0f; --boot-ink: #f4f4fa; }
+      html[data-boot="loading"] #root > main { display: none; }
+      .boot-loader {
+        position: fixed; z-index: 100; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+        background: var(--boot-bg); color: var(--boot-ink); font: 600 13px/1.5 system-ui, sans-serif;
+        opacity: 0; visibility: hidden; pointer-events: none;
+      }
+      .boot-loader::before {
+        content: ""; width: 24px; height: 24px; border: 2px solid currentColor; border-inline-end-color: transparent;
+        border-radius: 50%;
+      }
+      html[data-boot="loading"] .boot-loader { opacity: 1; visibility: visible; }
+      @media (prefers-reduced-motion: no-preference) {
+        html[data-boot="loading"] .boot-loader::before { animation: boot-spin 0.85s linear infinite; }
+        html[data-boot="ready"] .boot-loader {
+          transition: opacity var(--dur-base, 200ms) var(--ease-out, ease-out), visibility 0s var(--dur-base, 200ms);
+        }
+        @keyframes boot-spin { to { transform: rotate(1turn); } }
+      }
+    </style>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet" />
     <title>Italia SVG: loghi, icone e mappe vettoriali italiane open source</title>
-    <script>
-      try {
-        const saved = localStorage.getItem('theme')
-        document.documentElement.dataset.theme =
-          saved === 'graphite' || saved === 'dark' || saved === 'obsidian' ? 'graphite' : 'porcelain'
-      } catch {}
-    </script>
   </head>
   <body>
     <div id="root">
@@ -98,6 +132,7 @@
         </nav>
       </main>
     </div>
+    <div class="boot-loader" role="status">Caricamento…</div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
