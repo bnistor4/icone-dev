@@ -529,6 +529,16 @@ describe('showcase', () => {
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
   })
 
+  it('finds Italian startups by the category name', async () => {
+    const u = user()
+    render(<App />)
+    await u.type(screen.getByLabelText('Cerca'), 'Startup italiane')
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    expect(categories.getByRole('button', { name: 'Startup italiane 86' })).toBeDefined()
+    expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
+  })
+
   it('uses both the asset type and vertical while updating search counts', async () => {
     const u = user()
     render(<App />)

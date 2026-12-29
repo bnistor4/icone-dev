@@ -80,11 +80,12 @@ const brandOverrides: Readonly<Record<string, Vertical>> = {
 
 export const mapVertical: Vertical = 'Territorio'
 
-/** Italian startups are listed under their sector and under 'Startup italiane' */
-export function assetVerticals(asset: Asset): Vertical[] {
-  const sector = assetVertical(asset)
-  return asset.kind === 'brand' && asset.tags.includes('startup italiana') ? [sector, 'Startup italiane'] : [sector]
+/** Categories an asset belongs to besides its sector */
+export function extraVerticals({ kind, tags }: Asset): Vertical[] {
+  return kind === 'brand' && tags.includes('startup italiana') ? ['Startup italiane'] : []
 }
+
+export const assetVerticals = (asset: Asset): Vertical[] => [assetVertical(asset), ...extraVerticals(asset)]
 
 export function assetVertical({ kind, name, category }: Asset): Vertical {
   if (kind === 'icon') {

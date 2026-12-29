@@ -19,7 +19,7 @@ import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { matches } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
-import { assetVerticals, mapVertical, type Vertical } from './lib/verticals'
+import { assetVerticals, extraVerticals, mapVertical, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
@@ -236,7 +236,7 @@ export function App() {
 
   const brands = brandColor ? officialBrands : monochromeBrands
   const { matchedIcons, matchedBrands, foundRegions } = useMemo(() => {
-    const find = (asset: Asset) => matches(query, [asset.name, asset.title, asset.category, ...asset.tags])
+    const find = (asset: Asset) => matches(query, [asset.name, asset.title, asset.category, ...asset.tags, ...extraVerticals(asset)])
     return {
       matchedIcons: iconAssets.filter(find),
       matchedBrands: brands.filter(find),
