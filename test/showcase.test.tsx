@@ -115,6 +115,15 @@ describe('map sharing', () => {
     expect(doc.querySelector('a')?.textContent).toBe('italia-svg')
     expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://github.com/bnistor4/italia-svg')
   })
+
+  it.each(['地図'.repeat(25), '🇮🇹'.repeat(20), 'W'.repeat(70)])('fits a wide poster title inside the canvas', (title) => {
+    const { svg, width } = paintPoster({ ...blankMap, title })
+    const heading = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('text')
+    expect(heading?.textContent).toBe(title)
+    expect(heading?.getAttribute('text-anchor')).toBe('middle')
+    expect(heading?.getAttribute('textLength')).toBe(String(width - 72))
+    expect(heading?.getAttribute('lengthAdjust')).toBe('spacingAndGlyphs')
+  })
 })
 
 describe('showcase', () => {

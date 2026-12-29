@@ -63,7 +63,11 @@ export function paintPoster({ title, fills, legend }: MapState) {
   const colors = usedColors(safeFills)
   const height = 686 + Math.ceil(colors.length / 2) * 28
   const safeTitle = cleanText(title, titleLimit).trim() || 'La mia mappa d’Italia'
-  const headingSize = Math.min(34, 960 / safeTitle.length)
+  const headingSize = 34
+  const headingWidth = width - 72
+  const estimatedWidth = Array.from(safeTitle).reduce((total, char) =>
+    total + (/^[\x20-\x7e]$/.test(char) ? headingSize : headingSize * 1.25), 0)
+  const fitHeading = estimatedWidth > headingWidth ? ` textLength="${headingWidth}" lengthAdjust="spacingAndGlyphs"` : ''
   const map = italySvg({ fill: '#dee2ed', stroke: '#ffffff', fills: safeFills })
     .replace('<svg ', '<svg x="36" y="80" width="648" height="536" ')
   const rows = colors.map((color, index) => {
@@ -77,7 +81,7 @@ export function paintPoster({ title, fills, legend }: MapState) {
   <title>${escapeXml(safeTitle)}</title>
   <rect width="100%" height="100%" fill="#faf8f3"/>
   <g font-family="system-ui, sans-serif" fill="#17233b">
-    <text x="360" y="54" text-anchor="middle" font-size="${headingSize}" font-weight="700">${escapeXml(safeTitle)}</text>
+    <text x="360" y="54" text-anchor="middle" font-size="${headingSize}" font-weight="700"${fitHeading}>${escapeXml(safeTitle)}</text>
     ${map}
     ${rows}
     <path d="M36 ${height - 48}h648" stroke="#d5dbe6"/>
