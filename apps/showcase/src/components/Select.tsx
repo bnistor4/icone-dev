@@ -7,11 +7,14 @@ interface Props {
   onChange: (value: string) => void
 }
 
+const typeaheadTimeout = 500
+
 export function Select({ labelId, value, options, onChange }: Props) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLUListElement>(null)
+  const typeahead = useRef<{ prefix: string; time: number } | null>(null)
   const [active, setActive] = useState<number | null>(null)
   const selected = options.findIndex((option) => option.value === value)
   const open = active !== null && options.length > 0
@@ -20,7 +23,10 @@ export function Select({ labelId, value, options, onChange }: Props) {
     if (!open) return
     list.current?.focus({ preventScroll: true })
     const outside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !root.current?.contains(event.target)) setActive(null)
+      if (event.target instanceof Node && !root.current?.contains(event.target)) {
+        typeahead.current = null
+        setActive(null)
+      }
     }
     document.addEventListener('pointerdown', outside)
     return () => document.removeEventListener('pointerdown', outside)
@@ -31,6 +37,7 @@ export function Select({ labelId, value, options, onChange }: Props) {
   }, [active])
 
   function close(restoreFocus = false) {
+    typeahead.current = null
     setActive(null)
     if (restoreFocus) trigger.current?.focus({ preventScroll: true })
   }
@@ -41,7 +48,25 @@ export function Select({ labelId, value, options, onChange }: Props) {
     close(true)
   }
 
+  function jumpToOption(key: string) {
+    const letter = key.toLowerCase()
+    const time = Date.now()
+    const last = typeahead.current
+    const previous = last && time - last.time < typeaheadTimeout ? last.prefix : ''
+    const prefix = previous === letter ? letter : previous + letter
+    typeahead.current = { prefix, time }
+    const start = Math.max(0, (active ?? selected) + (prefix === letter ? 1 : 0))
+    for (let offset = 0; offset < options.length; offset++) {
+      const index = (start + offset) % options.length
+      if (options[index].label.toLowerCase().startsWith(prefix)) {
+        setActive(index)
+        return
+      }
+    }
+  }
+
   function navigate(event: KeyboardEvent) {
+    if (event.nativeEvent.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
     switch (event.key) {
       case 'ArrowDown':
         setActive(active === null ? Math.max(0, selected) : Math.min(options.length - 1, active + 1))
@@ -66,8 +91,12 @@ export function Select({ labelId, value, options, onChange }: Props) {
         close(true)
         break
       default:
+        if ([...event.key].length !== 1) return
+        jumpToOption(event.key)
+        event.preventDefault()
         return
     }
+    typeahead.current = null
     event.preventDefault()
   }
 
