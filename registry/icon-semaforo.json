@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/semaforo-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function SemaforoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"7\" y=\"2\" width=\"10\" height=\"17\" rx=\"3\"/>\n      <circle cx=\"12\" cy=\"6\" r=\"1\"/>\n      <circle cx=\"12\" cy=\"10.5\" r=\"1\"/>\n      <circle cx=\"12\" cy=\"15\" r=\"1\"/>\n      <path d=\"M12 19v3M9 22h6\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function SemaforoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/>\n      <path d=\"M12 6.5h0m0 5.5h0m0 5.5h0\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",
