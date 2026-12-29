@@ -115,6 +115,20 @@ describe('showcase', () => {
     expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
   })
 
+  it('scrolls to the top from the logo without losing the selected section', async () => {
+    history.replaceState(null, '', '#icons')
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    try {
+      render(<App />)
+      await user().click(screen.getByRole('link', { name: 'Italia SVG' }))
+      expect(scroll).toHaveBeenCalledWith(0, 0)
+      expect(location.hash).toBe('#icons')
+      expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
+    } finally {
+      scroll.mockRestore()
+    }
+  })
+
   it('copies SVG and JSX in one click', async () => {
     const u = user()
     render(<App />)

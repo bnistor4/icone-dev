@@ -112,7 +112,10 @@ export function App() {
       } as CSSProperties}>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="logo" href="#top"><img src="./favicon.svg" alt="" width="28" height="28" />Italia SVG</a>
+          <a className="logo" href="#top" onClick={(event) => {
+            event.preventDefault()
+            window.scrollTo(0, 0)
+          }}><img src="./favicon.svg" alt="" width="28" height="28" />Italia SVG</a>
           <div className="search-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
