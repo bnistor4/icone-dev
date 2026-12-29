@@ -839,6 +839,54 @@ describe('showcase', () => {
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
   })
 
+  it('measures logos only once they are on screen, in one batch, and reuses the result', async () => {
+    const watched = new Set<Element>()
+    let notify: (entries: { target: Element; isIntersecting: boolean }[]) => void = () => {}
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: typeof notify) { notify = callback }
+      observe(target: Element) { watched.add(target) }
+      unobserve(target: Element) { watched.delete(target) }
+    })
+    const log: string[] = []
+    const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
+    proto.getBBox = () => { log.push('read'); return { x: 0, y: 8, width: 24, height: 8 } }
+    const setAttribute = Element.prototype.setAttribute
+    vi.spyOn(Element.prototype, 'setAttribute').mockImplementation(function (this: Element, name, value) {
+      if (name === 'viewBox') log.push('write')
+      setAttribute.call(this, name, value)
+    })
+    onTestFinished(() => { delete proto.getBBox })
+    const u = user()
+    render(<App />)
+    const host = (label: string) => screen.getByLabelText(label).querySelector('.glyph')!
+    const viewBox = (root: Element) => root.querySelector('svg')!.getAttribute('viewBox')
+    const show = (...targets: Element[]) => notify(targets.map((target) => ({ target, isIntersecting: true })))
+    expect(log).not.toContain('read')
+
+    const barilla = host('Anteprima Barilla')
+    const campari = host('Anteprima Campari')
+    log.length = 0
+    notify([{ target: barilla, isIntersecting: false }])
+    expect(log).toEqual([])
+    show(barilla, campari)
+    expect(log).toEqual(['read', 'read', 'write', 'write'])
+    expect(viewBox(barilla)).toBe('0 8 24 8')
+    expect(watched.has(barilla)).toBe(false)
+
+    log.length = 0
+    await u.click(screen.getByLabelText('Anteprima Barilla'))
+    const cached = screen.getByRole('dialog', { name: 'Barilla' }).querySelector('.preview-sizes .glyph')!
+    expect(viewBox(cached)).toBe('0 8 24 8')
+    expect(log).not.toContain('read')
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Chiudi' }))
+
+    await u.click(screen.getByLabelText('Anteprima Lavazza'))
+    const unseen = screen.getByRole('dialog', { name: 'Lavazza' }).querySelector('.preview-sizes .glyph')!
+    expect(viewBox(unseen)).toBe('0 0 24 24')
+    show(unseen)
+    expect(viewBox(unseen)).toBe('0 8 24 8')
+  })
+
   it('crops brand previews to the drawing, leaving icons and copied files square', async () => {
     const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
     proto.getBBox = () => ({ x: -1, y: 9, width: 26, height: 6 })
