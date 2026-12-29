@@ -122,6 +122,15 @@ describe('SEO build output', () => {
     }
   })
 
+  it.each(pairs[2])('includes public administration and fintech icons on %s', (slug) => {
+    const html = read(`${slug}/index.html`)
+    const names = icons.filter(({ category }) => category === 'Pubblica Amministrazione').map(({ name }) => name)
+    expect(names).toContain('municipio')
+    for (const name of [...names, 'cie', 'pagopa', 'tessera-sanitaria']) {
+      expect(html).toContain(`href="../svg/icons/${name}.svg"`)
+    }
+  })
+
   it('offers the rectangular flag and distinguishes it from the related icons', () => {
     const svg = read('svg/italy-flag.svg').trim()
     expect(svg).toContain('viewBox="0 0 3 2"')
