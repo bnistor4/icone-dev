@@ -32,24 +32,65 @@ const escape = (value) =>
 const attribution = 'Region boundaries © ISTAT via openpolis/geojson-italy, CC BY 4.0 (modified)'
 const attributed = (svg) => svg.replace('>', `><!-- ${attribution} -->`)
 
+const flagPath = 'svg/italy-flag.svg'
+const flagColors = [['#009246', '17-6153'], ['#FFFFFF', '11-0601'], ['#CE2B37', '18-1662']]
+const flagSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2">${flagColors.map(([hex], x) => `<rect x="${x}" width="1" height="2" fill="${hex}"/>`).join('')}</svg>`
+
 const files = [
   ...icons.map((icon) => [`svg/icons/${icon.name}.svg`, icon.svg]),
   ...brands.map((brand) => [`svg/brands/${brand.name}.svg`, colored(brand)]),
   ...regions.map((region) => [`svg/regions/${region.slug}.svg`, attributed(regionSvg(region))]),
   ['svg/italia.svg', attributed(italySvg())],
+  [flagPath, flagSvg],
 ]
 
 // Landing pages
 
-const brandCard = (brand) => ({ title: brand.title, path: `svg/brands/${brand.name}.svg`, svg: colored(brand) })
+const brandSlugs = [
+  'ferrari', 'gucci', 'lamborghini', 'prada', 'inter', 'ac-milan', 'napoli-calcio', 'juventus', 'enel', 'tim',
+  'vespa', 'arduino', 'unicredit', 'intesa-sanpaolo', 'poste-italiane', 'spid', 'rai', 'barilla', 'lavazza', 'fiat',
+  'maserati', 'piaggio', 'illy',
+]
+const regionHub = 'mappa-italia-regioni-svg'
+const registryCommand = (item) => `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${item}.json`
+const trademark = {
+  it: 'I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o approvazione è implicita.',
+  en: 'Logos are trademarks of their owners and are not covered by the MIT license. No affiliation or endorsement is implied.',
+}
+
+const brandCard = (brand) => ({
+  title: brand.title, path: `svg/brands/${brand.name}.svg`, svg: colored(brand),
+  ...(brandSlugs.includes(brand.name) ? { detail: `brand/${brand.name}/` } : {}),
+})
 const iconCard = (icon) => ({ title: icon.title, path: `svg/icons/${icon.name}.svg`, svg: icon.svg })
-const regionCard = (region) => ({ title: region.name, path: `svg/regions/${region.slug}.svg`, svg: regionSvg(region) })
+const regionCard = (region) => ({
+  title: region.name, path: `svg/regions/${region.slug}.svg`, svg: regionSvg(region), detail: `${regionHub}/${region.slug}/`,
+})
 
 const byName = (list) => [...list].sort((a, b) => a.title.localeCompare(b.title, 'it'))
+const curated = (list, names) => names.map((name) => {
+  const asset = list.find((entry) => entry.name === name)
+  if (!asset) throw new Error(`Missing collection asset: ${name}`)
+  return asset
+})
+const featuredBrands = curated(brands, brandSlugs)
 const banks = byName(brands.filter((brand) => brand.tags.includes('banca'))).map(brandCard)
 const payments = byName(brands.filter((brand) => brand.category === 'Pagamenti')).map(brandCard)
 const paIcons = byName(icons.filter((icon) => icon.category === 'Fintech & PA' || icon.name === 'tessera-sanitaria')).map(iconCard)
 const paBrands = byName(brands.filter((brand) => brand.category === 'PA' || brand.name === 'spid')).map(brandCard)
+const flags = curated(icons, ['flag', 'bandiera-scacchi', 'bandierina-calcio']).map(iconCard)
+const sport = byName(brands.filter((brand) => brand.category === 'Sport'))
+const serieA = sport.filter((brand) => brand.tags.includes('serie a')).map(brandCard)
+const otherSport = sport.filter((brand) => !brand.tags.includes('serie a')).map(brandCard)
+const footballIcons = curated(icons, ['football', 'stadio-calcio', 'scudetto', 'tabellone-calcio']).map(iconCard)
+const fashion = byName(brands.filter((brand) => brand.category === 'Moda')).map(brandCard)
+const motors = byName(brands.filter((brand) => brand.category === 'Motori')).map(brandCard)
+const fashionMotorsCount = fashion.length + motors.length
+const registryIcons = curated(icons, ['moka', 'flag', 'cie', 'spid-access']).map(iconCard)
+const registryBrands = curated(brands, ['ferrari', 'arduino', 'vespa']).map(brandCard)
+
+const flagPalette = (labels) => flagColors.map(([hex, pantone], index) => `${labels[index]} Pantone ${pantone} TCX (${hex})`).join(', ')
+const flagComponent = (label) => `export function ItalyFlag() {\n  return <img src="${siteUrl}${flagPath}" alt="${label}" />\n}`
 
 const usage = {
   brands: `import { intesaSanpaolo, colored } from '@italia-svg/brands'\nelement.innerHTML = colored(intesaSanpaolo)`,
@@ -85,7 +126,7 @@ const topics = [
     code: usage.maps,
     map: italySvg(),
     it: {
-      slug: 'mappa-italia-regioni-svg',
+      slug: regionHub,
       title: "Mappa dell'Italia in SVG con le 20 regioni | Italia SVG",
       description: "Mappa SVG dell'Italia divisa in 20 regioni, con codici ISO 3166-2 e ISTAT e componente React interattivo. Confini ISTAT, CC BY 4.0.",
       heading: "Mappa SVG dell'Italia con le regioni",
@@ -127,29 +168,124 @@ const topics = [
       note: 'The icons are original drawings, not the official pagoPA, SPID or CIE marks: follow the owner guidelines for official buttons. Logos are trademarks of their owners; no affiliation is implied.',
     },
   },
+  {
+    hash: 'icons',
+    registryItems: ['icon-flag'],
+    preview: { svg: flagSvg, path: flagPath },
+    it: {
+      slug: 'bandiera-italia-svg',
+      title: 'Bandiera Italia SVG gratis: download vettoriale e colori ufficiali',
+      description: 'Scarica la bandiera italiana in SVG pulito e leggero. Colori ufficiali, varianti pronte per il web, snippet React e installazione via shadcn.',
+      heading: 'Bandiera Italia in SVG',
+      intro: 'Scarica il tricolore nel formato rettangolare 3:2, con tre bande verticali di pari larghezza. Per le interfacce trovi anche icone vettoriali monocromatiche.',
+      previewLabel: 'Bandiera italiana',
+      code: flagComponent('Bandiera italiana'),
+      download: 'Scarica la bandiera italiana (SVG)',
+      sections: [['Tricolore e altre icone a bandiera', flags]],
+      note: `Colori ufficiali (DPCM 14 aprile 2006, art. 31): ${flagPalette(['verde', 'bianco', 'rosso'])}. I valori HEX sono approssimazioni per il web.`,
+    },
+    en: {
+      slug: 'italy-flag-svg',
+      title: 'Italy Flag SVG Free Download: Official Colors & React Component',
+      description: 'Download a clean Italy flag SVG with official proportions and colors. Ready for web, React, Vue, Svelte and shadcn registry.',
+      heading: 'Italy Flag in SVG',
+      intro: 'Download the 3:2 rectangular tricolour with three vertical bands of equal width. Monochrome vector flag icons are also available for interfaces.',
+      previewLabel: 'Italian flag',
+      code: flagComponent('Italian flag'),
+      download: 'Download the Italian flag (SVG)',
+      sections: [['Tricolour and related flag icons', flags]],
+      note: `Official colours (Italian decree of 14 April 2006, art. 31): ${flagPalette(['green', 'white', 'red'])}. HEX values are web approximations.`,
+    },
+  },
+  {
+    hash: 'brands',
+    code: `<img src="${siteUrl}svg/brands/inter.svg" alt="Inter" />`,
+    registryItems: ['brand-inter'],
+    it: {
+      slug: 'loghi-serie-a-svg',
+      title: `Loghi Serie A e Sport SVG gratis: ${sport.length} brand italiani vettoriali`,
+      description: `Scarica ${sport.length} loghi di Serie A e dello sport italiano in formato SVG (es. Inter, AC Milan, Juventus e Napoli). Anteprima e snippet React.`,
+      heading: 'Loghi Serie A e sport italiano in SVG',
+      intro: 'Gli stemmi dei club del kit Serie A, altri marchi del calcio e dello sport italiano e icone originali per raccontare le partite.',
+      sections: [['Club di Serie A nel catalogo', serieA], ['Altri marchi dello sport', otherSport], ['Icone del kit Serie A', footballIcons]],
+      note: trademark.it,
+    },
+    en: {
+      slug: 'serie-a-logos-svg',
+      title: `Serie A and Italian Sports Logos SVG: ${sport.length} Free Vector Downloads`,
+      description: `Download ${sport.length} Serie A and Italian sports logos in SVG, including Inter, AC Milan, Juventus and Napoli. Preview the vectors and use them in React.`,
+      heading: 'Serie A and Italian sports logos in SVG',
+      intro: 'Browse the club crests from the Serie A kit, other Italian football and sports marks, and original football interface icons.',
+      sections: [['Serie A clubs in the catalogue', serieA], ['Other sports brands', otherSport], ['Icons from the Serie A kit', footballIcons]],
+      note: trademark.en,
+    },
+  },
+  {
+    hash: 'brands',
+    code: `<img src="${siteUrl}svg/brands/ferrari.svg" alt="Ferrari" />`,
+    registryItems: ['brand-ferrari', 'brand-gucci'],
+    it: {
+      slug: 'loghi-moda-motori-italiani-svg',
+      title: `Loghi Moda e Motori SVG gratis: ${fashionMotorsCount} brand italiani vettoriali`,
+      description: `Scarica ${fashionMotorsCount} loghi di moda e motori in formato SVG: Ferrari, Gucci, Lamborghini, Prada, Vespa e altri. Anteprima, download e snippet React.`,
+      heading: 'Loghi italiani di moda e motori in SVG',
+      intro: 'Dalle case di moda ai costruttori di auto, moto e scooter: sfoglia i loghi vettoriali nel colore del catalogo.',
+      sections: [['Moda', fashion], ['Motori', motors]],
+      note: trademark.it,
+    },
+    en: {
+      slug: 'italian-luxury-auto-logos-svg',
+      title: `Italian Fashion and Car Logos SVG: ${fashionMotorsCount} Free Vector Downloads`,
+      description: `Download ${fashionMotorsCount} Italian fashion and automotive logos in SVG, including Ferrari, Gucci, Lamborghini, Prada and Vespa. Preview, download and use in React.`,
+      heading: 'Italian fashion and automotive logos in SVG',
+      intro: 'Browse vector logos in their catalogue colours, from fashion houses to Italian car, motorcycle and scooter makers.',
+      sections: [['Fashion', fashion], ['Automotive', motors]],
+      note: trademark.en,
+    },
+  },
+  {
+    hash: 'icons',
+    registryItems: ['icon-moka', 'brand-ferrari'],
+    it: {
+      slug: 'icone-shadcn-italia',
+      title: 'Icone italiane e loghi SVG per shadcn | Italia SVG',
+      description: 'Aggiungi icone e loghi italiani come componenti React con il registry shadcn di Italia SVG. Anteprime SVG e comandi pronti da copiare.',
+      heading: 'Icone italiane e loghi SVG per shadcn',
+      intro: 'Installa solo i componenti che ti servono: shadcn copia il sorgente React nel progetto, senza installare i pacchetti Italia SVG da npm.',
+      sections: [['Icone originali', registryIcons], ['Loghi italiani', registryBrands]],
+      note: `Le icone originali sono MIT. ${trademark.it}`,
+    },
+    en: {
+      slug: 'shadcn-italian-icons',
+      title: 'Italian SVG Icons and Logos for shadcn | Italia SVG',
+      description: 'Add Italian icons and logos as React components with the Italia SVG shadcn registry. Browse SVG previews and copy the install commands.',
+      heading: 'Italian SVG icons and logos for shadcn',
+      intro: 'Install only the components you need: shadcn copies the React source into your project without installing the Italia SVG packages from npm.',
+      sections: [['Original icons', registryIcons], ['Italian logos', registryBrands]],
+      note: `Original icons are MIT. ${trademark.en}`,
+    },
+  },
 ]
 
 const strings = {
-  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', unpublished: 'I pacchetti non sono ancora pubblicati su npm: si usano dal repository.', more: 'Altre raccolte' },
-  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', unpublished: 'The packages are not published to npm yet: use them from the repository.', more: 'More collections' },
+  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', unpublished: 'I pacchetti non sono ancora pubblicati su npm: si usano dal repository.', more: 'Altre raccolte', detail: 'Scheda', install: 'Installa con shadcn' },
+  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', unpublished: 'The packages are not published to npm yet: use them from the repository.', more: 'More collections', detail: 'Details', install: 'Install with shadcn' },
 }
 
 const style = `:root{color-scheme:light}body{margin:0;background:#fff0dc;color:#07080f;font:16px/1.6 Inter,system-ui,sans-serif}
 main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#1f4bff}h1{font-size:clamp(1.75rem,5vw,2.75rem);line-height:1.15}
 nav{display:flex;flex-wrap:wrap;gap:16px}.cta{display:inline-block;background:#1f4bff;color:#fff0dc;padding:10px 18px;text-decoration:none;font-weight:600}
 ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-ul.grid a{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;box-sizing:border-box;padding:16px 8px;background:#fff;color:#07080f;text-align:center;text-decoration:none;font-size:13px}
+ul.grid li{display:flex;flex-direction:column;background:#fff;text-align:center}ul.grid a.preview{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;color:#07080f;text-decoration:none;font-size:13px}ul.grid a.detail{padding:0 8px 8px;font-size:13px}
 ul.grid svg{width:48px;height:48px}ul.grid a[href^="../svg/brands/"] svg{width:96px;height:96px}.map svg{display:block;width:100%;max-width:420px;height:auto;margin:24px auto;fill:#1f4bff}
+figure.asset{margin:24px 0}figure.asset svg{display:block;width:100%;max-width:300px;height:auto;background:#fff}figure.logo svg{max-width:144px;padding:16px}
 pre{overflow-x:auto;background:#07080f;color:#fff0dc;padding:16px}.note{font-size:14px;color:#3c3a36}`
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+const snippet = (code) => `<pre><code>${escape(code)}</code></pre>`
 
-const landing = (topic, lang) => {
-  const page = topic[lang]
-  const text = strings[lang]
+const document = (page, { lang, prefix, alternate = '', data, content }) => {
   const url = `${siteUrl}${page.slug}/`
-  const card = ({ title, path, svg }) => `<li><a href="../${path}">${svg}<span>${escape(title)}</span></a></li>`
-  const items = page.sections.flatMap(([, list]) => list)
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -158,55 +294,174 @@ const landing = (topic, lang) => {
 <title>${escape(page.title)}</title>
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="it" href="${siteUrl}${topic.it.slug}/">
-<link rel="alternate" hreflang="en" href="${siteUrl}${topic.en.slug}/">
-<link rel="alternate" hreflang="x-default" href="${siteUrl}${topic.it.slug}/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+${alternate}
+<link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Italia SVG">
-<meta property="og:locale" content="${text.locale}">
+<meta property="og:locale" content="${strings[lang].locale}">
 <meta property="og:title" content="${escape(page.title)}">
 <meta property="og:description" content="${escape(page.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${siteUrl}og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(page.title)}">
+<meta name="twitter:description" content="${escape(page.description)}">
+<meta name="twitter:image" content="${siteUrl}og-image.png">
 ${jsonLd({
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
     name: page.heading,
     description: page.description,
     url,
     inLanguage: lang,
     isPartOf: { '@type': 'WebSite', name: 'Italia SVG', url: siteUrl },
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: items.length,
-      itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: siteUrl + item.path })),
-    },
+    ...data,
   })}
 <style>${style}</style>
 </head>
 <body>
 <main>
-<nav><a href="../">Italia SVG</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
-<h1>${escape(page.heading)}</h1>
-<p>${escape(page.intro)}</p>
-<p><a class="cta" href="../#${topic.hash}">${text.open}</a></p>
-${topic.map ? `<div class="map">${topic.map}</div>\n<p><a href="../svg/italia.svg" download>${escape(page.download)}</a></p>` : ''}
-${page.sections.map(([heading, list]) => `<h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul>`).join('\n')}
-<h2>${text.use}</h2>
-<pre><code>${escape(topic.code)}</code></pre>
-<p>${text.unpublished} <a href="${repository}">GitHub</a></p>
-<p class="note">${escape(page.note)}</p>
-<h2>${text.more}</h2>
-<nav>${topics.filter((other) => other !== topic).map((other) => `<a href="../${other[lang].slug}/">${escape(other[lang].heading)}</a>`).join('')}</nav>
+${content}
 </main>
 </body>
 </html>
 `
 }
 
+const landing = (topic, lang) => {
+  const page = topic[lang]
+  const text = strings[lang]
+  const card = ({ title, path, svg, detail }) => `<li><a class="preview" href="../${path}">${svg}<span>${escape(title)}</span></a>${detail ? `<a class="detail" href="../${detail}" aria-label="${text.detail}: ${escape(title)}">${text.detail}</a>` : ''}</li>`
+  const items = page.sections.flatMap(([, list]) => list)
+  const alternate = `<link rel="alternate" hreflang="it" href="${siteUrl}${topic.it.slug}/">
+<link rel="alternate" hreflang="en" href="${siteUrl}${topic.en.slug}/">
+<link rel="alternate" hreflang="x-default" href="${siteUrl}${topic.it.slug}/">`
+  const data = {
+    '@type': 'CollectionPage',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: siteUrl + item.path })),
+    },
+  }
+  const code = page.code ?? topic.code
+  return document(page, { lang, prefix: '../', alternate, data, content: `
+<nav><a href="../">Italia SVG</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
+<h1>${escape(page.heading)}</h1>
+<p>${escape(page.intro)}</p>
+<p><a class="cta" href="../#${topic.hash}">${text.open}</a></p>
+${topic.map ? `<div class="map">${topic.map}</div>\n<p><a href="../svg/italia.svg" download>${escape(page.download)}</a></p>` : ''}
+${topic.preview ? `<figure class="asset" role="img" aria-label="${escape(page.previewLabel)}">${topic.preview.svg}</figure>\n<p><a href="../${topic.preview.path}" download>${escape(page.download)}</a></p>` : ''}
+${page.sections.map(([heading, list]) => `<h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul>`).join('\n')}
+${code ? `<h2>${text.use}</h2>\n${snippet(code)}` : ''}
+${topic.registryItems ? `<h2>${text.install}</h2>\n${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
+<p>${text.unpublished} <a href="${repository}">GitHub</a></p>
+<p class="note">${escape(page.note)}</p>
+<h2>${text.more}</h2>
+<nav>${topics.filter((other) => other !== topic).map((other) => `<a href="../${other[lang].slug}/">${escape(other[lang].heading)}</a>`).join('')}</nav>
+` })
+}
+
 const pages = topics.flatMap((topic) => ['it', 'en'].map((lang) => ({ slug: topic[lang].slug, lang, topic })))
+
+const detailPrefix = '../../'
+const detailLink = (path, text) => `<a href="${detailPrefix}${path}">${escape(text)}</a>`
+const detailNav = (section) => `<nav>${detailLink('', 'Italia SVG')}${detailLink(`#${section}`, strings.it.open)}</nav>`
+const download = (path, text) => `<p><a class="cta" href="${detailPrefix}${path}" download>${escape(text)}</a></p>`
+const shadcnHub = 'icone-shadcn-italia'
+const collectionForBrand = (brand) => {
+  if (brand.category === 'Sport') return 'loghi-serie-a-svg'
+  if (brand.category === 'Moda' || brand.category === 'Motori') return 'loghi-moda-motori-italiani-svg'
+  if (brand.tags.includes('banca')) return 'loghi-banche-italiane'
+  if (brand.category === 'PA' || brand.name === 'spid') return 'icone-pagopa-spid'
+  return shadcnHub
+}
+
+const brandPages = featuredBrands.map((brand) => {
+  const { title: name, path, svg } = brandCard(brand)
+  const { hex, guidelines, source, category } = brand
+  const slug = `brand/${brand.name}`
+  const page = {
+    slug,
+    heading: `Logo ${name} in SVG`,
+    title: `Logo ${name} SVG: download vettoriale, colore e snippet React | Italia SVG`,
+    description: `Scarica il logo ${name} in SVG ottimizzato. Include codice colore ufficiale, snippet React/Vue/Svelte, comando shadcn${guidelines ? ' e link alle linee guida del brand' : ''}.`,
+  }
+  const collection = collectionForBrand(brand)
+  const relatedCollections = [...new Set([collection, shadcnHub])].map((slug) => {
+    const topic = topics.find((topic) => topic.it.slug === slug)
+    return detailLink(`${slug}/`, topic.it.heading)
+  })
+  const relatedBrands = featuredBrands.filter((other) => other !== brand && other.category === category).slice(0, 5)
+  const exportName = brand.name.replace(/-([a-z0-9])/g, (_, char) => char.toUpperCase())
+  const react = `import { ${exportName}, colored } from '@italia-svg/brands'\n\n<span role="img" aria-label={${JSON.stringify(name)}} dangerouslySetInnerHTML={{ __html: colored(${exportName}) }} />`
+  const html = `<img src="${siteUrl}${path}" alt="${escape(name)}" />`
+  const data = {
+    '@type': 'WebPage',
+    mainEntity: { '@type': 'ImageObject', name: page.heading, contentUrl: siteUrl + path, encodingFormat: 'image/svg+xml' },
+  }
+  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, data, content: `
+${detailNav('brands')}
+<h1>${escape(page.heading)}</h1>
+<p>Logo vettoriale di ${escape(name)} · categoria ${escape(category)}.</p>
+<figure class="asset logo" role="img" aria-label="${escape(page.heading)}">${svg}</figure>
+${download(path, 'Scarica il logo (SVG)')}
+<p>Colore ufficiale nel catalogo: <code>${escape(hex)}</code>.</p>
+<h2>React</h2>
+${snippet(react)}
+<p>${strings.it.unpublished} <a href="${repository}">GitHub</a></p>
+<h2>HTML, Vue e Svelte</h2>
+${snippet(html)}
+<h2>${strings.it.install}</h2>
+${snippet(registryCommand(`brand-${brand.name}`))}
+<p><a href="${escape(source)}">Fonte del logo</a>${guidelines ? ` · <a href="${escape(guidelines)}">Linee guida del titolare</a>` : ''}</p>
+<p class="note">${trademark.it} <a href="${repository}/blob/main/packages/brands/NOTICE.md">Condizioni di utilizzo dei loghi</a></p>
+<h2>Raccolte correlate</h2>
+<nav>${relatedCollections.join('')}</nav>
+${relatedBrands.length ? `<h2>Altri loghi di ${escape(category)}</h2>\n<nav>${relatedBrands.map((other) => detailLink(`brand/${other.name}/`, other.title)).join('')}</nav>` : ''}
+` }) }
+})
+
+const regionPages = regions.map((region) => {
+  const { title: name, detail, path, svg } = regionCard(region)
+  const { id, istatCode, capital, macroArea } = region
+  const area = macroAreas.find((area) => area.id === macroArea)
+  const page = {
+    slug: detail.slice(0, -1),
+    heading: `Mappa SVG della regione ${name}`,
+    title: `Mappa ${name} SVG: cartina vettoriale, codice ISTAT e React | Italia SVG`,
+    description: `Scarica la mappa SVG della regione ${name} (${capital ? `capoluogo ${capital.name}, ` : ''}ISO ${id}, ISTAT ${istatCode}). Confini semplificati CC BY 4.0 e componente ItalyMap.`,
+  }
+  const relatedRegions = regions.filter((other) => other !== region && other.macroArea === macroArea)
+  const otherRegions = relatedRegions.length ? relatedRegions : regions.filter((other) => other !== region)
+  const code = `import { ItalyMap } from '@italia-svg/maps/react'\n\n<ItalyMap selected="${id}" fill="#d1d5db" fills={{ '${id}': '#1f4bff' }} />`
+  const license = 'https://creativecommons.org/licenses/by/4.0/'
+  const data = {
+    '@type': 'WebPage',
+    mainEntity: {
+      '@type': 'ImageObject', name: page.heading, contentUrl: siteUrl + path, encodingFormat: 'image/svg+xml',
+      license, creditText: attribution,
+    },
+  }
+  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, data, content: `
+${detailNav('maps')}
+<h1>${escape(page.heading)}</h1>
+<p>Cartina vettoriale con i confini regionali semplificati.</p>
+<figure class="asset" role="img" aria-label="${escape(page.heading)}">${svg}</figure>
+${download(path, 'Scarica la mappa (SVG)')}
+<dl>
+${capital ? `<dt>Capoluogo</dt><dd>${escape(capital.name)}</dd>` : ''}
+<dt>Codice ISTAT</dt><dd>${escape(istatCode)}</dd>
+<dt>ISO 3166-2</dt><dd>${escape(id)}</dd>
+<dt>Macro-area</dt><dd>${escape(area.name)}</dd>
+</dl>
+<h2>Evidenzia la regione con React</h2>
+${snippet(code)}
+<p>${strings.it.unpublished} <a href="${repository}">GitHub</a></p>
+<p class="note">Confini regionali © <a href="https://www.istat.it/">ISTAT</a>, via <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a>. Licenza <a href="${license}">CC BY 4.0</a>. Confini semplificati e riproiettati; mantieni l'attribuzione quando pubblichi la mappa.</p>
+<h2>Esplora altre mappe</h2>
+<nav><a href="../">Mappa di tutte le regioni</a>${otherRegions.map((other) => `<a href="../${other.slug}/">${escape(other.name)}</a>`).join('')}</nav>
+` }) }
+})
 
 // Crawler files
 
@@ -226,7 +481,7 @@ Allow: /
 Sitemap: ${siteUrl}sitemap.xml
 `
 
-const locations = ['', ...pages.map((page) => `${page.slug}/`), 'llms.txt', ...files.map(([path]) => path)]
+const locations = ['', ...[...pages, ...brandPages, ...regionPages].map((page) => `${page.slug}/`), 'llms.txt', ...files.map(([path]) => path)]
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -287,6 +542,14 @@ ${usage.maps}
 
 ${pages.map(({ slug, lang, topic }) => `- [${topic[lang].heading}](${siteUrl}${slug}/): ${topic[lang].description}`).join('\n')}
 
+## Featured brand logos
+
+${brandPages.map(({ slug, heading }) => `- [${heading}](${siteUrl}${slug}/)`).join('\n')}
+
+## Region maps
+
+${regionPages.map(({ slug, heading }) => `- [${heading}](${siteUrl}${slug}/)`).join('\n')}
+
 ## Icon categories
 
 ${categories(icons)}
@@ -304,8 +567,9 @@ const indexFile = join(outDir, 'index.html')
 writeFileSync(indexFile, readFileSync(indexFile, 'utf8').replace(/__[A-Z_]+?__/g, (key) => counts[key] ?? key))
 for (const [path, content] of files) write(path, `${content}\n`)
 for (const { slug, lang, topic } of pages) write(`${slug}/index.html`, landing(topic, lang))
+for (const { slug, render } of [...brandPages, ...regionPages]) write(`${slug}/index.html`, render())
 write('robots.txt', robots)
 write('sitemap.xml', sitemap)
 write('llms.txt', llms)
 
-console.log(`SEO: ${assetCount} assets, ${pages.length} landing pages, ${locations.length} sitemap URLs for ${siteUrl}`)
+console.log(`SEO: ${assetCount} assets, ${pages.length} collection pages, ${brandPages.length} brand pages, ${regionPages.length} region pages, ${locations.length} sitemap URLs for ${siteUrl}`)
