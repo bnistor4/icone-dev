@@ -1,6 +1,12 @@
 # @italia-svg/maps
 
-The 20 Italian regions as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). Geometry and territorial data are CC BY 4.0 — keep the attribution in [NOTICE.md](./NOTICE.md).
+The 20 Italian regions as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
+
+```sh
+npm install @italia-svg/maps
+```
+
+The React entry point requires React 18 or newer:
 
 ```tsx
 import { ItalyMap } from '@italia-svg/maps/react'

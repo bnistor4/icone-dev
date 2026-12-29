@@ -1,0 +1,43 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check and pack without publishing
+        type: boolean
+        default: true
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run check
+      - name: Preview package contents
+        run: npm pack --dry-run -w @italia-svg/icons -w @italia-svg/brands -w @italia-svg/maps -w @italia-svg/mcp
+      - name: Publish packages
+        if: ${{ github.event_name == 'release' || !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          : "${NODE_AUTH_TOKEN:?Set the NPM_TOKEN repository secret before publishing}"
+          npm publish -w @italia-svg/icons
+          npm publish -w @italia-svg/brands
+          npm publish -w @italia-svg/maps
+          npm publish -w @italia-svg/mcp

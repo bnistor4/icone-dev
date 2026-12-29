@@ -10,15 +10,16 @@ Italian logos, icons and interactive maps in SVG, for developers.
 ## Italiano
 
 Un hub open source con un'app vetrina (ricerca istantanea, anteprima chiara/scura, copia SVG/JSX con un clic,
-mappa interattiva delle regioni) e tre pacchetti separati:
+mappa interattiva delle regioni) e quattro pacchetti separati:
 
 | Pacchetto | Contenuto | Licenza |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 237 icone originali a tema italiano | MIT |
 | [`@italia-svg/brands`](packages/brands) | 350 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | Le 20 regioni, con componente React | Codice MIT; confini CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
+| [`@italia-svg/mcp`](packages/mcp) | Server MCP su stdio per tutti gli asset | Server MIT; si applicano le licenze degli asset |
 
-I pacchetti **non sono ancora pubblicati su npm**: per ora si usano da questo repository.
+Prima della prima pubblicazione su npm, usa i pacchetti da questo repository.
 
 ### Avvio rapido
 
@@ -43,15 +44,16 @@ npm run build    # sito statico in apps/showcase/dist
 ## English
 
 An open source hub with a showcase app (instant search, light/dark preview, one-click copy SVG/JSX,
-interactive region map) and three separate packages:
+interactive region map) and four separate packages:
 
 | Package | Contents | License |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 237 original Italian-themed icons | MIT |
 | [`@italia-svg/brands`](packages/brands) | 350 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | The 20 regions, with a React component | MIT code; boundaries CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
+| [`@italia-svg/mcp`](packages/mcp) | Stdio MCP server for all assets | MIT server; asset terms still apply |
 
-The packages are **not published to npm yet**: for now, use them from this repository.
+Before the first npm release, use the packages from this repository.
 
 ### Quick start
 
@@ -70,6 +72,15 @@ npm run build    # static site in apps/showcase/dist
 - **Icon:** add `packages/icons/svg/<name>.svg` (24×24, `stroke="currentColor"`, your own drawing) and its entry in `packages/icons/meta.json`.
 - **Brand:** if it is on [Simple Icons](https://simpleicons.org), add it to `scripts/sync-brands.mjs` and run `npm run sync:brands`. Otherwise use a public domain or CC0 SVG from Wikimedia Commons: single colour, 24×24, in `packages/brands/svg/<name>.svg`, with `source` and `license` in `meta.json` and the owner in `NOTICE.md`. Do not redraw logos by hand.
 - **Maps:** `npm run sync:maps` regenerates the data from ISTAT/openpolis (needs network).
+
+## Publishing to npm (maintainers)
+
+1. Sign in to npm and [create the `italia-svg` organization](https://www.npmjs.com/org/create) for the `@italia-svg` scope, or use an account with publish access if the organization already exists.
+2. In npm's [Access Tokens settings](https://www.npmjs.com/settings/~/tokens), generate a granular token. Under **Packages and scopes**, grant **Read and write (publish and stage)** for only the `@italia-svg` scope and enable **Bypass two-factor authentication** for non-interactive CI publishing. Set an expiration and leave organization-management permissions disabled.
+3. Save the token value as the repository Actions secret `NPM_TOKEN` in [Settings → Secrets and variables → Actions](https://github.com/bnistor4/italia-svg/settings/secrets/actions).
+4. From the merged branch, run [Publish to npm](https://github.com/bnistor4/italia-svg/actions/workflows/publish.yml) with **Check and pack without publishing** unchecked, or publish a GitHub Release from the intended commit (choose one). The workflow runs checks and packs all four packages before publishing the assets, then the MCP server. Leave the checkbox enabled for a rehearsal without the token.
+
+The first publication uses the existing `0.1.0` versions. Before a later release, update the versions of the packages being released, the workspace dependency pins that reference them, and the lockfile together. npm does not allow republishing the same package version.
 
 ## License
 
