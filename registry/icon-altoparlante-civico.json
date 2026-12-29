@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-altoparlante-civico",
+  "type": "registry:component",
+  "title": "Altoparlante civico",
+  "description": "Altoparlante civico (Pubblica Amministrazione): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Pubblica Amministrazione"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/altoparlante-civico-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AltoparlanteCivicoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 10h5l9-5v14l-9-5H3zm5 4 2 7m11-12 1-1m-1 7 1 1\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

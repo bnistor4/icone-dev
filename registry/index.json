@@ -52,6 +52,22 @@
       ]
     },
     {
+      "name": "icon-altoparlante-civico",
+      "type": "registry:component",
+      "title": "Altoparlante civico",
+      "description": "Altoparlante civico (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/altoparlante-civico-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-ambulanza",
       "type": "registry:component",
       "title": "Ambulanza 118",
@@ -116,6 +132,22 @@
       ]
     },
     {
+      "name": "icon-archivio-comunale",
+      "type": "registry:component",
+      "title": "Archivio comunale",
+      "description": "Archivio comunale (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/archivio-comunale-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-arco-della-pace",
       "type": "registry:component",
       "title": "Arco della Pace",
@@ -175,6 +207,22 @@
       "files": [
         {
           "path": "registry/italia-svg/auto-formula-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-autobus-urbano",
+      "type": "registry:component",
+      "title": "Autobus urbano",
+      "description": "Autobus urbano (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/autobus-urbano-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -271,6 +319,38 @@
       "files": [
         {
           "path": "registry/italia-svg/bici-da-corsa-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-biglietto-trasporto",
+      "type": "registry:component",
+      "title": "Biglietto di trasporto",
+      "description": "Biglietto di trasporto (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/biglietto-trasporto-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bilancia-giustizia",
+      "type": "registry:component",
+      "title": "Bilancia della giustizia",
+      "description": "Bilancia della giustizia (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bilancia-giustizia-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -628,6 +708,22 @@
       ]
     },
     {
+      "name": "icon-capsula",
+      "type": "registry:component",
+      "title": "Capsula",
+      "description": "Capsula (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/capsula-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-carnival-mask",
       "type": "registry:component",
       "title": "Maschera",
@@ -831,6 +927,22 @@
       "files": [
         {
           "path": "registry/italia-svg/cavatappi-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-cerotto",
+      "type": "registry:component",
+      "title": "Cerotto",
+      "description": "Cerotto (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cerotto-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1044,6 +1156,22 @@
       ]
     },
     {
+      "name": "icon-dente",
+      "type": "registry:component",
+      "title": "Dente",
+      "description": "Dente (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dente-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-divieto-sosta",
       "type": "registry:component",
       "title": "Divieto di sosta",
@@ -1124,6 +1252,22 @@
       ]
     },
     {
+      "name": "icon-elettrocardiogramma",
+      "type": "registry:component",
+      "title": "Elettrocardiogramma",
+      "description": "Elettrocardiogramma (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/elettrocardiogramma-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-espresso",
       "type": "registry:component",
       "title": "Espresso",
@@ -1199,6 +1343,22 @@
       "files": [
         {
           "path": "registry/italia-svg/fattura-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-fermata-bus",
+      "type": "registry:component",
+      "title": "Fermata autobus",
+      "description": "Fermata autobus (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fermata-bus-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1364,6 +1524,22 @@
       ]
     },
     {
+      "name": "icon-funicolare",
+      "type": "registry:component",
+      "title": "Funicolare",
+      "description": "Funicolare (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/funicolare-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-funivia",
       "type": "registry:component",
       "title": "Funivia",
@@ -1503,6 +1679,38 @@
       "files": [
         {
           "path": "registry/italia-svg/iban-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-impronta-digitale",
+      "type": "registry:component",
+      "title": "Impronta digitale",
+      "description": "Impronta digitale (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/impronta-digitale-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-interscambio",
+      "type": "registry:component",
+      "title": "Interscambio",
+      "description": "Interscambio (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/interscambio-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1652,6 +1860,22 @@
       ]
     },
     {
+      "name": "icon-letto-ospedaliero",
+      "type": "registry:component",
+      "title": "Letto ospedaliero",
+      "description": "Letto ospedaliero (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/letto-ospedaliero-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-libro-antico",
       "type": "registry:component",
       "title": "Libro antico",
@@ -1695,6 +1919,22 @@
       "files": [
         {
           "path": "registry/italia-svg/livello-idrometrico-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-lucchetto-digitale",
+      "type": "registry:component",
+      "title": "Lucchetto digitale",
+      "description": "Lucchetto digitale (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lucchetto-digitale-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1796,6 +2036,22 @@
       ]
     },
     {
+      "name": "icon-martelletto-giudice",
+      "type": "registry:component",
+      "title": "Martelletto del giudice",
+      "description": "Martelletto del giudice (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/martelletto-giudice-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-maschera-sci",
       "type": "registry:component",
       "title": "Maschera da sci",
@@ -1876,6 +2132,22 @@
       ]
     },
     {
+      "name": "icon-microscopio",
+      "type": "registry:component",
+      "title": "Microscopio",
+      "description": "Microscopio (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/microscopio-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-modello730",
       "type": "registry:component",
       "title": "Modello 730",
@@ -1940,6 +2212,22 @@
       ]
     },
     {
+      "name": "icon-municipio",
+      "type": "registry:component",
+      "title": "Municipio",
+      "description": "Municipio (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/municipio-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-nebbia",
       "type": "registry:component",
       "title": "Nebbia",
@@ -1967,6 +2255,22 @@
       "files": [
         {
           "path": "registry/italia-svg/nuraghe-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-occhiali-da-vista",
+      "type": "registry:component",
+      "title": "Occhiali da vista",
+      "description": "Occhiali da vista (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/occhiali-da-vista-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2244,6 +2548,22 @@
       ]
     },
     {
+      "name": "icon-partenze",
+      "type": "registry:component",
+      "title": "Tabellone partenze",
+      "description": "Tabellone partenze (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/partenze-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-partita-iva",
       "type": "registry:component",
       "title": "Partita IVA",
@@ -2319,6 +2639,38 @@
       "files": [
         {
           "path": "registry/italia-svg/pec-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pensilina",
+      "type": "registry:component",
+      "title": "Pensilina",
+      "description": "Pensilina (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pensilina-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-percorso-linea",
+      "type": "registry:component",
+      "title": "Percorso di linea",
+      "description": "Percorso di linea (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/percorso-linea-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2628,6 +2980,38 @@
       ]
     },
     {
+      "name": "icon-provetta",
+      "type": "registry:component",
+      "title": "Provetta",
+      "description": "Provetta (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/provetta-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-rampa-accessibile",
+      "type": "registry:component",
+      "title": "Rampa accessibile",
+      "description": "Rampa accessibile (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rampa-accessibile-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-ravioli",
       "type": "registry:component",
       "title": "Ravioli",
@@ -2783,6 +3167,22 @@
       "files": [
         {
           "path": "registry/italia-svg/rotatoria-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-sacca-flebo",
+      "type": "registry:component",
+      "title": "Sacca per flebo",
+      "description": "Sacca per flebo (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sacca-flebo-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3092,6 +3492,22 @@
       ]
     },
     {
+      "name": "icon-sportello-pubblico",
+      "type": "registry:component",
+      "title": "Sportello pubblico",
+      "description": "Sportello pubblico (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sportello-pubblico-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-spritz",
       "type": "registry:component",
       "title": "Spritz",
@@ -3316,6 +3732,22 @@
       ]
     },
     {
+      "name": "icon-termometro-clinico",
+      "type": "registry:component",
+      "title": "Termometro clinico",
+      "description": "Termometro clinico (Sanità & Farmacia): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità & Farmacia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/termometro-clinico-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-tessera-sanitaria",
       "type": "registry:component",
       "title": "Tessera sanitaria",
@@ -3327,6 +3759,22 @@
       "files": [
         {
           "path": "registry/italia-svg/tessera-sanitaria-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-timbro",
+      "type": "registry:component",
+      "title": "Timbro",
+      "description": "Timbro (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/timbro-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3391,6 +3839,22 @@
       "files": [
         {
           "path": "registry/italia-svg/tombola-cartella-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-tornello",
+      "type": "registry:component",
+      "title": "Tornello",
+      "description": "Tornello (Trasporti Locali): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Trasporti Locali"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/tornello-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3535,6 +3999,22 @@
       "files": [
         {
           "path": "registry/italia-svg/uovo-di-pasqua-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-urna-elettorale",
+      "type": "registry:component",
+      "title": "Urna elettorale",
+      "description": "Urna elettorale (Pubblica Amministrazione): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pubblica Amministrazione"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/urna-elettorale-icon.tsx",
           "type": "registry:component"
         }
       ]

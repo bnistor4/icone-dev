@@ -2580,5 +2580,275 @@
       "discount code",
       "voucher"
     ]
+  },
+  "capsula": {
+    "title": "Capsula",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "farmaco",
+      "medicinale",
+      "pillola"
+    ]
+  },
+  "termometro-clinico": {
+    "title": "Termometro clinico",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "febbre",
+      "temperatura",
+      "misurazione"
+    ]
+  },
+  "elettrocardiogramma": {
+    "title": "Elettrocardiogramma",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "ecg",
+      "cuore",
+      "battito"
+    ]
+  },
+  "sacca-flebo": {
+    "title": "Sacca per flebo",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "infusione",
+      "terapia",
+      "ospedale"
+    ]
+  },
+  "provetta": {
+    "title": "Provetta",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "analisi",
+      "laboratorio",
+      "campione"
+    ]
+  },
+  "cerotto": {
+    "title": "Cerotto",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "medicazione",
+      "ferita",
+      "primo soccorso"
+    ]
+  },
+  "dente": {
+    "title": "Dente",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "dentista",
+      "odontoiatria",
+      "igiene orale"
+    ]
+  },
+  "occhiali-da-vista": {
+    "title": "Occhiali da vista",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "ottica",
+      "oculista",
+      "vista"
+    ]
+  },
+  "letto-ospedaliero": {
+    "title": "Letto ospedaliero",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "ricovero",
+      "degenza",
+      "reparto"
+    ]
+  },
+  "microscopio": {
+    "title": "Microscopio",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "diagnostica",
+      "laboratorio",
+      "analisi"
+    ]
+  },
+  "municipio": {
+    "title": "Municipio",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "comune",
+      "palazzo comunale",
+      "ente locale"
+    ]
+  },
+  "urna-elettorale": {
+    "title": "Urna elettorale",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "voto",
+      "elezioni",
+      "scheda"
+    ]
+  },
+  "bilancia-giustizia": {
+    "title": "Bilancia della giustizia",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "tribunale",
+      "diritti",
+      "legge"
+    ]
+  },
+  "timbro": {
+    "title": "Timbro",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "ufficio",
+      "convalida",
+      "attestazione"
+    ]
+  },
+  "archivio-comunale": {
+    "title": "Archivio comunale",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "atti",
+      "fascicoli",
+      "archiviazione"
+    ]
+  },
+  "sportello-pubblico": {
+    "title": "Sportello pubblico",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "urp",
+      "assistenza",
+      "front office"
+    ]
+  },
+  "lucchetto-digitale": {
+    "title": "Lucchetto digitale",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "sicurezza",
+      "autenticazione",
+      "privacy"
+    ]
+  },
+  "impronta-digitale": {
+    "title": "Impronta digitale",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "biometria",
+      "identificazione",
+      "accesso"
+    ]
+  },
+  "martelletto-giudice": {
+    "title": "Martelletto del giudice",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "tribunale",
+      "sentenza",
+      "giustizia"
+    ]
+  },
+  "altoparlante-civico": {
+    "title": "Altoparlante civico",
+    "category": "Pubblica Amministrazione",
+    "tags": [
+      "avviso",
+      "comunicazione",
+      "annuncio"
+    ]
+  },
+  "autobus-urbano": {
+    "title": "Autobus urbano",
+    "category": "Trasporti Locali",
+    "tags": [
+      "bus",
+      "tpl",
+      "linea urbana"
+    ]
+  },
+  "fermata-bus": {
+    "title": "Fermata autobus",
+    "category": "Trasporti Locali",
+    "tags": [
+      "palina",
+      "bus",
+      "tpl"
+    ]
+  },
+  "biglietto-trasporto": {
+    "title": "Biglietto di trasporto",
+    "category": "Trasporti Locali",
+    "tags": [
+      "titolo di viaggio",
+      "ticket",
+      "corsa"
+    ]
+  },
+  "tornello": {
+    "title": "Tornello",
+    "category": "Trasporti Locali",
+    "tags": [
+      "accesso",
+      "varco",
+      "stazione"
+    ]
+  },
+  "pensilina": {
+    "title": "Pensilina",
+    "category": "Trasporti Locali",
+    "tags": [
+      "attesa",
+      "fermata",
+      "riparo"
+    ]
+  },
+  "funicolare": {
+    "title": "Funicolare",
+    "category": "Trasporti Locali",
+    "tags": [
+      "trasporto a fune",
+      "pendenza",
+      "collina"
+    ]
+  },
+  "rampa-accessibile": {
+    "title": "Rampa accessibile",
+    "category": "Trasporti Locali",
+    "tags": [
+      "accessibilità",
+      "mobilità ridotta",
+      "salita"
+    ]
+  },
+  "interscambio": {
+    "title": "Interscambio",
+    "category": "Trasporti Locali",
+    "tags": [
+      "coincidenza",
+      "cambio linea",
+      "nodo"
+    ]
+  },
+  "percorso-linea": {
+    "title": "Percorso di linea",
+    "category": "Trasporti Locali",
+    "tags": [
+      "tragitto",
+      "mappa",
+      "capolinea"
+    ]
+  },
+  "partenze": {
+    "title": "Tabellone partenze",
+    "category": "Trasporti Locali",
+    "tags": [
+      "orari",
+      "stazione",
+      "prossime corse"
+    ]
   }
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-microscopio",
+  "type": "registry:component",
+  "title": "Microscopio",
+  "description": "Microscopio (Sanità & Farmacia): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Sanità & Farmacia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/microscopio-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function MicroscopioIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M5 21h15m-9 0v-3m4-8a4.5 4.5 0 0 1-2.5 8H7m-1-4h5M14 3l3 2-5 7-3-2Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}
