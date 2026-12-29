@@ -105,11 +105,12 @@ describe('asset exports', () => {
     const appearance = { size: 48, stroke: 1.5, color: '#1F4BFF' }
     const files = await zipFiles(buildAssetZip([icon, brand, icon], [region, region], appearance))
     expect([...files.keys()]).toEqual([
-      'icons/moka.svg', 'brands/a2a.svg', 'maps/lazio.svg', 'metadata.json', 'NOTICE.md', 'NOTICE-MAPS.md',
+      'icons/moka.svg', 'brands/a2a.svg', 'maps/lazio.svg', 'metadata.json', 'LICENSE', 'NOTICE.md', 'NOTICE-MAPS.md',
     ])
     expect(files.get('icons/moka.svg')).toContain('stroke="#1F4BFF"')
     expect(files.get('brands/a2a.svg')).toContain(`fill="${brand.brand!.hex}"`)
     expect(files.get('maps/lazio.svg')).toContain('<svg')
+    expect(files.get('LICENSE')).toBe(readFileSync(join('packages', 'icons', 'LICENSE'), 'utf8'))
     expect(files.get('NOTICE.md')).toContain('# Trademarks / Marchi')
     expect(files.get('NOTICE-MAPS.md')).toContain('CC BY 4.0')
     expect(JSON.parse(files.get('metadata.json')!)).toMatchObject({ appearance, items: [
@@ -117,7 +118,7 @@ describe('asset exports', () => {
       { name: 'a2a', kind: 'brand', license: brand.brand!.license, source: brand.brand!.source },
       { name: 'lazio', kind: 'map', id: 'IT-62', license: 'CC BY 4.0' },
     ] })
-    expect([...(await zipFiles(buildAssetZip([icon], [], appearance))).keys()]).toEqual(['icons/moka.svg', 'metadata.json'])
+    expect([...(await zipFiles(buildAssetZip([icon], [], appearance))).keys()]).toEqual(['icons/moka.svg', 'metadata.json', 'LICENSE'])
     expect(JSON.parse((await zipFiles(buildAssetZip([], [], appearance))).get('metadata.json')!).items).toEqual([])
   })
 
@@ -300,7 +301,7 @@ describe('showcase', () => {
     fireEvent.change(search, { target: { value: 'moka' } })
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP icone' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[0][0])).keys()]).toEqual([
-      'icons/moka.svg', 'icons/cappuccino.svg', 'icons/espresso.svg', 'icons/tiramisu.svg', 'metadata.json',
+      'icons/moka.svg', 'icons/cappuccino.svg', 'icons/espresso.svg', 'icons/tiramisu.svg', 'metadata.json', 'LICENSE',
     ])
     await u.click(screen.getByRole('button', { name: 'Seleziona Moka per ZIP' }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -310,6 +311,7 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: 'Seleziona Ferrari per ZIP' }))
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP brand' }))
     expect((await zipFiles(createObjectURL.mock.calls[1][0])).has('NOTICE.md')).toBe(true)
+    expect((await zipFiles(createObjectURL.mock.calls[1][0])).has('LICENSE')).toBe(false)
 
     fireEvent.change(search, { target: { value: 'lazio' } })
     await u.click(screen.getByRole('button', { name: /^Mappe \d/ }))
@@ -320,7 +322,7 @@ describe('showcase', () => {
     expect([...(await zipFiles(createObjectURL.mock.calls[2][0])).keys()]).toEqual(['maps/lazio.svg', 'metadata.json', 'NOTICE-MAPS.md'])
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP (3)' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[3][0])).keys()]).toEqual([
-      'icons/moka.svg', 'brands/ferrari.svg', 'maps/lazio.svg', 'metadata.json', 'NOTICE.md', 'NOTICE-MAPS.md',
+      'icons/moka.svg', 'brands/ferrari.svg', 'maps/lazio.svg', 'metadata.json', 'LICENSE', 'NOTICE.md', 'NOTICE-MAPS.md',
     ])
     expect(files).toEqual(['italia-svg-icone.zip', 'italia-svg-brand.zip', 'italia-svg-mappe.zip', 'italia-svg-selezione.zip'])
     await u.click(screen.getByRole('button', { name: 'Deseleziona' }))

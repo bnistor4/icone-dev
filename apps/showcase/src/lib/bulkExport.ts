@@ -1,5 +1,6 @@
 import { regionSvg, type Region } from '@italia-svg/maps'
 import brandNotice from '../../../../packages/brands/NOTICE.md?raw'
+import iconLicense from '../../../../packages/icons/LICENSE?raw'
 import mapNotice from '../../../../packages/maps/NOTICE.md?raw'
 import { assetSvg, type Appearance } from './appearance'
 import { assetKey, type Asset } from './assets'
@@ -25,6 +26,7 @@ export function buildAssetZip(assets: readonly Asset[], regions: readonly Region
   const entries = [...assetEntries, ...mapEntries]
   const files = entries.map(({ path, text }) => ({ path, text }))
   files.push({ path: 'metadata.json', text: JSON.stringify({ appearance, items: entries.map(({ text, ...metadata }) => metadata) }, null, 2) })
+  if (assetEntries.some(({ kind }) => kind === 'icon')) files.push({ path: 'LICENSE', text: iconLicense })
   if (assetEntries.some(({ kind }) => kind === 'brand')) files.push({ path: 'NOTICE.md', text: brandNotice })
   if (mapEntries.length) files.push({ path: 'NOTICE-MAPS.md', text: mapNotice })
   return buildZip(files)
