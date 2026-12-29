@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-fiocco-di-neve",
+  "type": "registry:component",
+  "title": "Fiocco di neve",
+  "description": "Fiocco di neve (Meteo & Ambiente): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Meteo & Ambiente"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/fiocco-di-neve-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FioccoDiNeveIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 2v20M3 7l18 10M3 17 21 7\"/>\n      <path d=\"m8 4 4 3 4-3m-8 16 4-3 4 3M3 11l4-2-1-4m15 6-4-2 1-4m-15 8 4 2-1 4m15-6-4 2 1 4\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

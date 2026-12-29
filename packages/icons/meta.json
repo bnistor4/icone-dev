@@ -2278,5 +2278,307 @@
       "potted plant",
       "houseplant"
     ]
+  },
+  "dare-precedenza": {
+    "title": "Dare precedenza",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "viabilità",
+      "incrocio",
+      "yield sign",
+      "right of way"
+    ]
+  },
+  "senso-vietato": {
+    "title": "Senso vietato",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "divieto",
+      "accesso",
+      "no entry",
+      "road sign"
+    ]
+  },
+  "segnale-pericolo": {
+    "title": "Segnale di pericolo",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "attenzione",
+      "pericolo generico",
+      "warning sign",
+      "road safety"
+    ]
+  },
+  "segnale-galleria": {
+    "title": "Segnale di galleria",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "traforo",
+      "tunnel stradale",
+      "tunnel sign",
+      "portal"
+    ]
+  },
+  "segnale-ferroviario": {
+    "title": "Segnale ferroviario",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "ferrovia",
+      "segnalamento",
+      "railway signal",
+      "rail safety"
+    ]
+  },
+  "binario-ferroviario": {
+    "title": "Binario ferroviario",
+    "category": "Segnaletica Stradale & Ferroviaria",
+    "tags": [
+      "rotaie",
+      "traversine",
+      "railway track",
+      "sleepers"
+    ]
+  },
+  "taralli": {
+    "title": "Taralli",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "puglia",
+      "forno",
+      "bread rings",
+      "apulian snack"
+    ]
+  },
+  "cantucci": {
+    "title": "Cantucci",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "toscana",
+      "mandorle",
+      "almond biscuits",
+      "biscotti"
+    ]
+  },
+  "gianduiotto": {
+    "title": "Gianduiotto",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "piemonte",
+      "nocciole",
+      "hazelnut chocolate",
+      "gianduja"
+    ]
+  },
+  "piadina-romagnola": {
+    "title": "Piadina romagnola",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "romagna",
+      "crescione",
+      "flatbread",
+      "street food"
+    ]
+  },
+  "grappino": {
+    "title": "Grappino",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "grappa",
+      "distillato",
+      "grappa glass",
+      "digestif"
+    ]
+  },
+  "burnia-nduja": {
+    "title": "Vasetto di 'nduja",
+    "category": "Enogastronomia Regionale",
+    "tags": [
+      "calabria",
+      "peperoncino",
+      "'nduja",
+      "nduja",
+      "spicy spread",
+      "nduja jar"
+    ]
+  },
+  "stella-presepe": {
+    "title": "Stella del presepe",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "natale",
+      "cometa",
+      "nativity",
+      "christmas star"
+    ]
+  },
+  "calza-befana": {
+    "title": "Calza della Befana",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "epifania",
+      "dolci",
+      "epiphany",
+      "stocking"
+    ]
+  },
+  "uovo-di-pasqua": {
+    "title": "Uovo di Pasqua",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "pasqua",
+      "cioccolato",
+      "easter egg",
+      "easter"
+    ]
+  },
+  "palio-bandiera": {
+    "title": "Drappellone del Palio",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "siena",
+      "contrada",
+      "palio banner",
+      "horse race"
+    ]
+  },
+  "tombola-cartella": {
+    "title": "Cartella della tombola",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "natale",
+      "gioco",
+      "bingo card",
+      "holiday game"
+    ]
+  },
+  "lanterna-processione": {
+    "title": "Lanterna da processione",
+    "category": "Festività & Tradizioni",
+    "tags": [
+      "festa patronale",
+      "fiaccolata",
+      "procession lantern",
+      "candlelight"
+    ]
+  },
+  "pioggia": {
+    "title": "Pioggia",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "precipitazioni",
+      "nuvola",
+      "rain",
+      "showers"
+    ]
+  },
+  "nebbia": {
+    "title": "Nebbia",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "foschia",
+      "visibilità",
+      "fog",
+      "mist"
+    ]
+  },
+  "vento-di-bora": {
+    "title": "Vento di bora",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "trieste",
+      "raffiche",
+      "bora wind",
+      "gusts"
+    ]
+  },
+  "fiocco-di-neve": {
+    "title": "Fiocco di neve",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "nevicata",
+      "gelo",
+      "snowflake",
+      "snow"
+    ]
+  },
+  "pannello-solare": {
+    "title": "Pannello solare",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "fotovoltaico",
+      "rinnovabili",
+      "solar panel",
+      "renewable energy"
+    ]
+  },
+  "livello-idrometrico": {
+    "title": "Livello idrometrico",
+    "category": "Meteo & Ambiente",
+    "tags": [
+      "fiume",
+      "piena",
+      "river gauge",
+      "water level"
+    ]
+  },
+  "pagamento-contactless": {
+    "title": "Pagamento contactless",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "senza contatto",
+      "cassa",
+      "tap to pay",
+      "contactless payment"
+    ]
+  },
+  "rimborso": {
+    "title": "Rimborso",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "storno",
+      "riaccredito",
+      "refund",
+      "money back"
+    ]
+  },
+  "borsa-acquisti": {
+    "title": "Borsa acquisti",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "negozio",
+      "checkout",
+      "shopping bag",
+      "retail"
+    ]
+  },
+  "reso-ordine": {
+    "title": "Reso ordine",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "restituzione",
+      "spedizione",
+      "order return",
+      "parcel return"
+    ]
+  },
+  "ritiro-armadietto": {
+    "title": "Ritiro in armadietto",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "punto di ritiro",
+      "consegna",
+      "parcel locker",
+      "pickup point"
+    ]
+  },
+  "buono-sconto": {
+    "title": "Buono sconto",
+    "category": "Pagamenti & E-commerce",
+    "tags": [
+      "coupon",
+      "offerta",
+      "discount code",
+      "voucher"
+    ]
   }
 }

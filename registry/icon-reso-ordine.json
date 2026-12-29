@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-reso-ordine",
+  "type": "registry:component",
+  "title": "Reso ordine",
+  "description": "Reso ordine (Pagamenti & E-commerce): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Pagamenti & E-commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/reso-ordine-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function ResoOrdineIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 11h11v10H3zM8.5 11v3\"/>\n      <path d=\"m14 2-3.5 3.5L14 9m-3.5-3.5H16a5 5 0 0 1 5 5V13\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}
