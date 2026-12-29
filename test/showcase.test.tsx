@@ -1043,6 +1043,7 @@ describe('showcase', () => {
     expect(inspector.getByRole('link', { name: 'Wikimedia Commons' })).toHaveProperty(
       'href', 'https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg',
     )
+    expect(inspector.queryByRole('link', { name: 'sito di riferimento' })).toBeNull()
     expect(inspector.queryByText(/Simple Icons/)).toBeNull()
   })
 
@@ -1053,7 +1054,8 @@ describe('showcase', () => {
     await u.click(screen.getByLabelText('Anteprima Arduino'))
     const inspector = within(screen.getByRole('dialog', { name: 'Arduino' }))
     expect(inspector.getByText(/Licenza geometria: CC0 1\.0 \(Simple Icons\)/)).toBeDefined()
-    expect(inspector.getByRole('link', { name: 'Simple Icons' })).toHaveProperty('href', 'https://www.arduino.cc/')
+    expect(inspector.getByRole('link', { name: 'Simple Icons' })).toHaveProperty('href', 'https://simpleicons.org/')
+    expect(inspector.getByRole('link', { name: 'sito di riferimento' })).toHaveProperty('href', 'https://www.arduino.cc/')
     expect(inspector.getByRole('link', { name: 'linee guida' })).toHaveProperty('href', 'https://www.arduino.cc/en/trademark')
     expect(inspector.queryByText(/Larghezza minima consigliata/)).toBeNull()
     await u.click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
@@ -1079,6 +1081,7 @@ describe('showcase', () => {
     render(<App />)
     const inspector = within(screen.getByRole('dialog', { name: 'Velasca' }))
     expect(inspector.getByRole('link', { name: 'Sito ufficiale (velasca.com)' })).toHaveProperty('href', 'https://www.velasca.com/pages/about-us')
+    expect(inspector.queryByRole('link', { name: 'sito di riferimento' })).toBeNull()
     expect(inspector.getByText(/Licenza geometria: Nessuna licenza aperta \(marchio proprietario\)/)).toBeDefined()
     expect(inspector.getByText(/Avviso marchio: Marchio protetto del rispettivo titolare; solo uso nominativo\./)).toBeDefined()
     expect(inspector.queryByText(/Simple Icons|Official brand asset|Proprietary|Protected trademark/)).toBeNull()

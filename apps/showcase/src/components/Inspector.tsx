@@ -73,6 +73,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const bytes = new TextEncoder().encode(source).length
   const brand = asset.brand
   const provenance = brand && brandProvenance(brand)
+  const fromSimpleIcons = provenance?.provider === 'Simple Icons'
   const provider = provenance?.provider === 'Official brand asset'
     ? `Sito ufficiale (${new URL(provenance.source).hostname.replace(/^www\./, '')})`
     : provenance?.provider
@@ -197,7 +198,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             {provenance && (
               <p className="notice">
                 Fornitore geometria:{' '}
-                <a href={provenance.source} target="_blank" rel="noreferrer">{provider}</a>
+                <a href={fromSimpleIcons ? 'https://simpleicons.org' : provenance.source} target="_blank" rel="noreferrer">{provider}</a>
+                {fromSimpleIcons && (
+                  <> (<a href={provenance.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
+                )}
                 <br />
                 Licenza geometria: {geometryLicense}
                 <br />
