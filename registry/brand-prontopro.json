@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-prontopro",
+  "type": "registry:component",
+  "title": "ProntoPro",
+  "description": "ProntoPro (Tech): SVG React component. Official brand asset.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/prontopro-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. ProntoPro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://prontopro.it/\nexport function ProntoproLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>ProntoPro</title>\n      <g transform=\"matrix(0.16083916 0 0 0.16083916 0.5 10.39160839)\">\n      <path clipRule=\"evenodd\" d=\"M4.49 13.54v6.13H0V0h8.4c2.98 0 4.75.72 6.05 2.06a6.8 6.8 0 0 1 1.83 4.73 6.83 6.83 0 0 1-1.83 4.73c-1.26 1.3-3.05 2.02-6.05 2.02H4.5zm3.71-3.9c1.53 0 2.3-.36 2.82-.91.5-.52.78-1.21.77-1.93a2.8 2.8 0 0 0-.77-1.95c-.53-.58-1.3-.95-2.82-.95H4.5v5.73l3.71.01zm68.4 10.03c-.88.22-1.78.33-2.69.33-2.58 0-4.46-.85-5.56-2.28-.82-1.07-1.19-2.48-1.19-4.72V7.48h-2.24V3.9h2.25V.8l4.3-.8v3.9h5.3v3.58h-5.3v6.02c0 .97.17 1.56.53 1.98.43.5 1.13.78 2.19.78a10.58 10.58 0 0 0 1.75-.17l.66 3.58zM27.14 3.57c-1.95 0-3.7.76-4.66 1.93V3.9h-4.13v15.77h4.3V9.76a4.77 4.77 0 0 1 3.9-2.28 5.97 5.97 0 0 1 1.56.17V3.64a7.28 7.28 0 0 0-.97-.06zm9.9 0c4.88 0 8.55 3.68 8.55 8.23 0 4.56-3.68 8.2-8.54 8.2-4.87 0-8.54-3.64-8.54-8.2 0-4.55 3.68-8.22 8.54-8.22zm0 12.53a4.15 4.15 0 0 0 4.25-4.3 4.18 4.18 0 0 0-4.24-4.32 4.18 4.18 0 0 0-4.23 4.32 4.15 4.15 0 0 0 4.24 4.3h-.01zM47.68 3.9v15.77h4.3V9.43a5.11 5.11 0 0 1 3.91-1.95c.9-.03 1.76.28 2.42.88.6.58.96 1.4.96 2.96v8.35h4.3v-8.03c0-2.7-.6-4.3-1.65-5.53a7.24 7.24 0 0 0-5.57-2.54c-1.65 0-3.26.56-4.53 1.6V3.9h-4.14zm46.93 7.9c0-4.55-3.67-8.22-8.54-8.22s-8.54 3.67-8.54 8.22c0 4.56 3.67 8.2 8.54 8.2 4.87 0 8.53-3.65 8.53-8.2h.01zm-4.3 0c0 2.38-1.72 4.3-4.24 4.3s-4.23-1.92-4.23-4.3a4.18 4.18 0 0 1 4.23-4.32 4.16 4.16 0 0 1 4.22 4.32h.02zm29.1-6.3c.96-1.17 2.7-1.92 4.67-1.92.32 0 .64.02.95.06v4a5.94 5.94 0 0 0-1.55-.16 4.77 4.77 0 0 0-3.91 2.27v9.92h-4.3V3.9h4.13v1.6zm14.56-1.92c4.88 0 8.54 3.67 8.54 8.22 0 4.56-3.67 8.2-8.54 8.2-4.87 0-8.54-3.64-8.54-8.2 0-4.55 3.68-8.22 8.53-8.22h.01zm0 12.52a4.15 4.15 0 0 0 4.24-4.3 4.19 4.19 0 0 0-4.25-4.32 4.18 4.18 0 0 0-4.24 4.32 4.15 4.15 0 0 0 4.24 4.3h.01zm-32.57 3.57v-6.13h3.9c2.99 0 4.8-.71 6.06-2.02a6.83 6.83 0 0 0 1.82-4.73 6.8 6.8 0 0 0-1.82-4.73C110.05.72 108.29 0 105.3 0h-8.4v19.67h4.49zm6.52-10.96c-.53.56-1.3.92-2.82.92h-3.71V3.9h3.72c1.52 0 2.29.36 2.82.92.5.53.77 1.23.77 1.95s-.27 1.42-.78 1.94z\" fillRule=\"evenodd\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Official brand asset. ProntoPro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://prontopro.it/",
+  "meta": {
+    "license": "Official brand asset",
+    "attribution": "ProntoPro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://prontopro.it/"
+  }
+}

@@ -114,6 +114,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Agv_motorsports_logo.svg",
     "license": "Public domain"
   },
+  "aindo": {
+    "title": "Aindo",
+    "category": "Tech",
+    "tags": [
+      "dati sintetici",
+      "intelligenza artificiale",
+      "trieste"
+    ],
+    "hex": "#000000",
+    "source": "https://www.aindo.com/",
+    "license": "Official brand asset"
+  },
   "air-dolomiti": {
     "title": "Air Dolomiti",
     "category": "Trasporti",
@@ -565,6 +577,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bologna_F.C._1909_logo.svg",
     "license": "Public domain"
   },
+  "boolean": {
+    "title": "Boolean",
+    "category": "Tech",
+    "tags": [
+      "formazione",
+      "programmazione",
+      "milano"
+    ],
+    "hex": "#001632",
+    "source": "https://www.boolean.careers/logos/boolean_logo_b2c_color_default_layout_default.svg",
+    "license": "Official brand asset"
+  },
   "borsa-italiana": {
     "title": "Borsa Italiana",
     "category": "Finanza",
@@ -656,6 +680,29 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_BRT.svg",
     "license": "Public domain"
   },
+  "brumbrum": {
+    "title": "brumbrum",
+    "category": "Motori",
+    "tags": [
+      "auto usate",
+      "e-commerce"
+    ],
+    "hex": "#0084EC",
+    "source": "https://www.brumbrum.it/",
+    "license": "Official brand asset"
+  },
+  "buddyfit": {
+    "title": "Buddyfit",
+    "category": "Sport",
+    "tags": [
+      "fitness",
+      "allenamento",
+      "genova"
+    ],
+    "hex": "#000000",
+    "source": "https://cdn.prod.website-files.com/61a75cef0d91e852b584a127/61d48e429342e8b0a7605cdb_buddyfit.svg",
+    "license": "Official brand asset"
+  },
   "busitalia": {
     "title": "Busitalia",
     "category": "Trasporti",
@@ -745,6 +792,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Museo_Cappella_Sansevero.svg",
     "license": "Public domain"
   },
+  "casavo": {
+    "title": "Casavo",
+    "category": "Tech",
+    "tags": [
+      "immobiliare",
+      "proptech",
+      "milano"
+    ],
+    "hex": "#263239",
+    "source": "https://cdn-base-ui.casavo.com/logo/Casavo_Wordmark_Charcoal_RGB.svg",
+    "license": "Official brand asset"
+  },
   "cassa-depositi-prestiti": {
     "title": "Cassa Depositi e Prestiti",
     "category": "Finanza",
@@ -766,6 +825,18 @@
     "hex": "#E30613",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_CATANIA_FC.svg",
     "license": "Public domain"
+  },
+  "checksig": {
+    "title": "CheckSig",
+    "category": "Finanza",
+    "tags": [
+      "custodia",
+      "asset digitali",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://www.checksig.com/logo-positive.svg",
+    "license": "Official brand asset"
   },
   "chianti": {
     "title": "Chianti",
@@ -869,6 +940,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Calcio_Como_-_logo_(Italy,_2019-).svg",
     "license": "Public domain"
   },
+  "contents-com": {
+    "title": "Contents.com",
+    "category": "Tech",
+    "tags": [
+      "contenuti",
+      "intelligenza artificiale",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://www.contents.com/wp-content/uploads/2025/12/contents-logo-primary.svg",
+    "license": "Official brand asset"
+  },
   "coop": {
     "title": "Coop",
     "category": "GDO",
@@ -904,6 +987,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Corriere_della_Sera.svg",
     "license": "Public domain"
   },
+  "cortilia": {
+    "title": "Cortilia",
+    "category": "Alimentari",
+    "tags": [
+      "spesa",
+      "e-commerce",
+      "milano"
+    ],
+    "hex": "#296345",
+    "source": "https://www.cortilia.it/",
+    "license": "Official brand asset"
+  },
   "costa-crociere": {
     "title": "Costa Crociere",
     "category": "Turismo",
@@ -925,6 +1020,18 @@
     "hex": "#CC0935",
     "source": "https://commons.wikimedia.org/wiki/File:Cotral.svg",
     "license": "Public domain"
+  },
+  "coverzen": {
+    "title": "Coverzen",
+    "category": "Finanza",
+    "tags": [
+      "assicurazioni",
+      "insurtech",
+      "milano"
+    ],
+    "hex": "#222222",
+    "source": "https://cdn.prod.website-files.com/666ff5a270ddc8f7c0c8332c/668520eccf82f779a1a8f275_coverzen-logo-footer.svg",
+    "license": "Official brand asset"
   },
   "credem": {
     "title": "Credem",
@@ -948,6 +1055,30 @@
     "hex": "#004A95",
     "source": "https://commons.wikimedia.org/wiki/File:Cressi_Logo_2010.svg",
     "license": "Public domain"
+  },
+  "d-heart": {
+    "title": "D-Heart",
+    "category": "Sanità",
+    "tags": [
+      "elettrocardiogramma",
+      "dispositivi medici",
+      "genova"
+    ],
+    "hex": "#F8991D",
+    "source": "https://commons.wikimedia.org/wiki/File:D-Heart_-_logo_(Italy,_2015).svg",
+    "license": "Public domain"
+  },
+  "d-orbit": {
+    "title": "D-Orbit",
+    "category": "Tech",
+    "tags": [
+      "satelliti",
+      "spazio",
+      "como"
+    ],
+    "hex": "#12243D",
+    "source": "https://dorbit.space/site/images/logo.svg",
+    "license": "Official brand asset"
   },
   "dallara": {
     "title": "Dallara",
@@ -1017,6 +1148,17 @@
     "hex": "#072240",
     "source": "https://www.delonghi.com"
   },
+  "depop": {
+    "title": "Depop",
+    "category": "Moda",
+    "tags": [
+      "seconda mano",
+      "marketplace"
+    ],
+    "hex": "#FF2300",
+    "source": "https://commons.wikimedia.org/wiki/File:Depop_logo.svg",
+    "license": "Public domain"
+  },
   "despar": {
     "title": "Despar",
     "category": "GDO",
@@ -1059,6 +1201,18 @@
     ],
     "hex": "#2E3192",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
+    "license": "Public domain"
+  },
+  "domyn": {
+    "title": "Domyn",
+    "category": "Tech",
+    "tags": [
+      "intelligenza artificiale",
+      "software",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Domyn.svg",
     "license": "Public domain"
   },
   "ducati": {
@@ -1161,6 +1315,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Enel_Group_logo.svg",
     "license": "Public domain"
   },
+  "energy-dome": {
+    "title": "Energy Dome",
+    "category": "Energia",
+    "tags": [
+      "stoccaggio",
+      "anidride carbonica",
+      "milano"
+    ],
+    "hex": "#151515",
+    "source": "https://commons.wikimedia.org/wiki/File:Energy_Dome_logo.svg",
+    "license": "Public domain"
+  },
   "erg": {
     "title": "ERG",
     "category": "Energia",
@@ -1203,6 +1369,18 @@
     ],
     "hex": "#0069B1",
     "source": "https://commons.wikimedia.org/wiki/File:Eurospin_New_Logo.svg",
+    "license": "Public domain"
+  },
+  "facile-it": {
+    "title": "Facile.it",
+    "category": "Finanza",
+    "tags": [
+      "comparatore",
+      "assicurazioni",
+      "milano"
+    ],
+    "hex": "#FF6600",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo-facilefondo.svg",
     "license": "Public domain"
   },
   "faema": {
@@ -1250,6 +1428,18 @@
     "hex": "#FDC400",
     "source": "https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg",
     "license": "Public domain"
+  },
+  "fatture-in-cloud": {
+    "title": "Fatture in Cloud",
+    "category": "Tech",
+    "tags": [
+      "fatturazione",
+      "software",
+      "bergamo"
+    ],
+    "hex": "#0073CF",
+    "source": "https://s3.eu-west-1.amazonaws.com/fattureincloud-landing/img/loghi/logo-transizione-fic-white-oriz2righe.svg",
+    "license": "Official brand asset"
   },
   "feltrinelli": {
     "title": "Feltrinelli",
@@ -1425,6 +1615,18 @@
     "hex": "#003DA7",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_FIP_verticale_blu.svg",
     "license": "Public domain"
+  },
+  "fiscozen": {
+    "title": "Fiscozen",
+    "category": "Finanza",
+    "tags": [
+      "partita iva",
+      "commercialista",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://www.fiscozen.it/cdn/images/fiscozen-logo-black.svg",
+    "license": "Official brand asset"
   },
   "fratelli-carli": {
     "title": "Fratelli Carli",
@@ -1671,6 +1873,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Hera_(Unternehmen)_logo.svg",
     "license": "Public domain"
   },
+  "hype": {
+    "title": "HYPE",
+    "category": "Finanza",
+    "tags": [
+      "conto digitale",
+      "fintech",
+      "biella"
+    ],
+    "hex": "#163CFF",
+    "source": "https://www.hype.it/favicon.svg",
+    "license": "Official brand asset"
+  },
   "ied": {
     "title": "IED",
     "category": "Università",
@@ -1794,6 +2008,18 @@
     "hex": "#002D5C",
     "source": "https://commons.wikimedia.org/wiki/File:INAIL_-_logo_(Italy,_2024).svg",
     "license": "Public domain"
+  },
+  "indigo-ai": {
+    "title": "indigo.ai",
+    "category": "Tech",
+    "tags": [
+      "agenti vocali",
+      "intelligenza artificiale",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://indigo.ai/it/",
+    "license": "Official brand asset"
   },
   "infn": {
     "title": "INFN",
@@ -1953,6 +2179,30 @@
     "hex": "#1554FF",
     "source": "https://www.iveco.com/global/welcome"
   },
+  "jet-hr": {
+    "title": "Jet HR",
+    "category": "Tech",
+    "tags": [
+      "paghe",
+      "risorse umane",
+      "milano"
+    ],
+    "hex": "#151515",
+    "source": "https://cdn.prod.website-files.com/640f31fdbc9b4615e81b9422/645ccce4b7db250a5469a19a_Jet-HR-Logo-White.svg",
+    "license": "Official brand asset"
+  },
+  "joivy": {
+    "title": "Joivy",
+    "category": "Tech",
+    "tags": [
+      "coliving",
+      "immobiliare",
+      "milano"
+    ],
+    "hex": "#171717",
+    "source": "https://www.joivy.com/next_assets/logo.svg",
+    "license": "Official brand asset"
+  },
   "juventus": {
     "title": "Juventus",
     "category": "Sport",
@@ -2008,6 +2258,18 @@
     "hex": "#E60000",
     "source": "https://commons.wikimedia.org/wiki/File:Kimbo.svg",
     "license": "Public domain"
+  },
+  "kong": {
+    "title": "Kong",
+    "category": "Tech",
+    "tags": [
+      "api",
+      "software",
+      "milano"
+    ],
+    "hex": "#003459",
+    "source": "https://konghq.com/brand-assets/",
+    "guidelines": "https://konghq.com/brand/"
   },
   "la-perla": {
     "title": "La Perla",
@@ -2087,6 +2349,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lavazza_-_logo_(Italy,_1995).svg",
     "license": "Public domain"
   },
+  "leaf-space": {
+    "title": "Leaf Space",
+    "category": "Tech",
+    "tags": [
+      "satelliti",
+      "spazio",
+      "como"
+    ],
+    "hex": "#6D4AFF",
+    "source": "https://leaf.space/wp-content/uploads/2024/08/leaf_space-logo-purple.svg",
+    "license": "Official brand asset"
+  },
   "legea": {
     "title": "Legea",
     "category": "Sport",
@@ -2120,6 +2394,18 @@
     "hex": "#0F6647",
     "source": "https://commons.wikimedia.org/wiki/File:Levissima_Logo.svg",
     "license": "Public domain"
+  },
+  "lexroom": {
+    "title": "Lexroom",
+    "category": "Tech",
+    "tags": [
+      "legaltech",
+      "intelligenza artificiale",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://cdn.prod.website-files.com/65314337e943130bf7a6d549/692f2626a5a48a1e5bbca7a1_logo-white.svg",
+    "license": "Official brand asset"
   },
   "linate-airport": {
     "title": "Milano Linate",
@@ -2231,6 +2517,18 @@
     "hex": "#AB9B64",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Madonna_di_Campiglio.svg",
     "license": "Public domain"
+  },
+  "mamacrowd": {
+    "title": "Mamacrowd",
+    "category": "Finanza",
+    "tags": [
+      "crowdfunding",
+      "investimenti",
+      "milano"
+    ],
+    "hex": "#EA4F62",
+    "source": "https://mamacrowd.com/",
+    "license": "Official brand asset"
   },
   "manfrotto": {
     "title": "Manfrotto",
@@ -2352,6 +2650,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:MilanoSerravalle_MilanoTangenziali_Logo.svg",
     "license": "Public domain"
   },
+  "miscusi": {
+    "title": "Miscusi",
+    "category": "Alimentari",
+    "tags": [
+      "pasta",
+      "ristorazione",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://miscusi.com/",
+    "license": "Official brand asset"
+  },
   "missoni": {
     "title": "Missoni",
     "category": "Moda",
@@ -2397,6 +2707,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mondadori_group_logo.svg",
     "license": "Public domain"
   },
+  "moneyfarm": {
+    "title": "Moneyfarm",
+    "category": "Finanza",
+    "tags": [
+      "investimenti",
+      "risparmio",
+      "fintech"
+    ],
+    "hex": "#1DAF8C",
+    "source": "https://www.moneyfarm.com/it/images/moneyfarm-logotype-2023.svg",
+    "license": "Official brand asset"
+  },
   "monza-calcio": {
     "title": "AC Monza",
     "category": "Sport",
@@ -2441,6 +2763,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Moschino_logo.svg",
     "license": "Public domain"
+  },
+  "musement": {
+    "title": "TUI Musement",
+    "category": "Turismo",
+    "tags": [
+      "esperienze",
+      "viaggi",
+      "milano"
+    ],
+    "hex": "#D40E14",
+    "source": "https://www.tuimusement.com/it/",
+    "license": "Official brand asset"
   },
   "museo-egizio": {
     "title": "Museo Egizio",
@@ -2826,6 +3160,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:Prestitionline-logo.svg",
     "license": "Public domain"
   },
+  "prontopro": {
+    "title": "ProntoPro",
+    "category": "Tech",
+    "tags": [
+      "servizi",
+      "professionisti",
+      "milano"
+    ],
+    "hex": "#0076C6",
+    "source": "https://prontopro.it/",
+    "license": "Official brand asset"
+  },
+  "qomodo": {
+    "title": "Qomodo",
+    "category": "Pagamenti",
+    "tags": [
+      "pagamenti rateali",
+      "fintech",
+      "milano"
+    ],
+    "hex": "#006BF4",
+    "source": "https://cdn.prod.website-files.com/652ba4d84e7b1ba97dd3e42c/652ba8b2e4e95fb82f63d777_LOGO.svg",
+    "license": "Official brand asset"
+  },
   "radio-deejay": {
     "title": "Radio Deejay",
     "category": "Media",
@@ -3120,6 +3478,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_di_Satispay.svg",
     "license": "Public domain"
   },
+  "scalapay": {
+    "title": "Scalapay",
+    "category": "Pagamenti",
+    "tags": [
+      "pagamenti rateali",
+      "fintech"
+    ],
+    "hex": "#111111",
+    "source": "https://cdn.prod.website-files.com/614b9948e0cc06785c60efe7/629dcbf22bc48009ef78b672_Logo_Scalapay.svg",
+    "license": "Official brand asset"
+  },
   "scuola-normale": {
     "title": "Scuola Normale Superiore",
     "category": "Università",
@@ -3154,6 +3523,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Segafredo_Zanetti_logo.svg",
     "license": "Public domain"
   },
+  "serenis": {
+    "title": "Serenis",
+    "category": "Sanità",
+    "tags": [
+      "psicologia",
+      "terapia online",
+      "milano"
+    ],
+    "hex": "#591CEF",
+    "source": "https://cdn.prod.website-files.com/60c61592c3ee5b9a0b6c342a/665879fbc4f4a790541f8059_logo%20serenis%20-%20official.svg",
+    "license": "Official brand asset"
+  },
   "sergio-rossi": {
     "title": "Sergio Rossi",
     "category": "Moda",
@@ -3185,6 +3566,18 @@
     "hex": "#253651",
     "source": "https://commons.wikimedia.org/wiki/File:SIAE_-_Nuovo_logo.svg",
     "license": "Public domain"
+  },
+  "sibill": {
+    "title": "Sibill",
+    "category": "Finanza",
+    "tags": [
+      "contabilità",
+      "fintech",
+      "milano"
+    ],
+    "hex": "#15282F",
+    "source": "https://sibill.com/wp-content/uploads/2022/12/logo-sibill.svg",
+    "license": "Official brand asset"
   },
   "siremar": {
     "title": "Siremar",
@@ -3229,6 +3622,17 @@
     "hex": "#186BBB",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_SITA_Sud.svg",
     "license": "Public domain"
+  },
+  "sivola": {
+    "title": "SiVola",
+    "category": "Turismo",
+    "tags": [
+      "viaggi di gruppo",
+      "milano"
+    ],
+    "hex": "#EE5A24",
+    "source": "https://www.sivola.it/img/si-vola-logo-color.svg",
+    "license": "Official brand asset"
   },
   "sky-sport": {
     "title": "Sky Sport",
@@ -3308,6 +3712,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
     "license": "CC0"
   },
+  "spreaker": {
+    "title": "Spreaker",
+    "category": "Media",
+    "tags": [
+      "podcast",
+      "audio",
+      "bologna"
+    ],
+    "hex": "#F5C300",
+    "source": "https://www.spreaker.com"
+  },
+  "start2impact": {
+    "title": "start2impact",
+    "category": "Tech",
+    "tags": [
+      "formazione",
+      "competenze digitali"
+    ],
+    "hex": "#000000",
+    "source": "https://www.start2impact.it/",
+    "license": "Official brand asset"
+  },
   "stmicroelectronics": {
     "title": "STMicroelectronics",
     "category": "Tech",
@@ -3342,6 +3768,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Strade_Bianche_logo.svg",
     "license": "Public domain"
   },
+  "subbyx": {
+    "title": "Subbyx",
+    "category": "Tech",
+    "tags": [
+      "abbonamento",
+      "dispositivi",
+      "milano"
+    ],
+    "hex": "#151515",
+    "source": "https://static.subbyx.com/website/imgs/logo/subbyx_logo.svg",
+    "license": "Official brand asset"
+  },
   "superga": {
     "title": "Superga",
     "category": "Moda",
@@ -3352,6 +3790,42 @@
     "hex": "#000F47",
     "source": "https://commons.wikimedia.org/wiki/File:Superga_logo.svg",
     "license": "Public domain"
+  },
+  "switcho": {
+    "title": "Switcho",
+    "category": "Finanza",
+    "tags": [
+      "bollette",
+      "comparatore",
+      "milano"
+    ],
+    "hex": "#00421E",
+    "source": "https://www.switcho.it/",
+    "license": "Official brand asset"
+  },
+  "talent-garden": {
+    "title": "Talent Garden",
+    "category": "Tech",
+    "tags": [
+      "formazione",
+      "coworking",
+      "milano"
+    ],
+    "hex": "#FF5100",
+    "source": "https://talentgarden.com/hubfs/build_assets/tag-website-project/147/js_client_assets/assets/logo_full_black-BUSzdeQA.svg",
+    "license": "Official brand asset"
+  },
+  "tannico": {
+    "title": "Tannico",
+    "category": "Alimentari",
+    "tags": [
+      "vino",
+      "e-commerce",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://www.tannico.it/cdn/shop/t/245/assets/logo-white.svg?v=174125293785456961291797584976",
+    "license": "Official brand asset"
   },
   "teatro-ariston": {
     "title": "Teatro Ariston",
@@ -3419,6 +3893,18 @@
     "hex": "#295FB9",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
     "license": "Public domain"
+  },
+  "three-bee": {
+    "title": "3Bee",
+    "category": "Tech",
+    "tags": [
+      "biodiversità",
+      "monitoraggio",
+      "milano"
+    ],
+    "hex": "#191919",
+    "source": "https://www.3bee.com/favicon.svg",
+    "license": "Official brand asset"
   },
   "ticketone": {
     "title": "TicketOne",
@@ -3553,6 +4039,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Translated_company_logo.svg",
     "license": "Public domain"
   },
+  "treedom": {
+    "title": "Treedom",
+    "category": "Tech",
+    "tags": [
+      "alberi",
+      "sostenibilità",
+      "firenze"
+    ],
+    "hex": "#52A344",
+    "source": "https://www.treedom.net/it",
+    "license": "Official brand asset"
+  },
   "trenord": {
     "title": "Trenord",
     "category": "Trasporti",
@@ -3609,6 +4107,18 @@
     "hex": "#222221",
     "source": "https://commons.wikimedia.org/wiki/File:Trussardi_logo.svg",
     "license": "Public domain"
+  },
+  "tundr": {
+    "title": "Tundr",
+    "category": "Finanza",
+    "tags": [
+      "welfare",
+      "buoni pasto",
+      "milano"
+    ],
+    "hex": "#272726",
+    "source": "https://tundr.tech/",
+    "license": "Official brand asset"
   },
   "tuttosport": {
     "title": "Tuttosport",
@@ -3744,6 +4254,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_University_of_Pisa.svg",
     "license": "Public domain"
   },
+  "unobravo": {
+    "title": "Unobravo",
+    "category": "Sanità",
+    "tags": [
+      "psicologia",
+      "terapia online",
+      "napoli"
+    ],
+    "hex": "#126C60",
+    "source": "https://cdn.prod.website-files.com/6340630bc206e3e9f1770198/6340630bc206e31f7b7701dc_logo.svg",
+    "license": "Official brand asset"
+  },
   "valentino": {
     "title": "Valentino",
     "category": "Moda",
@@ -3777,6 +4299,30 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Vanvitelli_university.svg",
     "license": "Public domain"
+  },
+  "vedrai": {
+    "title": "Vedrai",
+    "category": "Tech",
+    "tags": [
+      "decisioni",
+      "intelligenza artificiale",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://cdn.prod.website-files.com/669a2c6efc73b247339d7dcb/669e59cd546588f2127444c8_VEDRAI-nopayoff_Logo_Negativo.svg",
+    "license": "Official brand asset"
+  },
+  "velasca": {
+    "title": "Velasca",
+    "category": "Moda",
+    "tags": [
+      "calzature",
+      "artigianato",
+      "milano"
+    ],
+    "hex": "#101010",
+    "source": "https://www.velasca.com/",
+    "license": "Official brand asset"
   },
   "venchi": {
     "title": "Venchi",
@@ -3889,6 +4435,41 @@
     "source": "https://commons.wikimedia.org/wiki/File:Volley_Lube_logo(2018).svg",
     "license": "Public domain"
   },
+  "walliance": {
+    "title": "Walliance",
+    "category": "Finanza",
+    "tags": [
+      "crowdfunding",
+      "immobiliare",
+      "trento"
+    ],
+    "hex": "#000000",
+    "source": "https://www.walliance.eu/assets/images/icons/logo-walliance-white.svg",
+    "license": "Official brand asset"
+  },
+  "weroad": {
+    "title": "WeRoad",
+    "category": "Turismo",
+    "tags": [
+      "viaggi di gruppo",
+      "milano"
+    ],
+    "hex": "#FF4D4D",
+    "source": "https://www.weroad.it/",
+    "license": "Official brand asset"
+  },
+  "weschool": {
+    "title": "WeSchool",
+    "category": "Tech",
+    "tags": [
+      "scuola",
+      "formazione",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://www.weschool.com/it/",
+    "license": "Official brand asset"
+  },
   "wilier": {
     "title": "Wilier Triestina",
     "category": "Sport",
@@ -3912,6 +4493,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Wind_Tre_logo_2020.svg",
     "license": "Public domain"
   },
+  "xfarm": {
+    "title": "xFarm",
+    "category": "Tech",
+    "tags": [
+      "agritech",
+      "agricoltura",
+      "software"
+    ],
+    "hex": "#43A047",
+    "source": "https://cdn.prod.website-files.com/64634f7e4648fab8dc7f7917/64e5d37424a4e26729b44c41_xFarm%20black-green.svg",
+    "license": "Official brand asset"
+  },
   "yamamay": {
     "title": "Yamamay",
     "category": "Moda",
@@ -3922,5 +4515,17 @@
     "hex": "#B51032",
     "source": "https://commons.wikimedia.org/wiki/File:Yamamay_logo.svg",
     "license": "Public domain"
+  },
+  "young-platform": {
+    "title": "Young Platform",
+    "category": "Finanza",
+    "tags": [
+      "fintech",
+      "asset digitali",
+      "torino"
+    ],
+    "hex": "#00D372",
+    "source": "https://youngplatform.com/_next/static/media/extended-yp-logo.9d271497.svg",
+    "license": "Official brand asset"
   }
 }

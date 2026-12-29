@@ -83,10 +83,13 @@ describe('@italia-svg/brands catalogue', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('only takes public domain or CC0 files from Wikimedia Commons', () => {
-    for (const brand of brands.filter((b) => b.license)) {
+  it.each(brands)('$name records permitted provenance', (brand) => {
+    const fromCommons = new URL(brand.source).hostname === 'commons.wikimedia.org'
+    if (fromCommons) {
       expect(['Public domain', 'CC0']).toContain(brand.license)
       expect(brand.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.svg$/i)
+    } else if (brand.license !== undefined) {
+      expect(brand.license).toBe('Official brand asset')
     }
   })
 

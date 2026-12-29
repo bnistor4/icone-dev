@@ -53,7 +53,7 @@ export const brandAssets: readonly GraphicAsset[] = brands.map((brand) => ({
   guidelines: brand.guidelines,
   // Only logos taken from Simple Icons carry no licence of their own
   license: brand.license ?? 'CC0-1.0',
-  attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: ${brand.source}`,
+  attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied.${brand.license === 'Official brand asset' ? ' Included solely for nominative identification.' : ''} Geometry: ${brand.source}`,
 }))
 
 export const regionLicense: License = {
