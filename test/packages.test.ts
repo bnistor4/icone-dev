@@ -213,4 +213,52 @@ describe('@italia-svg/maps', () => {
     expect(parse(read('italy-regions.svg')).querySelectorAll('path')).toHaveLength(20)
     for (const r of regions) expect(read(`regions/${r.slug}.svg`)).toContain(r.path)
   })
+
+  const expectSmallSvg = (dynamic: string, file: string, outlinedPath: string) => {
+    const svg = parse(dynamic)
+    const staticSvg = parse(readFileSync(inPackage('maps', 'svg', 'small', file), 'utf8'))
+    expect(svg.getAttribute('fill')).toBe('currentColor')
+    expect(svg.hasAttribute('stroke')).toBe(false)
+    expect(svg.getAttribute('viewBox')).toBe(staticSvg.getAttribute('viewBox'))
+    const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number)
+    expect(Math.max(width, height)).toBe(108)
+    expect(Math.min(width, height)).toBeGreaterThan(8)
+    const paths = svg.querySelectorAll('path')
+    expect(paths).toHaveLength(1)
+    expect(paths[0].isEqualNode(staticSvg.querySelector('path'))).toBe(true)
+    const path = paths[0].getAttribute('d')!
+    expect(path).toMatch(/^M.+Z$/)
+    expect(path.length).toBeLessThan(outlinedPath.length)
+    return paths[0]
+  }
+
+  it.each(regions)('ships a small $name silhouette without changing the default', (region) => {
+    const detailed = regionSvg(region)
+    expect(regionSvg(region, { variant: 'detailed' })).toBe(detailed)
+    expect(parse(detailed).querySelector('path')?.getAttribute('d')).toBe(region.path)
+    const path = expectSmallSvg(regionSvg(region, { variant: 'small' }), `regions/${region.slug}.svg`, region.path)
+    expect(path.id).toBe(region.id)
+    expect(path.getAttribute('data-istat-code')).toBe(region.istatCode)
+  })
+
+  it.each(macroAreas)('ships a dissolved small $name silhouette without changing the default', (area) => {
+    expect(macroAreaSvg(area.id, { variant: 'detailed' })).toBe(macroAreaSvg(area.id))
+    const detailedPaths = area.regionCodes.map((code) => getRegion(code)!.path).join('')
+    const path = expectSmallSvg(macroAreaSvg(area.id, { variant: 'small' }), `macro-areas/${area.id}.svg`, detailedPaths)
+    expect(path.id).toBe(area.id)
+    expect(path.getAttribute('data-istat-code')).toBe(area.istatCode)
+    if (area.id === 'isole') expect(path.getAttribute('d')!.match(/M/g)).toHaveLength(2)
+  })
+
+  it('supports silhouette colors and keeps per-region fills on small regions only', () => {
+    const region = getRegion('liguria')!
+    const fills = { [region.id]: '"><script>' }
+    const options = { variant: 'small', fill: '#123', stroke: 'currentColor', fills } as const
+    const smallRegion = parse(regionSvg(region, options))
+    const smallArea = parse(macroAreaSvg(region.macroArea, options))
+    expect(smallRegion.getAttribute('stroke')).toBe('currentColor')
+    expect(smallRegion.querySelector('path')?.getAttribute('fill')).toBe(fills[region.id])
+    expect(smallArea.getAttribute('fill')).toBe('#123')
+    expect(smallArea.querySelector('path')?.hasAttribute('fill')).toBe(false)
+  })
 })

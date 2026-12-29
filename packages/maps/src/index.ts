@@ -1,4 +1,5 @@
 import { regionData, viewBox } from './data.js'
+import { smallMacroAreaData, smallRegionData } from './small-data.js'
 import { macroAreaData, territoryByRegionCode, type MacroAreaId, type RegionalCapital } from './territory.js'
 
 export { viewBox }
@@ -67,27 +68,54 @@ export interface SvgOptions {
   fills?: Readonly<Record<string, string>>
 }
 
+export interface MapVariantOptions extends SvgOptions {
+  /** Use the simplified silhouette for small, standalone maps */
+  variant?: 'detailed' | 'small'
+}
+
 const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-const render = (box: string, list: readonly Region[], { fill = 'currentColor', stroke = '#fff', fills }: SvgOptions) => {
+type Geometry = Pick<Region, 'viewBox' | 'path'>
+type Shape = Omit<Region, 'slug' | 'viewBox'>
+
+const smallRegionsById = new Map<string, Geometry>(Object.entries(smallRegionData))
+
+const render = (
+  box: string,
+  list: readonly Shape[],
+  { fill = 'currentColor', stroke, fills }: SvgOptions,
+  small = false,
+) => {
   const paths = list.map((r) => {
     const own = fills?.[r.id]
     const attr = own ? ` fill="${escape(own)}"` : ''
     return `<path id="${escape(r.id)}" data-name="${escape(r.name)}" data-istat-code="${escape(r.istatCode)}"${attr} d="${escape(r.path)}"/>`
   })
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" fill="${escape(fill)}" stroke="${escape(stroke)}" stroke-width="1" stroke-linejoin="round">${paths.join('')}</svg>`
+  const outline = stroke ?? (small ? undefined : '#fff')
+  const border = outline === undefined ? '' : ` stroke="${escape(outline)}" stroke-width="1" stroke-linejoin="round"`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" fill="${escape(fill)}"${border}>${paths.join('')}</svg>`
 }
 
 /** Static SVG of the whole country */
 export const italySvg = (options: SvgOptions = {}): string => render(viewBox, regions, options)
 
 /** Static SVG of a single region, cropped to its bounding box */
-export const regionSvg = (region: Region, options: SvgOptions = {}): string =>
-  render(region.viewBox, [region], options)
+export const regionSvg = (region: Region, options: MapVariantOptions = {}): string => {
+  const geometry = options.variant === 'small' ? smallRegionsById.get(region.id) : undefined
+  return geometry
+    ? render(geometry.viewBox, [{ ...region, path: geometry.path }], options, true)
+    : render(region.viewBox, [region], options)
+}
 
 /** Static SVG of a macro-area, cropped to the bounds of its member regions */
-export const macroAreaSvg = (id: MacroAreaId, options: SvgOptions = {}): string => {
+export const macroAreaSvg = (id: MacroAreaId, options: MapVariantOptions = {}): string => {
+  if (options.variant === 'small') {
+    const area = macroAreas.find((area) => area.id === id)!
+    const { viewBox, path } = smallMacroAreaData[id]
+    return render(viewBox, [{ ...area, path }], { fill: options.fill, stroke: options.stroke }, true)
+  }
+
   const members = regions.filter((region) => region.macroArea === id)
   const boxes = members.map((region) => region.viewBox.split(' ').map(Number))
   const left = Math.min(...boxes.map(([x]) => x))

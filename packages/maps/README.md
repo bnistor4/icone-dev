@@ -37,4 +37,20 @@ const svg = macroAreaSvg(islands.id, { fills: { 'IT-82': '#007a3d' } })
 - Capital `latitude` and `longitude` are WGS84 decimal degrees for the main inhabited locality, not the municipality centroid, a civic building, or an SVG position. Trento is the capital of Trentino-Alto Adige/Südtirol; Bolzano is the capital of its autonomous province, not a second regional capital. The package does not model provinces.
 - `macroAreaSvg` renders only the selected division's region paths and crops the view box to their bounds. Like `italySvg` and `regionSvg`, it supports fill and stroke options, preserves ISO path IDs, and includes the two-digit ISTAT region code as `data-istat-code`. The existing standalone national and regional SVG files are still available through `@italia-svg/maps/svg/*`.
 
+### Small-size silhouettes
+
+Use `variant: 'small'` (typed by `MapVariantOptions`) for standalone maps at icon sizes, e.g. 16–48px. Size the SVG by its longest dimension and preserve its aspect ratio.
+
+```ts
+import { getRegion, macroAreaSvg, regionSvg } from '@italia-svg/maps'
+
+const liguria = regionSvg(getRegion('liguria')!, { variant: 'small' })
+const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' })
+```
+
+- All 20 regions and five divisions have a small variant. The existing geometry is still the default (`variant: 'detailed'`); the national and React maps are unchanged. A custom region without a matching ISO code keeps its own geometry.
+- Small maps simplify boundaries and omit small islands and interior holes. Liguria and Puglia have slightly widened outlines, and the Isole variant brings Sicily and Sardinia closer together without changing their proportions. Small divisions merge their member regions into a single silhouette, preserving major disconnected land masses. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
+- Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
+- To regenerate both sets from the pinned source, run `npm run sync:maps` from the repository root.
+
 Style the React map through the `italy-region`, `is-selected` and `is-dimmed` classes.
