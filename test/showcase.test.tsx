@@ -4,6 +4,8 @@ import { icons } from '@italia-svg/icons'
 import { italySvg } from '@italia-svg/maps'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { createElement, isValidElement, type FC, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
@@ -299,6 +301,23 @@ describe('showcase', () => {
     expect(screen.getByRole('link', { name: /Esplora catalogo/ })).toBeDefined()
     await u.keyboard('/')
     expect(document.activeElement).toBe(screen.getByLabelText('Cerca'))
+  })
+
+  it('replaces the static homepage fallback and keeps the collection links available', () => {
+    const html = readFileSync(join(import.meta.dirname, '../apps/showcase/index.html'), 'utf8')
+    const { body } = new DOMParser().parseFromString(html, 'text/html')
+    const container = body.querySelector<HTMLElement>('#root')!
+    document.body.append(container)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Loghi, icone e mappe SVG italiane open source')
+
+    render(<App />, { container })
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Italia SVG')
+    const footer = within(container.querySelector('footer.site-footer')!)
+    expect(footer.getByRole('link', { name: 'Bandiera italiana' }).getAttribute('href')).toBe('./bandiera-italia-svg/')
+    expect(footer.getByRole('link', { name: 'Loghi Serie A' }).getAttribute('href')).toBe('./loghi-serie-a-svg/')
+    expect(footer.getByRole('link', { name: 'Loghi di moda e motori' }).getAttribute('href')).toBe('./loghi-moda-motori-italiani-svg/')
+    expect(footer.getByRole('link', { name: 'Registry shadcn' }).getAttribute('href')).toBe('./icone-shadcn-italia/')
   })
 
   it('filters instantly across icons, brands and regions', async () => {
