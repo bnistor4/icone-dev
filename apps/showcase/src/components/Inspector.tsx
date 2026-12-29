@@ -38,6 +38,9 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     : format === 'Vue' ? `<template>\n  ${svg}\n</template>`
     : format === 'CSS URI' ? `.icon-${asset.name} {\n  background: center / contain no-repeat url("${uri}");\n  width: ${appearance.size}px;\n  height: ${appearance.size}px;\n}`
     : svg
+  const brand = asset.brand
+  const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
+  const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
 
   return (
     <dialog
@@ -82,16 +85,23 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               Scarica .svg
             </a>
           </div>
-          {asset.brand && (
+          {brand && (
             <p className="notice">
-              {asset.title} è un marchio del rispettivo titolare. Geometria da Simple Icons (CC0); fonte:{' '}
-              <a href={asset.brand.source} target="_blank" rel="noreferrer">
-                sito di riferimento
-              </a>
-              {asset.brand.guidelines && (
+              {asset.title} è un marchio del rispettivo titolare. Licenza della geometria: {license}; fonte:{' '}
+              {fromCommons ? (
+                <a href={brand.source} target="_blank" rel="noreferrer">Wikimedia Commons</a>
+              ) : (
+                <>
+                  Simple Icons
+                  {brand.source && (
+                    <> (<a href={brand.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
+                  )}
+                </>
+              )}
+              {brand.guidelines && (
                 <>
                   {' · '}
-                  <a href={asset.brand.guidelines} target="_blank" rel="noreferrer">
+                  <a href={brand.guidelines} target="_blank" rel="noreferrer">
                     linee guida
                   </a>
                 </>
