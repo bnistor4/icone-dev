@@ -908,6 +908,18 @@ describe('showcase', () => {
     expect(viewBox(stage)).toBe('0 9 24 6')
   })
 
+  it('gives the inspector preview its own ids, leaving copied files alone', async () => {
+    history.replaceState(null, '', encodeAssetHash({ kind: 'brand', name: 'telepass' }, defaultAppearance))
+    render(<App />)
+    const dialog = screen.getByRole('dialog', { name: 'Telepass' })
+    const stage = dialog.querySelector('.preview-sizes')!
+    const ids = [...stage.querySelectorAll('[id]')].map(({ id }) => id)
+    expect(ids.length).toBeGreaterThan(0)
+    for (const id of ids) expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1)
+    for (const [, id] of stage.innerHTML.matchAll(/url\(#([^)]+)\)/g)) expect(ids).toContain(id.replace(/&quot;/g, ''))
+    expect(dialog.querySelector('pre')!.textContent).not.toContain('inspector-')
+  })
+
   it('credits Wikimedia Commons and displays the file license from brand metadata', async () => {
     render(<App />)
     await user().click(screen.getByLabelText('Anteprima A2A'))

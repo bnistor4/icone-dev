@@ -12,6 +12,8 @@ const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
+// Masks and clip paths must not resolve to the grid card's copy, which is not rendered while offscreen
+const ownIds = (svg: string) => svg.replace(/(\sid="|url\(#|href="#)/g, '$1inspector-')
 
 export function Inspector({ asset, appearance, official, toast, onFeedback, onClose }: {
   asset: Asset
@@ -102,7 +104,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             </div>
             <div className={`preview-sizes ${asset.kind}`} data-replay={replay > 0} key={replay}
               style={{ '--preview-size': `${size}px` } as CSSProperties}>
-              <Svg svg={drawableSvg(asset, preview)} className="glyph" crop={asset.kind === 'brand'} />
+              <Svg svg={ownIds(drawableSvg(asset, preview))} className="glyph" crop={asset.kind === 'brand'} />
             </div>
             <div className="ruler" role="group" aria-label="Dimensione anteprima">
               {ruler.map((sample) => (
