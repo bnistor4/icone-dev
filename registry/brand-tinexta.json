@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-tinexta",
+  "type": "registry:component",
+  "title": "Tinexta",
+  "description": "Tinexta (Tech): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/tinexta-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Tinexta logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Tinexta_Logo.svg\nexport function TinextaLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Tinexta</title>\n      <g transform=\"translate(0 8.9) scale(0.103004)\">\n      <path fillRule=\"evenodd\" d=\"M59.423 0H0v52.001l15.475-25.25-.434 7.188L0 54.064v.819l27.545-33.438-1.919 10.25L0 56.508v.617L56.204 8.437l-8.17 18.438L0 58.562v.499l59.423-35.187zm0 37.561L.805 59.999H0V60h59.423z\" clipRule=\"evenodd\"/>\n      <path d=\"M74.173 24.483v-4.75h16.218v4.75h-5.2v16.875h-5.818V24.483zm69.206 16.875V19.733h12.628v4.75h-6.809v3.25h6.375v4.75h-6.375v4h6.809v4.875zm-24.763-.055-5.137.063v-21.75h7.613l7.737 15.125-.185-15.125h5.323v21.75h-7.675l-7.676-14.875z\"/>\n      <path d=\"M168.754 41.366h-6.562l6.871-10.688-6.499-11.062h6.499l3.838 6.75 3.776-6.75h6.808l-6.994 11.062 7.304 10.688h-6.747l-4.147-6.625z\"/>\n      <path d=\"M189.429 24.483v-4.75h16.217v4.75h-5.199v16.875h-5.819V24.483zM98.315 41.358V19.733h5.819v21.625z\"/>\n      <path fillRule=\"evenodd\" d=\"m233 41.373-7.056-21.75h-7.8l-6.994 21.75h6.437l1.115-4h6.87l1.052 4zm-10.95-18-2.29 9.25h4.704l-2.29-9.25z\" clipRule=\"evenodd\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Tinexta logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Tinexta_Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Tinexta logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Tinexta_Logo.svg"
+  }
+}

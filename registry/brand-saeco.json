@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-saeco",
+  "type": "registry:component",
+  "title": "Saeco",
+  "description": "Saeco (Design): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Design"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/saeco-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Saeco logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Saeco-Logo.svg\nexport function SaecoLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Saeco</title>\n      <g transform=\"translate(0.0198 9.636) scale(0.255978)\">\n      <path fillRule=\"evenodd\" d=\"M88.08 11.2c0 1.781-1.11 2.659-2.245 2.659-1.11 0-2.22-.878-2.22-2.659 0-1.729 1.084-2.684 2.22-2.684 1.161 0 2.245.955 2.245 2.684m5.523-.051C93.603 7.845 90.893 4 85.86 4c-5.109 0-7.767 3.949-7.767 7.174 0 3.277 2.683 7.201 7.742 7.201 5.058 0 7.768-3.898 7.768-7.226\"/>\n      <path d=\"m77.608 9.34-.003-4.365c-1.1-.606-2.444-.975-4-.975-5.11 0-7.767 3.948-7.767 7.174 0 3.277 2.683 7.2 7.742 7.2 1.573 0 2.918-.378 4.025-.996V13.01s-1.969.783-3.111.783c-2.098 0-3.133-1.308-3.133-2.644 0-1.308 1.033-2.615 3.13-2.615 1.166 0 3.117.805 3.117.805M3.849 16.676l.196.133a9.15 9.15 0 0 0 5.145 1.573 9.19 9.19 0 0 0 9.19-9.19 9.17 9.17 0 0 0-3.087-6.87L3.503 8.583v3.094L15.099 5.53a6.95 6.95 0 0 1-8.92 9.926z\"/>\n      <path d=\"M12.183 2.92a6.949 6.949 0 0 0-8.907 9.925l-.007.007 11.676-6.195-.005 3.094-11.861 6.307A9.17 9.17 0 0 1 0 9.193 9.19 9.19 0 0 1 9.189.003c1.901 0 3.667.577 5.134 1.567l.197.134zm11.76 14.236c.724.389 2.25 1.217 5.486 1.217 6.34 0 6.857-4.452 6.857-5.33 0-2.822-2.432-4.22-3.752-4.97-1.63-.93-2.665-1.5-2.665-2.38 0-.492.44-1.138 1.475-1.138 1.552 0 3.209 1.371 4.166 2.276V2.044C34.396 1.009 32.508 0 30.179 0c-3.571 0-6.159 2.148-6.159 5.564 0 .75 0 2.846 2.899 4.58 2.302 1.371 3.052 1.811 3.052 2.561 0 .363-.284 1.114-1.889 1.114-1.5 0-2.897-.622-4.14-1.475zm34.568-9.477c.965 0 1.866.793 1.866 2.231H56.67c0-1.437.899-2.231 1.842-2.231m6.651 4.51c.314-4.801-3.177-8.123-6.783-8.123-4.075 0-7.111 3.037-7.111 7.026 0 4.076 3.12 7.282 7.823 7.282 2.665 0 4.404-.399 5.943-1.154l.028-3.491c-1.567.784-3.548 1.197-4.96 1.197-2.108 0-3.533-1.326-3.433-2.737zm-19.805 1.172c-.072 1.324-.904 1.986-1.974 1.986-.856 0-1.474-.588-1.474-1.177 0-.857.546-1.127 1.593-1.373.642-.147 1.283-.318 1.855-.613zm5.842.97c-.68-.096-.935-.38-.916-1.885l-.003-3.122c0-4.07-3.678-5.326-6.25-5.326-1.262 0-4.673.322-5.911 2.497-.457.805-.641 1.334-.679 2.276h4.366c.314-.922 1.06-1.419 1.838-1.419.661 0 1.289.344 1.674.993q.09.156.091.336c0 .852-.56 1.019-1.236 1.149-2.528.49-7.295.335-7.295 4.569 0 2.58 2.038 3.975 4.542 3.975 1.602 0 3.013-.285 4.064-1.524l.115.149c.466.441 1.281 1.116 3.851 1.116h1.75z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Saeco logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Saeco-Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Saeco logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Saeco-Logo.svg"
+  }
+}

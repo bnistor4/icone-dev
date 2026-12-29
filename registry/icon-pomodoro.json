@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-pomodoro",
+  "type": "registry:component",
+  "title": "Pomodoro",
+  "description": "Pomodoro (Food & DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Food & DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/pomodoro-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function PomodoroIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M8 7c-4-1-6 2-6 6 0 5 4 8 10 8s10-3 10-8c0-4-2-7-6-6M12 8c0-3 1-5 3-6M7 6l5 2 5-2m-5 2-3 3m3-3 3 3\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

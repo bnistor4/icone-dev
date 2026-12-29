@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-marche",
+  "type": "registry:component",
+  "title": "Marche",
+  "description": "Marche (Centro): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Centro"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/marche-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function MarcheRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"278.7 224 90.1 91.6\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-57\" data-name=\"Marche\" data-istat-code=\"11\" d=\"M282.1 250.7L286.6 252.2L291.3 257.4L293.2 255.7L297.2 257.7L302.4 263.4L306.7 263.4L308.8 265.5L311 269.6L310.7 273.1L312.4 274.2L314.4 281L312.9 282.4L316.1 286.2L315.7 291.6L319.7 299L323.9 297.9L326.8 300L328.9 303.6L333.3 302L334.4 305.5L333.4 308.2L330.6 310.5L337.1 311.2L339 313.2L341 313.6L343.7 310.5L345.2 310.6L347.8 304.9L353.1 305.8L356 304.5L357.4 302.3L366.8 299.6L365.1 294.9L363.2 285.6L357.8 271.4L356.5 269.5L352.4 258.5L352.4 254.8L350 253.7L347.4 249.9L343 250.4L336.5 246.7L321.3 233.8L316.6 229.1L311.1 226.2L308.8 226L307.4 233.4L305 235.9L301.9 235.5L295.7 231L294.5 231.2L291.5 232.5L291.3 235.8L288.8 237.7L285.7 238L285.6 240L289.7 243.4L280.7 248.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

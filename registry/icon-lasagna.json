@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-lasagna",
+  "type": "registry:component",
+  "title": "Lasagna",
+  "description": "Lasagna (Food & DOP): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Food & DOP"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/lasagna-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function LasagnaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 9v12h18V9M3 9c1.500-1.500 3-1.500 4.500 0s3 1.500 4.500 0s3-1.500 4.500 0s3 1.500 4.500 0M3 15c1.500-1.500 3-1.500 4.500 0s3 1.500 4.500 0s3-1.500 4.500 0s3 1.500 4.500 0M11 7c0-3 2-4.500 5-4c0 3-2 4.500-5 4z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

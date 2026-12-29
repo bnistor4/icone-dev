@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-ambrosiana",
+  "type": "registry:component",
+  "title": "Biblioteca Ambrosiana",
+  "description": "Biblioteca Ambrosiana (Turismo): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Turismo"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ambrosiana-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg\nexport function AmbrosianaLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>Biblioteca Ambrosiana</title>\n      <path fillRule=\"evenodd\" d=\"M20.74 3.82a3 3 0 0 0-3.16 3.6s.23.71 1.64 1.3c0 0-.89-.6-.89-1.72s.76-2.4 2.39-2.4c1.62 0 2.47 1.24 2.47 2.23 0 .98-.71 2.38-2.4 2.38-1.7 0-3.05-.65-4.15-2.51 0 0 .53-.28.53-1.22s-.64-1.57-1.7-1.57H14.1V8l-2.87-6.14-2.6 5.53v.01c-.38-.6-1.14-.67-1.14-.67 1.06-.38.9-1.38.9-1.38 0-1.53-1.84-1.45-1.84-1.45H4.88L2.84 6.38.81 3.91h-.8V9.9h.8V5.1l2.03 2.46 2.04-2.58V9.9h2.57L1.71 22.13h.88l.86-1.8h3.33l.85 1.8h1.52V17.3l4.13 4.83h1.46l.87-1.8h3.34l.85 1.8h.88l-5.8-12.4.01-2.65h.84s.09 0 .13-.03c0 0 1.46 3 4.97 3 0 0 3.17-.11 3.17-3.23 0 0-.23-3.08-3.26-3m-9.56.09 2.51 5.3h-5zm-5.5.69h.87s1.08.04 1.08.96-1.06.99-1.06.99H5.7zM7.27 9.2H5.69V7.2h1.35c.18 0 1.2.16 1.2 1 0 .86-.98 1.02-.98 1.02M3.78 19.63v-.03l1.35-2.84 1.33 2.87zm4.6-5.18v7.45l-2.85-5.99v-.02l2.83-6H9.7q-.46.1-.91.48s-1.24 1.5.48 2.56c1.73 1.05 1.8 1.27 1.76 1.77-.03.5-1.35 1.4-2.64-.25m10.24 5.18h-2.67l1.35-2.8zm-1.76-3.73-2.77 5.86v-5.65h-.8v4.93l-4.14-4.93s-.03-.17.07-.12c0 0 .18.12.79.12s1.81-.15 1.81-1.67c0 0 .18-1.13-1.87-2.06 0 0-.8-.38-.8-.99 0-.6.8-.72.92-.73.12 0 .9-.05 1.5.7v-1.04s-.42-.3-1-.43h1.81v6.12h.83V9.9h.8zm-1.24-9.46h-.73V4.6h.7c.24 0 .85.24.85.97 0 .74-.82.87-.82.87\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg"
+  }
+}

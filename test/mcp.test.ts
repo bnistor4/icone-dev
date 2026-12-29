@@ -1,0 +1,169 @@
+// @vitest-environment jsdom
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { brandAssets, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+// jsdom replaces the global URL, so paths are built with node:path
+const root = join(import.meta.dirname, '..')
+
+const request = (method: string, params?: object) =>
+  handleMessage({ jsonrpc: '2.0', id: 1, method, params }) as any
+
+const call = (name: string, args: object = {}) => {
+  const { result } = request('tools/call', { name, arguments: args })
+  const text: string = result.content[0].text
+  return result.isError ? { error: text } : JSON.parse(text)
+}
+
+const parse = (svg: string) => {
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+  expect(doc.querySelector('parsererror')).toBeNull()
+  return doc.documentElement
+}
+
+describe('@italia-svg/mcp protocol', () => {
+  it('negotiates the protocol version', () => {
+    expect(request('initialize', { protocolVersion: '2025-06-18' }).result).toMatchObject({
+      protocolVersion: '2025-06-18',
+      capabilities: { tools: {} },
+      serverInfo: { name: 'italia-svg' },
+    })
+    expect(request('initialize', { protocolVersion: '1999-01-01' }).result.protocolVersion).toBe('2025-11-25')
+  })
+
+  it('lists the four tools', () => {
+    expect(request('tools/list').result.tools.map((t: { name: string }) => t.name)).toEqual([
+      'search_assets',
+      'get_svg',
+      'get_region',
+      'list_categories',
+    ])
+  })
+
+  it('reports protocol errors and ignores notifications', () => {
+    expect(request('nope').error.code).toBe(-32601)
+    expect(request('tools/call', { name: 'nope' }).error.code).toBe(-32602)
+    expect(JSON.parse(handleLine('{')!).error.code).toBe(-32700)
+    expect(JSON.parse(handleLine('[]')!).error.code).toBe(-32600)
+    expect(handleLine('{"jsonrpc":"2.0","method":"notifications/initialized"}')).toBeUndefined()
+    expect(handleLine('   ')).toBeUndefined()
+  })
+
+  it('answers batches', () => {
+    const batch = [
+      { jsonrpc: '2.0', id: 1, method: 'ping' },
+      { jsonrpc: '2.0', method: 'notifications/initialized' },
+    ]
+    expect(JSON.parse(handleLine(JSON.stringify(batch))!)).toEqual([{ jsonrpc: '2.0', id: 1, result: {} }])
+  })
+
+  it('speaks newline-delimited JSON over stdio', () => {
+    const input = [
+      { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25' } },
+      { jsonrpc: '2.0', method: 'notifications/initialized' },
+      { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_svg', arguments: { name: 'moka' } } },
+    ]
+    const output = execFileSync(process.execPath, [join(root, 'packages/mcp/dist/cli.js')], {
+      input: input.map((m) => `${JSON.stringify(m)}\n`).join(''),
+      encoding: 'utf8',
+    })
+    expect(output.trim().split('\n').map((line) => JSON.parse(line).id)).toEqual([1, 2])
+  })
+})
+
+describe('@italia-svg/mcp tools', () => {
+  it('searches without accents, by type and category, exact names first', () => {
+    expect(call('search_assets', { query: 'caffe', type: 'icon' }).total).toBeGreaterThan(0)
+    expect(call('search_assets', { query: 'Ferrari' }).results[0]).toMatchObject({ type: 'brand', name: 'ferrari' })
+    expect(call('search_assets', { query: 'firenze', type: 'region' }).results[0].name).toBe('toscana')
+    const sport = call('search_assets', { category: 'sport', type: 'brand', limit: 100 })
+    expect(sport.results.every((r: { category: string }) => r.category === 'Sport')).toBe(true)
+    expect(call('search_assets', { query: 'zzzz' })).toEqual({ total: 0, results: [] })
+  })
+
+  it('pages through results', () => {
+    const all = searchAssets({ limit: 3 })
+    expect(call('search_assets', { limit: 1, offset: 2 }).results[0].name).toBe(all.results[2].name)
+  })
+
+  it('returns SVG, components and attribution', () => {
+    const brand = call('get_svg', { name: 'Ferrari' })
+    const svg = parse(brand.svg)
+    expect([svg.getAttribute('width'), svg.getAttribute('height'), svg.getAttribute('viewBox')]).toEqual([
+      '24',
+      '24',
+      '0 0 24 24',
+    ])
+    expect(brand.react).toContain('export function FerrariLogo(props: SVGProps<SVGSVGElement>)')
+    expect(brand.react).toContain('{...props}>')
+    expect(brand.vue).toMatch(/^<template>\n {2}<svg/)
+    expect(brand.svelte).toContain('$props()')
+    expect(brand.attribution).toContain('trademark')
+    expect(call('get_svg', { name: 'moka' })).toMatchObject({ type: 'icon', license: 'MIT', component: 'MokaIcon' })
+  })
+
+  it('camel-cases hyphenated attributes for JSX', () => {
+    for (const asset of [...iconAssets, ...brandAssets]) {
+      expect(reactSnippet(asset.svg, 'X')).not.toMatch(/ (stroke|fill|clip|paint|vector)-[a-z]+=/)
+    }
+  })
+
+  it('returns a region by name or code', () => {
+    const region = call('get_region', { region: 'IT-52' })
+    expect(region).toMatchObject({ slug: 'toscana', license: 'CC-BY-4.0' })
+    expect(call('get_region', { region: '09' }).id).toBe('IT-52')
+    expect(parse(region.svg).getAttribute('viewBox')).toBe(region.viewBox)
+  })
+
+  it('counts categories', () => {
+    const { categories } = call('list_categories', { type: 'region' })
+    expect(categories).toHaveLength(5)
+    expect(categories.reduce((sum: number, c: { count: number }) => sum + c.count, 0)).toBe(20)
+  })
+
+  it.each([
+    ['get_svg', {}],
+    ['get_svg', { name: 'nope' }],
+    ['get_region', { region: 'nope' }],
+    ['search_assets', { type: 'font' }],
+    ['search_assets', { limit: 0 }],
+    ['search_assets', { query: 3 }],
+  ])('returns a readable error for %s %o', (name, args) => {
+    expect(call(name, args).error).toEqual(expect.any(String))
+  })
+})
+
+describe('scripts/generate-catalog.mjs', () => {
+  let out: string
+  const json = (...path: string[]) => JSON.parse(readFileSync(join(out, ...path), 'utf8'))
+
+  beforeAll(() => {
+    out = mkdtempSync(join(tmpdir(), 'italia-svg-'))
+    execFileSync(process.execPath, [join(root, 'scripts/generate-catalog.mjs'), out])
+  })
+  afterAll(() => rmSync(out, { recursive: true, force: true }))
+
+  it('catalogues every asset with a file that exists', () => {
+    const catalog = json('catalog.json')
+    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20 })
+    for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions]) {
+      expect(existsSync(join(root, asset.svgPath)), asset.svgPath).toBe(true)
+      expect(asset.license).toEqual(expect.any(String))
+    }
+  })
+
+  it('writes one shadcn item per asset', () => {
+    const { items } = json('registry', 'index.json')
+    const names = items.map((i: { name: string }) => i.name)
+    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 20)
+    expect(readdirSync(join(out, 'registry')).sort()).toEqual(
+      [...names.map((n: string) => `${n}.json`), 'index.json'].sort(),
+    )
+    const item = json('registry', 'region-toscana.json')
+    expect(item).toMatchObject({ type: 'registry:component', meta: { license: 'CC-BY-4.0' } })
+    expect(item.files[0].content).toMatch(/^import type .*\n\n\/\/ CC-BY-4\.0\. .*ISTAT.*\nexport function ToscanaRegion/)
+  })
+})

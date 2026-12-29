@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-trenord",
+  "type": "registry:component",
+  "title": "Trenord",
+  "description": "Trenord (Trasporti): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Trasporti"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/trenord-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Trenord logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trenord_Logo.svg\nexport function TrenordLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Trenord</title>\n      <g transform=\"translate(-0.1212 10.7677) scale(0.0271498)\">\n      <defs>\n      <clipPath id=\"italia-svg-trenord-a\">\n      <path d=\"M285.907 516.328h232.298v-31.603H285.907z\"/>\n      </clipPath>\n      </defs>\n      <path d=\"M98.963 3.564H32.986a14 14 0 0 0-5.5 1.114C23.114 6.575 20 10.358 18.685 14.73l-.076.314C61.83 29.855 74.497 63.922 74.613 74.087v.71c-.034 4.131-2.883 9.152-7.523 11.639h14.9a14 14 0 0 0 5.506-1.12c4.365-1.91 7.495-5.674 8.816-10.067l14.71-54.76c.311-1.137.467-2.254.497-3.538.089-7.352-5.49-13.387-12.556-13.387\"/>\n      <path d=\"M67.242 70.73c.122-11.769-14.158-24.282-21.22-30.75-1.285-1.022-2.41-1.922-3.31-2.532-1.529 1.757-11.55 4.006-30.058.015l-.08.23L3.572 71.28c0 .027-.03.027-.03.027 19.572 11.77 63.545 18.365 63.697-.58\"/>\n      <path d=\"M641.797 45.038c-4.423 16.474-13.834 26.337-33.74 26.337-.134 0-13.71 0-13.91-.016-19.531-.079-24.412-10.085-20.035-26.324 4.387-16.303 13.728-26.19 33.46-26.309h13.765c19.86 0 24.841 9.884 20.46 26.31m112.579-41.38H611.575c-30.05.305-48.75 14.222-56.08 41.489-7.377 27.404 4.026 41.031 34.054 41.245h14.008c30.62-.092 49.574-13.746 56.987-41.355 2.669-10.018 1.73-19.918-.623-26.309l93.826.104c4.427 0 7.179 2.016 4.87 10.168-2.167 7.755-5.101 8.587-9.555 8.587h-71.673l-3.795 14.82 58.25 33.933h26.397l.952-3.658-52.072-30.152 38.298.054c18.228 0 23.045-4.057 27.566-20.512l1.702-6.718C778.565 11 770.102 3.656 754.376 3.656M326.445 86.338h93.899l4.161-14.963h-94.113zm-19.07-82.682H130.559l-3.97 15.07h56.322l-18.096 67.612h18.734l18.114-67.615 105.087.107c4.453 0 7.288 2.013 4.975 10.168-2.175 7.755-5.339 8.587-9.78 8.587h-71.422l-3.826 14.82 58.28 33.933h26.376l.973-3.658-52.08-30.152 38.114.054c18.225 0 23.017-4.057 27.55-20.512l1.8-6.718C331.56 11 323.087 3.656 307.376 3.656m28.081 48.832h94.052l4.024-15.025H339.56z\"/>\n      <g clipPath=\"url(#italia-svg-trenord-a)\" transform=\"matrix(3.81332 0 0 -3.81332 -1086.711 1972.49)\">\n      <path d=\"M418.728 516.304h-42.302l-1.083-3.921h28.616l-4.781-17.761h4.912l4.778 17.761h7.839c4.918 0 6.383-2.011 5.213-6.48l-3.026-11.281h4.879l2.998 11.235c1.534 5.51-2.021 10.447-8.043 10.447m88.26-2.028c-3.522 1.394-7.484 2.021-10.946 2.021h-2.415l-5.83-21.664h29.551s.901 2.88.855 5.57c-.047 2.491-.769 4.925-2.293 7.204-2.005 2.986-5.011 5.301-8.922 6.869m6.479-15.726h-19.669l3.719 13.813c2.987 0 5.652-.566 8.06-1.55 3.41-1.391 5.541-3.53 6.808-5.811 1.631-2.912 1.12-6.163 1.082-6.452\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Trenord logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trenord_Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Trenord logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Trenord_Logo.svg"
+  }
+}

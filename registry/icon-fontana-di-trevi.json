@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-fontana-di-trevi",
+  "type": "registry:component",
+  "title": "Fontana di Trevi",
+  "description": "Fontana di Trevi (Landmarks & Architettura): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Landmarks & Architettura"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/fontana-di-trevi-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FontanaDiTreviIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 14V5h18v9M2 5h20M8 14v-3a4 4 0 0 1 8 0v3M2 17c2 0 2-1 4-1s2 1 4 1s2-1 4-1s2 1 4 1s2-1 4-1M3 19c1 2 3 2 5 2h8c2 0 4 0 5-2\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

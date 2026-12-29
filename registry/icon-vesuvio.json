@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-vesuvio",
+  "type": "registry:component",
+  "title": "Vulcano",
+  "description": "Vulcano (Landmarks & Architettura): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Landmarks & Architettura"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/vesuvio-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function VesuvioIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M2 21l7-12h6l7 12z\"/>\n      <path d=\"M9 9l1.5 3 1.5-2 1.5 2L15 9\"/>\n      <path d=\"M12 6V3\"/>\n      <path d=\"M8.5 6L7 4\"/>\n      <path d=\"M15.5 6L17 4\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

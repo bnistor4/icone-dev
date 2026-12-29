@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-lotto",
+  "type": "registry:component",
+  "title": "Lotto",
+  "description": "Lotto (Moda): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Moda"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/lotto-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Lotto logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Lotto_Sport_Italia_logo.svg\nexport function LottoLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Lotto</title>\n      <g transform=\"translate(0.0078 9.17) scale(0.163594)\">\n      <mask id=\"italia-svg-lotto\" maskUnits=\"userSpaceOnUse\" x=\"-1.039\" y=\"-1.039\" width=\"148.687\" height=\"36.7\">\n      <path strokeMiterlimit=\"3.864\" strokeWidth=\".55\" d=\"M.275.276h34.07v34.072H.275z\" fill=\"#fff\" stroke=\"#fff\"/>\n      <path strokeMiterlimit=\"3.864\" strokeWidth=\".55\" d=\"M34.545.275h111.79v34.07H34.545z\" fill=\"#fff\" stroke=\"#fff\"/>\n      <path strokeMiterlimit=\"3.864\" strokeWidth=\".55\" d=\"M23.075 4.809 4.7 13.559l4.312 3.719-7.718 3.718 10.25 8.875 18.281-8.875-4.281-3.718 7.719-3.72zm24.5 3.593-2.531 3.844h2.312l-6.093 9.344a3.1 3.1 0 0 0-.47 1.594c0 1.701 1.408 3.062 3.126 3.062h4.875c2.426 0 4.494-1.352 5.469-3.343-.007.082-.032.197-.032.28 0 1.702 1.409 3.063 3.125 3.063H71.42c2.116 0 3.97-1.002 5.062-2.593l4.344-6.594a3.3 3.3 0 0 0 .281-.532h4.813l-3.313 5.032a3.04 3.04 0 0 0-.5 1.656c0 1.701 1.41 3.031 3.125 3.031h4.75c2.769 0 5.07-1.792 5.813-4.25h-5.781l3.593-5.468h7.75l-3.312 5a3.04 3.04 0 0 0-.5 1.656c0 1.7 1.41 3.062 3.125 3.062h6.75c2.522 0 4.669-1.472 5.594-3.593a3.5 3.5 0 0 0-.032.53c0 1.702 1.377 3.063 3.094 3.063h14.062c2.117 0 4-1.001 5.094-2.593l4.313-6.625a2.9 2.9 0 0 0 .531-1.688c0-1.7-1.376-3.094-3.094-3.094h-14.218a6.15 6.15 0 0 0-4.97 2.656l-4.374 6.657a2.6 2.6 0 0 0-.219.437h-7.75l3.594-5.468h5.156l2.781-4.282h-5.125l2.532-3.844h-7.72l-2.53 3.844H96.45l2.5-3.844h-7.719l-2.5 3.844H83.67l-2.344 3.563a3 3 0 0 0 .031-.5c0-1.7-1.408-3.063-3.125-3.063H64.044c-2.074.038-3.896 1.059-4.969 2.625L54.7 21.56c-.09.143-.153.31-.219.468H48.7l8.938-13.625zM19.044 13.56l4.312 3.719-7.719 3.718-4.312-3.718zm46.687 2.969h7.719l-3.594 5.468h-7.718zm58.719 0h7.719l-3.594 5.468h-7.719z\" fill=\"#000\" stroke=\"#000\"/>\n      </mask>\n      <path mask=\"url(#italia-svg-lotto)\" d=\"M-1.039 -1.039h148.687v36.7h-148.687z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Lotto logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Lotto_Sport_Italia_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Lotto logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Lotto_Sport_Italia_logo.svg"
+  }
+}

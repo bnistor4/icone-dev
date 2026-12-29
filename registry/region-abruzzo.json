@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-abruzzo",
+  "type": "registry:component",
+  "title": "Abruzzo",
+  "description": "Abruzzo (Sud): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Sud"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/abruzzo-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function AbruzzoRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"320.2 297.6 91.6 85.6\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-65\" data-name=\"Abruzzo\" data-istat-code=\"13\" d=\"M368.1 380.8L371.9 381.2L374.5 377.5L378.6 376.9L379.5 375.7L378.3 371.5L380.7 370.6L384.9 366L390.8 368.7L393.2 370.8L395.1 376L399.3 372.1L401.6 367.4L404 365.6L404.3 363.5L407.2 359.7L409.1 358.7L409.8 355.2L406.7 352.7L406.7 348.5L401.3 346.3L396.3 343L392.2 338L391.5 335.9L384 330.4L376.4 322.1L370.6 311.9L368.5 306.7L366.8 299.6L357.4 302.3L356 304.5L353.1 305.8L347.8 304.9L345.2 310.6L343.7 310.5L341 313.6L339 313.2L338.6 314.9L341.5 316.7L340.2 320.9L332.1 320.8L329.9 321.8L330.1 325.5L328.9 328.9L327 330.1L330.6 333.1L328.8 336L332.5 338.5L333.3 341.9L339.6 347.9L336.4 350.7L333.6 351.4L330.9 349.4L327.2 348.1L322.8 352.3L322.2 354.7L323.9 358.9L326.3 358.2L335.5 363.3L336.6 363.1L340.3 366.6L339.1 368.7L341.5 370.8L346.4 373.3L347.1 375.1L349.9 376.3L354.1 372.6L356.9 373.5L360.5 377.1L365.9 377.9Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-autobianchi",
+  "type": "registry:component",
+  "title": "Autobianchi",
+  "description": "Autobianchi (Motori): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Motori"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/autobianchi-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Autobianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autobianchi-Logo.svg\nexport function AutobianchiLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Autobianchi</title>\n      <g transform=\"translate(0.3117 0) scale(0.049422)\">\n      <defs>\n      <clipPath id=\"italia-svg-autobianchi-a\" clipPathUnits=\"userSpaceOnUse\">\n      <path d=\"M0 841.89h595.28V0H0z\"/>\n      </clipPath>\n      </defs>\n      <g clipPath=\"url(#italia-svg-autobianchi-a)\" transform=\"matrix(2.07684 0 0 -2.07684 -383.16 1113.074)\">\n      <path d=\"M194.755 347.864h112.81l-56.407 97.695zm207.225 0-103.616 179.46-35.082-60.765 68.531-118.695zm-207.094-.165c28.997-24.139 65.687-37.417 103.48-37.417 37.795 0 74.486 13.278 103.483 37.417a163.4 163.4 0 0 1 2.393 27.852c0 67.677-42.485 128.531-105.876 151.89-63.389-23.358-105.874-84.213-105.874-151.89 0-9.328.805-18.691 2.394-27.852m103.48-45.417c-40.164 0-79.141 14.289-109.75 40.235l-1.091.926-.257 1.407a171.3 171.3 0 0 0-2.776 30.701c0 71.523 45.221 135.787 112.525 159.911l1.349.484 1.35-.484c67.306-24.124 112.526-88.388 112.526-159.911 0-10.285-.933-20.614-2.775-30.7l-.257-1.407-1.091-.925c-30.609-25.947-69.587-40.237-109.753-40.237\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Autobianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autobianchi-Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Autobianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autobianchi-Logo.svg"
+  }
+}

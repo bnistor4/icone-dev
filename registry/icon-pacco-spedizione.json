@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-pacco-spedizione",
+  "type": "registry:component",
+  "title": "Pacco da spedire",
+  "description": "Pacco da spedire (Vita quotidiana & E-commerce): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Vita quotidiana & E-commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/pacco-spedizione-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function PaccoSpedizioneIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 7l9-4 9 4v10l-9 4-9-4zm0 0 9 4 9-4m-9 4v10M8 5l9 4v4\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

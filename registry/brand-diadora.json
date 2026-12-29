@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-diadora",
+  "type": "registry:component",
+  "title": "Diadora",
+  "description": "Diadora (Moda): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Moda"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/diadora-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Diadora logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Diadora_logo.svg\nexport function DiadoraLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Diadora</title>\n      <g transform=\"translate(0 7.88) scale(0.0714328)\">\n      <g>\n      <g>\n      <g>\n      <path d=\"M331.13 70.92V60.11a2.42 2.42 0 0 1 2.42-2.39 2.4 2.4 0 0 1 2.45 2.42l-.06 52.91a2.42 2.42 0 0 1-2.42 2.39 2.57 2.57 0 0 1-2.57-2.42v-10.88l-.32.34a28.85 28.85 0 1 1 0-32Zm-101.74 44.49A28.51 28.51 0 1 0 201 86.74a28.5 28.5 0 0 0 28.36 28.67m-98.43-44.49V60.11a2.4 2.4 0 1 1 4.8 0l-.05 52.91a2.42 2.42 0 0 1-2.42 2.39 2.56 2.56 0 0 1-2.56-2.42v-10.88l-.32.34a28.86 28.86 0 1 1 0-32ZM69.64 19.19a2.4 2.4 0 0 0 2.42-2.39V7.11a2.42 2.42 0 0 0-2.4-2.42 2.39 2.39 0 0 0-2.4 2.39v9.69a2.41 2.41 0 0 0 2.39 2.42m-.04 96.25A2.39 2.39 0 0 0 72 113V60.13a2.4 2.4 0 1 0-4.8 0V113a2.41 2.41 0 0 0 2.4 2.42\"/>\n      <path d=\"M270.35 86.54a38.43 38.43 0 0 1 38.7-38.21 2.42 2.42 0 0 0 2.48-2.33 2.51 2.51 0 0 0-2.45-2.47 43.37 43.37 0 0 0-38.73 23.34V67v-6.84a2.4 2.4 0 1 0-4.79 0V113a2.41 2.41 0 0 0 2.41 2.41 2.36 2.36 0 0 0 2.36-2.39Zm-78.01-15.62V2.38a2.4 2.4 0 1 1 4.8 0V113a2.43 2.43 0 0 1-2.43 2.41h-.24a2.44 2.44 0 0 1-2.39-2.42l.06-10.88-.31.35a28.9 28.9 0 1 1 0-32Zm-139.01 0V2.38a2.41 2.41 0 0 1 4.82 0V113a2.44 2.44 0 0 1-2.43 2.41h-.22a2.42 2.42 0 0 1-2.38-2.41l.05-10.88-.32.35a28.88 28.88 0 1 1 0-32Z\"/>\n      <path d=\"M202.21 7.87 205 5.49a92 92 0 0 0 24.48 6 34.47 34.47 0 0 0 24.75-6.84l15.95 9.53a44.47 44.47 0 0 1-23.6 8.37c7.37 5 18.08 16.1 23.6 25h-21.43a71.54 71.54 0 0 0-46.54-39.68\"/>\n      </g>\n      </g>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Diadora logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Diadora_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Diadora logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Diadora_logo.svg"
+  }
+}

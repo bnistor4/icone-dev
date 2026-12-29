@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-fantic",
+  "type": "registry:component",
+  "title": "Fantic",
+  "description": "Fantic (Motori): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Motori"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/fantic-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Fantic logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Fantic.svg\nexport function FanticLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Fantic</title>\n      <g transform=\"translate(0 10.2972) scale(0.0370417)\">\n      <path d=\"m633.42 91.88 14.11-19h-65.06l19.75-26.62h32.52l14.14-19h-61.35a17 17 0 0 0-5.91 1.15 9.3 9.3 0 0 0-4.21 2.62l-42.33 57a2 2 0 0 0-.42.75 1.896 1.896 0 0 0 1.08 2.17 6.9 6.9 0 0 0 3.8.91zm-545.58 0 24.09-32.47h49.68l20.07-27h-49.67l3.79-5.12h80.51L236.56 0H68.21L0 91.88zm115.53 0h56l48-64.65h-76.59l-120.2 64.65h53l88-45.64-16.92 22.8h-14.35zm176.94-64.65-21.19 28.52-7.73-28.52h-36.08l-48 64.65h36.12l21.15-28.47 7.8 28.52h36.12l48-64.65zm63.77 19-33.77 45.65h36l33.9-45.64h33.75l14.14-19H424.47l-14.11 19zm80.12 45.64 48-64.65h-36.1l-48 64.65z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Fantic logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Fantic.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Fantic logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Fantic.svg"
+  }
+}

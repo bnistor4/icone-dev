@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-unibz",
+  "type": "registry:component",
+  "title": "Libera Università di Bolzano",
+  "description": "Libera Università di Bolzano (Università): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Università"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/unibz-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Libera Università di Bolzano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Free_University_of_Bozen-Bolzano_logo.svg\nexport function UnibzLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" {...props}>\n      <title>Libera Università di Bolzano</title>\n      <path d=\"M24 3.77h-9.6V2.4H24zM4.54 9.9H3.17v3.3q0 .52-.3.78a1 1 0 0 1-.6.22 1 1 0 0 1-.6-.22q-.3-.26-.3-.77V9.89H0v3.5q0 1 .56 1.55.48.48 1.29.48t1.36-.57v.5h1.33zm5.85 1.97a2 2 0 0 0-.56-1.55 1.7 1.7 0 0 0-1.29-.48q-.82 0-1.36.56v-.5H5.84v5.47h1.37v-3.3q0-.53.29-.78a1 1 0 0 1 .62-.22q.36 0 .6.22.3.26.3.77v3.3h1.37zm2.7-4H11.7v1.1h1.37zm0 2.03H11.7v5.47h1.37zm5.89 2.73q0-.83-.08-1.25-.1-.68-.48-1.05-.5-.5-1.33-.5-.82.01-1.32.55V7.9H14.4v7.47h1.32v-.51q.52.57 1.37.57.84 0 1.33-.5.36-.36.48-1.04.08-.42.08-1.26m-1.38 0q0 .72-.11 1.04-.2.53-.8.53t-.8-.53a3 3 0 0 1-.12-1.04q0-.72.12-1.04.2-.52.8-.52t.8.52q.1.32.11 1.04m6.4 1.51h-2.46l2.46-3.2V9.89h-4.03v1.23h2.29l-2.43 3.2v1.04H24zm0 6.1h-9.6v1.37H24zM4.54 9.89H3.17v3.3q0 .52-.3.78a1 1 0 0 1-.6.22 1 1 0 0 1-.6-.22q-.3-.26-.3-.77V9.89H0v3.5q0 1 .56 1.55.48.48 1.29.48t1.36-.57v.5h1.33zm5.85 1.97a2 2 0 0 0-.56-1.55 1.7 1.7 0 0 0-1.29-.48q-.82 0-1.36.56v-.5H5.84v5.47h1.37v-3.3q0-.53.29-.78a1 1 0 0 1 .62-.22q.36 0 .6.22.3.26.3.77v3.3h1.37zm2.7-4H11.7v1.1h1.37zm0 2.03H11.7v5.47h1.37zm5.89 2.73q0-.83-.08-1.25-.1-.68-.48-1.05-.5-.5-1.33-.5-.82.01-1.32.55V7.9H14.4v7.47h1.32v-.51q.52.57 1.37.57.84 0 1.33-.5.36-.36.48-1.04.08-.42.08-1.26m-1.38 0q0 .72-.11 1.04-.2.53-.8.53t-.8-.53a3 3 0 0 1-.12-1.04q0-.72.12-1.04.2-.52.8-.52t.8.52q.1.32.11 1.04m6.4 1.51h-2.46l2.46-3.2V9.89h-4.03v1.23h2.29l-2.43 3.2v1.04H24z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Libera Università di Bolzano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Free_University_of_Bozen-Bolzano_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Libera Università di Bolzano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Free_University_of_Bozen-Bolzano_logo.svg"
+  }
+}

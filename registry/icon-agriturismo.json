@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-agriturismo",
+  "type": "registry:component",
+  "title": "Agriturismo",
+  "description": "Agriturismo (Vita quotidiana & E-commerce): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Vita quotidiana & E-commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/agriturismo-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AgriturismoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 11l6-6 6 6m-10-1v7h8v-7m-5 7v-3h2v3m7-1v-3l2-4 2 4v3zm2 0v4M2 21c5-2 15-2 20 0\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

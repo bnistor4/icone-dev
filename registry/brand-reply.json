@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-reply",
+  "type": "registry:component",
+  "title": "Reply",
+  "description": "Reply (Tech): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/reply-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Reply logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Reply.svg\nexport function ReplyLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Reply</title>\n      <g transform=\"translate(-0.9635 7.8175) scale(0.000821168)\">\n      <path d=\"M8178 1184c-432 0-781 350-781 782 0 431 349 780 781 780 430 0 780-349 780-780 0-432-350-782-780-782M6465 4470l976-1285c50-65 54-155 10-225l-414-665c-37-58-101-94-170-93l-1788 12h-981c-77 0-111 96-51 144l275 222c38 31 84 52 133 61l1703 321-2107 2264-2772 394c-96 13-137 130-71 200l271 291c53 57 129 89 207 88l2677-44c99-2 196-30 281-81l641-391 1353 1075c54 42 89 103 98 171l257 1897c12 89 89 156 179 156h138c99 0 180-80 180-180l8-2105c1-109-34-215-99-302L6218 4803z\"/>\n      <path d=\"M13303 3964c0-388-303-627-698-627h-1056v1268h1056c395 0 698-240 698-641m-99 3191-923-1670h-732v1670h-1001V2456h2198c979 0 1585 641 1585 1515 0 824-528 1275-1035 1394l1063 1790zm1874 0V2456h3324v881h-2324v986h2275v880h-2275v1071h2324v881zm6860-3184c0-395-302-634-697-634h-1057v1261h1057c395 0 697-240 697-627m-2754 3184V2456h2198c1021 0 1578 690 1578 1515 0 817-564 1507-1578 1507h-1198v1677zm4360 0V2456h1008v3818h1986v881zm4086 0V5232l-1803-2776h1141l1162 1881 1162-1881h1135l-1797 2776v1923z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Reply logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Reply.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Reply logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Reply.svg"
+  }
+}

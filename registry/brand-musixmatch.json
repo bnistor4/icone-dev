@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-musixmatch",
+  "type": "registry:component",
+  "title": "Musixmatch",
+  "description": "Musixmatch (Tech): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/musixmatch-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Musixmatch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Musixmatch_logo_icon_only.svg\nexport function MusixmatchLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Musixmatch</title>\n      <g transform=\"translate(0 0) scale(0.24)\">\n      <mask id=\"italia-svg-musixmatch\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"100\" height=\"100\">\n      <path fillRule=\"evenodd\" d=\"M50 100c27.614 0 50-22.386 50-50S77.614 0 50 0 0 22.386 0 50s22.386 50 50 50\" clipRule=\"evenodd\" fill=\"#fff\"/>\n      <g fillRule=\"evenodd\" clipPath=\"url(#italia-svg-musixmatch-b)\" clipRule=\"evenodd\">\n      <path d=\"M67.887 26.505 50.05 40.278l-.154.119-18.16-13.771a5.35 5.35 0 0 0-3.305-1.127c-2.647 0-5.156 1.884-5.156 4.661v10.444l-.004 31.045c0 2.777 2.51 4.661 5.156 4.661a5.35 5.35 0 0 0 3.305-1.126l18.164-13.892a4919 4919 0 0 0 17.988 13.892 5.35 5.35 0 0 0 3.306 1.126c2.647 0 5.33-1.883 5.33-4.66V29.948c0-2.777-2.68-4.57-5.326-4.57-1.14 0-2.305.349-3.306 1.126\" fill=\"#000\"/>\n      <path d=\"m36.568 50.865 13.327 10.427 13.243-10.43-13.243-10.465zM23.277 40.567v20.596l13.29-10.298zm39.861 10.295 13.382 10.43V40.397z\" fill=\"#000\"/>\n      <path d=\"m67.645 26.685-17.75 13.712 13.243 10.465L76.52 40.397V29.949c0-3.97-5.071-6.53-8.875-3.265m-35.892-.14c-3.331-2.581-8.472-.438-8.472 3.532v10.49l13.287 10.299 13.327-10.468z\" fill=\"#000\"/>\n      </g>\n      <defs>\n      <clipPath id=\"italia-svg-musixmatch-b\">\n      <path d=\"M23.27 25.195h53.25V76.31H23.27z\"/>\n      </clipPath>\n      </defs>\n      </mask>\n      <path mask=\"url(#italia-svg-musixmatch)\" d=\"M0 0h100v100h-100z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Musixmatch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Musixmatch_logo_icon_only.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Musixmatch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Musixmatch_logo_icon_only.svg"
+  }
+}

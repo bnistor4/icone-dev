@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-ferrovienord",
+  "type": "registry:component",
+  "title": "Ferrovie Nord Milano",
+  "description": "Ferrovie Nord Milano (Trasporti): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Trasporti"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ferrovienord-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg\nexport function FerrovienordLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Ferrovie Nord Milano</title>\n      <g transform=\"translate(-0.0805 7.6309) scale(0.0270587)\">\n      <path d=\"M3.546 104.546v35.731C45.82 112.49 96.434 100.045 130.972 94.52zM320.03 90.219V79.671L185.827 90.213zM3.546 291.96 320.03 158.37v-32.573L3.546 230.947zM320.03 61.193 3.546 69.407v22.05L320.03 66.635zm0 102.089L3.546 304.428V320h60.96L320.03 163.54zM171.404 103.23c-1.102.065-99.993 4.198-167.858 52.927v50.819l312.384-103.72zm9.233 216.775L320.03 194.88v-16.092L89.464 319.999zm139.393 0V199.477L185.763 320zm0-316.503H3.546v61.34l316.484-8.175z\"/>\n      <path d=\"M425.671 98.433h116.866v21.277h-92.07v29.465h79.15v21.289h-79.162v54.751h-24.79zm144.66 0h26.229l84.887 91.54v-91.54h23.778v126.782h-22.72l-88.401-94.854v94.854h-23.772zm195.332 30.703h-.342v96.08h-21.998V98.432h33.346l39.67 93.984L856.7 98.433h32.67v126.782h-22.012v-96.079h-.361l-40.696 96.08h-19.749z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg"
+  }
+}

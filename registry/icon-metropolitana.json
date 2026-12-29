@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-metropolitana",
+  "type": "registry:component",
+  "title": "Metropolitana",
+  "description": "Metropolitana (Trasporti & Segnaletica stradale): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Trasporti & Segnaletica stradale"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/metropolitana-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function MetropolitanaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 21v-9a9 9 0 0 1 18 0v9M7 17V9l5 5 5-5v8\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

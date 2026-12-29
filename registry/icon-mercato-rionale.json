@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-mercato-rionale",
+  "type": "registry:component",
+  "title": "Mercato rionale",
+  "description": "Mercato rionale (Vita quotidiana & E-commerce): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Vita quotidiana & E-commerce"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/mercato-rionale-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function MercatoRionaleIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 3h18l1 6c0 1.500-1 2.500-2.500 2.500S17 10.500 17 9c0 1.500-1 2.500-2.500 2.500S12 10.500 12 9c0 1.500-1 2.500-2.500 2.500S7 10.500 7 9c0 1.500-1 2.500-2.500 2.500S2 10.500 2 9zM4 11.500V21m16-9.500V21M4 17h16\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

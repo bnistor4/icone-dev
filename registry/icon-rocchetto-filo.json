@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-rocchetto-filo",
+  "type": "registry:component",
+  "title": "Rocchetto di filo",
+  "description": "Rocchetto di filo (Artigianato & Moda): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Artigianato & Moda"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/rocchetto-filo-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function RocchettoFiloIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"4\" y=\"3\" width=\"12\" height=\"4\" rx=\"1\"/>\n      <rect x=\"4\" y=\"17\" width=\"12\" height=\"4\" rx=\"1\"/>\n      <path d=\"M6 7v10m8 0V7m-8 5 8-2m-8 6 8-2h4a3 3 0 0 0 3-3V9\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

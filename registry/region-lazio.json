@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-lazio",
+  "type": "registry:component",
+  "title": "Lazio",
+  "description": "Lazio (Centro): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Centro"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/lazio-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function LazioRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"242.1 301.7 132.1 112.1\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-62\" data-name=\"Lazio\" data-istat-code=\"12\" d=\"M266.2 303.7L260.3 304.6L258.8 307L262.4 309.9L260.8 314.8L261.7 316.6L257 318.9L253.7 321.8L250.5 321.9L249.6 325.2L252.3 327.1L252.4 330.6L246 330.4L244.1 334.6L249.7 337.5L253.1 340.1L256.2 344.1L259.5 352.3L261.4 354.2L263.1 357.9L267.1 357.3L274 362.9L277.5 364.8L281.4 370.8L282.8 377L289.6 380.8L293.3 384.1L298.4 390.3L302 396.2L306 396.7L309.5 399.3L313.1 399L316.3 400.5L321.1 405.7L323.5 411.4L325.9 411.5L329.8 408.2L335.2 406.8L338.9 407.5L346.6 411.8L352.1 409.2L356.4 409.7L359.1 411.7L361.8 410.3L362.5 407.8L365.1 407.2L364.7 404.2L366.2 398.3L369.9 395.8L369.6 393.7L372.2 391.5L371.5 386.1L370.3 382.9L368.1 380.8L365.9 377.9L360.5 377.1L356.9 373.5L354.1 372.6L349.9 376.3L347.1 375.1L346.4 373.3L341.5 370.8L339.1 368.7L340.3 366.6L336.6 363.1L335.5 363.3L326.3 358.2L323.9 358.9L322.2 354.7L322.8 352.3L327.2 348.1L330.9 349.4L333.6 351.4L336.4 350.7L339.6 347.9L333.3 341.9L332.5 338.5L328.8 336L330.6 333.1L327 330.1L328.9 328.9L330.1 325.5L329.9 321.8L332.1 320.8L340.2 320.9L341.5 316.7L338.6 314.9L339 313.2L337.1 311.2L330.6 310.5L329.9 315.2L324.1 318L318.9 318.3L315.2 319.4L315.9 322L307.7 325.7L308.3 328.3L304.6 330.3L297.8 335.5L296.9 332.8L294.7 333.4L292.5 331.6L291.4 326.4L288.9 328.1L287.2 327.1L283.5 321.6L283.5 317.7L281.3 315.3L272.9 316.2L268.5 313.9L270.4 308.4L267.7 307.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-libro-antico",
+  "type": "registry:component",
+  "title": "Libro antico",
+  "description": "Libro antico (Cultura & Sport): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Cultura & Sport"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/libro-antico-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function LibroAnticoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M5 5h14v15H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2m-2 13a2 2 0 0 1 2-2h13M8 5v11m3-7h5m-5 3h3\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

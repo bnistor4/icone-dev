@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-tv8",
+  "type": "registry:component",
+  "title": "TV8",
+  "description": "TV8 (Media): SVG React component. Public domain.",
+  "categories": [
+    "brand",
+    "Media"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/tv8-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Public domain. TV8 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TV8_logo.svg\nexport function Tv8Logo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>TV8</title>\n      <g transform=\"translate(-2.5681 -1.0272) scale(0.0393091)\">\n      <path d=\"M538.6 313.2c41.2-27.5 71.3-59.3 72.2-120.3.9-79-73.9-167.5-238.8-167.5-171 0-240.6 90.2-240.6 174.4 0 14.4 1.7 27.6 4.8 39.7h51.9c46.9 0 84.8 38 84.8 84.8 0 46.9-38 84.8-84.8 84.8h-67.7c-6.5 16.6-10.4 34.8-10.4 54.4 0 87.6 67.9 173.5 259.5 173.5 186.4 0 262.9-85.9 262.9-178.7-.1-74.6-40.5-116.7-93.8-145.1M366.8 168.9c42.1 0 61 18.9 61.9 43 .9 15.5-5.2 35.2-15.5 53.3-11.2-3.4-24.9-7.7-37.8-12-33.5-10.3-61.9-21.5-61.9-49 0-18.1 18.1-35.3 53.3-35.3M378 493.6c-52.4 0-73.9-27.5-74.7-55.8 0-17.2 5.2-36.9 18-53.3 19.8 6.9 40.4 12.9 59.3 18.9 31.8 11.2 57.6 22.3 57.6 50.7-.1 21.5-20.7 39.5-60.2 39.5M123.2 296.9h9.4l5.3-17 18.4-1.9-2.6 18.9H170l-3.2 17.1h-15.4l-3.9 27.9c-.1 1.1-.2 2-.2 2.9 0 4.3 1.9 6.1 5.8 6.1 2 0 5.1-.7 7.4-1.8l-.2 16.5c-3.8 2-10.7 3.6-16.4 3.6-13.2 0-20.1-6.9-20.1-19.8 0-1.9.1-4 .5-6.3l4.2-29H120zm118 12c0 43-33.4 60.6-43.7 60.6-6.2 0-22.9-7.7-22.9-34.8 0-3.3.2-6.9.8-10.7l3.9-27.7 23.2-1-4 28.6c-.6 4.5-.9 8.2-.9 11.3 0 10.7 3.2 13.3 5 13.3 4 0 16-12.9 16-41.9 0-3.3-.2-6.4-.5-8.7l21.9-4.8c.7 4.8 1.2 10.4 1.2 15.8\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Public domain. TV8 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TV8_logo.svg",
+  "meta": {
+    "license": "Public domain",
+    "attribution": "TV8 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TV8_logo.svg"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-firma-digitale",
+  "type": "registry:component",
+  "title": "Firma digitale",
+  "description": "Firma digitale (Fintech & PA): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Fintech & PA"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/firma-digitale-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FirmaDigitaleIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M15 21H4V3h13v7m-9-2h5M8 17l1-3 9-9 3 3-9 9zm9-11 3 3\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-cartellino-arbitro",
+  "type": "registry:component",
+  "title": "Cartellino arbitrale",
+  "description": "Cartellino arbitrale (Cultura & Sport): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Cultura & Sport"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/cartellino-arbitro-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function CartellinoArbitroIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"4\" y=\"3\" width=\"10\" height=\"14\" rx=\"1.5\"/>\n      <path d=\"m17 6 2.3.6a1.5 1.5 0 0 1 1.1 1.8l-2.8 11a1.5 1.5 0 0 1-1.8 1.1l-3.8-1\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

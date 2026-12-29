@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-emilia-romagna",
+  "type": "registry:component",
+  "title": "Emilia-Romagna",
+  "description": "Emilia-Romagna (Nord-Est): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Nord-Est"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/emilia-romagna-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.\nexport function EmiliaRomagnaRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"130.1 142.2 180.7 101.5\" fill=\"currentColor\" stroke=\"#fff\" strokeWidth=\"1\" strokeLinejoin=\"round\" {...props}>\n      <path id=\"IT-45\" data-name=\"Emilia-Romagna\" data-istat-code=\"08\" d=\"M242.9 157.5L237.7 156.8L231.7 158.3L227.4 157.2L221.6 157.2L216.2 160.2L208.9 157.6L205.7 155.7L203 159.3L200.1 160.5L193.6 158L192.6 155.6L190.1 156.4L184.5 152.7L179.7 150.9L177.2 152.5L174.7 151.1L173.3 147.3L170.4 144.7L167.7 144.2L166.9 147.3L159.3 148.7L157.6 149.9L152.1 146.7L147.1 146.7L142.6 148.1L140.6 150.6L140.8 152.6L135.9 161.4L139.1 163.4L139.9 167.1L136.4 170L138.7 172.6L137 176.4L132.1 176L132.2 181.1L137.1 181.5L138.8 183.3L143 182.4L147.2 187L146.8 190.3L144 193.9L152.6 194.2L156.3 198.4L158.5 197.5L163.2 191.3L170.4 191.5L172.2 193.8L172.3 196.7L177.1 199.5L179.1 199.3L184.5 205.2L186.6 204L190.7 205.3L193.3 208.1L195.1 207.9L198 212.9L201.4 215.8L204.8 213.1L208.8 213L214.2 217L216.8 217.8L220.2 215.8L226.2 217.5L229.4 216.1L233.7 217.1L233.3 212.8L235.7 213L238.9 209.6L240.6 210L242.6 207.3L244.9 210.9L247.6 213L251.7 212.8L251.5 215.1L254.1 216.8L255.6 215.3L259.1 215.5L258.2 217.9L253.8 224.6L257.4 229.2L256.9 231.7L262.5 236.5L266.3 237.1L270.8 240.3L275.3 241.7L279.4 240.3L285.6 240L285.7 238L288.8 237.7L291.3 235.8L291.5 232.5L294.5 231.2L292.2 230.7L291.5 227.2L296.8 225.2L297 228.1L295.7 231L301.9 235.5L305 235.9L307.4 233.4L308.8 226L306.9 225.6L302.9 222.1L300 218.3L297.1 216.5L291 209L289.7 206.5L286 192.2L285.5 183L283.4 175.7L284.2 169.5L287.2 165.2L291.3 168.6L288.5 164.9L285.7 163.1L285.1 158L282.6 159.4L278.6 159.1L276 156.1L269.6 155L267.8 155.8L261.7 155.6L258.7 158.4L252.8 161.8L247.9 158.4L243.3 159Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected."
+  }
+}
