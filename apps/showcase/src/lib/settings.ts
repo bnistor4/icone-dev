@@ -1,5 +1,4 @@
-export const themes = [['porcelain', 'Porcelain'], ['graphite', 'Graphite']] as const
-export type Theme = (typeof themes)[number][0]
+export type Theme = 'porcelain' | 'graphite'
 
 export function readTheme(): Theme {
   try {
@@ -27,8 +26,9 @@ type Slot = (typeof fxSlots)[number][0]
 export const variants = ['a', 'b', 'c', 'd'] as const
 type Variant = (typeof variants)[number]
 export type Effects = Record<Slot, Variant>
-export const defaultEffects: Effects = { i: 'a', g: 'b', r: 'd', c: 'b', m: 'a', b: 'b' }
-const fxKey = 'italia-svg-fx-v2'
+export const defaultEffects: Effects = { i: 'c', g: 'b', r: 'd', c: 'b', m: 'a', b: 'b' }
+const fxKey = 'italia-svg-fx-v3'
+export const showEffectsButton: boolean = false
 const parseVariant = (value: unknown) => variants.find((variant) => variant === value)
 
 export function readEffects(): Effects {

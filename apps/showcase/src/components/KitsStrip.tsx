@@ -16,7 +16,7 @@ export function KitsStrip({ onFeedback }: { onFeedback: (message: string) => voi
   return (
     <section aria-labelledby="kits-title">
       <div className="section-head">
-        <h2 id="kits-title">Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
+        <h2 id="kits-title" tabIndex={-1}>Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
       </div>
       <div className="kits-grid">
         {preparedKits.map(({ kit, sprite, previews }) => {
