@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import * as brandsPkg from '@italia-svg/brands'
 import * as iconsPkg from '@italia-svg/icons'
-import { getRegion, italySvg, regions, regionSvg, viewBox } from '@italia-svg/maps'
+import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@italia-svg/maps'
 import { describe, expect, it } from 'vitest'
 
 const parse = (svg: string) => {
@@ -136,12 +136,76 @@ describe('@italia-svg/maps', () => {
     expect(getRegion('atlantide')).toBeUndefined()
   })
 
+  it('groups all 20 regions by their ISTAT geographical division', () => {
+    expect(macroAreas).toEqual([
+      { id: 'nord-ovest', istatCode: '1', name: 'Nord-Ovest', regionCodes: ['01', '02', '03', '07'] },
+      { id: 'nord-est', istatCode: '2', name: 'Nord-Est', regionCodes: ['04', '05', '06', '08'] },
+      { id: 'centro', istatCode: '3', name: 'Centro', regionCodes: ['09', '10', '11', '12'] },
+      { id: 'sud', istatCode: '4', name: 'Sud', regionCodes: ['13', '14', '15', '16', '17', '18'] },
+      { id: 'isole', istatCode: '5', name: 'Isole', regionCodes: ['19', '20'] },
+    ])
+    for (const area of macroAreas) {
+      for (const key of [area.id, area.istatCode, area.name.toUpperCase()]) expect(getMacroArea(key)).toBe(area)
+      for (const code of area.regionCodes) expect(getRegion(code)?.macroArea).toBe(area.id)
+    }
+    expect(getMacroArea('06')).toBeUndefined()
+  })
+
+  it('exports geometry-free metadata with a capital for each region', () => {
+    expect(regionMetadata).toHaveLength(20)
+    expect(regionMetadata.map((r) => r.capital.istatCode)).toEqual([
+      '001272', '007003', '015146', '022205', '027042', '032006', '010025', '037006', '048017', '054039',
+      '042002', '058091', '066049', '070006', '063049', '072006', '076063', '079023', '082053', '092009',
+    ])
+    for (const { id, istatCode, name, slug, macroArea, capital } of regionMetadata) {
+      expect(getRegion(istatCode)).toMatchObject({ id, istatCode, name, slug, macroArea, capital })
+      expect(capital.name).toBeTruthy()
+      expect(capital.latitude).toBeGreaterThan(36)
+      expect(capital.latitude).toBeLessThan(48)
+      expect(capital.longitude).toBeGreaterThan(6)
+      expect(capital.longitude).toBeLessThan(19)
+    }
+    for (const metadata of regionMetadata) {
+      expect(metadata).not.toHaveProperty('path')
+      expect(metadata).not.toHaveProperty('viewBox')
+    }
+    expect(getRegion('04')?.capital).toEqual({ name: 'Trento', istatCode: '022205', latitude: 46.06913, longitude: 11.12513 })
+    expect(getRegion('12')?.capital).toEqual({ name: 'Roma', istatCode: '058091', latitude: 41.89092, longitude: 12.51052 })
+  })
+
   it('renders static SVG, with per-region fills escaped', () => {
     expect(parse(italySvg()).querySelectorAll('path')).toHaveLength(20)
     expect(parse(regionSvg(getRegion('IT-23')!)).querySelectorAll('path')).toHaveLength(1)
     const doc = parse(italySvg({ fills: { 'IT-25': '"><script>' } }))
     expect(doc.querySelector('script')).toBeNull()
     expect(doc.querySelector('#IT-25')?.getAttribute('fill')).toBe('"><script>')
+    expect(doc.querySelector('#IT-25')?.getAttribute('data-istat-code')).toBe('03')
+  })
+
+  it.each(macroAreas)('renders $name as cropped SVG with its member paths', (area) => {
+    const [first] = area.regionCodes
+    const { id } = getRegion(first)!
+    const svg = parse(macroAreaSvg(area.id, { stroke: '#123', fills: { [id]: '"><script>' } }))
+    expect(svg.getAttribute('stroke')).toBe('#123')
+    expect(svg.querySelector('script')).toBeNull()
+    expect(svg.querySelector(`#${id}`)?.getAttribute('fill')).toBe('"><script>')
+
+    const paths = [...svg.querySelectorAll('path')]
+    expect(paths.map((path) => path.getAttribute('data-istat-code'))).toEqual(area.regionCodes)
+    const [x, y, w, h] = svg.getAttribute('viewBox')!.split(' ').map(Number)
+    const [, , maxW, maxH] = viewBox.split(' ').map(Number)
+    expect(w).toBeLessThan(maxW)
+    expect(h).toBeLessThan(maxH)
+    paths.forEach((path, i) => {
+      const region = getRegion(area.regionCodes[i])!
+      const [rx, ry, rw, rh] = region.viewBox.split(' ').map(Number)
+      expect(path.id).toBe(region.id)
+      expect(path.getAttribute('d')).toBe(region.path)
+      expect(rx).toBeGreaterThanOrEqual(x)
+      expect(ry).toBeGreaterThanOrEqual(y)
+      expect(rx + rw).toBeLessThanOrEqual(x + w + 1e-9)
+      expect(ry + rh).toBeLessThanOrEqual(y + h + 1e-9)
+    })
   })
 
   it('ships SVG files that match the data', () => {
