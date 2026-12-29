@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-molise-small",
+  "type": "registry:component",
+  "title": "Molise (small)",
+  "description": "Molise (small) (Sud): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "region",
+    "Sud"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/molise-small-region.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.\nexport function MoliseSmallRegion(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Molise\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Molise</title>\n      <path id=\"IT-67\" data-name=\"Molise\" data-istat-code=\"14\" data-iso=\"IT-67\" d=\"M79.5 7.1Q83.9 9.4 87.8 12.7L96.1 19.8Q100 23.1 99.4 31.2L98 48.8Q97.4 56.9 94.8 59.2L89.3 64.2Q86.8 66.5 87.2 70.5L88.2 79.3Q88.7 83.4 80.6 87.4L63.2 96Q55.2 100 48.1 96.1L32.8 87.6Q25.7 83.7 20.3 84.2L8.7 85.4Q3.3 85.9 3.8 83L4.7 76.6Q5.2 73.6 3.9 68.2L1.2 56.3Q0 50.9 3.8 48.4L11.9 43.2Q15.7 40.8 15.7 38.8L15.8 34.6Q15.8 32.7 18.4 30L24 24.1Q26.5 21.4 27.9 21.1L30.8 20.5Q32.1 20.2 35.7 22.8L43.3 28.5Q46.9 31.2 51.3 23.7L61 7.5Q65.5 0 69.9 2.2Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps."
+  }
+}

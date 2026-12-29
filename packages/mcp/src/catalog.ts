@@ -2,7 +2,7 @@ import { brandProvenance, brands, type BrandProvenance } from '@italia-svg/brand
 import { icons } from '@italia-svg/icons'
 import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
 
-export const assetTypes = ['icon', 'brand', 'region'] as const
+export const assetTypes = ['icon', 'brand', 'region', 'macro-area'] as const
 export type AssetType = (typeof assetTypes)[number]
 
 export interface License {
@@ -62,7 +62,7 @@ export const brandAssets: readonly GraphicAsset[] = brands.map((brand) => {
 export const regionLicense: License = {
   license: 'CC-BY-4.0',
   attribution:
-    '© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected.',
+    '© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.',
 }
 
 const macroAreaName = (region: EnrichedRegion) => macroAreas.find((area) => area.id === region.macroArea)!.name
@@ -76,7 +76,16 @@ export const regionAssets: readonly Asset[] = regions.map((region) => ({
   ...regionLicense,
 }))
 
-export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets]
+export const macroAreaAssets: readonly Asset[] = macroAreas.map((area) => ({
+  type: 'macro-area',
+  name: area.id,
+  title: area.name,
+  category: 'Ripartizioni ISTAT',
+  tags: [area.istatCode, ...regions.filter((region) => region.macroArea === area.id).map((region) => region.name)],
+  ...regionLicense,
+}))
+
+export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets, ...macroAreaAssets]
 
 export const normalize = (value: string) =>
   value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')

@@ -64,6 +64,8 @@ export const getMacroArea = (key: string): MacroArea | undefined => {
 export interface SvgOptions {
   fill?: string
   stroke?: string
+  /** Unique prefix for path IDs when inlining multiple maps */
+  idPrefix?: string
   /** Per-region fill, e.g. for choropleth maps */
   fills?: Readonly<Record<string, string>>
 }
@@ -81,39 +83,50 @@ type Shape = Omit<Region, 'slug' | 'viewBox'>
 
 const smallRegionsById = new Map<string, Geometry>(Object.entries(smallRegionData))
 
+/** Returns the view box and path for a region's requested variant */
+export const regionGeometry = (region: Region, variant?: MapVariantOptions['variant']): Geometry => {
+  const geometry = variant === 'small' ? smallRegionsById.get(region.id) : undefined
+  return geometry ?? { viewBox: region.viewBox, path: region.path }
+}
+
 const render = (
   box: string,
+  name: string,
   list: readonly Shape[],
-  { fill = 'currentColor', stroke, fills }: SvgOptions,
+  { fill = 'currentColor', stroke, fills, idPrefix }: SvgOptions,
   small = false,
 ) => {
   const paths = list.map((r) => {
     const own = fills?.[r.id]
     const attr = own ? ` fill="${escape(own)}"` : ''
-    return `<path id="${escape(r.id)}" data-name="${escape(r.name)}" data-istat-code="${escape(r.istatCode)}"${attr} d="${escape(r.path)}"/>`
+    const id = idPrefix ? `${idPrefix}-${r.id}` : r.id
+    const iso = r.id.startsWith('IT-') ? ` data-iso="${escape(r.id)}"` : ''
+    return `<path id="${escape(id)}" data-name="${escape(r.name)}" data-istat-code="${escape(r.istatCode)}"${iso}${attr} d="${escape(r.path)}"/>`
   })
-  const outline = stroke ?? (small ? undefined : '#fff')
-  const border = outline === undefined ? '' : ` stroke="${escape(outline)}" stroke-width="1" stroke-linejoin="round"`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" fill="${escape(fill)}"${border}>${paths.join('')}</svg>`
+  const outline = stroke === undefined && !small
+    ? ' stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)"'
+    : stroke === undefined ? '' : ` stroke="${escape(stroke)}"`
+  const border = outline ? `${outline} stroke-width="${small ? 1 : 0.35}" stroke-linejoin="round"` : ''
+  const title = escape(name)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" role="img" aria-label="${title}" fill="${escape(fill)}" fill-rule="evenodd"${border}><title>${title}</title>${paths.join('')}</svg>`
 }
 
 /** Static SVG of the whole country */
-export const italySvg = (options: SvgOptions = {}): string => render(viewBox, regions, options)
+export const italySvg = (options: SvgOptions = {}): string => render(viewBox, 'Mappa delle regioni italiane', regions, options)
 
 /** Static SVG of a single region, cropped to its bounding box */
 export const regionSvg = (region: Region, options: MapVariantOptions = {}): string => {
-  const geometry = options.variant === 'small' ? smallRegionsById.get(region.id) : undefined
-  return geometry
-    ? render(geometry.viewBox, [{ ...region, path: geometry.path }], options, true)
-    : render(region.viewBox, [region], options)
+  const { viewBox, path } = regionGeometry(region, options.variant)
+  return render(viewBox, region.name, [{ ...region, path }], options, options.variant === 'small' && smallRegionsById.has(region.id))
 }
 
 /** Static SVG of a macro-area, cropped to the bounds of its member regions */
 export const macroAreaSvg = (id: MacroAreaId, options: MapVariantOptions = {}): string => {
+  const area = macroAreas.find((area) => area.id === id)!
   if (options.variant === 'small') {
-    const area = macroAreas.find((area) => area.id === id)!
     const { viewBox, path } = smallMacroAreaData[id]
-    return render(viewBox, [{ ...area, path }], { fill: options.fill, stroke: options.stroke }, true)
+    const { fill, stroke, idPrefix } = options
+    return render(viewBox, area.name, [{ ...area, path }], { fill, stroke, idPrefix }, true)
   }
 
   const members = regions.filter((region) => region.macroArea === id)
@@ -123,5 +136,5 @@ export const macroAreaSvg = (id: MacroAreaId, options: MapVariantOptions = {}): 
   const right = Math.max(...boxes.map(([x, , width]) => x + width))
   const bottom = Math.max(...boxes.map(([, y, , height]) => y + height))
   const box = [left, top, right - left, bottom - top].map((n) => Math.round(n * 10) / 10).join(' ')
-  return render(box, members, options)
+  return render(box, area.name, members, options)
 }

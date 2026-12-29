@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | `search_assets` | `query?`, `type?` (`icon`, `brand`, `region`), `category?`, `limit?`, `offset?` | Matching assets and the total |
 | `get_svg` | `name`, `type?` (`icon`, `brand`) | 24×24 SVG, React, Vue and Svelte components, licence and attribution |
-| `get_region` | `region` (name, slug, `IT-52` or ISTAT `09`) | SVG path, view box, standalone SVG, codes, macro-area, capital, attribution |
+| `get_region` | `region` (name, slug, `IT-52` or ISTAT `09`), optional `variant` | SVG path, view box, standalone SVG, codes, macro-area, capital, attribution |
+| `get_macro_area` | `macroArea` (name, slug or ISTAT division code), optional `variant` | Standalone SVG, division code, member region codes, attribution |
 | `list_categories` | `type?` | Categories with counts |
 
 The server code is [MIT](./LICENSE). Brand logos are trademarks of their owners ([brands NOTICE](https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md)); ISTAT region geometry and territorial data are CC BY 4.0 ([maps NOTICE](https://github.com/bnistor4/italia-svg/blob/main/packages/maps/NOTICE.md)). Both notices ship with the corresponding dependency.
@@ -46,7 +47,7 @@ To run from a clone before the package is published, run `npm ci && npm run buil
 
 ## Without MCP
 
-[`catalog.json`](https://github.com/bnistor4/italia-svg/blob/main/catalog.json) lists every asset with its metadata and URLs. Each one is also a [shadcn](https://ui.shadcn.com/docs/registry) item (`icon-*`, `brand-*`, `region-*`, listed in [`registry/index.json`](https://github.com/bnistor4/italia-svg/blob/main/registry/index.json)):
+[`catalog.json`](https://github.com/bnistor4/italia-svg/blob/main/catalog.json) lists every asset with its metadata and URLs. Each one is also a [shadcn](https://ui.shadcn.com/docs/registry) item (`icon-*`, `brand-*`, `region-*`, `macro-area-*`, listed in [`registry/index.json`](https://github.com/bnistor4/italia-svg/blob/main/registry/index.json)). Both map tools default to `detailed` and accept `variant: "small"`; their small counterparts in the registry end in `-small`:
 
 ```sh
 npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-moka.json

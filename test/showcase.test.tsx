@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { crc32 } from 'node:zlib'
-import { createElement, isValidElement, type FC, type ReactNode } from 'react'
+import { createElement, isValidElement, type FC, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
@@ -250,6 +250,14 @@ describe('svgToJsx', () => {
 
   it('keeps data attributes', () => {
     expect(svgToJsx(italySvg(), 'A')).toContain('data-name=')
+  })
+
+  it('allows the map stroke and style to be overridden independently', () => {
+    const Map = compile(svgToJsx(italySvg(), 'Map'), 'Map') as FC<SVGProps<SVGSVGElement>>
+    const html = renderToStaticMarkup(createElement(Map, { stroke: 'none', style: { color: 'red' } }))
+    const svg = new DOMParser().parseFromString(html, 'image/svg+xml').documentElement
+    expect(svg.getAttribute('stroke')).toBe('none')
+    expect(svg.getAttribute('style')).toBe('color:red')
   })
 })
 
