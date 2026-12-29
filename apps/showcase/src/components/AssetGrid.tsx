@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import type { Asset } from '../lib/assets'
+import { svgToJsx } from '../lib/jsx'
 import type { Effects } from '../lib/settings'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
@@ -34,7 +35,7 @@ export function AssetGrid({ assets, appearance, effects, featured, selected, onO
       const x = previous.left - rect.left
       const y = previous.top - rect.top
       if (x || y) tile.animate?.([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
-        duration: 300,
+        duration: 260,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       })
     }
@@ -42,31 +43,52 @@ export function AssetGrid({ assets, appearance, effects, featured, selected, onO
   }, [effects.r, signature])
 
   return (
-    <ul className="grid" ref={ref} onPointerMove={(event) => {
-      if ((effects.g !== 'a' && effects.g !== 'b') || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+    <ul className="grid" ref={ref} onPointerLeave={({ currentTarget }) => {
+      currentTarget.style.removeProperty('--field-on')
+    }} onPointerMove={(event) => {
+      if (event.pointerType !== 'mouse' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+      if (effects.g === 'd') {
+        const grid = event.currentTarget
+        const { left, top } = grid.getBoundingClientRect()
+        grid.style.setProperty('--field-x', `${event.clientX - left}px`)
+        grid.style.setProperty('--field-y', `${event.clientY - top}px`)
+        grid.style.setProperty('--field-on', '1')
+        return
+      }
+      if ((effects.g !== 'b' && effects.g !== 'c') || !(event.target instanceof Element)) return
       const tile = event.target.closest<HTMLElement>('.card')
       if (!tile) return
       const { left, top, width, height } = tile.getBoundingClientRect()
       const x = event.clientX - left
       const y = event.clientY - top
-      tile.style.setProperty('--px-x', `${x}px`)
-      tile.style.setProperty('--px-y', `${y}px`)
-      tile.style.setProperty('--magnet-x', `${12 * x / width - 6}px`)
-      tile.style.setProperty('--magnet-y', `${12 * y / height - 6}px`)
+      if (effects.g === 'b') {
+        tile.style.setProperty('--tile-x', `${x}px`)
+        tile.style.setProperty('--tile-y', `${y}px`)
+      } else {
+        tile.style.setProperty('--magnet-x', `${10 * x / width - 5}px`)
+        tile.style.setProperty('--magnet-y', `${10 * y / height - 5}px`)
+      }
     }}>
-      {assets.map((asset, index) => (
-        <li key={`${asset.kind}-${asset.name}`}
-          className={`card ${asset.kind}${featured?.includes(asset) ? ' featured dots' : ''}`}
-          data-asset={asset.name}
-          data-selected={selected === asset.name}
-          style={{ '--tile-index': Math.min(index, 20) } as CSSProperties}>
-          <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
-            <Svg svg={drawableSvg(asset, appearance)} className="glyph" />
-            <span className="title">{asset.title}</span>
-          </button>
-          <CopyButton label="Copia" text={assetSvg(asset, appearance)} describe={`Copia SVG ${asset.title}`} onFeedback={onFeedback} />
-        </li>
-      ))}
+      {assets.map((asset, index) => {
+        const svg = assetSvg(asset, appearance)
+        return (
+          <li key={`${asset.kind}-${asset.name}`}
+            className={`card ${asset.kind}${featured?.includes(asset) ? ' featured' : ''}`}
+            data-asset={asset.name}
+            data-selected={selected === asset.name}
+            style={{ '--tile-index': Math.min(index, 20) } as CSSProperties}>
+            <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
+              <Svg svg={drawableSvg(asset, appearance)} className="glyph" />
+              <span className="title">{asset.title}</span>
+              <span className="chip-name" aria-hidden="true">{asset.title}</span>
+            </button>
+            <div className="quick-copy">
+              <CopyButton label="SVG" text={svg} describe={`Copia SVG ${asset.title}`} onFeedback={onFeedback} />
+              <CopyButton label="JSX" text={svgToJsx(svg, asset.component)} describe={`Copia JSX ${asset.title}`} onFeedback={onFeedback} />
+            </div>
+          </li>
+        )
+      })}
     </ul>
   )
 }

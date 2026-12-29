@@ -5,7 +5,7 @@ export interface Feedback {
   id: number
 }
 
-const burst = [[-22, -18], [-12, -26], [0, -28], [12, -26], [22, -18], [26, -7], [-26, -7], [20, 1]]
+const burst = [[-90, -34], [-60, -48], [-20, -54], [24, -54], [60, -47], [94, -34], [-106, -15], [104, -12]]
 
 export function Toast({ feedback }: { feedback: Feedback | null }) {
   const copied = feedback?.message === 'Copiato negli appunti'
@@ -16,7 +16,7 @@ export function Toast({ feedback }: { feedback: Feedback | null }) {
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
             <path d="m3 8 3 3 7-7" pathLength="100" />
           </svg>
-          {burst.map(([x, y], index) => <i key={index} style={{ '--dx': `${x}px`, '--dy': `${y}px` } as CSSProperties} />)}
+          {burst.map(([x, y], index) => <i key={index} style={{ '--tx': `${x}px`, '--ty': `${y}px` } as CSSProperties} />)}
         </span>}
         {feedback.message}
       </span>}

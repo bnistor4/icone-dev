@@ -1,13 +1,12 @@
-export const themes = [['cream', 'Crema'], ['obsidian', 'Dark'], ['stone', 'Pietra']] as const
+export const themes = [['porcelain', 'Porcelain'], ['graphite', 'Graphite']] as const
 export type Theme = (typeof themes)[number][0]
 
 export function readTheme(): Theme {
   try {
     const saved = localStorage.getItem('theme')
-    if (saved === 'obsidian' || saved === 'dark') return 'obsidian'
-    if (saved === 'stone') return 'stone'
+    if (saved === 'graphite' || saved === 'obsidian' || saved === 'dark') return 'graphite'
   } catch {}
-  return 'cream'
+  return 'porcelain'
 }
 
 export function saveTheme(theme: Theme) {
@@ -17,19 +16,19 @@ export function saveTheme(theme: Theme) {
 }
 
 export const fxSlots = [
-  ['i', 'Hover icona', ['Stroke Draw-On', 'Pixel Dissolve', 'Boing Semantico', 'Duotone Split']],
-  ['g', 'Griglia & Cursore', ['Spotlight Reticolare', 'Tessere Magnetiche', 'Scia Pixel', 'Onda Risonanza']],
-  ['r', 'Ricerca & Filtro', ['FLIP Reflow', 'Cascata Pixel', 'Serranda', 'Pop Elastico']],
-  ['c', 'Feedback Copia', ['Burst Pixel', 'Morph Check', 'Flash Cobalto', 'Timbro SVG']],
-  ['h', 'Campo Icone Hero', ['Diagonale Pixel', 'Spirale Fibonacci', 'Orbita 3D Tilt', 'Pioggia Glifi']],
-  ['m', 'Marquee Icone', ['Velocity Scroll', 'Doppio Nastro', 'Stepped Ticker', 'Statico / Pausa']],
+  ['i', 'Tile Hover', ['Chroma Lift', 'Line-Draw', 'Wiggle', 'Chip Tag']],
+  ['g', 'Cursor Field', ['AI Lamp', 'Spotlight', 'Magnetic', 'Dot Reveal']],
+  ['r', 'Grid Reflow', ['FLIP Glide', 'Spring Pop', 'Blur Reveal', 'Hero Rise']],
+  ['c', 'Copy Feedback', ['Scallop Toast', 'Particles', 'Check Draw', 'Ring Pulse']],
+  ['m', 'Inspector Open', ['Spring Up', 'Blur In', 'Crisp Rise', 'Instant']],
+  ['b', 'Canvas Surface', ['Clean', 'Dot Matrix', 'Micro Grid', 'Top Glow']],
 ] as const
 type Slot = (typeof fxSlots)[number][0]
 export const variants = ['a', 'b', 'c', 'd'] as const
 type Variant = (typeof variants)[number]
 export type Effects = Record<Slot, Variant>
-export const defaultEffects: Effects = { i: 'a', g: 'a', r: 'a', c: 'a', h: 'a', m: 'a' }
-const fxKey = 'italia-svg-fx-v1'
+export const defaultEffects: Effects = { i: 'a', g: 'b', r: 'd', c: 'b', m: 'a', b: 'b' }
+const fxKey = 'italia-svg-fx-v2'
 const parseVariant = (value: unknown) => variants.find((variant) => variant === value)
 
 export function readEffects(): Effects {

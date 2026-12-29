@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import type { Asset } from '../lib/assets'
 import { svgToJsx } from '../lib/jsx'
@@ -8,11 +8,12 @@ import { Toast, type Feedback } from './Toast'
 
 const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
+const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
+const ruler = [16, 24, 32, 48]
 
-export function Inspector({ asset, appearance, official, toast, onFeedback, onClose }: {
+export function Inspector({ asset, appearance, toast, onFeedback, onClose }: {
   asset: Asset
   appearance: Appearance
-  official: boolean
   toast: Feedback | null
   onFeedback: (message: string) => void
   onClose: () => void
@@ -20,6 +21,8 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const ref = useRef<HTMLDialogElement>(null)
   const [format, setFormat] = useState<Format>('SVG')
   const [replay, setReplay] = useState(0)
+  const [stage, setStage] = useState<(typeof stages)[number][0]>('light')
+  const [size, setSize] = useState(appearance.size)
 
   useEffect(() => {
     const dialog = ref.current
@@ -58,56 +61,66 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             Chiudi
           </button>
         </header>
-        <div className={`inspector-preview dots${official ? ' official' : ''}`}>
-          <div className="preview-sizes" data-replay={replay > 0} key={replay}>
-            {[16, 24, 48].map((size) => (
-              <figure key={size} style={{ '--sample-size': `${size}px` } as CSSProperties}>
-                <Svg svg={drawableSvg(asset, appearance)} className="glyph" />
-                <figcaption>{size}px</figcaption>
-              </figure>
-            ))}
+        <div className="inspector-columns">
+          <div className="inspector-preview" data-stage={stage}>
+            <div className="stage-switch" role="group" aria-label="Sfondo anteprima">
+              {stages.map(([id, label]) => (
+                <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>
+              ))}
+            </div>
+            <div className="preview-sizes" data-replay={replay > 0} key={replay}>
+              <Svg svg={drawableSvg(asset, { ...appearance, size })} className="glyph" />
+            </div>
+            <div className="ruler" role="group" aria-label="Dimensione anteprima">
+              {ruler.map((sample) => (
+                <button className="button" key={sample} type="button" aria-pressed={size === sample}
+                  onClick={() => setSize(sample)}>{sample}px</button>
+              ))}
+            </div>
+            {asset.kind === 'icon' && (
+              <button className="button replay" type="button" onClick={() => setReplay(replay + 1)}>Riproduci stroke-draw</button>
+            )}
           </div>
-          {asset.kind === 'icon' && (
-            <button className="button" type="button" onClick={() => setReplay(replay + 1)}>Riproduci stroke-draw</button>
-          )}
-        </div>
-        <div className="inspector-body">
-          <div className="format-tabs" role="group" aria-label="Formato codice">
-            {formats.map((item) => (
-              <button key={item} type="button" aria-pressed={format === item} onClick={() => setFormat(item)}>{item}</button>
-            ))}
+          <div className="inspector-body">
+            <div className="format-tabs" role="group" aria-label="Formato codice">
+              {formats.map((item) => (
+                <button key={item} type="button" aria-pressed={format === item} onClick={() => setFormat(item)}>{item}</button>
+              ))}
+            </div>
+            <pre aria-label={`Codice ${format}`} tabIndex={0}><code>{source.split(/(<\/?[A-Za-z][\w:-]*|\b(?:export|function|return)\b)/g)
+              .map((part, index) => index % 2 === 0 ? part
+                : <span key={index} className={part.startsWith('<') ? 'code-tag' : 'code-keyword'}>{part}</span>)}</code></pre>
+            <div className="actions">
+              <CopyButton label={`Copia ${format}`} text={source} onFeedback={onFeedback} />
+              <CopyButton label="Copia import" text={asset.importLine} onFeedback={onFeedback} />
+              <a className="button" href={uri} download={`${asset.name}.svg`} onClick={() => onFeedback('Download SVG avviato')}>
+                Scarica .svg
+              </a>
+            </div>
+            {brand && (
+              <p className="notice">
+                {asset.title} è un marchio del rispettivo titolare. Licenza della geometria: {license}; fonte:{' '}
+                {fromCommons ? (
+                  <a href={brand.source} target="_blank" rel="noreferrer">Wikimedia Commons</a>
+                ) : (
+                  <>
+                    Simple Icons
+                    {brand.source && (
+                      <> (<a href={brand.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
+                    )}
+                  </>
+                )}
+                {brand.guidelines && (
+                  <>
+                    {' · '}
+                    <a href={brand.guidelines} target="_blank" rel="noreferrer">
+                      linee guida
+                    </a>
+                  </>
+                )}
+              </p>
+            )}
           </div>
-          <pre aria-label={`Codice ${format}`} tabIndex={0}><code>{source}</code></pre>
-          <div className="actions">
-            <CopyButton label={`Copia ${format}`} text={source} onFeedback={onFeedback} />
-            <CopyButton label="Copia import" text={asset.importLine} onFeedback={onFeedback} />
-            <a className="button" href={uri} download={`${asset.name}.svg`} onClick={() => onFeedback('Download SVG avviato')}>
-              Scarica .svg
-            </a>
-          </div>
-          {brand && (
-            <p className="notice">
-              {asset.title} è un marchio del rispettivo titolare. Licenza della geometria: {license}; fonte:{' '}
-              {fromCommons ? (
-                <a href={brand.source} target="_blank" rel="noreferrer">Wikimedia Commons</a>
-              ) : (
-                <>
-                  Simple Icons
-                  {brand.source && (
-                    <> (<a href={brand.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
-                  )}
-                </>
-              )}
-              {brand.guidelines && (
-                <>
-                  {' · '}
-                  <a href={brand.guidelines} target="_blank" rel="noreferrer">
-                    linee guida
-                  </a>
-                </>
-              )}
-            </p>
-          )}
         </div>
       </div>
       <Toast feedback={toast} />

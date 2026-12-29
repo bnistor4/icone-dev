@@ -1,5 +1,5 @@
 import { regions } from '@italia-svg/maps'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
 import { EffectsPanel } from './components/EffectsPanel'
 import { Hero, heroAssets } from './components/Hero'
@@ -22,6 +22,7 @@ const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
+const mobileSidebarQuery = '(max-width: 767px)'
 
 export function App() {
   const [query, setQuery] = useState('')
@@ -32,6 +33,8 @@ export function App() {
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
+  const [edges, setEdges] = useState<'chroma' | 'scallop'>('chroma')
+  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileSidebarQuery).matches)
   const [effects, setEffects] = useState(readEffects)
   const [appearance, setAppearance] = useState(defaultAppearance)
   const [brandColor, setBrandColor] = useState(true)
@@ -40,11 +43,21 @@ export function App() {
   const search = useRef<HTMLInputElement>(null)
   const catalogControls = useRef<HTMLElement>(null)
   const feedbackId = useRef(0)
+  const sidebarToggle = useRef<HTMLButtonElement>(null)
+
+  const focusSearch = useCallback(() => {
+    if (window.matchMedia?.(mobileSidebarQuery).matches) setSidebarOpen(false)
+    search.current?.focus()
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     saveTheme(theme)
   }, [theme])
+
+  useEffect(() => {
+    document.documentElement.dataset.edges = edges
+  }, [edges])
 
   useEffect(() => {
     if (!toast) return
@@ -58,11 +71,12 @@ export function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey
-        || document.querySelector('dialog[open]')
-        || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]'))) return
+      const command = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k'
+      if ((event.key !== '/' && !command) || event.defaultPrevented || document.querySelector('dialog[open]')) return
+      if (!command && (event.ctrlKey || event.metaKey
+        || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')))) return
       event.preventDefault()
-      search.current?.focus()
+      focusSearch()
     }
     const onHash = () => {
       const next = readTab()
@@ -84,7 +98,7 @@ export function App() {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('hashchange', onHash)
     }
-  }, [])
+  }, [focusSearch])
 
   const select = (next: Tab) => {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
@@ -126,91 +140,129 @@ export function App() {
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
   const showBrands = (tab === 'all' || tab === 'brands') && brandsShown.length > 0
   const showMaps = (tab === 'maps' || tab === 'all') && mapCount > 0
-  const showOfficial = open?.kind === 'brand' && brandColor
 
   return (
     <div className="showcase" data-fx-i={effects.i} data-fx-g={effects.g} data-fx-r={effects.r}
-      data-fx-c={effects.c} data-fx-h={effects.h} data-fx-m={effects.m}
+      data-fx-c={effects.c} data-fx-m={effects.m} data-fx-b={effects.b}
+      onPointerMove={({ clientX, clientY, currentTarget, pointerType }) => {
+        if (effects.g !== 'a' || pointerType !== 'mouse' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+        currentTarget.style.setProperty('--lamp-x', `${clientX}px`)
+        currentTarget.style.setProperty('--lamp-y', `${clientY}px`)
+        currentTarget.style.setProperty('--lamp-on', '1')
+      }}
+      onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--lamp-on')}
       style={{
-        '--icon-size': `${appearance.size}px`,
-        '--icon-color': appearance.color || 'var(--color-accent)',
+        '--icon-color': appearance.color || 'currentColor',
       } as CSSProperties}>
       <header className="topbar">
         <div className="topbar-inner">
-          <a className="logo" href="#top" onClick={(event) => {
+          <button ref={sidebarToggle} className="button sidebar-toggle" type="button" aria-label="Mostra o nascondi categorie"
+            aria-controls="catalog-categories" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(!sidebarOpen)}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />
+            </svg>
+          </button>
+          <a className="logo" href="#top" aria-label="Italia SVG" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
             window.scrollTo(0, 0)
-          }}><img src="./favicon.svg" alt="" width="28" height="28" />Italia SVG</a>
-          <div className="search-wrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-            </svg>
-            <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, regioni…"
-              aria-label="Cerca" value={query} onChange={(event) => setQuery(event.target.value)} />
-            <kbd>/</kbd>
-          </div>
+          }}><img src="./favicon.svg" alt="" width="28" height="28" /><span>Italia SVG</span></a>
+          <nav className="header-nav" aria-label="Collegamenti">
+            <a href="#catalog" onClick={(event) => {
+              event.preventDefault()
+              catalogControls.current?.focus()
+              catalogControls.current?.scrollIntoView?.()
+            }}>Catalogo</a>
+            <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </nav>
           <div className="header-actions">
+            <button className="button search-trigger" type="button" aria-label="Apri ricerca" onClick={focusSearch}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+              </svg>
+              <span>Cerca</span><kbd>Ctrl/⌘ K</kbd>
+            </button>
+            <div className="edge-switch" role="group" aria-label="Bordi">
+              <span>Bordi</span>
+              <button type="button" aria-pressed={edges === 'chroma'} onClick={() => setEdges('chroma')}>Chroma</button>
+              <button type="button" aria-pressed={edges === 'scallop'} onClick={() => setEdges('scallop')}>Scallop</button>
+            </div>
             <div className="theme-switch" role="group" aria-label="Tema">
               {themes.map(([id, label]) => (
                 <button key={id} type="button" aria-pressed={theme === id} onClick={() => setTheme(id)}>{label}</button>
               ))}
             </div>
             <EffectsPanel effects={effects} onChange={changeEffects} />
-            <a className="button github" href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>
       </header>
-      <main className="shell" id="top">
-        <Hero effects={effects} onOpen={setOpen} />
-        <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1} ref={catalogControls}>
-          <div className="control-row">
-            {([['size', 'Size', 16, 48, 1], ['stroke', 'Stroke', 1, 3, 0.25]] as const).map(([key, label, min, max, step]) => (
-              <label className="ctrl-group" key={key}>
-                <span>{label}</span>
-                <input type="range" aria-label={label} min={min} max={max} step={step} value={appearance[key]}
-                  onChange={(event) => setAppearance({ ...appearance, [key]: event.target.valueAsNumber })} />
-                <span>{appearance[key]}px</span>
-              </label>
-            ))}
-            <div className="ctrl-group swatches" role="group" aria-label="Colori">
-              <span>Colori</span>
-              {palette.map((color) => (
-                <button key={color} type="button" aria-label={color} aria-pressed={appearance.color === color}
-                  style={{ background: color }} onClick={() => setAppearance({ ...appearance, color })} />
-              ))}
-              <input type="color" aria-label="Colore personalizzato" value={(appearance.color || palette[0]).toLowerCase()}
-                onChange={(event) => setAppearance({ ...appearance, color: event.target.value.toUpperCase() })} />
-            </div>
-            {(tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
-              <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
-              Colori ufficiali
-            </label>}
-          </div>
-          <nav className="tabs" aria-label="Sezioni catalogo">
-            {tabs.map(([id, label]) => (
-              <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
-                {label} <span className="count">{counts[id]}</span>
-              </button>
-            ))}
-          </nav>
-        </section>
-        <div className="catalog crosshair-box">
-          <aside className="categories" aria-label="Categorie">
-            <div className="eyebrow">Per caso d’uso</div>
-            <button type="button" aria-pressed={!vertical} onClick={() => setVertical('')}>
-              Tutte <span className="count">{scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}</span>
+      <main className="shell" id="top" data-sidebar={sidebarOpen}>
+        <aside id="catalog-categories" className="categories" aria-label="Categorie" hidden={!sidebarOpen}
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape') return
+            setSidebarOpen(false)
+            sidebarToggle.current?.focus()
+          }}>
+          <div className="eyebrow">Per caso d’uso</div>
+          <button type="button" aria-pressed={!vertical} onClick={() => setVertical('')}>
+            Tutte <span className="count">{scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}</span>
+          </button>
+          {verticals.filter((name) => verticalCounts.has(name) || name === vertical).map((name) => (
+            <button key={name} type="button" aria-pressed={vertical === name} onClick={() => setVertical(name)}>
+              {name} <span className="count">{verticalCounts.get(name) ?? 0}</span>
             </button>
-            {verticals.filter((name) => verticalCounts.has(name) || name === vertical).map((name) => (
-              <button key={name} type="button" aria-pressed={vertical === name} onClick={() => setVertical(name)}>
-                {name} <span className="count">{verticalCounts.get(name) ?? 0}</span>
-              </button>
-            ))}
-          </aside>
+          ))}
+        </aside>
+        <div className="workspace">
+          <Hero onOpen={setOpen} />
+          <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1} ref={catalogControls}>
+            <div className="filter-row">
+              <div className="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+                </svg>
+                <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, regioni…"
+                  aria-label="Cerca" value={query} onChange={(event) => setQuery(event.target.value)} />
+                <kbd>/</kbd>
+              </div>
+              <nav className="tabs" aria-label="Sezioni catalogo">
+                {tabs.map(([id, label]) => (
+                  <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
+                    {label} <span className="count">{counts[id]}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+            <div className="control-row">
+              {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
+                <label className="ctrl-group" key={key}>
+                  <span>{label}</span>
+                  <input type="range" aria-label={label} min={min} max={max} step={step} value={appearance[key]}
+                    onChange={(event) => setAppearance({ ...appearance, [key]: event.target.valueAsNumber })} />
+                  <span>{appearance[key]}px</span>
+                </label>
+              ))}
+              <div className="ctrl-group swatches" role="group" aria-label="Colori">
+                <span>Colori</span>
+                {palette.map((color) => (
+                  <button key={color} type="button" aria-label={color} aria-pressed={appearance.color === color}
+                    style={{ background: color }} onClick={() => setAppearance({ ...appearance, color })} />
+                ))}
+                <input type="color" aria-label="Colore personalizzato" value={(appearance.color || palette[0]).toLowerCase()}
+                  onChange={(event) => setAppearance({ ...appearance, color: event.target.value.toUpperCase() })} />
+              </div>
+              {(tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
+                <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
+                Colori ufficiali
+              </label>}
+              <button className="button reset-appearance" type="button" aria-label="Reimposta anteprima"
+                onClick={() => setAppearance(defaultAppearance)}>↺</button>
+            </div>
+          </section>
           <div className="catalog-content">
             {tab === 'all' && !query.trim() && !vertical && <KitsStrip onFeedback={feedback} />}
             {!showIcons && !showBrands && !showMaps && (
-              <section className="empty dots">
+              <section className="empty">
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
                 <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
@@ -220,7 +272,7 @@ export function App() {
               <div className="section-head">
                 <h2 id="icons-title">Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
               </div>
-              <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${vertical}:${query}`}
+              <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${tab}:${vertical}:${query}`}
                 effects={effects} assets={iconsShown} appearance={appearance} featured={featured}
                 selected={open?.kind === 'icon' ? open.name : undefined} onOpen={setOpen} onFeedback={feedback} />
             </section>}
@@ -231,7 +283,7 @@ export function App() {
                 approvazione è implicita.
               </p>
               <div className={brandColor ? 'official' : undefined}>
-                <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${vertical}:${query}`}
+                <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${tab}:${vertical}:${query}`}
                   effects={effects} assets={brandsShown} appearance={appearance} selected={open?.kind === 'brand' ? open.name : undefined}
                   onOpen={setOpen} onFeedback={feedback} />
               </div>
@@ -244,22 +296,22 @@ export function App() {
                 state={mapState} onStateChange={setMapState} />
             </section>}
           </div>
+          <footer className="site-footer">
+            <div><strong>Italia SVG</strong><span>Icone, brand e mappe italiane.</span></div>
+            <div>
+              <a href="./loghi-banche-italiane/">Loghi banche</a>
+              <a href="./mappa-italia-regioni-svg/">Mappa regioni</a>
+              <a href="./icone-pagopa-spid/">Icone PagoPA e SPID</a>
+              <a href="./bandiera-italia-svg/">Bandiera italiana</a>
+              <a href="./loghi-serie-a-svg/">Loghi Serie A</a>
+              <a href="./loghi-moda-motori-italiani-svg/">Loghi di moda e motori</a>
+              <a href="./icone-shadcn-italia/">Registry shadcn</a>
+            </div>
+            <div><a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a></div>
+          </footer>
         </div>
-        <footer className="site-footer">
-          <div><strong>Italia SVG</strong><span>Icone, brand e mappe italiane.</span></div>
-          <div>
-            <a href="./loghi-banche-italiane/">Loghi banche</a>
-            <a href="./mappa-italia-regioni-svg/">Mappa regioni</a>
-            <a href="./icone-pagopa-spid/">Icone PagoPA e SPID</a>
-            <a href="./bandiera-italia-svg/">Bandiera italiana</a>
-            <a href="./loghi-serie-a-svg/">Loghi Serie A</a>
-            <a href="./loghi-moda-motori-italiani-svg/">Loghi di moda e motori</a>
-            <a href="./icone-shadcn-italia/">Registry shadcn</a>
-          </div>
-          <div><a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a></div>
-        </footer>
       </main>
-      {open ? <Inspector asset={open} appearance={appearance} official={showOfficial} toast={toast}
+      {open ? <Inspector asset={open} appearance={appearance} toast={toast}
         onFeedback={feedback} onClose={() => setOpen(null)} /> : <Toast feedback={toast} />}
     </div>
   )
