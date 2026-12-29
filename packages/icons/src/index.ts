@@ -7,6 +7,7 @@ export interface Icon {
   readonly title: string
   readonly category: string
   readonly tags: readonly string[]
+  readonly aliases?: readonly string[]
   readonly svg: string
 }
 

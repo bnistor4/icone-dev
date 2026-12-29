@@ -1103,7 +1103,7 @@
   },
   "farmacia": {
     "title": "Farmacia",
-    "category": "Vita quotidiana & E-commerce",
+    "category": "Sanità & Farmacia",
     "tags": [
       "salute",
       "croce",
@@ -1333,8 +1333,9 @@
     ]
   },
   "carnival-mask": {
-    "title": "Maschera",
+    "title": "Maschera di Carnevale",
     "category": "Cultura & Sport",
+    "aliases": ["Maschera"],
     "tags": [
       "carnevale",
       "venezia",
@@ -1343,8 +1344,9 @@
     ]
   },
   "football": {
-    "title": "Calcio",
+    "title": "Pallone da calcio",
     "category": "Cultura & Sport",
+    "aliases": ["Calcio"],
     "tags": [
       "soccer",
       "pallone",
@@ -2392,13 +2394,11 @@
   "burnia-nduja": {
     "title": "Vasetto di 'nduja",
     "category": "Enogastronomia Regionale",
+    "aliases": ["nduja", "nduja jar"],
     "tags": [
       "calabria",
       "peperoncino",
-      "'nduja",
-      "nduja",
-      "spicy spread",
-      "nduja jar"
+      "spicy spread"
     ]
   },
   "stella-presepe": {

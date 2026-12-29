@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-football",
   "type": "registry:component",
-  "title": "Calcio",
-  "description": "Calcio (Cultura & Sport): SVG React component. MIT.",
+  "title": "Pallone da calcio",
+  "description": "Pallone da calcio (Cultura & Sport): SVG React component. MIT.",
   "categories": [
     "icon",
     "Cultura & Sport"

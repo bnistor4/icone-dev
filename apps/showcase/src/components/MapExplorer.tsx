@@ -1,4 +1,4 @@
-import { italySvg, regions, regionSvg, type Region } from '@italia-svg/maps'
+import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, type MacroArea, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
@@ -12,6 +12,9 @@ import { Svg } from './Svg'
 
 const palette = ['#1f4bff', '#e8382c', '#ff8f2b', '#f9ce54', '#19966d', '#00a1bb', '#854fce', '#334155']
 const full = italySvg()
+const attribution = 'Confini © ISTAT via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometria modificata.'
+const attributedSvg = (svg: string) => svg.replace('>', `><!-- ${attribution} -->`)
+const attributedJsx = (svg: string, name: string) => `// ${attribution}\n${svgToJsx(svg, name)}`
 
 interface Props {
   matching: readonly Region[]
@@ -27,6 +30,8 @@ interface Props {
 
 export function MapExplorer({ matching, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
+  const [area, setArea] = useState<MacroArea | null>(null)
+  const [variant, setVariant] = useState<'detailed' | 'small'>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
   const [showProvinces, setShowProvinces] = useState(false)
   const [previousQuery, setPreviousQuery] = useState(query)
@@ -35,6 +40,14 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
   const [exportingPng, setExportingPng] = useState(false)
   const filtered = matching.length < regions.length
   const provinceRegion = !painting && showProvinces ? selected : null
+  const highlighted = area ? matching.filter((region) => area.regionCodes.includes(region.istatCode)) : matching
+  const options = variant === 'small' ? { variant } : undefined
+  const shape = selected ? {
+    title: selected.name, svg: regionSvg(selected, options), component: componentName(selected.slug, 'Map'), label: 'regione',
+  } : area ? {
+    title: area.name, svg: macroAreaSvg(area.id, options), component: componentName(area.id, 'Map'), label: 'macro-area',
+  } : null
+
   if (query !== previousQuery) {
     setPreviousQuery(query)
     if (provinceRegion && !matching.some((region) => region.id === provinceRegion.id)) setShowProvinces(false)
@@ -51,6 +64,7 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
   }
   const chooseRegion = (region: Region) => {
     if (!painting) {
+      setArea(null)
       setSelected(region)
       return
     }
@@ -106,13 +120,13 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
         <div className="map-canvas dots">
           {painting && state.title.trim() && <h3 className="map-preview-title">{state.title}</h3>}
           <p className="map-label" aria-live="polite">
-            {(hovered ?? (painting ? null : selected))?.name
+            {(hovered ?? (painting ? null : selected ?? area))?.name
               ?? (painting ? 'Seleziona una regione per colorarla' : 'Passa sopra o seleziona una regione')}
           </p>
           <ItalyMap
             className="map"
             selected={painting ? undefined : selected?.id}
-            highlighted={!painting && filtered ? matching.map((r) => r.id) : undefined}
+            highlighted={!painting && (filtered || area) ? highlighted.map((r) => r.id) : undefined}
             fills={painting ? state.fills : undefined}
             onSelect={chooseRegion}
             onHover={setHovered}
@@ -162,18 +176,35 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
               </div>
             </section>
           ) : <section className="panel" aria-label="Regione selezionata">
-            {selected ? (
+            <label className="map-field">
+              <span>Macro-area ISTAT</span>
+              <select value={area?.id ?? ''} onChange={(event) => {
+                setArea(macroAreas.find(({ id }) => id === event.target.value) ?? null)
+                setSelected(null)
+              }}>
+                <option value="">Tutta Italia</option>
+                {macroAreas.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              </select>
+            </label>
+            {shape ? (
               <>
-                <Svg key={selected.id} svg={regionSvg(selected)} className="region-shape" />
-                <h3>{selected.name}</h3>
-                <p className="meta">
+                <Svg svg={shape.svg} className="region-shape" />
+                <h3>{shape.title}</h3>
+                {selected && <p className="meta">
                   ISO {selected.id} · ISTAT {selected.istatCode}
-                </p>
-                <div className="actions">
-                  <CopyButton label="SVG regione" text={regionSvg(selected)} onFeedback={onFeedback} />
+                </p>}
+                <label className="map-field">
+                  <span>Variante mappa</span>
+                  <select value={variant} onChange={(event) => setVariant(event.target.value === 'small' ? 'small' : 'detailed')}>
+                    <option value="detailed">Dettagliata</option>
+                    <option value="small">Silhouette piccola</option>
+                  </select>
+                </label>
+                <div className="actions" key={`${shape.component}:${variant}`}>
+                  <CopyButton label={`SVG ${shape.label}`} text={attributedSvg(shape.svg)} onFeedback={onFeedback} />
                   <CopyButton
-                    label="JSX regione"
-                    text={svgToJsx(regionSvg(selected), componentName(selected.slug, 'Map'))}
+                    label={`JSX ${shape.label}`}
+                    text={attributedJsx(shape.svg, shape.component)}
                     onFeedback={onFeedback}
                   />
                 </div>
@@ -182,8 +213,8 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
               <p className="meta">Seleziona una regione sulla mappa o nell’elenco per copiarla o esplorarne le province.</p>
             )}
             <div className="actions">
-              <CopyButton label="SVG Italia" text={full} onFeedback={onFeedback} />
-              <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
+              <CopyButton label="SVG Italia" text={attributedSvg(full)} onFeedback={onFeedback} />
+              <CopyButton label="JSX Italia" text={attributedJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
             </div>
           </section>}
           <ul className="region-list" aria-label="Regioni italiane">

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-carnival-mask",
   "type": "registry:component",
-  "title": "Maschera",
-  "description": "Maschera (Cultura & Sport): SVG React component. MIT.",
+  "title": "Maschera di Carnevale",
+  "description": "Maschera di Carnevale (Cultura & Sport): SVG React component. MIT.",
   "categories": [
     "icon",
     "Cultura & Sport"
