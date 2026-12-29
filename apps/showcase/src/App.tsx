@@ -247,6 +247,7 @@ export function App() {
         </div>
         <footer className="site-footer">
           <div><strong>Italia SVG</strong><span>Icone, brand e mappe italiane.</span></div>
+          <div><a href="./loghi-banche-italiane/">Loghi banche</a><a href="./mappa-italia-regioni-svg/">Mappa regioni</a><a href="./icone-pagopa-spid/">Icone PagoPA e SPID</a></div>
           <div><a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a></div>
         </footer>
       </main>
