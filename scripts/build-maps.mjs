@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import mapshaper from 'mapshaper'
+import { macroAreaData, territoryByRegionCode } from '../packages/maps/src/territory.ts'
 
 const COMMIT = 'ba3347df3a53352891109f8198c597a0273684c0'
 const URL_ = `https://raw.githubusercontent.com/openpolis/geojson-italy/${COMMIT}/geojson/limits_IT_regions.geojson`
@@ -101,10 +102,172 @@ writeFileSync(
 
 const svg = (box, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="currentColor" stroke="#fff" stroke-width="1" stroke-linejoin="round">\n${body}\n</svg>\n`
-const pathTag = (r) =>
-  `<path id="${r.id}" data-name="${r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" d="${r.path}"/>`
+const pathTag = (r, includeIstatCode = false) =>
+  `<path id="${r.id}" data-name="${r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${includeIstatCode ? ` data-istat-code="${r.istatCode}"` : ''} d="${r.path}"/>`
 
-writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, regions.map(pathTag).join('\n')))
+writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, regions.map((r) => pathTag(r)).join('\n')))
 for (const r of regions) writeFileSync(`${out}svg/regions/${r.slug}.svg`, svg(r.viewBox, pathTag(r)))
 
-console.log(`Wrote ${regions.length} regions, viewBox ${viewBox}`)
+const tagged = JSON.parse(input)
+for (const { properties } of tagged.features) {
+  properties.macroArea = territoryByRegionCode[properties.reg_istat_code].macroArea
+}
+
+const simplify = async (commands, source) => {
+  const result = await mapshaper.applyCommands(
+    `-i in.geojson ${commands} -o out.geojson format=geojson`,
+    { 'in.geojson': source },
+  )
+  return JSON.parse(result['out.geojson']).features
+}
+
+const smallRegions = await simplify('-simplify 1% weighted keep-shapes', input)
+const smallAreas = await simplify('-dissolve macroArea -simplify 1% weighted keep-shapes', JSON.stringify(tagged))
+
+const extent = (points) => {
+  const xs = points.map(([x]) => x)
+  const ys = points.map(([, y]) => y)
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+}
+
+const ringArea = (ring) => Math.abs(ring.slice(1).reduce((sum, [x, y], i) => {
+  const [px, py] = ring[i]
+  return sum + px * y - py * x
+}, 0))
+
+const mainRing = (geometry) => polygons(geometry)
+  .map(([ring]) => ring.map(mercator))
+  .sort((a, b) => ringArea(b) - ringArea(a))[0]
+
+const fitRing = (ring, x, y, w, h) => {
+  const [left, top, right, bottom] = extent(ring)
+  return ring.map(([px, py]) => [
+    x + (px - left) * w / (right - left),
+    y + (py - top) * h / (bottom - top),
+  ])
+}
+
+const weightBySlug = {
+  piemonte: 9,
+  'valle-d-aosta': 8,
+  'friuli-venezia-giulia': 10,
+  liguria: 18,
+  toscana: 9,
+  campania: 11,
+  puglia: 15,
+  calabria: 9,
+  sicilia: 9,
+  sardegna: 8,
+  'nord-ovest': 13,
+  'nord-est': 11,
+  centro: 10,
+}
+
+const dimensionsBySlug = {
+  liguria: [100, 79],
+  'emilia-romagna': [100, 74],
+  marche: [90, 100],
+  puglia: [100, 88],
+  calabria: [72, 100],
+  sicilia: [100, 76],
+  sardegna: [72, 100],
+}
+
+const southernBoot = [
+  [0, 14], [13, 1], [25, 3], [45, 22], [68, 24], [81, 37], [97, 53],
+  [100, 71], [91, 85], [80, 82], [71, 66], [63, 60], [69, 73], [60, 92], [42, 100],
+  [26, 96], [24, 85], [36, 70], [35, 62], [21, 57], [7, 38], [0, 14],
+]
+
+const islandSicily = [
+  [0, 34], [12, 13], [33, 13], [54, 22], [74, 9], [97, 0], [100, 26],
+  [85, 51], [96, 80], [93, 99], [69, 100], [48, 78], [17, 61], [0, 51], [0, 34],
+]
+
+const regionalRings = regions.map((region) => [
+  region.slug,
+  mainRing(smallRegions.find((f) => f.properties.reg_istat_code === region.istatCode).geometry),
+])
+const areaRings = macroAreaData.filter(({ id }) => id !== 'isole' && id !== 'sud').map(({ id }) => [
+  id, mainRing(smallAreas.find((f) => f.properties.macroArea === id).geometry),
+])
+const opticalInput = [...regionalRings, ...areaRings].map(([slug, ring], i) => {
+  const [left, top, right, bottom] = extent(ring)
+  const w = right - left
+  const h = bottom - top
+  const longest = Math.max(w, h)
+  // Separate local planar workspaces so the buffers never share edges.
+  const points = fitRing(ring, 1000 + i * 200, 1000, Math.max(86, 100 * w / longest), Math.max(86, 100 * h / longest))
+  return {
+    type: 'Feature',
+    properties: { slug, weight: weightBySlug[slug] ?? 6 },
+    geometry: { type: 'Polygon', coordinates: [points] },
+  }
+})
+const optical = await simplify(
+  '-simplify dp interval=3 keep-shapes -buffer radius=weight tolerance=5% -simplify dp interval=3 keep-shapes',
+  JSON.stringify({ type: 'FeatureCollection', features: opticalInput }),
+)
+const opticalRing = (slug) => {
+  const { geometry } = optical.find((f) => f.properties.slug === slug)
+  return polygons(geometry).map(([ring]) => ring).sort((a, b) => ringArea(b) - ringArea(a))[0]
+}
+
+const formatPoint = (p) => p.map((n) => Math.round(n * 10) / 10).join(' ')
+const toward = (a, b) => a.map((n, axis) => n + (b[axis] - n) * 0.24)
+const roundedPath = (ring) => {
+  const points = ring.slice(0, -1)
+  const corners = points.map((point, i) => {
+    const prev = points.at(i - 1)
+    const next = points[(i + 1) % points.length]
+    return [toward(point, prev), point, toward(point, next)].map(formatPoint)
+  })
+  return `M${corners.map(([entry, vertex, exit]) => `${entry}Q${vertex} ${exit}`).join('L')}Z`
+}
+
+const smallGeometry = (slug) => {
+  const [w, h] = dimensionsBySlug[slug] ?? [100, 100]
+  const rings = slug === 'isole'
+    ? [
+        fitRing(opticalRing('sardegna'), 0, 0, 46, 93),
+        fitRing(islandSicily, 49, 35, 51, 65),
+      ]
+    : [fitRing(slug === 'sud' ? southernBoot : opticalRing(slug), (100 - w) / 2, (100 - h) / 2, w, h)]
+  const viewBox = '-2 -2 104 104'
+  const path = rings.map(roundedPath).join('')
+  return { viewBox, path }
+}
+
+const compact = [
+  {
+    name: 'smallRegionData',
+    dir: 'regions',
+    entries: regions.map((r) => [r.id, r.slug, r.name, r.istatCode, smallGeometry(r.slug)]),
+  },
+  {
+    name: 'smallMacroAreaData',
+    dir: 'macro-areas',
+    entries: macroAreaData.map((area) => [area.id, area.id, area.name, area.istatCode, smallGeometry(area.id)]),
+  },
+]
+
+const source = [
+  '// Generated by scripts/build-maps.mjs. Do not edit.',
+  '// Geometry: ISTAT via openpolis/geojson-italy, CC BY 4.0',
+]
+for (const { name, dir, entries } of compact) {
+  mkdirSync(`${out}svg/small/${dir}`, { recursive: true })
+  source.push(`export const ${name} = {`)
+  for (const [id, slug, name, istatCode, { viewBox, path }] of entries) {
+    source.push(`  '${id}': ${JSON.stringify({ viewBox, path })},`)
+    const tag = pathTag({ id, name, istatCode, path }, true)
+    writeFileSync(
+      `${out}svg/small/${dir}/${slug}.svg`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="currentColor">\n${tag}\n</svg>\n`,
+    )
+  }
+  source.push('} as const')
+}
+writeFileSync(`${out}src/small-data.ts`, [...source, ''].join('\n'))
+
+console.log(`Wrote ${regions.length} regions, viewBox ${viewBox}; ${smallRegions.length} small regions and ${smallAreas.length} small macro-areas`)

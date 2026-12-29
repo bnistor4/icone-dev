@@ -2,10 +2,12 @@
 
 Code: MIT.
 
-Region geometry (`svg/`, `src/data.ts`): © [ISTAT](https://www.istat.it/), published by
+Map geometry (`svg/`, `src/data.ts`, `src/small-data.ts`): © [ISTAT](https://www.istat.it/), published by
 [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed,
-reprojected to Web Mercator.
+reprojected to Web Mercator. Small silhouettes further simplify and round the main
+landmass, omit holes, widen narrow features, compact proportions, and remove internal
+division borders. The Sud boot is redrawn; Sicily and Sardinia are repositioned in Isole.
 
 Territorial metadata (`src/territory.ts`): © ISTAT, [Elenco dei comuni italiani](https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx)
 (21 February 2026 edition, including the Sardinian recoding effective 1 January 2026)

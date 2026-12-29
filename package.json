@@ -22,7 +22,7 @@
     "check": "npm run typecheck && npm run check:optical && vitest run && npm run build -w @italia-svg/showcase",
     "generate:catalog": "npm run build:packages && node scripts/generate-catalog.mjs",
     "sync:brands": "node scripts/sync-brands.mjs",
-    "sync:maps": "node scripts/build-maps.mjs"
+    "sync:maps": "node --experimental-strip-types scripts/build-maps.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
