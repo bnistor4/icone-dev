@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "macro-area-isole-small",
+  "type": "registry:component",
+  "title": "Isole (small)",
+  "description": "Isole (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "macro-area",
+    "Ripartizioni ISTAT"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isole-small-macro-area.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.\nexport function IsoleSmallMacroArea(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Isole\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Isole</title>\n      <path id=\"isole\" data-name=\"Isole\" data-istat-code=\"5\" d=\"M14 89.6Q12.4 88.6 10.8 86.8L7.3 82.9Q5.6 81.1 5.3 77.7L4.7 70.5Q4.4 67.1 5 64.9L6.3 60.2Q6.9 58 6.4 56.7L5.3 53.9Q4.8 52.6 5.1 50.3L5.7 45.2Q6.1 42.8 4.6 39.7L1.5 32.9Q0 29.7 0.3 26.3L0.8 18.8Q1.1 15.4 1.9 14.4L3.6 12.3Q4.4 11.4 6.3 11.9L10.3 13.1Q12.1 13.7 16.3 10.4L25.4 3.3Q29.5 0 31.2 1.4L34.8 4.3Q36.5 5.7 38.8 11.4L43.7 23.8Q46 29.5 45.1 32.2L43.3 38Q42.4 40.6 42.7 42.1L43.5 45.1Q43.9 46.6 42.8 54.5L40.6 71.6Q39.5 79.5 38.8 80.7L37.2 83.2Q36.5 84.4 34.1 84.2L29 83.7Q26.7 83.5 24.9 85.8L21 90.7Q19.2 93 17.6 91.9ZM49 59.8Q49 57.1 50.5 53.8L53.7 46.7Q55.1 43.5 57.7 43.5L63.3 43.5Q65.8 43.5 68.4 44.9L74 47.9Q76.5 49.3 79 47.3L84.3 42.9Q86.7 40.9 89.6 39.4L95.7 36.4Q98.5 35 98.8 39.1L99.6 47.8Q100 51.9 98.2 55.8L94.2 64.3Q92.4 68.2 93.7 72.7L96.6 82.5Q98 87 97.6 90L96.8 96.4Q96.4 99.4 93.5 99.5L87.1 99.8Q84.2 100 81.6 96.6L76.1 89.1Q73.5 85.7 69.7 83L61.5 77.3Q57.7 74.7 55.6 73.1L51.1 69.7Q49 68.2 49 65.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps."
+  }
+}

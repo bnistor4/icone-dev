@@ -31,6 +31,7 @@ export function ItalyMap({ selected, highlighted, fills, onSelect, onHover, ...p
           <path
             key={region.id}
             d={region.path}
+            fillRule="evenodd"
             data-region={region.id}
             className={state.filter(Boolean).join(' ')}
             style={fills?.[region.id] ? { fill: fills[region.id] } : undefined}

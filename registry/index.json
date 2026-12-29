@@ -12180,6 +12180,22 @@
       ]
     },
     {
+      "name": "region-piemonte-small",
+      "type": "registry:component",
+      "title": "Piemonte (small)",
+      "description": "Piemonte (small) (Nord-Ovest): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Ovest"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/piemonte-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-valle-d-aosta",
       "type": "registry:component",
       "title": "Valle d'Aosta",
@@ -12191,6 +12207,22 @@
       "files": [
         {
           "path": "registry/italia-svg/valle-d-aosta-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-valle-d-aosta-small",
+      "type": "registry:component",
+      "title": "Valle d'Aosta (small)",
+      "description": "Valle d'Aosta (small) (Nord-Ovest): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Ovest"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/valle-d-aosta-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12212,6 +12244,22 @@
       ]
     },
     {
+      "name": "region-lombardia-small",
+      "type": "registry:component",
+      "title": "Lombardia (small)",
+      "description": "Lombardia (small) (Nord-Ovest): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Ovest"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lombardia-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-trentino-alto-adige",
       "type": "registry:component",
       "title": "Trentino-Alto Adige",
@@ -12223,6 +12271,22 @@
       "files": [
         {
           "path": "registry/italia-svg/trentino-alto-adige-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-trentino-alto-adige-small",
+      "type": "registry:component",
+      "title": "Trentino-Alto Adige (small)",
+      "description": "Trentino-Alto Adige (small) (Nord-Est): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Est"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trentino-alto-adige-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12244,6 +12308,22 @@
       ]
     },
     {
+      "name": "region-veneto-small",
+      "type": "registry:component",
+      "title": "Veneto (small)",
+      "description": "Veneto (small) (Nord-Est): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Est"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/veneto-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-friuli-venezia-giulia",
       "type": "registry:component",
       "title": "Friuli-Venezia Giulia",
@@ -12255,6 +12335,22 @@
       "files": [
         {
           "path": "registry/italia-svg/friuli-venezia-giulia-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-friuli-venezia-giulia-small",
+      "type": "registry:component",
+      "title": "Friuli-Venezia Giulia (small)",
+      "description": "Friuli-Venezia Giulia (small) (Nord-Est): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Est"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/friuli-venezia-giulia-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12276,6 +12372,22 @@
       ]
     },
     {
+      "name": "region-liguria-small",
+      "type": "registry:component",
+      "title": "Liguria (small)",
+      "description": "Liguria (small) (Nord-Ovest): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Ovest"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/liguria-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-emilia-romagna",
       "type": "registry:component",
       "title": "Emilia-Romagna",
@@ -12287,6 +12399,22 @@
       "files": [
         {
           "path": "registry/italia-svg/emilia-romagna-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-emilia-romagna-small",
+      "type": "registry:component",
+      "title": "Emilia-Romagna (small)",
+      "description": "Emilia-Romagna (small) (Nord-Est): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Nord-Est"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/emilia-romagna-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12308,6 +12436,22 @@
       ]
     },
     {
+      "name": "region-toscana-small",
+      "type": "registry:component",
+      "title": "Toscana (small)",
+      "description": "Toscana (small) (Centro): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Centro"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/toscana-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-umbria",
       "type": "registry:component",
       "title": "Umbria",
@@ -12319,6 +12463,22 @@
       "files": [
         {
           "path": "registry/italia-svg/umbria-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-umbria-small",
+      "type": "registry:component",
+      "title": "Umbria (small)",
+      "description": "Umbria (small) (Centro): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Centro"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/umbria-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12340,6 +12500,22 @@
       ]
     },
     {
+      "name": "region-marche-small",
+      "type": "registry:component",
+      "title": "Marche (small)",
+      "description": "Marche (small) (Centro): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Centro"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/marche-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-lazio",
       "type": "registry:component",
       "title": "Lazio",
@@ -12351,6 +12527,22 @@
       "files": [
         {
           "path": "registry/italia-svg/lazio-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-lazio-small",
+      "type": "registry:component",
+      "title": "Lazio (small)",
+      "description": "Lazio (small) (Centro): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Centro"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lazio-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12372,6 +12564,22 @@
       ]
     },
     {
+      "name": "region-abruzzo-small",
+      "type": "registry:component",
+      "title": "Abruzzo (small)",
+      "description": "Abruzzo (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/abruzzo-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-molise",
       "type": "registry:component",
       "title": "Molise",
@@ -12383,6 +12591,22 @@
       "files": [
         {
           "path": "registry/italia-svg/molise-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-molise-small",
+      "type": "registry:component",
+      "title": "Molise (small)",
+      "description": "Molise (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/molise-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12404,6 +12628,22 @@
       ]
     },
     {
+      "name": "region-campania-small",
+      "type": "registry:component",
+      "title": "Campania (small)",
+      "description": "Campania (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/campania-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-puglia",
       "type": "registry:component",
       "title": "Puglia",
@@ -12415,6 +12655,22 @@
       "files": [
         {
           "path": "registry/italia-svg/puglia-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-puglia-small",
+      "type": "registry:component",
+      "title": "Puglia (small)",
+      "description": "Puglia (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/puglia-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12436,6 +12692,22 @@
       ]
     },
     {
+      "name": "region-basilicata-small",
+      "type": "registry:component",
+      "title": "Basilicata (small)",
+      "description": "Basilicata (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/basilicata-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-calabria",
       "type": "registry:component",
       "title": "Calabria",
@@ -12447,6 +12719,22 @@
       "files": [
         {
           "path": "registry/italia-svg/calabria-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-calabria-small",
+      "type": "registry:component",
+      "title": "Calabria (small)",
+      "description": "Calabria (small) (Sud): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Sud"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/calabria-small-region.tsx",
           "type": "registry:component"
         }
       ]
@@ -12468,6 +12756,22 @@
       ]
     },
     {
+      "name": "region-sicilia-small",
+      "type": "registry:component",
+      "title": "Sicilia (small)",
+      "description": "Sicilia (small) (Isole): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Isole"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sicilia-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-sardegna",
       "type": "registry:component",
       "title": "Sardegna",
@@ -12479,6 +12783,182 @@
       "files": [
         {
           "path": "registry/italia-svg/sardegna-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "region-sardegna-small",
+      "type": "registry:component",
+      "title": "Sardegna (small)",
+      "description": "Sardegna (small) (Isole): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "region",
+        "Isole"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sardegna-small-region.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-nord-ovest",
+      "type": "registry:component",
+      "title": "Nord-Ovest",
+      "description": "Nord-Ovest (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nord-ovest-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-nord-ovest-small",
+      "type": "registry:component",
+      "title": "Nord-Ovest (small)",
+      "description": "Nord-Ovest (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nord-ovest-small-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-nord-est",
+      "type": "registry:component",
+      "title": "Nord-Est",
+      "description": "Nord-Est (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nord-est-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-nord-est-small",
+      "type": "registry:component",
+      "title": "Nord-Est (small)",
+      "description": "Nord-Est (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nord-est-small-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-centro",
+      "type": "registry:component",
+      "title": "Centro",
+      "description": "Centro (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/centro-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-centro-small",
+      "type": "registry:component",
+      "title": "Centro (small)",
+      "description": "Centro (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/centro-small-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-sud",
+      "type": "registry:component",
+      "title": "Sud",
+      "description": "Sud (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sud-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-sud-small",
+      "type": "registry:component",
+      "title": "Sud (small)",
+      "description": "Sud (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sud-small-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-isole",
+      "type": "registry:component",
+      "title": "Isole",
+      "description": "Isole (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-macro-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "macro-area-isole-small",
+      "type": "registry:component",
+      "title": "Isole (small)",
+      "description": "Isole (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "macro-area",
+        "Ripartizioni ISTAT"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-small-macro-area.tsx",
           "type": "registry:component"
         }
       ]

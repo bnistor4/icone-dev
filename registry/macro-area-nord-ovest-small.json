@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "macro-area-nord-ovest-small",
+  "type": "registry:component",
+  "title": "Nord-Ovest (small)",
+  "description": "Nord-Ovest (small) (Ripartizioni ISTAT): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "macro-area",
+    "Ripartizioni ISTAT"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/nord-ovest-small-macro-area.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.\nexport function NordOvestSmallMacroArea(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Nord-Ovest\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Nord-Ovest</title>\n      <path id=\"nord-ovest\" data-name=\"Nord-Ovest\" data-istat-code=\"1\" d=\"M38 95.2Q34.6 98 31.4 98.5L24.4 99.5Q21.2 100 18 95.9L11 87.1Q7.8 83 5.9 76.1L1.9 61.2Q0 54.3 1.4 51.5L4.5 45.4Q5.9 42.6 5.5 39.3L4.4 32.1Q3.9 28.8 5.4 27.4L8.5 24.2Q10 22.7 13.7 22.1L21.7 20.7Q25.4 20.1 28.4 16.5L34.9 8.7Q37.9 5.1 43.3 5.1L55.1 5Q60.5 5 62.4 3.8L66.4 1.2Q68.3 0 71.1 1L77.3 3Q80.2 4 81.9 6.3L85.6 11.3Q87.3 13.6 87.9 20.4L89.3 35.2Q89.9 42 92.3 44.4L97.5 49.6Q99.9 52 99.9 54.7L100 60.5Q100 63.2 98 64.7L93.8 67.9Q91.8 69.4 86.2 68.9L74.1 67.7Q68.5 67.1 70.6 70.2L75.3 77Q77.4 80.1 75.9 83.2L72.6 90.1Q71.1 93.2 65.7 91.5L54.2 87.9Q48.9 86.2 45.5 89Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed, reprojected; Sant’Antioco separated at the causeway in detailed maps."
+  }
+}

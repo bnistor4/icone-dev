@@ -217,6 +217,96 @@ describe('@italia-svg/maps', () => {
     for (const r of regions) expect(read(`regions/${r.slug}.svg`)).toContain(r.path)
   })
 
+  const rings = (path: string) => path.split('M').slice(1).map((ring) =>
+    ring.slice(0, -1).split('L').map((point) => point.split(' ').map(Number)))
+  const enclosingRings = (code: string, x: number, y: number) => rings(getRegion(code)!.path).filter((ring) =>
+    ring.reduce((inside, [ax, ay], index) => {
+      const [bx, by] = ring.at(index - 1)!
+      return (ay > y) !== (by > y) && x < ax + (bx - ax) * (y - ay) / (by - ay) ? !inside : inside
+    }, false))
+
+  it('retains inner rings and excludes Vatican City and San Marino from the fill', () => {
+    // Reference locations projected into the national map's view box.
+    const all = regions.flatMap((region) => rings(region.path))
+    const signedAreas = all.map((ring) => ring.reduce((sum, [x, y], i) => {
+      const [px, py] = ring.at(i - 1)!
+      return sum + px * y - py * x
+    }, 0))
+    expect(signedAreas.filter((area) => area < 0)).toHaveLength(82)
+    expect(signedAreas.filter((area) => area > 0)).toHaveLength(9)
+    expect(enclosingRings('12', 295.85, 367.30)).toHaveLength(1) // Rome
+    expect(enclosingRings('12', 294.01, 366.43)).toHaveLength(2) // Vatican City
+    for (const code of ['08', '11']) expect(enclosingRings(code, 293.86, 227.96)).toHaveLength(0)
+    expect(parse(italySvg()).getAttribute('fill-rule')).toBe('evenodd')
+  })
+
+  it.each([
+    ['Campione d’Italia', '03', 120.74, 85.08],
+    ['Lampedusa', '19', 301.32, 774.69],
+    ['Sant’Antioco', '20', 92.27, 554.45],
+    ['Capri', '15', 382.46, 455.98],
+    ['Procida', '15', 372, 442.20],
+    ['Ponza', '12', 319.24, 432.99],
+    ['Giglio', '09', 216.71, 335.76],
+    ['Ustica', '19', 329.70, 575.55],
+    ['San Domino (Tremiti)', '16', 445.17, 351.90],
+    ['Favignana (Egadi)', '19', 287.39, 624.39],
+    ['Lipari (Eolie)', '19', 418.29, 588.92],
+  ] as const)('keeps %s as a separate non-triangular polygon', (_, code, x, y) => {
+    const found = enclosingRings(code, x, y)
+    expect(found).toHaveLength(1)
+    expect(found[0].length).toBeGreaterThan(3)
+    expect(Math.max(...found[0].map(([px]) => px)) - Math.min(...found[0].map(([px]) => px))).toBeLessThan(12)
+  })
+
+  it('themes and labels static and dynamic maps across both variants', () => {
+    const check = (svg: string, title: string, codes: readonly string[], small = false) => {
+      const root = parse(svg)
+      expect(root.getAttribute('role')).toBe('img')
+      expect(root.getAttribute('aria-label')).toBe(title)
+      expect(root.firstElementChild?.localName).toBe('title')
+      expect(root.firstElementChild?.textContent).toBe(title)
+      expect(root.getAttribute('fill-rule')).toBe('evenodd')
+      expect(root.getAttribute('stroke')).toBe(small ? null : 'var(--italia-svg-map-stroke, #fff)')
+      expect([...root.querySelectorAll('path')].map((path) => path.getAttribute('data-istat-code'))).toEqual(codes)
+      return root
+    }
+    const file = (path: string) => readFileSync(inPackage('maps', 'svg', path), 'utf8')
+    for (const svg of [italySvg(), file('italy-regions.svg')]) {
+      check(svg, 'Mappa delle regioni italiane', regions.map((region) => region.istatCode))
+    }
+    for (const variant of ['detailed', 'small'] as const) {
+      const folder = variant === 'small' ? 'small/' : ''
+      for (const region of regions) {
+        const dynamic = check(regionSvg(region, { variant }), region.name, [region.istatCode], !!folder)
+        const staticSvg = check(file(`${folder}regions/${region.slug}.svg`), region.name, [region.istatCode], !!folder)
+        expect(staticSvg.getAttribute('viewBox')).toBe(dynamic.getAttribute('viewBox'))
+        expect(staticSvg.querySelector('path')?.isEqualNode(dynamic.querySelector('path'))).toBe(true)
+      }
+      for (const area of macroAreas) {
+        const codes = folder ? [area.istatCode] : area.regionCodes
+        const dynamic = check(macroAreaSvg(area.id, { variant }), area.name, codes, !!folder)
+        const staticSvg = check(file(`${folder}macro-areas/${area.id}.svg`), area.name, codes, !!folder)
+        expect(staticSvg.getAttribute('viewBox')).toBe(dynamic.getAttribute('viewBox'))
+        expect(staticSvg.innerHTML.replace(/\n/g, '')).toBe(dynamic.innerHTML)
+      }
+    }
+  })
+
+  it('prefixes path IDs without changing their ISO selectors or fill keys', () => {
+    const region = getRegion('03')!
+    const options = { idPrefix: 'one"><script>', fills: { [region.id]: '#123' } }
+    for (const svg of [italySvg(options), regionSvg(region, { ...options, variant: 'small' }), macroAreaSvg(region.macroArea, options)]) {
+      const root = parse(svg)
+      const path = root.querySelector(`[data-iso="${region.id}"]`)!
+      expect(root.querySelector('script')).toBeNull()
+      expect(path.id).toBe(`${options.idPrefix}-${region.id}`)
+      expect(path.getAttribute('fill')).toBe('#123')
+    }
+    expect(parse(regionSvg(region, { idPrefix: '' })).querySelector('path')?.id).toBe(region.id)
+    expect(parse(macroAreaSvg('isole', { variant: 'small', idPrefix: 'two' })).querySelector('path')?.id).toBe('two-isole')
+  })
+
   const expectSmallSvg = (dynamic: string, file: string, outlinedPath: string) => {
     const svg = parse(dynamic)
     const staticSvg = parse(readFileSync(inPackage('maps', 'svg', 'small', file), 'utf8'))

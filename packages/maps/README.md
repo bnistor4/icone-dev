@@ -22,6 +22,8 @@ element.innerHTML = italySvg({ fills: { 'IT-25': '#007a3d' } })
 regionSvg(getRegion('toscana')!)
 ```
 
+Detailed exports use `stroke="var(--italia-svg-map-stroke, #fff)"`. Set the CSS variable on an inline map or an ancestor to theme its borders, or pass a `stroke` option explicitly. When inlining multiple maps, pass a distinct `idPrefix` (e.g. `italySvg({ idPrefix: 'preview' })`); use `data-iso` to select regions independently of their path IDs.
+
 ### Territorial metadata and macro-area SVGs
 
 ```ts
@@ -54,7 +56,7 @@ const liguria = regionSvg(getRegion('liguria')!, { variant: 'small' })
 const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' })
 ```
 
-- All 20 regions and five divisions have a small variant. The existing geometry is still the default (`variant: 'detailed'`); the national and React maps are unchanged. A custom region without a matching ISO code keeps its own geometry.
+- All 20 regions and five divisions have a small variant. Detailed geometry is the default (`variant: 'detailed'`) and is the only variant for national and React maps. Use `regionGeometry(region, variant)` for the matching path and view box. A custom region without a matching ISO code keeps its own geometry.
 - Small maps depict the main landmass with rounded outlines, thicker narrow sections and compact proportions. Shapes and relative positions are intentionally exaggerated: Sud has a redrawn boot silhouette, and Isole places enlarged Sicily and Sardinia side by side. Use the detailed maps when geographical proportions or minor islands matter.
 - Small divisions have no internal borders. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
 - Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
