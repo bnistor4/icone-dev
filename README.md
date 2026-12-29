@@ -15,7 +15,7 @@ mappa interattiva delle regioni) e tre pacchetti separati:
 | Pacchetto | Contenuto | Licenza |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 24 icone originali a tema italiano | MIT |
-| [`@italia-svg/brands`](packages/brands) | 10 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
+| [`@italia-svg/brands`](packages/brands) | 227 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | Le 20 regioni, con componente React | Codice MIT; confini CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 
 I pacchetti **non sono ancora pubblicati su npm**: per ora si usano da questo repository.
@@ -35,7 +35,7 @@ npm run build    # sito statico in apps/showcase/dist
 ### Contribuire
 
 - **Icona:** aggiungi `packages/icons/svg/<nome>.svg` (24×24, `stroke="currentColor"`, disegno originale) e la voce in `packages/icons/meta.json`.
-- **Brand:** se è in [Simple Icons](https://simpleicons.org), aggiungilo a `scripts/sync-brands.mjs` ed esegui `npm run sync:brands`. Non ridisegnare loghi a mano.
+- **Brand:** se è in [Simple Icons](https://simpleicons.org), aggiungilo a `scripts/sync-brands.mjs` ed esegui `npm run sync:brands`. Altrimenti usa un SVG di Wikimedia Commons in pubblico dominio o CC0: monocromatico, 24×24, in `packages/brands/svg/<nome>.svg`, con `source` e `license` in `meta.json` e il titolare in `NOTICE.md`. Non ridisegnare loghi a mano.
 - **Mappe:** `npm run sync:maps` rigenera i dati da ISTAT/openpolis (richiede rete).
 
 ---
@@ -48,7 +48,7 @@ interactive region map) and three separate packages:
 | Package | Contents | License |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 24 original Italian-themed icons | MIT |
-| [`@italia-svg/brands`](packages/brands) | 10 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
+| [`@italia-svg/brands`](packages/brands) | 227 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | The 20 regions, with a React component | MIT code; boundaries CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 
 The packages are **not published to npm yet**: for now, use them from this repository.
@@ -68,7 +68,7 @@ npm run build    # static site in apps/showcase/dist
 ### Contributing
 
 - **Icon:** add `packages/icons/svg/<name>.svg` (24×24, `stroke="currentColor"`, your own drawing) and its entry in `packages/icons/meta.json`.
-- **Brand:** if it is on [Simple Icons](https://simpleicons.org), add it to `scripts/sync-brands.mjs` and run `npm run sync:brands`. Do not redraw logos by hand.
+- **Brand:** if it is on [Simple Icons](https://simpleicons.org), add it to `scripts/sync-brands.mjs` and run `npm run sync:brands`. Otherwise use a public domain or CC0 SVG from Wikimedia Commons: single colour, 24×24, in `packages/brands/svg/<name>.svg`, with `source` and `license` in `meta.json` and the owner in `NOTICE.md`. Do not redraw logos by hand.
 - **Maps:** `npm run sync:maps` regenerates the data from ISTAT/openpolis (needs network).
 
 ## License

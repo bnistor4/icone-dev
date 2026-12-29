@@ -1,4 +1,143 @@
 {
+  "a2a": {
+    "title": "A2A",
+    "category": "Energia",
+    "tags": [
+      "utility",
+      "milano",
+      "brescia"
+    ],
+    "hex": "#009FE3",
+    "source": "https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg",
+    "license": "Public domain"
+  },
+  "acea": {
+    "title": "Acea",
+    "category": "Energia",
+    "tags": [
+      "utility",
+      "acqua",
+      "roma"
+    ],
+    "hex": "#00A8B0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acea_Logo.svg",
+    "license": "Public domain"
+  },
+  "actv": {
+    "title": "ACTV",
+    "category": "Trasporti",
+    "tags": [
+      "vaporetto",
+      "venezia"
+    ],
+    "hex": "#0058A5",
+    "source": "https://commons.wikimedia.org/wiki/File:ACTV.svg",
+    "license": "Public domain"
+  },
+  "aeroporti-di-roma": {
+    "title": "Aeroporti di Roma",
+    "category": "Trasporti",
+    "tags": [
+      "aeroporto",
+      "fiumicino",
+      "ciampino"
+    ],
+    "hex": "#004995",
+    "source": "https://commons.wikimedia.org/wiki/File:Aeroporti_di_Roma_Logo.svg",
+    "license": "Public domain"
+  },
+  "agip": {
+    "title": "Agip",
+    "category": "Energia",
+    "tags": [
+      "carburanti",
+      "eni",
+      "storico"
+    ],
+    "hex": "#1A1B1D",
+    "source": "https://commons.wikimedia.org/wiki/File:Agip_wordmark.svg",
+    "license": "Public domain"
+  },
+  "air-dolomiti": {
+    "title": "Air Dolomiti",
+    "category": "Trasporti",
+    "tags": [
+      "aerei",
+      "volo",
+      "verona"
+    ],
+    "hex": "#008E8F",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_Dolomiti_logo.svg",
+    "license": "Public domain"
+  },
+  "amplifon": {
+    "title": "Amplifon",
+    "category": "Design",
+    "tags": [
+      "udito",
+      "milano"
+    ],
+    "hex": "#C51F4A",
+    "source": "https://commons.wikimedia.org/wiki/File:Amplifon_-_logo_(Italy,_2016).svg",
+    "license": "Public domain"
+  },
+  "anm-napoli": {
+    "title": "ANM Napoli",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "metro",
+      "napoli"
+    ],
+    "hex": "#292767",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_ANM_Napoli.svg",
+    "license": "Public domain"
+  },
+  "ansa": {
+    "title": "ANSA",
+    "category": "Media",
+    "tags": [
+      "notizie",
+      "agenzia",
+      "roma"
+    ],
+    "hex": "#4AB24A",
+    "source": "https://commons.wikimedia.org/wiki/File:ANSA_logo.svg",
+    "license": "Public domain"
+  },
+  "ansaldo-energia": {
+    "title": "Ansaldo Energia",
+    "category": "Energia",
+    "tags": [
+      "turbine",
+      "genova"
+    ],
+    "hex": "#C2240C",
+    "source": "https://commons.wikimedia.org/wiki/File:Ansaldo_Energia.svg",
+    "license": "Public domain"
+  },
+  "aperol": {
+    "title": "Aperol",
+    "category": "Alimentari",
+    "tags": [
+      "aperitivo",
+      "spritz"
+    ],
+    "hex": "#FE5000",
+    "source": "https://commons.wikimedia.org/wiki/File:Aperol_Logo.svg",
+    "license": "Public domain"
+  },
+  "aprilia": {
+    "title": "Aprilia",
+    "category": "Motori",
+    "tags": [
+      "moto",
+      "noale"
+    ],
+    "hex": "#E20714",
+    "source": "https://commons.wikimedia.org/wiki/File:Aprilia-logo.svg",
+    "license": "Public domain"
+  },
   "arduino": {
     "title": "Arduino",
     "category": "Tech",
@@ -11,6 +150,556 @@
     "source": "https://www.arduino.cc",
     "guidelines": "https://www.arduino.cc/en/trademark"
   },
+  "armani": {
+    "title": "Giorgio Armani",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#181818",
+    "source": "https://commons.wikimedia.org/wiki/File:Armani_logo.svg",
+    "license": "Public domain"
+  },
+  "arriva-udine": {
+    "title": "Arriva Udine",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "udine"
+    ],
+    "hex": "#00BDCC",
+    "source": "https://commons.wikimedia.org/wiki/File:Arriva_Udine_-_logo.svg",
+    "license": "Public domain"
+  },
+  "arst": {
+    "title": "ARST",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "treni",
+      "sardegna"
+    ],
+    "hex": "#223362",
+    "source": "https://commons.wikimedia.org/wiki/File:ARST_logo.svg",
+    "license": "Public domain"
+  },
+  "atac": {
+    "title": "ATAC",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "metro",
+      "roma"
+    ],
+    "hex": "#822433",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_ATAC.svg",
+    "license": "Public domain"
+  },
+  "atm-messina": {
+    "title": "ATM Messina",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "tram",
+      "messina"
+    ],
+    "hex": "#4A443D",
+    "source": "https://commons.wikimedia.org/wiki/File:ATM_Messina_Logo.svg",
+    "license": "Public domain"
+  },
+  "atm-milano": {
+    "title": "ATM Milano (1972)",
+    "category": "Trasporti",
+    "tags": [
+      "metro",
+      "tram",
+      "milano",
+      "storico"
+    ],
+    "hex": "#ED1C24",
+    "source": "https://commons.wikimedia.org/wiki/File:ATM_Milano_-_logo_(Italy,_1972).svg",
+    "license": "Public domain"
+  },
+  "autobianchi": {
+    "title": "Autobianchi",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "storico",
+      "desio"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Autobianchi-Logo.svg",
+    "license": "Public domain"
+  },
+  "autogrill": {
+    "title": "Autogrill",
+    "category": "GDO",
+    "tags": [
+      "ristorazione",
+      "autostrade"
+    ],
+    "hex": "#ED1C2E",
+    "source": "https://commons.wikimedia.org/wiki/File:Autogrill-Logo.svg",
+    "license": "Public domain"
+  },
+  "autostrade-per-l-italia": {
+    "title": "Autostrade per l'Italia",
+    "category": "Trasporti",
+    "tags": [
+      "autostrade",
+      "roma"
+    ],
+    "hex": "#003087",
+    "source": "https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg",
+    "license": "Public domain"
+  },
+  "banca-di-asti": {
+    "title": "Banca di Asti",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "asti"
+    ],
+    "hex": "#9A1A38",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg",
+    "license": "Public domain"
+  },
+  "banca-ifis": {
+    "title": "Banca Ifis",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "mestre"
+    ],
+    "hex": "#1A1D56",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Ifis_Logo.svg",
+    "license": "Public domain"
+  },
+  "banca-mediolanum": {
+    "title": "Banca Mediolanum",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank"
+    ],
+    "hex": "#192D6E",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Mediolanum_logo.svg",
+    "license": "Public domain"
+  },
+  "banca-sella": {
+    "title": "Banca Sella",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "biella"
+    ],
+    "hex": "#0038A8",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Sella_Group_logo.svg",
+    "license": "Public domain"
+  },
+  "banca-sistema": {
+    "title": "Banca Sistema",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "milano"
+    ],
+    "hex": "#1D1D1B",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Sistema_logo.svg",
+    "license": "Public domain"
+  },
+  "bancomat": {
+    "title": "BANCOMAT",
+    "category": "Pagamenti",
+    "tags": [
+      "carta",
+      "debito",
+      "pagobancomat"
+    ],
+    "hex": "#41B6E6",
+    "source": "https://commons.wikimedia.org/wiki/File:BANCOMAT_Logo_2024.svg",
+    "license": "Public domain"
+  },
+  "barilla": {
+    "title": "Barilla",
+    "category": "Alimentari",
+    "tags": [
+      "pasta",
+      "parma"
+    ],
+    "hex": "#00337B",
+    "source": "https://commons.wikimedia.org/wiki/File:Barilla_logo.svg",
+    "license": "Public domain"
+  },
+  "bending-spoons": {
+    "title": "Bending Spoons",
+    "category": "Tech",
+    "tags": [
+      "app",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Bending_Spoons.svg",
+    "license": "Public domain"
+  },
+  "betamotor": {
+    "title": "Beta",
+    "category": "Motori",
+    "tags": [
+      "moto",
+      "firenze"
+    ],
+    "hex": "#ED1C24",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Betamotor.svg",
+    "license": "Public domain"
+  },
+  "bff-bank": {
+    "title": "BFF Bank",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "milano"
+    ],
+    "hex": "#00569D",
+    "source": "https://commons.wikimedia.org/wiki/File:BFF_Bank.svg",
+    "license": "Public domain"
+  },
+  "bianchi": {
+    "title": "Bianchi",
+    "category": "Motori",
+    "tags": [
+      "biciclette",
+      "milano",
+      "bergamo"
+    ],
+    "hex": "#1D1E1B",
+    "source": "https://commons.wikimedia.org/wiki/File:Bianchi_wordmark.svg",
+    "license": "Public domain"
+  },
+  "bnl": {
+    "title": "BNL",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "roma",
+      "bnp paribas"
+    ],
+    "hex": "#3B4095",
+    "source": "https://commons.wikimedia.org/wiki/File:BNL_logo.svg",
+    "license": "Public domain"
+  },
+  "borsalino": {
+    "title": "Borsalino",
+    "category": "Moda",
+    "tags": [
+      "cappelli",
+      "alessandria"
+    ],
+    "hex": "#2E2929",
+    "source": "https://commons.wikimedia.org/wiki/File:Borsalino_logo.svg",
+    "license": "Public domain"
+  },
+  "bottega-veneta": {
+    "title": "Bottega Veneta",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "vicenza"
+    ],
+    "hex": "#2D2A08",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Bottega_Veneta.svg",
+    "license": "Public domain"
+  },
+  "bper-banca": {
+    "title": "BPER Banca",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "modena"
+    ],
+    "hex": "#006369",
+    "source": "https://commons.wikimedia.org/wiki/File:BPER_Banca_logo.svg",
+    "license": "Public domain"
+  },
+  "brembo": {
+    "title": "Brembo",
+    "category": "Motori",
+    "tags": [
+      "freni",
+      "bergamo"
+    ],
+    "hex": "#E53138",
+    "source": "https://commons.wikimedia.org/wiki/File:Brembo_logo_(2022).svg",
+    "license": "Public domain"
+  },
+  "brioni": {
+    "title": "Brioni",
+    "category": "Moda",
+    "tags": [
+      "sartoria",
+      "roma"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioni_logo.svg",
+    "license": "Public domain"
+  },
+  "brt": {
+    "title": "BRT",
+    "category": "Corrieri",
+    "tags": [
+      "bartolini",
+      "spedizioni",
+      "bologna"
+    ],
+    "hex": "#DB0031",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_BRT.svg",
+    "license": "Public domain"
+  },
+  "busitalia": {
+    "title": "Busitalia",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "fs"
+    ],
+    "hex": "#006E67",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Busitalia.svg",
+    "license": "Public domain"
+  },
+  "calzedonia": {
+    "title": "Calzedonia",
+    "category": "Moda",
+    "tags": [
+      "calze",
+      "verona"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Calzedonia_-_logo_(Italy,_2011-).svg",
+    "license": "Public domain"
+  },
+  "campari": {
+    "title": "Campari",
+    "category": "Alimentari",
+    "tags": [
+      "aperitivo",
+      "milano"
+    ],
+    "hex": "#000A30",
+    "source": "https://commons.wikimedia.org/wiki/File:Campari_-_logo_wordmark_(Italy,_2023-).svg",
+    "license": "Public domain"
+  },
+  "canale5": {
+    "title": "Canale 5",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "mediaset"
+    ],
+    "hex": "#163764",
+    "source": "https://commons.wikimedia.org/wiki/File:Canale_5_-_2018_logo.svg",
+    "license": "Public domain"
+  },
+  "candy": {
+    "title": "Candy",
+    "category": "Design",
+    "tags": [
+      "elettrodomestici",
+      "brianza"
+    ],
+    "hex": "#414047",
+    "source": "https://commons.wikimedia.org/wiki/File:Candy_2024.svg",
+    "license": "CC0"
+  },
+  "cassa-depositi-prestiti": {
+    "title": "Cassa Depositi e Prestiti",
+    "category": "Finanza",
+    "tags": [
+      "cdp",
+      "roma"
+    ],
+    "hex": "#415464",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassa_Depositi_e_Prestiti_-_logo_(Italy,_2019-).svg",
+    "license": "Public domain"
+  },
+  "chicco": {
+    "title": "Chicco",
+    "category": "Design",
+    "tags": [
+      "infanzia",
+      "como"
+    ],
+    "hex": "#22376F",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicco_logo.svg",
+    "license": "Public domain"
+  },
+  "circumvesuviana": {
+    "title": "Circumvesuviana",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "napoli",
+      "eav"
+    ],
+    "hex": "#FF0000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Circumvesuviana.svg",
+    "license": "Public domain"
+  },
+  "coop": {
+    "title": "Coop",
+    "category": "GDO",
+    "tags": [
+      "supermercato",
+      "cooperativa"
+    ],
+    "hex": "#E30613",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Coop_Italia_1963-1984.svg",
+    "license": "Public domain"
+  },
+  "coopvoce": {
+    "title": "CoopVoce",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "mobile",
+      "coop"
+    ],
+    "hex": "#80B71B",
+    "source": "https://commons.wikimedia.org/wiki/File:CoopVoce_-_logo_(Italy,_2019).svg",
+    "license": "Public domain"
+  },
+  "corriere-della-sera": {
+    "title": "Corriere della Sera",
+    "category": "Media",
+    "tags": [
+      "quotidiano",
+      "giornale",
+      "milano"
+    ],
+    "hex": "#141215",
+    "source": "https://commons.wikimedia.org/wiki/File:Corriere_della_Sera.svg",
+    "license": "Public domain"
+  },
+  "cotral": {
+    "title": "Cotral",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "lazio"
+    ],
+    "hex": "#CC0935",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotral.svg",
+    "license": "Public domain"
+  },
+  "credem": {
+    "title": "Credem",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "reggio emilia"
+    ],
+    "hex": "#00421E",
+    "source": "https://commons.wikimedia.org/wiki/File:Credito_Emiliano_Logo.svg",
+    "license": "Public domain"
+  },
+  "dallara": {
+    "title": "Dallara",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "corse",
+      "parma"
+    ],
+    "hex": "#FDC300",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallara_logo.svg",
+    "license": "Public domain"
+  },
+  "datalogic": {
+    "title": "Datalogic",
+    "category": "Tech",
+    "tags": [
+      "barcode",
+      "bologna"
+    ],
+    "hex": "#002596",
+    "source": "https://commons.wikimedia.org/wiki/File:Datalogic_Logo.svg",
+    "license": "Public domain"
+  },
+  "de-nora": {
+    "title": "De Nora",
+    "category": "Energia",
+    "tags": [
+      "elettrochimica",
+      "milano"
+    ],
+    "hex": "#6EB74C",
+    "source": "https://commons.wikimedia.org/wiki/File:DeNoraLogo.svg",
+    "license": "Public domain"
+  },
+  "dedalus": {
+    "title": "Dedalus",
+    "category": "Tech",
+    "tags": [
+      "sanita",
+      "software",
+      "firenze"
+    ],
+    "hex": "#185092",
+    "source": "https://commons.wikimedia.org/wiki/File:Dedalus.svg",
+    "license": "Public domain"
+  },
+  "delonghi": {
+    "title": "De'Longhi",
+    "category": "Design",
+    "tags": [
+      "elettrodomestici",
+      "treviso"
+    ],
+    "hex": "#072240",
+    "source": "https://www.delonghi.com"
+  },
+  "despar": {
+    "title": "Despar",
+    "category": "GDO",
+    "tags": [
+      "supermercato"
+    ],
+    "hex": "#E30613",
+    "source": "https://commons.wikimedia.org/wiki/File:DESPAR-Logo.svg",
+    "license": "Public domain"
+  },
+  "diadora": {
+    "title": "Diadora",
+    "category": "Moda",
+    "tags": [
+      "sport",
+      "scarpe",
+      "treviso"
+    ],
+    "hex": "#1D1D1B",
+    "source": "https://commons.wikimedia.org/wiki/File:Diadora_logo.svg",
+    "license": "Public domain"
+  },
+  "dolomiti-bus": {
+    "title": "Dolomiti Bus",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "belluno"
+    ],
+    "hex": "#2E3192",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
+    "license": "Public domain"
+  },
   "ducati": {
     "title": "Ducati",
     "category": "Motori",
@@ -20,6 +709,141 @@
     ],
     "hex": "#CC0000",
     "source": "https://brandlogos.net/ducati-logo-vector-svg-92931.html"
+  },
+  "eataly": {
+    "title": "Eataly",
+    "category": "GDO",
+    "tags": [
+      "alimentari",
+      "torino"
+    ],
+    "hex": "#6B1010",
+    "source": "https://commons.wikimedia.org/wiki/File:Eataly_-_logo_(Italy,_2004).svg",
+    "license": "Public domain"
+  },
+  "emporio-armani": {
+    "title": "Emporio Armani",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#181818",
+    "source": "https://commons.wikimedia.org/wiki/File:Emporio_Armani_logo.svg",
+    "license": "Public domain"
+  },
+  "enel": {
+    "title": "Enel",
+    "category": "Energia",
+    "tags": [
+      "elettricita",
+      "gas",
+      "roma"
+    ],
+    "hex": "#E30613",
+    "source": "https://commons.wikimedia.org/wiki/File:Enel_Group_logo.svg",
+    "license": "Public domain"
+  },
+  "erg": {
+    "title": "ERG",
+    "category": "Energia",
+    "tags": [
+      "rinnovabili",
+      "genova"
+    ],
+    "hex": "#102D5D",
+    "source": "https://commons.wikimedia.org/wiki/File:ERG_logo.svg",
+    "license": "Public domain"
+  },
+  "etro": {
+    "title": "Etro",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Etro.svg",
+    "license": "Public domain"
+  },
+  "eurospin": {
+    "title": "Eurospin",
+    "category": "GDO",
+    "tags": [
+      "discount",
+      "verona"
+    ],
+    "hex": "#0069B1",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurospin_New_Logo.svg",
+    "license": "Public domain"
+  },
+  "famila": {
+    "title": "Famila",
+    "category": "GDO",
+    "tags": [
+      "supermercato",
+      "selex"
+    ],
+    "hex": "#E55204",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Famila.svg",
+    "license": "Public domain"
+  },
+  "fantic": {
+    "title": "Fantic",
+    "category": "Motori",
+    "tags": [
+      "moto",
+      "treviso"
+    ],
+    "hex": "#E4032C",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Fantic.svg",
+    "license": "Public domain"
+  },
+  "fastweb": {
+    "title": "Fastweb",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "fibra",
+      "milano"
+    ],
+    "hex": "#FDC400",
+    "source": "https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg",
+    "license": "Public domain"
+  },
+  "feltrinelli": {
+    "title": "Feltrinelli",
+    "category": "Media",
+    "tags": [
+      "libri",
+      "editore",
+      "milano"
+    ],
+    "hex": "#DE261C",
+    "source": "https://commons.wikimedia.org/wiki/File:Feltrinelli_Editore_Logo.svg",
+    "license": "Public domain"
+  },
+  "fendi": {
+    "title": "Fendi",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "roma"
+    ],
+    "hex": "#231F20",
+    "source": "https://commons.wikimedia.org/wiki/File:Fendi_logo.svg",
+    "license": "Public domain"
+  },
+  "ferragamo": {
+    "title": "Ferragamo",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "firenze"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Fergamo_-_logo_(Italy,_2022).svg",
+    "license": "Public domain"
   },
   "ferrari": {
     "title": "Ferrari",
@@ -31,6 +855,39 @@
     "hex": "#D40000",
     "source": "https://www.ferrari.com"
   },
+  "ferrero": {
+    "title": "Ferrero",
+    "category": "Alimentari",
+    "tags": [
+      "dolci",
+      "alba"
+    ],
+    "hex": "#470000",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrero_-_logo_brown_(Italy,_1964-).svg",
+    "license": "Public domain"
+  },
+  "ferrovie-sud-est": {
+    "title": "Ferrovie del Sud Est",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "puglia"
+    ],
+    "hex": "#006260",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrovie_del_Sud_Est_logo.svg",
+    "license": "Public domain"
+  },
+  "ferrovienord": {
+    "title": "Ferrovie Nord Milano",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "lombardia"
+    ],
+    "hex": "#005C8A",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg",
+    "license": "Public domain"
+  },
   "fiat": {
     "title": "Fiat",
     "category": "Motori",
@@ -40,6 +897,17 @@
     ],
     "hex": "#941711",
     "source": "https://www.fcaci.com/x/FIATv15"
+  },
+  "fideuram": {
+    "title": "Fideuram",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "private banking"
+    ],
+    "hex": "#006937",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Fideuram_%E2%80%93_Intesa_Sanpaolo_Private_Banking_S.p.A.svg",
+    "license": "Public domain"
   },
   "fila": {
     "title": "Fila",
@@ -51,6 +919,18 @@
     "hex": "#002D62",
     "source": "https://www.fila.com"
   },
+  "fincantieri": {
+    "title": "Fincantieri",
+    "category": "Tech",
+    "tags": [
+      "navi",
+      "cantieri",
+      "trieste"
+    ],
+    "hex": "#003878",
+    "source": "https://commons.wikimedia.org/wiki/File:Fincantieri_logo.svg",
+    "license": "Public domain"
+  },
   "fineco": {
     "title": "Fineco",
     "category": "Finanza",
@@ -60,6 +940,302 @@
     ],
     "hex": "#00549F",
     "source": "https://finecobank.com"
+  },
+  "frecciarossa": {
+    "title": "Frecciarossa",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "alta velocita",
+      "trenitalia"
+    ],
+    "hex": "#E41C39",
+    "source": "https://commons.wikimedia.org/wiki/File:Frecciarossa_TR_-_Logo.svg",
+    "license": "Public domain"
+  },
+  "fs-italiane": {
+    "title": "Ferrovie dello Stato Italiane",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "fs",
+      "roma"
+    ],
+    "hex": "#006465",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Ferrovie_dello_Stato_Italiane.svg",
+    "license": "Public domain"
+  },
+  "garr": {
+    "title": "GARR",
+    "category": "Tech",
+    "tags": [
+      "rete",
+      "ricerca"
+    ],
+    "hex": "#003883",
+    "source": "https://commons.wikimedia.org/wiki/File:GARR_logo.svg",
+    "license": "Public domain"
+  },
+  "generali": {
+    "title": "Generali",
+    "category": "Finanza",
+    "tags": [
+      "assicurazioni",
+      "trieste"
+    ],
+    "hex": "#C5281C",
+    "source": "https://commons.wikimedia.org/wiki/File:Generali_wordmark_logo.svg",
+    "license": "Public domain"
+  },
+  "geox": {
+    "title": "Geox",
+    "category": "Moda",
+    "tags": [
+      "scarpe",
+      "montebelluna"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Geox_-_logo_(Italy,_2003-).svg",
+    "license": "Public domain"
+  },
+  "gls": {
+    "title": "GLS",
+    "category": "Corrieri",
+    "tags": [
+      "spedizioni",
+      "pacchi"
+    ],
+    "hex": "#061AB1",
+    "source": "https://commons.wikimedia.org/wiki/File:GLS_Logo_2021.svg",
+    "license": "Public domain"
+  },
+  "gnv": {
+    "title": "GNV",
+    "category": "Trasporti",
+    "tags": [
+      "traghetti",
+      "genova"
+    ],
+    "hex": "#2F5BA7",
+    "source": "https://commons.wikimedia.org/wiki/File:GNV_logo.svg",
+    "license": "Public domain"
+  },
+  "golden-goose": {
+    "title": "Golden Goose",
+    "category": "Moda",
+    "tags": [
+      "sneakers",
+      "venezia"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Goose_logo.svg",
+    "license": "Public domain"
+  },
+  "grana-padano": {
+    "title": "Grana Padano",
+    "category": "Alimentari",
+    "tags": [
+      "formaggio",
+      "dop"
+    ],
+    "hex": "#231F20",
+    "source": "https://commons.wikimedia.org/wiki/File:Consorzio_Grana_Padano_logo.svg",
+    "license": "Public domain"
+  },
+  "granarolo": {
+    "title": "Granarolo",
+    "category": "Alimentari",
+    "tags": [
+      "latte",
+      "bologna"
+    ],
+    "hex": "#5CBCAD",
+    "source": "https://commons.wikimedia.org/wiki/File:Granarolo_corporate_POS2.svg",
+    "license": "Public domain"
+  },
+  "gtt": {
+    "title": "GTT",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "metro",
+      "torino"
+    ],
+    "hex": "#00529F",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_GTT.svg",
+    "license": "Public domain"
+  },
+  "gucci": {
+    "title": "Gucci",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "firenze"
+    ],
+    "hex": "#231F20",
+    "source": "https://commons.wikimedia.org/wiki/File:Gucci_Logo.svg",
+    "license": "Public domain"
+  },
+  "hera": {
+    "title": "Hera",
+    "category": "Energia",
+    "tags": [
+      "utility",
+      "bologna"
+    ],
+    "hex": "#009BDB",
+    "source": "https://commons.wikimedia.org/wiki/File:Hera_(Unternehmen)_logo.svg",
+    "license": "Public domain"
+  },
+  "il-post": {
+    "title": "Il Post",
+    "category": "Media",
+    "tags": [
+      "notizie",
+      "online",
+      "milano"
+    ],
+    "hex": "#332E2E",
+    "source": "https://commons.wikimedia.org/wiki/File:Il_Post_logo.svg",
+    "license": "Public domain"
+  },
+  "il-sole24-ore": {
+    "title": "Il Sole 24 Ore",
+    "category": "Media",
+    "tags": [
+      "quotidiano",
+      "economia",
+      "milano"
+    ],
+    "hex": "#0F0F0F",
+    "source": "https://commons.wikimedia.org/wiki/File:Il_Sole_24_Ore.svg",
+    "license": "Public domain"
+  },
+  "iliad": {
+    "title": "iliad",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "mobile",
+      "fibra"
+    ],
+    "hex": "#C11923",
+    "source": "https://commons.wikimedia.org/wiki/File:Iliad_logo.svg",
+    "license": "Public domain"
+  },
+  "illy": {
+    "title": "illy",
+    "category": "Alimentari",
+    "tags": [
+      "caffe",
+      "trieste"
+    ],
+    "hex": "#D9261C",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Illy.svg",
+    "license": "Public domain"
+  },
+  "intesa-sanpaolo": {
+    "title": "Intesa Sanpaolo",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "torino",
+      "milano"
+    ],
+    "hex": "#006A33",
+    "source": "https://commons.wikimedia.org/wiki/File:Intesa_Sanpaolo_logo.svg",
+    "license": "Public domain"
+  },
+  "iper": {
+    "title": "Iper La grande i",
+    "category": "GDO",
+    "tags": [
+      "ipermercato"
+    ],
+    "hex": "#EE1D23",
+    "source": "https://commons.wikimedia.org/wiki/File:Iper_La_grande_I_Logo.svg",
+    "license": "Public domain"
+  },
+  "iren": {
+    "title": "Iren",
+    "category": "Energia",
+    "tags": [
+      "utility",
+      "reggio emilia"
+    ],
+    "hex": "#030305",
+    "source": "https://commons.wikimedia.org/wiki/File:Iren_Logo.svg",
+    "license": "Public domain"
+  },
+  "isybank": {
+    "title": "isybank",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "digitale",
+      "bank"
+    ],
+    "hex": "#1B99FB",
+    "source": "https://commons.wikimedia.org/wiki/File:Isybank_logo.svg",
+    "license": "Public domain"
+  },
+  "ita-airways": {
+    "title": "ITA Airways",
+    "category": "Trasporti",
+    "tags": [
+      "aerei",
+      "volo",
+      "roma"
+    ],
+    "hex": "#006E44",
+    "source": "https://commons.wikimedia.org/wiki/File:ITA_Airways_Logo.svg",
+    "license": "Public domain"
+  },
+  "italferr": {
+    "title": "Italferr",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "ingegneria"
+    ],
+    "hex": "#006462",
+    "source": "https://commons.wikimedia.org/wiki/File:Italferr_logo.svg",
+    "license": "Public domain"
+  },
+  "italgas": {
+    "title": "Italgas",
+    "category": "Energia",
+    "tags": [
+      "gas",
+      "torino"
+    ],
+    "hex": "#0088CE",
+    "source": "https://commons.wikimedia.org/wiki/File:Italgas_Logo.svg",
+    "license": "Public domain"
+  },
+  "italia1": {
+    "title": "Italia 1",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "mediaset"
+    ],
+    "hex": "#028CD6",
+    "source": "https://commons.wikimedia.org/wiki/File:Italia_1_logo.svg",
+    "license": "Public domain"
+  },
+  "italo": {
+    "title": "NTV - Italo",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "alta velocita",
+      "ntv"
+    ],
+    "hex": "#951417",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuovo_Trasporto_Viaggiatori_(NTV)_logo.svg",
+    "license": "Public domain"
   },
   "iveco": {
     "title": "IVECO",
@@ -71,6 +1247,74 @@
     "hex": "#1554FF",
     "source": "https://www.iveco.com/global/welcome"
   },
+  "kappa": {
+    "title": "Kappa",
+    "category": "Moda",
+    "tags": [
+      "sport",
+      "torino"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Kappa_logo.svg",
+    "license": "Public domain"
+  },
+  "kartell": {
+    "title": "Kartell",
+    "category": "Design",
+    "tags": [
+      "arredamento",
+      "milano"
+    ],
+    "hex": "#E30613",
+    "source": "https://commons.wikimedia.org/wiki/File:Kartell_Logo.svg",
+    "license": "Public domain"
+  },
+  "kena-mobile": {
+    "title": "Kena Mobile",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "mobile"
+    ],
+    "hex": "#FFAF00",
+    "source": "https://commons.wikimedia.org/wiki/File:Kena_Mobile_logo_(2017-present).svg",
+    "license": "Public domain"
+  },
+  "la-perla": {
+    "title": "La Perla",
+    "category": "Moda",
+    "tags": [
+      "intimo",
+      "bologna"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Perla_Logo_New.svg",
+    "license": "Public domain"
+  },
+  "la-repubblica": {
+    "title": "la Repubblica",
+    "category": "Media",
+    "tags": [
+      "quotidiano",
+      "giornale",
+      "roma"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Repubblica_Logo.svg",
+    "license": "Public domain"
+  },
+  "la-stampa": {
+    "title": "La Stampa",
+    "category": "Media",
+    "tags": [
+      "quotidiano",
+      "giornale",
+      "torino"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Stampa.svg",
+    "license": "Public domain"
+  },
   "lamborghini": {
     "title": "Lamborghini",
     "category": "Motori",
@@ -81,6 +1325,139 @@
     "hex": "#B6A272",
     "source": "https://www.lamborghini.com"
   },
+  "lancia": {
+    "title": "Lancia",
+    "category": "Motori",
+    "tags": [
+      "auto",
+      "torino"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Lancia_Logo_2023.svg",
+    "license": "Public domain"
+  },
+  "lavazza": {
+    "title": "Lavazza",
+    "category": "Alimentari",
+    "tags": [
+      "caffe",
+      "torino"
+    ],
+    "hex": "#182C54",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavazza_-_logo_(Italy,_1995).svg",
+    "license": "Public domain"
+  },
+  "leonardo": {
+    "title": "Leonardo",
+    "category": "Tech",
+    "tags": [
+      "aerospazio",
+      "difesa",
+      "roma"
+    ],
+    "hex": "#E1001E",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Leonardo.svg",
+    "license": "Public domain"
+  },
+  "levissima": {
+    "title": "Levissima",
+    "category": "Alimentari",
+    "tags": [
+      "acqua",
+      "valtellina"
+    ],
+    "hex": "#0F6647",
+    "source": "https://commons.wikimedia.org/wiki/File:Levissima_Logo.svg",
+    "license": "Public domain"
+  },
+  "liu-jo": {
+    "title": "Liu Jo",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "carpi"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Liu_Jo_logo.svg",
+    "license": "Public domain"
+  },
+  "loacker": {
+    "title": "Loacker",
+    "category": "Alimentari",
+    "tags": [
+      "wafer",
+      "bolzano"
+    ],
+    "hex": "#D90812",
+    "source": "https://commons.wikimedia.org/wiki/File:Loacker_logo.svg",
+    "license": "Public domain"
+  },
+  "lotto": {
+    "title": "Lotto",
+    "category": "Moda",
+    "tags": [
+      "sport",
+      "treviso"
+    ],
+    "hex": "#FC0900",
+    "source": "https://commons.wikimedia.org/wiki/File:Lotto_Sport_Italia_logo.svg",
+    "license": "Public domain"
+  },
+  "lottomatica": {
+    "title": "Lottomatica",
+    "category": "Pagamenti",
+    "tags": [
+      "giochi",
+      "roma"
+    ],
+    "hex": "#173A86",
+    "source": "https://commons.wikimedia.org/wiki/File:Lottomatica_Logo.svg",
+    "license": "Public domain"
+  },
+  "luisa-spagnoli": {
+    "title": "Luisa Spagnoli",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "perugia"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Luisa_Spagnoli_logo.svg",
+    "license": "Public domain"
+  },
+  "luxottica": {
+    "title": "Luxottica",
+    "category": "Moda",
+    "tags": [
+      "occhiali",
+      "agordo"
+    ],
+    "hex": "#00447C",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxottica_logo.svg",
+    "license": "Public domain"
+  },
+  "macron": {
+    "title": "Macron",
+    "category": "Moda",
+    "tags": [
+      "sport",
+      "bologna"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Macron_SPA_(2019)_logo.svg",
+    "license": "Public domain"
+  },
+  "manfrotto": {
+    "title": "Manfrotto",
+    "category": "Design",
+    "tags": [
+      "treppiedi",
+      "fotografia"
+    ],
+    "hex": "#ED232A",
+    "source": "https://commons.wikimedia.org/wiki/File:Manfrotto_Logo.svg",
+    "license": "Public domain"
+  },
   "maserati": {
     "title": "Maserati",
     "category": "Motori",
@@ -90,6 +1467,1029 @@
     ],
     "hex": "#0C2340",
     "source": "https://www.stellantis.com/en/brands/maserati"
+  },
+  "max-mara": {
+    "title": "Max Mara",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "reggio emilia"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Max_Mara_logo.svg",
+    "license": "Public domain"
+  },
+  "mediaset-infinity": {
+    "title": "Mediaset Infinity",
+    "category": "Media",
+    "tags": [
+      "streaming",
+      "televisione"
+    ],
+    "hex": "#8520DA",
+    "source": "https://commons.wikimedia.org/wiki/File:Mediaset_Infinity_logo_(2023).svg",
+    "license": "Public domain"
+  },
+  "mercitalia-rail": {
+    "title": "Mercitalia Rail",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "merci"
+    ],
+    "hex": "#006564",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercitalia_Rail.svg",
+    "license": "Public domain"
+  },
+  "milano-serravalle": {
+    "title": "Milano Serravalle",
+    "category": "Trasporti",
+    "tags": [
+      "autostrade",
+      "tangenziali"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:MilanoSerravalle_MilanoTangenziali_Logo.svg",
+    "license": "Public domain"
+  },
+  "missoni": {
+    "title": "Missoni",
+    "category": "Moda",
+    "tags": [
+      "maglieria",
+      "varese"
+    ],
+    "hex": "#272425",
+    "source": "https://commons.wikimedia.org/wiki/File:Missoni_logo.svg",
+    "license": "Public domain"
+  },
+  "moleskine": {
+    "title": "Moleskine",
+    "category": "Design",
+    "tags": [
+      "taccuini",
+      "milano"
+    ],
+    "hex": "#1D1C1B",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Moleskine.svg",
+    "license": "Public domain"
+  },
+  "moncler": {
+    "title": "Moncler",
+    "category": "Moda",
+    "tags": [
+      "piumini",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Moncler_Group.svg",
+    "license": "Public domain"
+  },
+  "mondadori": {
+    "title": "Mondadori",
+    "category": "Media",
+    "tags": [
+      "editore",
+      "libri",
+      "milano"
+    ],
+    "hex": "#B41223",
+    "source": "https://commons.wikimedia.org/wiki/File:Mondadori_group_logo.svg",
+    "license": "Public domain"
+  },
+  "mooney": {
+    "title": "Mooney",
+    "category": "Pagamenti",
+    "tags": [
+      "sisalpay",
+      "bollette"
+    ],
+    "hex": "#4F4F4F",
+    "source": "https://commons.wikimedia.org/wiki/File:Mooney_-_logo_(Italy,_2020).svg",
+    "license": "Public domain"
+  },
+  "mooneygo": {
+    "title": "MooneyGo",
+    "category": "Pagamenti",
+    "tags": [
+      "pedaggio",
+      "parcheggio",
+      "mobilita"
+    ],
+    "hex": "#4F4F4F",
+    "source": "https://commons.wikimedia.org/wiki/File:MooneyGo_-_logo_(Italy,_2020).svg",
+    "license": "Public domain"
+  },
+  "moschino": {
+    "title": "Moschino",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Moschino_logo.svg",
+    "license": "Public domain"
+  },
+  "musixmatch": {
+    "title": "Musixmatch",
+    "category": "Tech",
+    "tags": [
+      "testi",
+      "musica",
+      "bologna"
+    ],
+    "hex": "#FF3D5A",
+    "source": "https://commons.wikimedia.org/wiki/File:Musixmatch_logo_icon_only.svg",
+    "license": "Public domain"
+  },
+  "mutuionline": {
+    "title": "MutuiOnline",
+    "category": "Finanza",
+    "tags": [
+      "mutui",
+      "comparatore"
+    ],
+    "hex": "#005596",
+    "source": "https://commons.wikimedia.org/wiki/File:MutuiOnline_logo.svg",
+    "license": "Public domain"
+  },
+  "namirial": {
+    "title": "Namirial",
+    "category": "Tech",
+    "tags": [
+      "firma digitale",
+      "pec",
+      "senigallia"
+    ],
+    "hex": "#111820",
+    "source": "https://commons.wikimedia.org/wiki/File:Namirial_logo.svg",
+    "license": "Public domain"
+  },
+  "nexi": {
+    "title": "Nexi",
+    "category": "Pagamenti",
+    "tags": [
+      "pos",
+      "carte",
+      "milano"
+    ],
+    "hex": "#2D32AA",
+    "source": "https://commons.wikimedia.org/wiki/File:Nexi_Logo.svg",
+    "license": "Public domain"
+  },
+  "nexive": {
+    "title": "Nexive",
+    "category": "Corrieri",
+    "tags": [
+      "spedizioni",
+      "posta"
+    ],
+    "hex": "#F17D14",
+    "source": "https://commons.wikimedia.org/wiki/File:Nexive-logo.svg",
+    "license": "Public domain"
+  },
+  "nove": {
+    "title": "Nove",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#28C8B4",
+    "source": "https://commons.wikimedia.org/wiki/File:Nove_-_Logo_2017.svg",
+    "license": "Public domain"
+  },
+  "nutella": {
+    "title": "Nutella",
+    "category": "Alimentari",
+    "tags": [
+      "crema",
+      "alba"
+    ],
+    "hex": "#E2001A",
+    "source": "https://commons.wikimedia.org/wiki/File:Nutella_logo.svg",
+    "license": "Public domain"
+  },
+  "olidata": {
+    "title": "Olidata",
+    "category": "Tech",
+    "tags": [
+      "informatica",
+      "computer"
+    ],
+    "hex": "#1D2347",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_olidata_2023.svg",
+    "license": "Public domain"
+  },
+  "olivetti": {
+    "title": "Olivetti",
+    "category": "Tech",
+    "tags": [
+      "informatica",
+      "ivrea"
+    ],
+    "hex": "#005385",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivetti_logo_(1971-2009).svg",
+    "license": "Public domain"
+  },
+  "ovs": {
+    "title": "OVS",
+    "category": "GDO",
+    "tags": [
+      "abbigliamento",
+      "venezia"
+    ],
+    "hex": "#FBBA07",
+    "source": "https://commons.wikimedia.org/wiki/File:OVS_logo_2014.svg",
+    "license": "Public domain"
+  },
+  "parmalat": {
+    "title": "Parmalat",
+    "category": "Alimentari",
+    "tags": [
+      "latte",
+      "parma"
+    ],
+    "hex": "#005091",
+    "source": "https://commons.wikimedia.org/wiki/File:Parmalat_logo.svg",
+    "license": "Public domain"
+  },
+  "parmigiano-reggiano": {
+    "title": "Parmigiano Reggiano",
+    "category": "Alimentari",
+    "tags": [
+      "formaggio",
+      "dop"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Parmigiano_reggiano.svg",
+    "license": "Public domain"
+  },
+  "perugina": {
+    "title": "Perugina",
+    "category": "Alimentari",
+    "tags": [
+      "cioccolato",
+      "perugia"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Perugina.svg",
+    "license": "Public domain"
+  },
+  "piaggio": {
+    "title": "Piaggio",
+    "category": "Motori",
+    "tags": [
+      "scooter",
+      "pontedera"
+    ],
+    "hex": "#004F9E",
+    "source": "https://commons.wikimedia.org/wiki/File:Piaggio-logo.svg",
+    "license": "Public domain"
+  },
+  "pininfarina": {
+    "title": "Pininfarina",
+    "category": "Motori",
+    "tags": [
+      "design",
+      "torino"
+    ],
+    "hex": "#656575",
+    "source": "https://commons.wikimedia.org/wiki/File:Pininfarina_wordmark.svg",
+    "license": "Public domain"
+  },
+  "pinko": {
+    "title": "Pinko",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "fidenza"
+    ],
+    "hex": "#231F20",
+    "source": "https://commons.wikimedia.org/wiki/File:Pinko_logo.svg",
+    "license": "Public domain"
+  },
+  "pirelli": {
+    "title": "Pirelli",
+    "category": "Motori",
+    "tags": [
+      "pneumatici",
+      "milano"
+    ],
+    "hex": "#FEE102",
+    "source": "https://commons.wikimedia.org/wiki/File:Pirelli_-_logo_full_(Italy,_1997).svg",
+    "license": "Public domain"
+  },
+  "plenitude-be-charge": {
+    "title": "Be Charge",
+    "category": "Energia",
+    "tags": [
+      "ricarica",
+      "auto elettriche",
+      "plenitude"
+    ],
+    "hex": "#3B365F",
+    "source": "https://commons.wikimedia.org/wiki/File:Be_Charge_logo.svg",
+    "license": "Public domain"
+  },
+  "popolare-di-sondrio": {
+    "title": "Banca Popolare di Sondrio",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank"
+    ],
+    "hex": "#00537E",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg",
+    "license": "Public domain"
+  },
+  "poste-italiane": {
+    "title": "Poste Italiane",
+    "category": "Corrieri",
+    "tags": [
+      "poste",
+      "spedizioni",
+      "roma"
+    ],
+    "hex": "#0047BB",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg",
+    "license": "Public domain"
+  },
+  "postepay": {
+    "title": "Postepay",
+    "category": "Pagamenti",
+    "tags": [
+      "carta",
+      "prepagata",
+      "poste"
+    ],
+    "hex": "#0051A0",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Postepay.svg",
+    "license": "Public domain"
+  },
+  "prada": {
+    "title": "Prada",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg",
+    "license": "Public domain"
+  },
+  "prestitionline": {
+    "title": "PrestitiOnline",
+    "category": "Finanza",
+    "tags": [
+      "prestiti",
+      "comparatore"
+    ],
+    "hex": "#005953",
+    "source": "https://commons.wikimedia.org/wiki/File:Prestitionline-logo.svg",
+    "license": "Public domain"
+  },
+  "radio-deejay": {
+    "title": "Radio Deejay",
+    "category": "Media",
+    "tags": [
+      "radio",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Deejay.svg",
+    "license": "Public domain"
+  },
+  "radio105": {
+    "title": "Radio 105",
+    "category": "Media",
+    "tags": [
+      "radio",
+      "milano"
+    ],
+    "hex": "#1D1D1B",
+    "source": "https://commons.wikimedia.org/wiki/File:Radio_105_logo.svg",
+    "license": "Public domain"
+  },
+  "rai": {
+    "title": "Rai",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "servizio pubblico"
+    ],
+    "hex": "#000099",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_RAI_(2016).svg",
+    "license": "Public domain"
+  },
+  "rai-news24": {
+    "title": "Rai News 24",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "notizie"
+    ],
+    "hex": "#000099",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_News_24_logo_(2022).svg",
+    "license": "Public domain"
+  },
+  "rai1": {
+    "title": "Rai 1",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#4144C5",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_1_-_Logo_2016.svg",
+    "license": "Public domain"
+  },
+  "rai2": {
+    "title": "Rai 2",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#E61C23",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg",
+    "license": "Public domain"
+  },
+  "rai3": {
+    "title": "Rai 3",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#00B46E",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_3_-_Logo_2016.svg",
+    "license": "Public domain"
+  },
+  "rai4": {
+    "title": "Rai 4",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#9D2FE5",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_4_-_Logo_2016.svg",
+    "license": "Public domain"
+  },
+  "rai5": {
+    "title": "Rai 5",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#606923",
+    "source": "https://commons.wikimedia.org/wiki/File:Rai_5_-_Logo_2017.svg",
+    "license": "Public domain"
+  },
+  "rcs": {
+    "title": "RCS MediaGroup",
+    "category": "Media",
+    "tags": [
+      "editore",
+      "milano"
+    ],
+    "hex": "#003D68",
+    "source": "https://commons.wikimedia.org/wiki/File:RCS_Media_Group_logo.svg",
+    "license": "Public domain"
+  },
+  "registro-it": {
+    "title": "Registro .it",
+    "category": "Tech",
+    "tags": [
+      "domini",
+      "cnr",
+      "pisa"
+    ],
+    "hex": "#FF0000",
+    "source": "https://commons.wikimedia.org/wiki/File:Registro_.it_logo.svg",
+    "license": "Public domain"
+  },
+  "reply": {
+    "title": "Reply",
+    "category": "Tech",
+    "tags": [
+      "consulenza",
+      "torino"
+    ],
+    "hex": "#004E59",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Reply.svg",
+    "license": "Public domain"
+  },
+  "rete4": {
+    "title": "Rete 4",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "mediaset"
+    ],
+    "hex": "#F04602",
+    "source": "https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg",
+    "license": "Public domain"
+  },
+  "rfi": {
+    "title": "Rete Ferroviaria Italiana",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "rfi",
+      "stazioni"
+    ],
+    "hex": "#006A6A",
+    "source": "https://commons.wikimedia.org/wiki/File:Rete_Ferroviaria_Italiana_logo.svg",
+    "license": "Public domain"
+  },
+  "roberto-cavalli": {
+    "title": "Roberto Cavalli",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "firenze"
+    ],
+    "hex": "#1A171C",
+    "source": "https://commons.wikimedia.org/wiki/File:Roberto-Cavalli-Logo.svg",
+    "license": "Public domain"
+  },
+  "rtl1025": {
+    "title": "RTL 102.5",
+    "category": "Media",
+    "tags": [
+      "radio"
+    ],
+    "hex": "#FF0000",
+    "source": "https://commons.wikimedia.org/wiki/File:RTL_102.5_logo.svg",
+    "license": "Public domain"
+  },
+  "saeco": {
+    "title": "Saeco",
+    "category": "Design",
+    "tags": [
+      "caffe",
+      "macchine"
+    ],
+    "hex": "#D71921",
+    "source": "https://commons.wikimedia.org/wiki/File:Saeco-Logo.svg",
+    "license": "Public domain"
+  },
+  "saipem": {
+    "title": "Saipem",
+    "category": "Energia",
+    "tags": [
+      "ingegneria",
+      "oil"
+    ],
+    "hex": "#F08A04",
+    "source": "https://commons.wikimedia.org/wiki/File:Saipem_logo.svg",
+    "license": "Public domain"
+  },
+  "san-pellegrino": {
+    "title": "Sanpellegrino",
+    "category": "Alimentari",
+    "tags": [
+      "acqua",
+      "bergamo"
+    ],
+    "hex": "#062251",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanpelegrino.svg",
+    "license": "Public domain"
+  },
+  "satispay": {
+    "title": "Satispay",
+    "category": "Pagamenti",
+    "tags": [
+      "mobile",
+      "app",
+      "cuneo"
+    ],
+    "hex": "#FF3D00",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_di_Satispay.svg",
+    "license": "Public domain"
+  },
+  "sda": {
+    "title": "SDA Express Courier",
+    "category": "Corrieri",
+    "tags": [
+      "spedizioni",
+      "pacchi",
+      "poste"
+    ],
+    "hex": "#2A6B9B",
+    "source": "https://commons.wikimedia.org/wiki/File:SDA_poste_logo.svg",
+    "license": "Public domain"
+  },
+  "segafredo": {
+    "title": "Segafredo Zanetti",
+    "category": "Alimentari",
+    "tags": [
+      "caffe",
+      "bologna"
+    ],
+    "hex": "#E03127",
+    "source": "https://commons.wikimedia.org/wiki/File:Segafredo_Zanetti_logo.svg",
+    "license": "Public domain"
+  },
+  "sergio-rossi": {
+    "title": "Sergio Rossi",
+    "category": "Moda",
+    "tags": [
+      "scarpe"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Sergio_Rossi_logo.svg",
+    "license": "Public domain"
+  },
+  "siremar": {
+    "title": "Siremar",
+    "category": "Trasporti",
+    "tags": [
+      "traghetti",
+      "sicilia"
+    ],
+    "hex": "#006AB2",
+    "source": "https://commons.wikimedia.org/wiki/File:Siremar_logo.svg",
+    "license": "Public domain"
+  },
+  "sisal": {
+    "title": "Sisal",
+    "category": "Pagamenti",
+    "tags": [
+      "giochi",
+      "ricevitoria"
+    ],
+    "hex": "#00643A",
+    "source": "https://commons.wikimedia.org/wiki/File:Sisal_logo_(2013-present).svg",
+    "license": "Public domain"
+  },
+  "sisley": {
+    "title": "Sisley",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "treviso"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Sisley_logo.svg",
+    "license": "Public domain"
+  },
+  "sita-sud": {
+    "title": "SITA Sud",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "sud"
+    ],
+    "hex": "#186BBB",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_SITA_Sud.svg",
+    "license": "Public domain"
+  },
+  "sky-tg24": {
+    "title": "Sky TG24",
+    "category": "Media",
+    "tags": [
+      "notizie",
+      "televisione"
+    ],
+    "hex": "#D40000",
+    "source": "https://commons.wikimedia.org/wiki/File:Sky_TG24_logo_(2021).svg",
+    "license": "Public domain"
+  },
+  "smeg": {
+    "title": "Smeg",
+    "category": "Design",
+    "tags": [
+      "elettrodomestici",
+      "reggio emilia"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Smeg_logo.svg",
+    "license": "Public domain"
+  },
+  "sole365": {
+    "title": "Sole 365",
+    "category": "GDO",
+    "tags": [
+      "supermercato",
+      "campania"
+    ],
+    "hex": "#FF8800",
+    "source": "https://commons.wikimedia.org/wiki/File:Sole_365_Logo.svg",
+    "license": "Public domain"
+  },
+  "spid": {
+    "title": "SPID",
+    "category": "Pagamenti",
+    "tags": [
+      "identita digitale",
+      "pa",
+      "servizi pubblici"
+    ],
+    "hex": "#0066CC",
+    "source": "https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
+    "license": "CC0"
+  },
+  "stmicroelectronics": {
+    "title": "STMicroelectronics",
+    "category": "Tech",
+    "tags": [
+      "semiconduttori",
+      "chip",
+      "agrate"
+    ],
+    "hex": "#03234B",
+    "source": "https://commons.wikimedia.org/wiki/File:ST_logo_2020_blue_V.svg",
+    "license": "Public domain"
+  },
+  "stone-island": {
+    "title": "Stone Island",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "ravarino"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Stone-Island-Logo.svg",
+    "license": "Public domain"
+  },
+  "superga": {
+    "title": "Superga",
+    "category": "Moda",
+    "tags": [
+      "scarpe",
+      "torino"
+    ],
+    "hex": "#000F47",
+    "source": "https://commons.wikimedia.org/wiki/File:Superga_logo.svg",
+    "license": "Public domain"
+  },
+  "telepass": {
+    "title": "Telepass",
+    "category": "Trasporti",
+    "tags": [
+      "telepedaggio",
+      "autostrade"
+    ],
+    "hex": "#0057B7",
+    "source": "https://commons.wikimedia.org/wiki/File:Telepass_(azienda)_logo_2021.svg",
+    "license": "Public domain"
+  },
+  "telespazio": {
+    "title": "Telespazio",
+    "category": "Tech",
+    "tags": [
+      "satelliti",
+      "spazio",
+      "roma"
+    ],
+    "hex": "#E40018",
+    "source": "https://commons.wikimedia.org/wiki/File:Telespazio.svg",
+    "license": "Public domain"
+  },
+  "tep-parma": {
+    "title": "TEP Parma",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "parma"
+    ],
+    "hex": "#1152BA",
+    "source": "https://commons.wikimedia.org/wiki/File:TEP_Trasporti_Pubblici_Parma_-_logo_blue_(Italy).svg",
+    "license": "Public domain"
+  },
+  "terna": {
+    "title": "Terna",
+    "category": "Energia",
+    "tags": [
+      "rete elettrica",
+      "roma"
+    ],
+    "hex": "#295FB9",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
+    "license": "Public domain"
+  },
+  "ticketone": {
+    "title": "TicketOne",
+    "category": "Tech",
+    "tags": [
+      "biglietti",
+      "eventi"
+    ],
+    "hex": "#2D2869",
+    "source": "https://commons.wikimedia.org/wiki/File:TicketOne_logo.svg",
+    "license": "Public domain"
+  },
+  "tim": {
+    "title": "TIM",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "telefonia",
+      "internet"
+    ],
+    "hex": "#004691",
+    "source": "https://commons.wikimedia.org/wiki/File:TIM_logo_(2016-present).svg",
+    "license": "Public domain"
+  },
+  "tinexta": {
+    "title": "Tinexta",
+    "category": "Tech",
+    "tags": [
+      "servizi digitali",
+      "roma"
+    ],
+    "hex": "#0073A6",
+    "source": "https://commons.wikimedia.org/wiki/File:Tinexta_Logo.svg",
+    "license": "Public domain"
+  },
+  "tirrenia": {
+    "title": "Tirrenia",
+    "category": "Trasporti",
+    "tags": [
+      "traghetti",
+      "navi"
+    ],
+    "hex": "#00629C",
+    "source": "https://commons.wikimedia.org/wiki/File:Tirrenia_di_Navigazione_logo.svg",
+    "license": "Public domain"
+  },
+  "tiscali": {
+    "title": "Tiscali",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "internet",
+      "cagliari"
+    ],
+    "hex": "#5B5BA5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tiscali_logo_(2019-present).svg",
+    "license": "Public domain"
+  },
+  "todis": {
+    "title": "Todis",
+    "category": "GDO",
+    "tags": [
+      "discount"
+    ],
+    "hex": "#006241",
+    "source": "https://commons.wikimedia.org/wiki/File:NEW_Logo_Todis.svg",
+    "license": "Public domain"
+  },
+  "tods": {
+    "title": "Tod's",
+    "category": "Moda",
+    "tags": [
+      "scarpe",
+      "marche"
+    ],
+    "hex": "#231F20",
+    "source": "https://commons.wikimedia.org/wiki/File:Tods.svg",
+    "license": "Public domain"
+  },
+  "toremar": {
+    "title": "Toremar",
+    "category": "Trasporti",
+    "tags": [
+      "traghetti",
+      "toscana"
+    ],
+    "hex": "#B6044B",
+    "source": "https://commons.wikimedia.org/wiki/File:Toremar_-_Logo_2012.svg",
+    "license": "Public domain"
+  },
+  "translated": {
+    "title": "Translated",
+    "category": "Tech",
+    "tags": [
+      "traduzioni",
+      "roma"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Translated_company_logo.svg",
+    "license": "Public domain"
+  },
+  "trenord": {
+    "title": "Trenord",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "lombardia",
+      "milano"
+    ],
+    "hex": "#006B3B",
+    "source": "https://commons.wikimedia.org/wiki/File:Trenord_Logo.svg",
+    "license": "Public domain"
+  },
+  "trentino-trasporti": {
+    "title": "Trentino Trasporti",
+    "category": "Trasporti",
+    "tags": [
+      "autobus",
+      "treni",
+      "trento"
+    ],
+    "hex": "#00628B",
+    "source": "https://commons.wikimedia.org/wiki/File:Trentino_Trasporti_Logo_2.svg",
+    "license": "Public domain"
+  },
+  "trussardi": {
+    "title": "Trussardi",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "bergamo"
+    ],
+    "hex": "#222221",
+    "source": "https://commons.wikimedia.org/wiki/File:Trussardi_logo.svg",
+    "license": "Public domain"
+  },
+  "tv8": {
+    "title": "TV8",
+    "category": "Media",
+    "tags": [
+      "televisione"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:TV8_logo.svg",
+    "license": "Public domain"
+  },
+  "unicredit": {
+    "title": "UniCredit",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "bank",
+      "milano"
+    ],
+    "hex": "#E2001A",
+    "source": "https://commons.wikimedia.org/wiki/File:Unicredit_logo.svg",
+    "license": "Public domain"
+  },
+  "unipol": {
+    "title": "Unipol",
+    "category": "Finanza",
+    "tags": [
+      "assicurazioni",
+      "banca",
+      "bologna"
+    ],
+    "hex": "#0F3250",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Unipol_2025.svg",
+    "license": "Public domain"
+  },
+  "unipolmove": {
+    "title": "UnipolMove",
+    "category": "Trasporti",
+    "tags": [
+      "telepedaggio",
+      "autostrade"
+    ],
+    "hex": "#003661",
+    "source": "https://commons.wikimedia.org/wiki/File:UnipolMove_logo.svg",
+    "license": "Public domain"
+  },
+  "unipolsai": {
+    "title": "UnipolSai",
+    "category": "Finanza",
+    "tags": [
+      "assicurazioni",
+      "bologna"
+    ],
+    "hex": "#024664",
+    "source": "https://commons.wikimedia.org/wiki/File:UnipolSai_Logo.svg",
+    "license": "Public domain"
+  },
+  "valentino": {
+    "title": "Valentino",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "roma"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Valentino_logo.svg",
+    "license": "Public domain"
+  },
+  "versace": {
+    "title": "Versace",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg",
+    "license": "Public domain"
+  },
+  "very-mobile": {
+    "title": "Very Mobile",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "mobile"
+    ],
+    "hex": "#13A538",
+    "source": "https://commons.wikimedia.org/wiki/File:Very_Mobile_logo.svg",
+    "license": "Public domain"
   },
   "vespa": {
     "title": "Vespa",
@@ -102,5 +2502,50 @@
     "hex": "#85B09A",
     "source": "https://www.piaggiogroup.com/en/archive/document/logo-guide",
     "guidelines": "https://www.piaggiogroup.com/en/archive/document/logo-guide"
+  },
+  "virgilio": {
+    "title": "Virgilio",
+    "category": "Tech",
+    "tags": [
+      "portale",
+      "web"
+    ],
+    "hex": "#000000",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Virgilio_2016.svg",
+    "license": "Public domain"
+  },
+  "voiello": {
+    "title": "Voiello",
+    "category": "Alimentari",
+    "tags": [
+      "pasta",
+      "napoli"
+    ],
+    "hex": "#012169",
+    "source": "https://commons.wikimedia.org/wiki/File:Voiello_logo.svg",
+    "license": "Public domain"
+  },
+  "windtre": {
+    "title": "WindTre",
+    "category": "Telco",
+    "tags": [
+      "operatore",
+      "telefonia",
+      "internet"
+    ],
+    "hex": "#FF6B00",
+    "source": "https://commons.wikimedia.org/wiki/File:Wind_Tre_logo_2020.svg",
+    "license": "Public domain"
+  },
+  "yamamay": {
+    "title": "Yamamay",
+    "category": "Moda",
+    "tags": [
+      "intimo",
+      "gallarate"
+    ],
+    "hex": "#B51032",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamamay_logo.svg",
+    "license": "Public domain"
   }
 }

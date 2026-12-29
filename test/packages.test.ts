@@ -53,6 +53,49 @@ describe('@italia-svg/brands', () => {
   })
 })
 
+describe('@italia-svg/brands catalogue', () => {
+  const { brands } = brandsPkg
+
+  it.each(brands)('$name is safe, monochrome and 24x24', (brand) => {
+    const root = parse(brand.svg)
+    expect(root.getAttribute('viewBox')).toBe('0 0 24 24')
+    expect(root.getAttribute('fill')).toBe('currentColor')
+    expect(root.querySelector('title')?.textContent).toBeTruthy()
+    expect(brand.svg).not.toMatch(/<script|<image|<style|<text|<foreignObject|\son\w+=|href="(?!#)|url\((?!#)/i)
+    // only masks may paint, in black and white
+    for (const node of root.querySelectorAll('[fill], [stroke]')) {
+      for (const paint of [node.getAttribute('fill'), node.getAttribute('stroke')]) {
+        expect([null, 'none', '#fff', '#000']).toContain(paint)
+      }
+    }
+  })
+
+  it('keeps ids unique across logos, so that they can be inlined together', () => {
+    const ids: string[] = []
+    for (const brand of brands) {
+      const root = parse(brand.svg)
+      const own = [...root.querySelectorAll('[id]')].map((node) => node.id)
+      for (const [, url, href] of brand.svg.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)) {
+        expect(own).toContain(url ?? href)
+      }
+      ids.push(...own)
+    }
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('only takes public domain or CC0 files from Wikimedia Commons', () => {
+    for (const brand of brands.filter((b) => b.license)) {
+      expect(['Public domain', 'CC0']).toContain(brand.license)
+      expect(brand.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.svg$/i)
+    }
+  })
+
+  it('attributes every trademark in NOTICE.md', () => {
+    const notice = readFileSync(inPackage('brands', 'NOTICE.md'), 'utf8')
+    for (const brand of brands) expect(notice).toContain(`| ${brand.title} |`)
+  })
+})
+
 describe('package separation', () => {
   it.each(['icons', 'maps'])('%s does not depend on brands', (pkg) => {
     const manifest = readFileSync(inPackage(pkg, 'package.json'), 'utf8')
