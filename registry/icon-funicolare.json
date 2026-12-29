@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-funicolare",
+  "type": "registry:component",
+  "title": "Funicolare",
+  "description": "Funicolare (Trasporti Locali): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Trasporti Locali"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/funicolare-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FunicolareIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"m2 22 20-8M4 16v-6l12-5 4 4v1Zm3-5 3-1m4-2 2-1M7 15v5m9-9v5\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

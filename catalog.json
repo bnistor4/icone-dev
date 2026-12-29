@@ -5,7 +5,7 @@
   "notice": "Licences differ per asset. Brand logos are trademarks of their owners: https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md",
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
-    "icons": 237,
+    "icons": 267,
     "brands": 350,
     "regions": 20
   },
@@ -27,8 +27,13 @@
     },
     {
       "type": "icon",
+      "category": "Pubblica Amministrazione",
+      "count": 10
+    },
+    {
+      "type": "icon",
       "category": "Sanità & Farmacia",
-      "count": 6
+      "count": 16
     },
     {
       "type": "icon",
@@ -49,6 +54,11 @@
       "type": "icon",
       "category": "Cultura & Sport",
       "count": 49
+    },
+    {
+      "type": "icon",
+      "category": "Trasporti Locali",
+      "count": 10
     },
     {
       "type": "icon",
@@ -269,6 +279,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-agriturismo.json"
     },
     {
+      "name": "altoparlante-civico",
+      "title": "Altoparlante civico",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "avviso",
+        "comunicazione",
+        "annuncio"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/altoparlante-civico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/altoparlante-civico.svg",
+      "registryName": "icon-altoparlante-civico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-altoparlante-civico.json"
+    },
+    {
       "name": "ambulanza",
       "title": "Ambulanza 118",
       "category": "Sanità & Farmacia",
@@ -342,6 +368,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-arancino.json"
     },
     {
+      "name": "archivio-comunale",
+      "title": "Archivio comunale",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "atti",
+        "fascicoli",
+        "archiviazione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/archivio-comunale.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/archivio-comunale.svg",
+      "registryName": "icon-archivio-comunale",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-archivio-comunale.json"
+    },
+    {
       "name": "arco-della-pace",
       "title": "Arco della Pace",
       "category": "Landmarks & Architettura",
@@ -412,6 +454,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/auto-formula.svg",
       "registryName": "icon-auto-formula",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-auto-formula.json"
+    },
+    {
+      "name": "autobus-urbano",
+      "title": "Autobus urbano",
+      "category": "Trasporti Locali",
+      "tags": [
+        "bus",
+        "tpl",
+        "linea urbana"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/autobus-urbano.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/autobus-urbano.svg",
+      "registryName": "icon-autobus-urbano",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-autobus-urbano.json"
     },
     {
       "name": "autostrada",
@@ -528,6 +586,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/bici-da-corsa.svg",
       "registryName": "icon-bici-da-corsa",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bici-da-corsa.json"
+    },
+    {
+      "name": "biglietto-trasporto",
+      "title": "Biglietto di trasporto",
+      "category": "Trasporti Locali",
+      "tags": [
+        "titolo di viaggio",
+        "ticket",
+        "corsa"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/biglietto-trasporto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/biglietto-trasporto.svg",
+      "registryName": "icon-biglietto-trasporto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-biglietto-trasporto.json"
+    },
+    {
+      "name": "bilancia-giustizia",
+      "title": "Bilancia della giustizia",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "tribunale",
+        "diritti",
+        "legge"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/bilancia-giustizia.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/bilancia-giustizia.svg",
+      "registryName": "icon-bilancia-giustizia",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bilancia-giustizia.json"
     },
     {
       "name": "binario-ferroviario",
@@ -926,6 +1016,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cappuccino.json"
     },
     {
+      "name": "capsula",
+      "title": "Capsula",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "farmaco",
+        "medicinale",
+        "pillola"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/capsula.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/capsula.svg",
+      "registryName": "icon-capsula",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-capsula.json"
+    },
+    {
       "name": "carnival-mask",
       "title": "Maschera",
       "category": "Cultura & Sport",
@@ -1168,6 +1274,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cavatappi.json"
     },
     {
+      "name": "cerotto",
+      "title": "Cerotto",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "medicazione",
+        "ferita",
+        "primo soccorso"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/cerotto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cerotto.svg",
+      "registryName": "icon-cerotto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cerotto.json"
+    },
+    {
       "name": "chiave-casa",
       "title": "Chiave di casa",
       "category": "Casa & Ufficio",
@@ -1400,6 +1522,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-dare-precedenza.json"
     },
     {
+      "name": "dente",
+      "title": "Dente",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "dentista",
+        "odontoiatria",
+        "igiene orale"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/dente.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/dente.svg",
+      "registryName": "icon-dente",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-dente.json"
+    },
+    {
       "name": "divieto-sosta",
       "title": "Divieto di sosta",
       "category": "Trasporti & Segnaletica stradale",
@@ -1486,6 +1624,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-edicola.json"
     },
     {
+      "name": "elettrocardiogramma",
+      "title": "Elettrocardiogramma",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "ecg",
+        "cuore",
+        "battito"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/elettrocardiogramma.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/elettrocardiogramma.svg",
+      "registryName": "icon-elettrocardiogramma",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-elettrocardiogramma.json"
+    },
+    {
       "name": "espresso",
       "title": "Espresso",
       "category": "Food & DOP",
@@ -1568,6 +1722,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/fattura.svg",
       "registryName": "icon-fattura",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-fattura.json"
+    },
+    {
+      "name": "fermata-bus",
+      "title": "Fermata autobus",
+      "category": "Trasporti Locali",
+      "tags": [
+        "palina",
+        "bus",
+        "tpl"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/fermata-bus.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/fermata-bus.svg",
+      "registryName": "icon-fermata-bus",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-fermata-bus.json"
     },
     {
       "name": "fico-dindia",
@@ -1747,6 +1917,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-forbici-sarto.json"
     },
     {
+      "name": "funicolare",
+      "title": "Funicolare",
+      "category": "Trasporti Locali",
+      "tags": [
+        "trasporto a fune",
+        "pendenza",
+        "collina"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/funicolare.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/funicolare.svg",
+      "registryName": "icon-funicolare",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-funicolare.json"
+    },
+    {
       "name": "funivia",
       "title": "Funivia",
       "category": "Trasporti & Segnaletica stradale",
@@ -1901,6 +2087,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/iban.svg",
       "registryName": "icon-iban",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-iban.json"
+    },
+    {
+      "name": "impronta-digitale",
+      "title": "Impronta digitale",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "biometria",
+        "identificazione",
+        "accesso"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/impronta-digitale.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/impronta-digitale.svg",
+      "registryName": "icon-impronta-digitale",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-impronta-digitale.json"
+    },
+    {
+      "name": "interscambio",
+      "title": "Interscambio",
+      "category": "Trasporti Locali",
+      "tags": [
+        "coincidenza",
+        "cambio linea",
+        "nodo"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/interscambio.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/interscambio.svg",
+      "registryName": "icon-interscambio",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-interscambio.json"
     },
     {
       "name": "isee",
@@ -2061,6 +2279,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lettino-spiaggia.json"
     },
     {
+      "name": "letto-ospedaliero",
+      "title": "Letto ospedaliero",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "ricovero",
+        "degenza",
+        "reparto"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/letto-ospedaliero.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/letto-ospedaliero.svg",
+      "registryName": "icon-letto-ospedaliero",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-letto-ospedaliero.json"
+    },
+    {
       "name": "libro-antico",
       "title": "Libro antico",
       "category": "Cultura & Sport",
@@ -2111,6 +2345,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/livello-idrometrico.svg",
       "registryName": "icon-livello-idrometrico",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-livello-idrometrico.json"
+    },
+    {
+      "name": "lucchetto-digitale",
+      "title": "Lucchetto digitale",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "sicurezza",
+        "autenticazione",
+        "privacy"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/lucchetto-digitale.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/lucchetto-digitale.svg",
+      "registryName": "icon-lucchetto-digitale",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lucchetto-digitale.json"
     },
     {
       "name": "macchina-cucire",
@@ -2224,6 +2474,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-marca-da-bollo.json"
     },
     {
+      "name": "martelletto-giudice",
+      "title": "Martelletto del giudice",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "tribunale",
+        "sentenza",
+        "giustizia"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/martelletto-giudice.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/martelletto-giudice.svg",
+      "registryName": "icon-martelletto-giudice",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-martelletto-giudice.json"
+    },
+    {
       "name": "maschera-sci",
       "title": "Maschera da sci",
       "category": "Cultura & Sport",
@@ -2318,6 +2584,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-metropolitana.json"
     },
     {
+      "name": "microscopio",
+      "title": "Microscopio",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "diagnostica",
+        "laboratorio",
+        "analisi"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/microscopio.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/microscopio.svg",
+      "registryName": "icon-microscopio",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-microscopio.json"
+    },
+    {
       "name": "modello730",
       "title": "Modello 730",
       "category": "Fintech & PA",
@@ -2385,6 +2667,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-mozzarella.json"
     },
     {
+      "name": "municipio",
+      "title": "Municipio",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "comune",
+        "palazzo comunale",
+        "ente locale"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/municipio.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/municipio.svg",
+      "registryName": "icon-municipio",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-municipio.json"
+    },
+    {
       "name": "nebbia",
       "title": "Nebbia",
       "category": "Meteo & Ambiente",
@@ -2417,6 +2715,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/nuraghe.svg",
       "registryName": "icon-nuraghe",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-nuraghe.json"
+    },
+    {
+      "name": "occhiali-da-vista",
+      "title": "Occhiali da vista",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "ottica",
+        "oculista",
+        "vista"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/occhiali-da-vista.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/occhiali-da-vista.svg",
+      "registryName": "icon-occhiali-da-vista",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-occhiali-da-vista.json"
     },
     {
       "name": "occhiali-sole",
@@ -2713,6 +3027,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-parmigiano.json"
     },
     {
+      "name": "partenze",
+      "title": "Tabellone partenze",
+      "category": "Trasporti Locali",
+      "tags": [
+        "orari",
+        "stazione",
+        "prossime corse"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/partenze.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/partenze.svg",
+      "registryName": "icon-partenze",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-partenze.json"
+    },
+    {
       "name": "partita-iva",
       "title": "Partita IVA",
       "category": "Fintech & PA",
@@ -2796,6 +3126,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pec.svg",
       "registryName": "icon-pec",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pec.json"
+    },
+    {
+      "name": "pensilina",
+      "title": "Pensilina",
+      "category": "Trasporti Locali",
+      "tags": [
+        "attesa",
+        "fermata",
+        "riparo"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/pensilina.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pensilina.svg",
+      "registryName": "icon-pensilina",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pensilina.json"
+    },
+    {
+      "name": "percorso-linea",
+      "title": "Percorso di linea",
+      "category": "Trasporti Locali",
+      "tags": [
+        "tragitto",
+        "mappa",
+        "capolinea"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/percorso-linea.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/percorso-linea.svg",
+      "registryName": "icon-percorso-linea",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-percorso-linea.json"
     },
     {
       "name": "pergamena-laurea",
@@ -3139,6 +3501,38 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-protocollo.json"
     },
     {
+      "name": "provetta",
+      "title": "Provetta",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "analisi",
+        "laboratorio",
+        "campione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/provetta.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/provetta.svg",
+      "registryName": "icon-provetta",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-provetta.json"
+    },
+    {
+      "name": "rampa-accessibile",
+      "title": "Rampa accessibile",
+      "category": "Trasporti Locali",
+      "tags": [
+        "accessibilità",
+        "mobilità ridotta",
+        "salita"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/rampa-accessibile.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/rampa-accessibile.svg",
+      "registryName": "icon-rampa-accessibile",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-rampa-accessibile.json"
+    },
+    {
       "name": "ravioli",
       "title": "Ravioli",
       "category": "Food & DOP",
@@ -3316,6 +3710,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/rotatoria.svg",
       "registryName": "icon-rotatoria",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-rotatoria.json"
+    },
+    {
+      "name": "sacca-flebo",
+      "title": "Sacca per flebo",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "infusione",
+        "terapia",
+        "ospedale"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/sacca-flebo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sacca-flebo.svg",
+      "registryName": "icon-sacca-flebo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sacca-flebo.json"
     },
     {
       "name": "san-pietro",
@@ -3661,6 +4071,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-spiga-grano.json"
     },
     {
+      "name": "sportello-pubblico",
+      "title": "Sportello pubblico",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "urp",
+        "assistenza",
+        "front office"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/sportello-pubblico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sportello-pubblico.svg",
+      "registryName": "icon-sportello-pubblico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sportello-pubblico.json"
+    },
+    {
       "name": "spritz",
       "title": "Spritz",
       "category": "Food & DOP",
@@ -3913,6 +4339,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-terme.json"
     },
     {
+      "name": "termometro-clinico",
+      "title": "Termometro clinico",
+      "category": "Sanità & Farmacia",
+      "tags": [
+        "febbre",
+        "temperatura",
+        "misurazione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/termometro-clinico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/termometro-clinico.svg",
+      "registryName": "icon-termometro-clinico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-termometro-clinico.json"
+    },
+    {
       "name": "tessera-sanitaria",
       "title": "Tessera sanitaria",
       "category": "Sanità & Farmacia",
@@ -3930,6 +4372,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tessera-sanitaria.svg",
       "registryName": "icon-tessera-sanitaria",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tessera-sanitaria.json"
+    },
+    {
+      "name": "timbro",
+      "title": "Timbro",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "ufficio",
+        "convalida",
+        "attestazione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/timbro.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/timbro.svg",
+      "registryName": "icon-timbro",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-timbro.json"
     },
     {
       "name": "timone-vela",
@@ -4004,6 +4462,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tombola-cartella.svg",
       "registryName": "icon-tombola-cartella",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tombola-cartella.json"
+    },
+    {
+      "name": "tornello",
+      "title": "Tornello",
+      "category": "Trasporti Locali",
+      "tags": [
+        "accesso",
+        "varco",
+        "stazione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/tornello.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tornello.svg",
+      "registryName": "icon-tornello",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tornello.json"
     },
     {
       "name": "traghetto",
@@ -4166,6 +4640,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/uovo-di-pasqua.svg",
       "registryName": "icon-uovo-di-pasqua",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-uovo-di-pasqua.json"
+    },
+    {
+      "name": "urna-elettorale",
+      "title": "Urna elettorale",
+      "category": "Pubblica Amministrazione",
+      "tags": [
+        "voto",
+        "elezioni",
+        "scheda"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/urna-elettorale.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/urna-elettorale.svg",
+      "registryName": "icon-urna-elettorale",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-urna-elettorale.json"
     },
     {
       "name": "vaccino-siringa",

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-occhiali-da-vista",
+  "type": "registry:component",
+  "title": "Occhiali da vista",
+  "description": "Occhiali da vista (Sanità & Farmacia): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Sanità & Farmacia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/occhiali-da-vista-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function OcchialiDaVistaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <circle cx=\"6.5\" cy=\"13\" r=\"4.5\"/>\n      <circle cx=\"17.5\" cy=\"13\" r=\"4.5\"/>\n      <path d=\"M11 13c0-1.5 2-1.5 2 0M3 10l2-4m16 4-2-4\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}
