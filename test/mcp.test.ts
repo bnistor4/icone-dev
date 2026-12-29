@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { brandAssets, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { italySvg } from '@italia-svg/maps'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 // jsdom replaces the global URL, so paths are built with node:path
@@ -121,6 +122,13 @@ describe('@italia-svg/mcp tools', () => {
     }
   })
 
+  it('keeps the standalone stroke and emits the map theme as a React style object', () => {
+    const svg = italySvg()
+    const component = reactSnippet(svg, 'ItalyMap')
+    expect(component).toContain('stroke="#fff" style={{ stroke: \'var(--italia-svg-map-stroke,#fff)\' }}')
+    expect(component).not.toContain('style="')
+  })
+
   it('returns a region by name or code', () => {
     const region = call('get_region', { region: 'IT-52' })
     expect(region).toMatchObject({ slug: 'toscana', license: 'CC-BY-4.0' })
@@ -226,6 +234,7 @@ describe('scripts/generate-catalog.mjs', () => {
           const item = json('registry', `${registryName}.json`)
           expect(item.files[0].content).toContain(`viewBox="${svg.getAttribute('viewBox')}"`)
           expect(item.files[0].content).toContain(`d="${svg.querySelector('path')!.getAttribute('d')}"`)
+          if (svg.hasAttribute('style')) expect(item.files[0].content).toContain('style={{ stroke:')
         }
       }
     }

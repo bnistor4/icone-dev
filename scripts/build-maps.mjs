@@ -108,7 +108,7 @@ writeFileSync(
 const escape = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const svg = (box, name, body, small = false) => {
   const title = escape(name)
-  const border = small ? '' : ' stroke="var(--italia-svg-map-stroke, #fff)" stroke-width="0.35" stroke-linejoin="round"'
+  const border = small ? '' : ' stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)" stroke-width="0.35" stroke-linejoin="round"'
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="img" aria-label="${title}" fill="currentColor" fill-rule="evenodd"${border}>\n<title>${title}</title>\n${body}\n</svg>\n`
 }
 const pathTag = ({ id, name, istatCode, path }) =>

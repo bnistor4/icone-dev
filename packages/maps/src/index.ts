@@ -103,8 +103,10 @@ const render = (
     const iso = r.id.startsWith('IT-') ? ` data-iso="${escape(r.id)}"` : ''
     return `<path id="${escape(id)}" data-name="${escape(r.name)}" data-istat-code="${escape(r.istatCode)}"${iso}${attr} d="${escape(r.path)}"/>`
   })
-  const outline = stroke ?? (small ? undefined : 'var(--italia-svg-map-stroke, #fff)')
-  const border = outline === undefined ? '' : ` stroke="${escape(outline)}" stroke-width="${small ? 1 : 0.35}" stroke-linejoin="round"`
+  const outline = stroke === undefined && !small
+    ? ' stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)"'
+    : stroke === undefined ? '' : ` stroke="${escape(stroke)}"`
+  const border = outline ? `${outline} stroke-width="${small ? 1 : 0.35}" stroke-linejoin="round"` : ''
   const title = escape(name)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" role="img" aria-label="${title}" fill="${escape(fill)}" fill-rule="evenodd"${border}><title>${title}</title>${paths.join('')}</svg>`
 }

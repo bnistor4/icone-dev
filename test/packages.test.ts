@@ -190,6 +190,7 @@ describe('@italia-svg/maps', () => {
     const { id } = getRegion(first)!
     const svg = parse(macroAreaSvg(area.id, { stroke: '#123', fills: { [id]: '"><script>' } }))
     expect(svg.getAttribute('stroke')).toBe('#123')
+    expect(svg.hasAttribute('style')).toBe(false)
     expect(svg.querySelector('script')).toBeNull()
     expect(svg.querySelector(`#${id}`)?.getAttribute('fill')).toBe('"><script>')
 
@@ -267,7 +268,8 @@ describe('@italia-svg/maps', () => {
       expect(root.firstElementChild?.localName).toBe('title')
       expect(root.firstElementChild?.textContent).toBe(title)
       expect(root.getAttribute('fill-rule')).toBe('evenodd')
-      expect(root.getAttribute('stroke')).toBe(small ? null : 'var(--italia-svg-map-stroke, #fff)')
+      expect(root.getAttribute('stroke')).toBe(small ? null : '#fff')
+      expect(root.getAttribute('style')).toBe(small ? null : 'stroke:var(--italia-svg-map-stroke,#fff)')
       expect([...root.querySelectorAll('path')].map((path) => path.getAttribute('data-istat-code'))).toEqual(codes)
       return root
     }

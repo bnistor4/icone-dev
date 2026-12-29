@@ -22,7 +22,7 @@ element.innerHTML = italySvg({ fills: { 'IT-25': '#007a3d' } })
 regionSvg(getRegion('toscana')!)
 ```
 
-Detailed exports use `stroke="var(--italia-svg-map-stroke, #fff)"`. Set the CSS variable on an inline map or an ancestor to theme its borders, or pass a `stroke` option explicitly. When inlining multiple maps, pass a distinct `idPrefix` (e.g. `italySvg({ idPrefix: 'preview' })`); use `data-iso` to select regions independently of their path IDs.
+Detailed exports use a white presentation stroke as a fallback for standalone renderers. Set `--italia-svg-map-stroke` on an inline map or an ancestor to theme its borders in browsers, or pass a `stroke` option explicitly. When inlining multiple maps, pass a distinct `idPrefix` (e.g. `italySvg({ idPrefix: 'preview' })`); use `data-iso` to select regions independently of their path IDs.
 
 ### Territorial metadata and macro-area SVGs
 
