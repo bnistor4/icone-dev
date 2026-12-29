@@ -37,7 +37,14 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           : "${NODE_AUTH_TOKEN:?Set the NPM_TOKEN repository secret before publishing}"
-          npm publish -w @italia-svg/icons
-          npm publish -w @italia-svg/brands
-          npm publish -w @italia-svg/maps
-          npm publish -w @italia-svg/mcp
+          for workspace in packages/{icons,brands,maps,mcp}; do
+            spec=$(node -p 'const { name, version } = require(process.argv[1]); `${name}@${version}`' "./$workspace/package.json")
+            if result=$(npm view "$spec" version --json --prefer-online --loglevel=silent); then
+              echo "Skipping $spec (already published)"
+            elif node -e 'process.exit(JSON.parse(process.argv[1]).error?.code === "E404" ? 0 : 1)' "$result"; then
+              npm publish -w "$workspace"
+            else
+              printf 'Could not check %s on npm:\n%s\n' "$spec" "$result" >&2
+              exit 1
+            fi
+          done
