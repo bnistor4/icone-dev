@@ -175,7 +175,7 @@
       "startup italiana"
     ],
     "hex": "#000000",
-    "source": "https://www.aindo.com/",
+    "source": "https://www.aindo.com/about/",
     "license": "Official brand asset"
   },
   "air-dolomiti": {
@@ -360,7 +360,8 @@
     ],
     "hex": "#00BDCC",
     "source": "https://commons.wikimedia.org/wiki/File:Arriva_Udine_-_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "arst": {
     "title": "ARST",
@@ -526,7 +527,8 @@
     ],
     "hex": "#9A1A38",
     "source": "https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "banca-ifis": {
     "title": "Banca Ifis",
@@ -585,7 +587,8 @@
     ],
     "hex": "#41B6E6",
     "source": "https://commons.wikimedia.org/wiki/File:BANCOMAT_Logo_2024.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "barilla": {
     "title": "Barilla",
@@ -620,7 +623,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Bending_Spoons.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "betamotor": {
     "title": "Beta",
@@ -729,7 +733,8 @@
     ],
     "hex": "#001632",
     "source": "https://www.boolean.careers/logos/boolean_logo_b2c_color_default_layout_default.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "borsa-italiana": {
     "title": "Borsa Italiana",
@@ -762,7 +767,8 @@
     ],
     "hex": "#2D2A08",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Bottega_Veneta.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 92
   },
   "bper-banca": {
     "title": "BPER Banca",
@@ -831,8 +837,9 @@
       "startup italiana"
     ],
     "hex": "#0084EC",
-    "source": "https://www.brumbrum.it/",
-    "license": "Official brand asset"
+    "source": "https://www.brumbrum.it/chi-siamo",
+    "license": "Official brand asset",
+    "minWidth": 76
   },
   "buddyfit": {
     "title": "Buddyfit",
@@ -867,7 +874,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Calzedonia_-_logo_(Italy,_2011-).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 76
   },
   "camera-dei-deputati": {
     "title": "Camera dei deputati",
@@ -1062,7 +1070,8 @@
     ],
     "hex": "#111827",
     "source": "https://www.circeus.com/cdn/shop/files/Logo_Container.svg?v=1781593927&width=1000",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 64
   },
   "circumvesuviana": {
     "title": "Circumvesuviana",
@@ -1120,7 +1129,8 @@
     ],
     "hex": "#141414",
     "source": "https://commons.wikimedia.org/wiki/File:Colnago_logo_2021.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "como": {
     "title": "Como 1907",
@@ -1156,7 +1166,7 @@
       "startup italiana"
     ],
     "hex": "#111827",
-    "source": "https://www.computis.it/",
+    "source": "https://www.computis.it/chi-siamo/",
     "license": "Official brand asset"
   },
   "contents-com": {
@@ -1170,7 +1180,8 @@
     ],
     "hex": "#000000",
     "source": "https://www.contents.com/wp-content/uploads/2025/12/contents-logo-primary.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 60
   },
   "coop": {
     "title": "Coop",
@@ -1205,7 +1216,8 @@
     ],
     "hex": "#141215",
     "source": "https://commons.wikimedia.org/wiki/File:Corriere_della_Sera.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 108
   },
   "cortilia": {
     "title": "Cortilia",
@@ -1217,7 +1229,7 @@
       "startup italiana"
     ],
     "hex": "#296345",
-    "source": "https://www.cortilia.it/",
+    "source": "https://about.cortilia.it/mission",
     "license": "Official brand asset"
   },
   "cosmico": {
@@ -1289,7 +1301,8 @@
     ],
     "hex": "#004A95",
     "source": "https://commons.wikimedia.org/wiki/File:Cressi_Logo_2010.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "cursor": {
     "title": "Cursor",
@@ -1349,7 +1362,8 @@
     ],
     "hex": "#002596",
     "source": "https://commons.wikimedia.org/wiki/File:Datalogic_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 68
   },
   "datapizza": {
     "title": "Datapizza",
@@ -1385,7 +1399,8 @@
     ],
     "hex": "#1A1A1A",
     "source": "https://commons.wikimedia.org/wiki/File:De_Rosa_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 76
   },
   "dedalus": {
     "title": "Dedalus",
@@ -1454,7 +1469,8 @@
     ],
     "hex": "#E30613",
     "source": "https://commons.wikimedia.org/wiki/File:DESPAR-Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "devin": {
     "title": "Devin",
@@ -1512,7 +1528,8 @@
     ],
     "hex": "#2E3192",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "domyn": {
     "title": "Domyn",
@@ -1591,7 +1608,8 @@
     ],
     "hex": "#181818",
     "source": "https://commons.wikimedia.org/wiki/File:Emporio_Armani_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 88
   },
   "enav": {
     "title": "ENAV",
@@ -1671,7 +1689,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Etro.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 76
   },
   "eurospin": {
     "title": "Eurospin",
@@ -1706,7 +1725,7 @@
       "startup italiana"
     ],
     "hex": "#111827",
-    "source": "https://www.exein.io/",
+    "source": "https://www.exein.io/about",
     "license": "Official brand asset"
   },
   "facile-it": {
@@ -1732,7 +1751,8 @@
     ],
     "hex": "#862041",
     "source": "https://commons.wikimedia.org/wiki/File:Faema-logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "faire": {
     "title": "Faire",
@@ -1744,7 +1764,8 @@
     ],
     "hex": "#000000",
     "source": "https://cdn.faire.com/static/logo.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 68
   },
   "famila": {
     "title": "Famila",
@@ -1779,7 +1800,8 @@
     ],
     "hex": "#E4032C",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Fantic.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "fastweb": {
     "title": "Fastweb",
@@ -1838,7 +1860,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Fergamo_-_logo_(Italy,_2022).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "ferrari": {
     "title": "Ferrari",
@@ -1859,7 +1882,8 @@
     ],
     "hex": "#470000",
     "source": "https://commons.wikimedia.org/wiki/File:Ferrero_-_logo_brown_(Italy,_1964-).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "ferrovie-sud-est": {
     "title": "Ferrovie del Sud Est",
@@ -1946,7 +1970,8 @@
     ],
     "hex": "#003878",
     "source": "https://commons.wikimedia.org/wiki/File:Fincantieri_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "fineco": {
     "title": "Fineco",
@@ -1992,7 +2017,8 @@
     ],
     "hex": "#000000",
     "source": "https://www.fiscozen.it/cdn/images/fiscozen-logo-black.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "fratelli-carli": {
     "title": "Fratelli Carli",
@@ -2127,7 +2153,7 @@
       "genesiscomputing.com"
     ],
     "hex": "#FF6E06",
-    "source": "https://www.genesiscomputing.com/",
+    "source": "https://genesiscomputing.com/media",
     "license": "Official brand asset"
   },
   "geox": {
@@ -2139,7 +2165,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Geox_-_logo_(Italy,_2003-).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "giro-d-italia": {
     "title": "Giro d'Italia",
@@ -2161,7 +2188,8 @@
     ],
     "hex": "#2A296A",
     "source": "https://commons.wikimedia.org/wiki/File:Givova_(logo).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "gls": {
     "title": "GLS",
@@ -2194,7 +2222,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Golden_Goose_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "gracex": {
     "title": "GraceX",
@@ -2240,7 +2269,7 @@
       "granola.ai"
     ],
     "hex": "#111827",
-    "source": "https://www.granola.ai/",
+    "source": "https://www.granola.ai/blog/a-new-look-for-granola",
     "license": "Official brand asset"
   },
   "grom": {
@@ -2275,7 +2304,8 @@
     ],
     "hex": "#231F20",
     "source": "https://commons.wikimedia.org/wiki/File:Gucci_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "gumloop": {
     "title": "Gumloop",
@@ -2310,7 +2340,7 @@
       "startup italiana"
     ],
     "hex": "#111827",
-    "source": "https://hercle.com/",
+    "source": "https://hercle.com/company/",
     "license": "Official brand asset"
   },
   "hlpy": {
@@ -2406,7 +2436,8 @@
     ],
     "hex": "#231F20",
     "source": "https://commons.wikimedia.org/wiki/File:Il_Giornale_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "il-manifesto": {
     "title": "il manifesto",
@@ -2508,7 +2539,7 @@
       "incident.io"
     ],
     "hex": "#111827",
-    "source": "https://incident.io/",
+    "source": "https://incident.io/brand",
     "license": "Official brand asset"
   },
   "indigo-ai": {
@@ -2582,7 +2613,8 @@
     ],
     "hex": "#006A33",
     "source": "https://commons.wikimedia.org/wiki/File:Intesa_Sanpaolo_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "iper": {
     "title": "Iper La grande i",
@@ -2695,7 +2727,8 @@
       "torino"
     ],
     "hex": "#1554FF",
-    "source": "https://www.iveco.com/global/welcome"
+    "source": "https://www.iveco.com/global/welcome",
+    "minWidth": 52
   },
   "jet-hr": {
     "title": "Jet HR",
@@ -2801,7 +2834,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:La_Perla_Logo_New.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "la-repubblica": {
     "title": "la Repubblica",
@@ -2836,7 +2870,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:La_Stampa.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 68
   },
   "lamborghini": {
     "title": "Lamborghini",
@@ -2857,7 +2892,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Lancia_Logo_2023.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 80
   },
   "latentworlds": {
     "title": "LatentWorlds",
@@ -2869,7 +2905,8 @@
     ],
     "hex": "#111827",
     "source": "https://latentworlds.ai/contact/?topic=press",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 64
   },
   "lavazza": {
     "title": "Lavazza",
@@ -2904,7 +2941,8 @@
     ],
     "hex": "#060606",
     "source": "https://commons.wikimedia.org/wiki/File:Legea.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "leonardo": {
     "title": "Leonardo",
@@ -2927,7 +2965,7 @@
       "levanto.ai"
     ],
     "hex": "#111827",
-    "source": "https://levanto.ai/",
+    "source": "https://levanto.ai/thesis",
     "license": "Official brand asset"
   },
   "levissima": {
@@ -2952,7 +2990,8 @@
     ],
     "hex": "#000000",
     "source": "https://cdn.prod.website-files.com/65314337e943130bf7a6d549/692f2626a5a48a1e5bbca7a1_logo-white.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 72
   },
   "linate-airport": {
     "title": "Milano Linate",
@@ -2963,7 +3002,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:LIN_airport_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 60
   },
   "linear": {
     "title": "Linear",
@@ -3018,7 +3058,8 @@
     ],
     "hex": "#173A86",
     "source": "https://commons.wikimedia.org/wiki/File:Lottomatica_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "lovable": {
     "title": "Lovable",
@@ -3099,7 +3140,8 @@
     ],
     "hex": "#111827",
     "source": "https://magicvision.ai/brand/logo-white.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 60
   },
   "mailerlite": {
     "title": "MailerLite",
@@ -3122,7 +3164,7 @@
       "mamahealth.com"
     ],
     "hex": "#111827",
-    "source": "https://www.mamahealth.com/",
+    "source": "https://www.mamahealth.com/about",
     "license": "Official brand asset"
   },
   "mamacrowd": {
@@ -3135,7 +3177,7 @@
       "startup italiana"
     ],
     "hex": "#EA4F62",
-    "source": "https://mamacrowd.com/",
+    "source": "https://mamacrowd.com/_/chi-siamo",
     "license": "Official brand asset"
   },
   "manfrotto": {
@@ -3234,8 +3276,9 @@
       "metaview.ai"
     ],
     "hex": "#111827",
-    "source": "https://www.metaview.ai/",
-    "license": "Official brand asset"
+    "source": "https://www.metaview.ai/about",
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "metriks-ai": {
     "title": "Metriks AI",
@@ -3248,7 +3291,8 @@
     ],
     "hex": "#554CF1",
     "source": "https://www.metriks.ai/wp-content/uploads/2026/08/logo-metriks-nero-no-payoff.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "mila": {
     "title": "Mila",
@@ -3293,7 +3337,7 @@
       "startup italiana"
     ],
     "hex": "#000000",
-    "source": "https://miscusi.com/",
+    "source": "https://miscusi.com/power-of-pasta/manifesto",
     "license": "Official brand asset"
   },
   "missoni": {
@@ -3327,7 +3371,8 @@
     ],
     "hex": "#1D1C1B",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Moleskine.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 96
   },
   "moncler": {
     "title": "Moncler",
@@ -3350,7 +3395,8 @@
     ],
     "hex": "#B41223",
     "source": "https://commons.wikimedia.org/wiki/File:Mondadori_group_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 88
   },
   "moneyfarm": {
     "title": "Moneyfarm",
@@ -3363,7 +3409,8 @@
     ],
     "hex": "#1DAF8C",
     "source": "https://www.moneyfarm.com/it/images/moneyfarm-logotype-2023.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 52
   },
   "monza-calcio": {
     "title": "AC Monza",
@@ -3397,7 +3444,8 @@
     ],
     "hex": "#4F4F4F",
     "source": "https://commons.wikimedia.org/wiki/File:MooneyGo_-_logo_(Italy,_2020).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "mosaic-intelligence-labs": {
     "title": "Mosaic Intelligence Labs",
@@ -3408,7 +3456,7 @@
       "mosaicintelligence.xyz"
     ],
     "hex": "#111827",
-    "source": "https://mosaicintelligence.xyz/",
+    "source": "https://mosaicintelligence.xyz/manifesto/",
     "license": "Official brand asset"
   },
   "mosaico": {
@@ -3504,7 +3552,8 @@
     ],
     "hex": "#231F20",
     "source": "https://commons.wikimedia.org/wiki/File:MXP_airport_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "naba": {
     "title": "NABA",
@@ -3573,7 +3622,7 @@
       "netsec.it"
     ],
     "hex": "#2F6FEB",
-    "source": "https://www.netsec.it/",
+    "source": "https://www.netsec.it/about",
     "license": "Official brand asset"
   },
   "nexi": {
@@ -3608,7 +3657,8 @@
     ],
     "hex": "#E30613",
     "source": "https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "notion": {
     "title": "Notion",
@@ -3641,8 +3691,9 @@
       "startup italiana"
     ],
     "hex": "#111827",
-    "source": "https://nowvision.ai/",
-    "license": "Official brand asset"
+    "source": "https://nowvision.ai/press/",
+    "license": "Official brand asset",
+    "minWidth": 68
   },
   "nutella": {
     "title": "Nutella",
@@ -3755,7 +3806,7 @@
       "passionfroot.me"
     ],
     "hex": "#111827",
-    "source": "https://www.passionfroot.me/",
+    "source": "https://www.passionfroot.me/careers",
     "license": "Official brand asset"
   },
   "pelomatto": {
@@ -3791,7 +3842,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Perugina.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "phononic-vibes": {
     "title": "Phononic Vibes",
@@ -3803,7 +3855,7 @@
       "startup italiana"
     ],
     "hex": "#B9CFD0",
-    "source": "https://phononic-vibes.com/",
+    "source": "https://phononic-vibes.com/company/",
     "license": "Official brand asset"
   },
   "piaggio": {
@@ -3838,7 +3890,8 @@
     ],
     "hex": "#656575",
     "source": "https://commons.wikimedia.org/wiki/File:Pininfarina_wordmark.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 80
   },
   "pinko": {
     "title": "Pinko",
@@ -3858,7 +3911,7 @@
       "pneumatici",
       "milano"
     ],
-    "hex": "#FEE102",
+    "hex": "#ED1C24",
     "source": "https://commons.wikimedia.org/wiki/File:Pirelli_-_logo_full_(Italy,_1997).svg",
     "license": "Public domain"
   },
@@ -3919,7 +3972,8 @@
     ],
     "hex": "#00537E",
     "source": "https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "poste-italiane": {
     "title": "Poste Italiane",
@@ -3931,7 +3985,8 @@
     ],
     "hex": "#0047BB",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "postepay": {
     "title": "Postepay",
@@ -3954,7 +4009,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "prestitionline": {
     "title": "PrestitiOnline",
@@ -3977,7 +4033,8 @@
     ],
     "hex": "#111827",
     "source": "https://www.tryprofound.com/site-logos.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 52
   },
   "prontopro": {
     "title": "ProntoPro",
@@ -3989,8 +4046,9 @@
       "startup italiana"
     ],
     "hex": "#0076C6",
-    "source": "https://prontopro.it/",
-    "license": "Official brand asset"
+    "source": "https://prontopro.it/about-us",
+    "license": "Official brand asset",
+    "minWidth": 60
   },
   "qomodo": {
     "title": "Qomodo",
@@ -4159,7 +4217,8 @@
     ],
     "hex": "#D4161A",
     "source": "https://commons.wikimedia.org/wiki/File:Recordati.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "registro-it": {
     "title": "Registro .it",
@@ -4372,7 +4431,7 @@
       "scalable.capital"
     ],
     "hex": "#111827",
-    "source": "https://de.scalable.capital/",
+    "source": "https://de.scalable.capital/newsroom",
     "license": "Official brand asset"
   },
   "scalapay": {
@@ -4396,8 +4455,9 @@
       "scalestack.ai"
     ],
     "hex": "#111827",
-    "source": "https://scalestack.ai/",
-    "license": "Official brand asset"
+    "source": "https://scalestack.ai/about",
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "scaleway": {
     "title": "Scaleway",
@@ -4490,7 +4550,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Sergio_Rossi_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "serie-d": {
     "title": "Serie D",
@@ -4594,7 +4655,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Sisley_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 132
   },
   "sita-sud": {
     "title": "SITA Sud",
@@ -4695,6 +4757,7 @@
     ],
     "hex": "#0066CC",
     "source": "https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
+    "guidelines": "https://github.com/italia/spid-graphics#spid-graphics",
     "license": "CC0"
   },
   "spiko": {
@@ -4742,7 +4805,7 @@
       "startup italiana"
     ],
     "hex": "#000000",
-    "source": "https://www.start2impact.it/",
+    "source": "https://www.start2impact.it/chi-siamo/",
     "license": "Official brand asset"
   },
   "stmicroelectronics": {
@@ -4790,7 +4853,8 @@
     ],
     "hex": "#151515",
     "source": "https://static.subbyx.com/website/imgs/logo/subbyx_logo.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 52
   },
   "suno": {
     "title": "Suno",
@@ -4824,7 +4888,7 @@
       "startup italiana"
     ],
     "hex": "#00421E",
-    "source": "https://www.switcho.it/",
+    "source": "https://www.switcho.it/blog/redazione/",
     "license": "Official brand asset"
   },
   "talent-garden": {
@@ -4863,7 +4927,8 @@
     ],
     "hex": "#000000",
     "source": "https://www.tannico.it/cdn/shop/t/245/assets/logo-white.svg?v=174125293785456961291797584976",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 60
   },
   "teatro-ariston": {
     "title": "Teatro Ariston",
@@ -4933,7 +4998,8 @@
     ],
     "hex": "#FD00FD",
     "source": "https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 56
   },
   "tep-parma": {
     "title": "TEP Parma",
@@ -4980,7 +5046,7 @@
       "startup italiana"
     ],
     "hex": "#503ADC",
-    "source": "https://www.textyess.com/",
+    "source": "https://www.textyess.com/about",
     "license": "Official brand asset"
   },
   "three-bee": {
@@ -5153,7 +5219,8 @@
     ],
     "hex": "#006B3B",
     "source": "https://commons.wikimedia.org/wiki/File:Trenord_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 88
   },
   "trentino-trasporti": {
     "title": "Trentino Trasporti",
@@ -5187,7 +5254,8 @@
     ],
     "hex": "#419158",
     "source": "https://commons.wikimedia.org/wiki/File:Treviso_Airport_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "truelayer": {
     "title": "TrueLayer",
@@ -5198,7 +5266,7 @@
       "truelayer.com"
     ],
     "hex": "#111827",
-    "source": "https://truelayer.com/",
+    "source": "https://truelayer.com/newsroom/",
     "license": "Official brand asset"
   },
   "trussardi": {
@@ -5210,7 +5278,8 @@
     ],
     "hex": "#222221",
     "source": "https://commons.wikimedia.org/wiki/File:Trussardi_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "tundr": {
     "title": "Tundr",
@@ -5222,7 +5291,7 @@
       "startup italiana"
     ],
     "hex": "#272726",
-    "source": "https://tundr.tech/",
+    "source": "https://tundr.tech/materiale-stampa",
     "license": "Official brand asset"
   },
   "tuttosport": {
@@ -5293,7 +5362,8 @@
     ],
     "hex": "#111827",
     "source": "https://cdn.prod.website-files.com/6a9eb4a3da68cf89005e423b/6afebd6b4612e299b5a2a3fc_Logo_underdogs_group_white.svg",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 52
   },
   "unibz": {
     "title": "Libera Università di Bolzano",
@@ -5418,7 +5488,8 @@
     ],
     "hex": "#E10019",
     "source": "https://commons.wikimedia.org/wiki/File:Valpadana_Logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 72
   },
   "vanvitelli": {
     "title": "Università Vanvitelli",
@@ -5455,7 +5526,7 @@
       "startup italiana"
     ],
     "hex": "#101010",
-    "source": "https://www.velasca.com/",
+    "source": "https://www.velasca.com/pages/about-us",
     "license": "Official brand asset"
   },
   "veliu": {
@@ -5491,7 +5562,8 @@
     ],
     "hex": "#009DDF",
     "source": "https://commons.wikimedia.org/wiki/File:Venice_Airport_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 56
   },
   "vercel": {
     "title": "Vercel",
@@ -5524,7 +5596,7 @@
       "milano"
     ],
     "hex": "#000000",
-    "source": "https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg?oldid=1213578570",
     "license": "Public domain"
   },
   "very-mobile": {
@@ -5570,7 +5642,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Virgilio_2016.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 52
   },
   "voiello": {
     "title": "Voiello",
@@ -5628,7 +5701,7 @@
       "startup italiana"
     ],
     "hex": "#FF4D4D",
-    "source": "https://www.weroad.it/",
+    "source": "https://www.weroad.it/press",
     "license": "Official brand asset"
   },
   "weschool": {
@@ -5642,7 +5715,8 @@
     ],
     "hex": "#000000",
     "source": "https://www.weschool.com/it/",
-    "license": "Official brand asset"
+    "license": "Official brand asset",
+    "minWidth": 52
   },
   "wilier": {
     "title": "Wilier Triestina",
@@ -5653,7 +5727,8 @@
     ],
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Wilier_logo.svg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "minWidth": 64
   },
   "windtre": {
     "title": "WindTre",

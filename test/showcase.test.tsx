@@ -178,6 +178,30 @@ describe('asset exports', () => {
     expect(JSON.parse((await zipFiles(buildAssetZip([], [], appearance))).get('metadata.json')!).items).toEqual([])
   })
 
+  it('exports official brand provenance without presenting the provider as the license', async () => {
+    const brand = brandAssets(true).find(({ name }) => name === 'velasca')!
+    const files = await zipFiles(buildAssetZip([brand], [], defaultAppearance))
+    const [entry] = JSON.parse(files.get('metadata.json')!).items
+    expect(entry).toMatchObject({
+      provider: 'Official brand asset',
+      source: brand.brand!.source,
+      license: 'Proprietary (no open license)',
+      geometryLicense: 'Proprietary (no open license)',
+      trademarkNotice: 'Protected trademark of the respective owner; nominative use only.',
+    })
+    expect(entry).not.toHaveProperty('guidelines')
+  })
+
+  it('exports minimum widths in ZIP metadata only for wide marks', async () => {
+    const assets = brandAssets(true).filter(({ name }) => name === 'sisley' || name === 'arduino')
+    const files = await zipFiles(buildAssetZip(assets, [], defaultAppearance))
+    const { items } = JSON.parse(files.get('metadata.json')!) as { items: { name: string }[] }
+    expect(items.find(({ name }) => name === 'sisley')).toHaveProperty('minWidth', 132)
+    const compact = items.find(({ name }) => name === 'arduino')
+    expect(compact).toBeDefined()
+    expect(compact).not.toHaveProperty('minWidth')
+  })
+
   it('round-trips icon and monochrome brand settings and rejects malformed hashes', () => {
     const appearance = { size: 32, stroke: 1.5, color: '#1F4BFF' }
     const hash = encodeAssetHash(moka, appearance)
@@ -448,7 +472,11 @@ describe('showcase', () => {
     const brandInspector = within(screen.getByRole('dialog', { name: 'A2A' }))
     await u.click(brandInspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
     const brandPrompt = await navigator.clipboard.readText()
-    expect(brandPrompt).toMatch(/marchio del rispettivo titolare.*Public domain.*commons\.wikimedia\.org/)
+    expect(brandPrompt).toContain('Fornitore geometria: Wikimedia Commons')
+    expect(brandPrompt).toContain('Fonte: https://commons.wikimedia.org/')
+    expect(brandPrompt).toContain('Licenza geometria: Pubblico dominio')
+    expect(brandPrompt).toContain('Avviso marchio: Marchio protetto del rispettivo titolare; solo uso nominativo.')
+    expect(brandPrompt).not.toContain('Linee guida:')
     expect(brandPrompt).not.toContain('Spessore:')
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('Denied'))
     await u.click(brandInspector.getByRole('button', { name: 'Copia link' }))
@@ -1024,20 +1052,60 @@ describe('showcase', () => {
     render(<App />)
     await user().click(screen.getByLabelText('Anteprima A2A'))
     const inspector = within(screen.getByRole('dialog', { name: 'A2A' }))
-    expect(inspector.getByText(/Licenza della geometria: Public domain/)).toBeDefined()
+    expect(inspector.getByText(/Licenza geometria: Pubblico dominio/)).toBeDefined()
     expect(inspector.getByRole('link', { name: 'Wikimedia Commons' })).toHaveProperty(
       'href', 'https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg',
     )
+    expect(inspector.queryByRole('link', { name: 'sito di riferimento' })).toBeNull()
     expect(inspector.queryByText(/Simple Icons/)).toBeNull()
   })
 
   it('credits Simple Icons when the brand has no explicit license and keeps guidelines', async () => {
+    vi.stubGlobal('isSecureContext', true)
     render(<App />)
-    await user().click(screen.getByLabelText('Anteprima Arduino'))
+    const u = user()
+    await u.click(screen.getByLabelText('Anteprima Arduino'))
     const inspector = within(screen.getByRole('dialog', { name: 'Arduino' }))
-    expect(inspector.getByText(/Licenza della geometria: CC0-1\.0.*Simple Icons/)).toBeDefined()
+    expect(inspector.getByText(/Licenza geometria: CC0 1\.0 \(Simple Icons\)/)).toBeDefined()
+    expect(inspector.getByRole('link', { name: 'Simple Icons' })).toHaveProperty('href', 'https://simpleicons.org/')
     expect(inspector.getByRole('link', { name: 'sito di riferimento' })).toHaveProperty('href', 'https://www.arduino.cc/')
     expect(inspector.getByRole('link', { name: 'linee guida' })).toHaveProperty('href', 'https://www.arduino.cc/en/trademark')
+    expect(inspector.queryByText(/Larghezza minima consigliata/)).toBeNull()
+    await u.click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
+    const prompt = await navigator.clipboard.readText()
+    expect(prompt).toContain('Linee guida: https://www.arduino.cc/en/trademark')
+    expect(prompt).toContain('Licenza geometria: CC0 1.0 (Simple Icons)')
+    expect(prompt).not.toContain('Larghezza minima consigliata')
+  })
+
+  it('shows the recommended minimum width in the Inspector and the AI prompt', async () => {
+    vi.stubGlobal('isSecureContext', true)
+    history.replaceState(null, '', encodeAssetHash({ kind: 'brand', name: 'sisley' }, defaultAppearance))
+    render(<App />)
+    const inspector = within(screen.getByRole('dialog', { name: 'Sisley' }))
+    expect(inspector.getByText(/Larghezza minima consigliata: 132px/)).toBeDefined()
+    await user().click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
+    expect(await navigator.clipboard.readText()).toContain('Larghezza minima consigliata: 132px')
+  })
+
+  it('credits the official source separately from its proprietary geometry license and trademark notice', async () => {
+    vi.stubGlobal('isSecureContext', true)
+    history.replaceState(null, '', encodeAssetHash({ kind: 'brand', name: 'velasca' }, defaultAppearance))
+    render(<App />)
+    const inspector = within(screen.getByRole('dialog', { name: 'Velasca' }))
+    expect(inspector.getByRole('link', { name: 'Sito ufficiale (velasca.com)' })).toHaveProperty('href', 'https://www.velasca.com/pages/about-us')
+    expect(inspector.queryByRole('link', { name: 'sito di riferimento' })).toBeNull()
+    expect(inspector.getByText(/Licenza geometria: Nessuna licenza aperta \(marchio proprietario\)/)).toBeDefined()
+    expect(inspector.getByText(/Avviso marchio: Marchio protetto del rispettivo titolare; solo uso nominativo\./)).toBeDefined()
+    expect(inspector.queryByText(/Simple Icons|Official brand asset|Proprietary|Protected trademark/)).toBeNull()
+    expect(inspector.queryByRole('link', { name: 'linee guida' })).toBeNull()
+    await user().click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
+    const prompt = await navigator.clipboard.readText()
+    expect(prompt).toContain('Fornitore geometria: Sito ufficiale (velasca.com)')
+    expect(prompt).toContain('Fonte: https://www.velasca.com/pages/about-us')
+    expect(prompt).toContain('Licenza geometria: Nessuna licenza aperta (marchio proprietario)')
+    expect(prompt).toContain('Avviso marchio: Marchio protetto del rispettivo titolare; solo uso nominativo.')
+    expect(prompt).not.toMatch(/Simple Icons|Official brand asset|Proprietary|Protected trademark/)
   })
 
   it.each([

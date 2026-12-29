@@ -1,4 +1,4 @@
-import { brands } from '@italia-svg/brands'
+import { brandProvenance, brands, type BrandProvenance } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
 import { normalize, rankSearch } from './search.js'
@@ -22,13 +22,13 @@ export interface Asset extends License {
   readonly aliases?: readonly string[]
 }
 
-export interface GraphicAsset extends Asset {
+export interface GraphicAsset extends Asset, Partial<BrandProvenance> {
   readonly type: 'icon' | 'brand'
   /** Monochrome 24x24 SVG that inherits `currentColor` */
   readonly svg: string
   readonly hex?: string
-  readonly source?: string
   readonly guidelines?: string
+  readonly minWidth?: number
 }
 
 const sized = (svg: string) =>
@@ -46,21 +46,24 @@ export const iconAssets: readonly GraphicAsset[] = icons.map(({ name, title, cat
   attribution: '© Italia SVG contributors, MIT License',
 }))
 
-export const brandAssets: readonly GraphicAsset[] = brands.map((brand) => ({
-  type: 'brand',
-  name: brand.name,
-  title: brand.title,
-  category: brand.category,
-  tags: brand.tags,
-  ...(brand.aliases && { aliases: brand.aliases }),
-  svg: sized(brand.svg),
-  hex: brand.hex,
-  source: brand.source,
-  guidelines: brand.guidelines,
-  // Only logos taken from Simple Icons carry no licence of their own
-  license: brand.license ?? 'CC0-1.0',
-  attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied.${brand.license === 'Official brand asset' ? ' Included solely for nominative identification.' : ''} Geometry: ${brand.source}`,
-}))
+export const brandAssets: readonly GraphicAsset[] = brands.map((brand) => {
+  const provenance = brandProvenance(brand)
+  return {
+    type: 'brand',
+    name: brand.name,
+    title: brand.title,
+    category: brand.category,
+    tags: brand.tags,
+    ...(brand.aliases && { aliases: brand.aliases }),
+    svg: sized(brand.svg),
+    hex: brand.hex,
+    ...provenance,
+    guidelines: brand.guidelines,
+    ...(brand.minWidth !== undefined && { minWidth: brand.minWidth }),
+    license: provenance.geometryLicense,
+    attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied.${provenance.provider === 'Official brand asset' ? ' Included solely for nominative identification.' : ''} Geometry: ${provenance.source}`,
+  }
+})
 
 export const regionLicense: License = {
   license: 'CC-BY-4.0',

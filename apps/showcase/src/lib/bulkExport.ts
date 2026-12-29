@@ -1,3 +1,4 @@
+import { brandProvenance } from '@italia-svg/brands'
 import { regionSvg, type Region } from '@italia-svg/maps'
 import brandNotice from '../../../../packages/brands/NOTICE.md?raw'
 import iconLicense from '../../../../packages/icons/LICENSE?raw'
@@ -11,10 +12,11 @@ export const regionKey = (region: Region) => `map:${region.id}`
 export function buildAssetZip(assets: readonly Asset[], regions: readonly Region[], appearance: Appearance): Blob {
   const assetEntries = [...new Map(assets.map((asset) => [assetKey(asset), asset])).values()].map((asset) => {
     const { kind, name, title, category, tags, brand } = asset
+    const provenance = brand && brandProvenance(brand)
     return {
       path: `${kind}s/${name}.svg`, kind, name, title, category, tags,
-      license: kind === 'icon' ? 'MIT' : brand?.license ?? 'CC0-1.0',
-      ...(brand && { trademark: 'Marchio del rispettivo titolare', source: brand.source, guidelines: brand.guidelines }),
+      license: kind === 'icon' ? 'MIT' : provenance?.geometryLicense,
+      ...(provenance && { ...provenance, guidelines: brand?.guidelines, minWidth: brand?.minWidth }),
       text: assetSvg(asset, appearance),
     }
   })

@@ -16,6 +16,8 @@ The MIT license in this package covers **the code only**.
 
 La licenza MIT di questo pacchetto copre **solo il codice**. I loghi sono marchi dei rispettivi titolari; nessun diritto d'uso viene concesso e non è implicita alcuna affiliazione. Gli SVG ufficiali del sito o del kit stampa sono contrassegnati come `Official brand asset`: sono marchi protetti, inclusi solo per identificare il titolare, non concessi in licenza MIT, CC0 o pubblico dominio. Non è consentito ridisegnare i loghi o vettorializzare immagini raster. I titolari possono chiederne la rimozione aprendo una issue.
 
+The [Versace Commons file](https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg?oldid=1213578570) retains its historical filename. Its March 2023 SVG contains the wordmark used on [the brand owner's site](https://www.1913group.com/en/brands/versace.html); only the visible artwork is used here.
+
 ## Trademark owners / Titolari dei marchi
 
 Each logo and name below is a trademark, registered or not, of the listed owner or of its affiliates. The list is given for attribution and may be out of date; corrections are welcome.

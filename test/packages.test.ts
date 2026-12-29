@@ -56,6 +56,15 @@ describe('@italia-svg/brands', () => {
 describe('@italia-svg/brands catalogue', () => {
   const { brands } = brandsPkg
 
+  it('exports recommended minimum widths as numbers on wide marks only', () => {
+    expect(brandsPkg.sisley.minWidth).toBe(132)
+    expect(brandsPkg.corriereDellaSera.minWidth).toBe(108)
+    expect(brandsPkg.moleskine.minWidth).toBe(96)
+    expect(brandsPkg.bottegaVeneta.minWidth).toBe(92)
+    expect(brandsPkg.getBrand('sisley')?.minWidth).toBe(132)
+    expect(brandsPkg.getBrand('arduino')).not.toHaveProperty('minWidth')
+  })
+
   it.each(brands)('$name is safe, monochrome and 24x24', (brand) => {
     const root = parse(brand.svg)
     expect(root.getAttribute('viewBox')).toBe('0 0 24 24')
@@ -84,12 +93,30 @@ describe('@italia-svg/brands catalogue', () => {
   })
 
   it.each(brands)('$name records permitted provenance', (brand) => {
-    const fromCommons = new URL(brand.source).hostname === 'commons.wikimedia.org'
+    const source = new URL(brand.source)
+    const fromCommons = source.hostname === 'commons.wikimedia.org'
+    const provenance = brandsPkg.brandProvenance(brand)
+    expect(provenance.source).toBe(brand.source)
+    expect(provenance.trademarkNotice).toBe('Protected trademark of the respective owner; nominative use only.')
     if (fromCommons) {
       expect(['Public domain', 'CC0']).toContain(brand.license)
-      expect(brand.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.svg$/i)
+      expect(source.protocol).toBe('https:')
+      expect(source.pathname).toMatch(/^\/wiki\/File:.+\.svg$/i)
+      expect(provenance).toMatchObject({ provider: 'Wikimedia Commons', geometryLicense: brand.license })
     } else if (brand.license !== undefined) {
       expect(brand.license).toBe('Official brand asset')
+      expect(provenance).toMatchObject({ provider: 'Official brand asset', geometryLicense: 'Proprietary (no open license)' })
+    } else {
+      expect(provenance).toMatchObject({ provider: 'Simple Icons', geometryLicense: 'CC0 1.0' })
+    }
+  })
+
+  it('does not infer an open license for a Commons file without valid license metadata', () => {
+    const source = 'https://commons.wikimedia.org/wiki/File:Logo.svg'
+    for (const license of [undefined, 'Official brand asset']) {
+      expect(brandsPkg.brandProvenance({ source, license })).toMatchObject({
+        provider: 'Wikimedia Commons', source, geometryLicense: 'Not specified',
+      })
     }
   })
 

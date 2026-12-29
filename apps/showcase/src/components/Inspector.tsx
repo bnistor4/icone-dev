@@ -1,3 +1,4 @@
+import { brandProvenance, type BrandProvenance } from '@italia-svg/brands'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
@@ -14,6 +15,14 @@ const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
+const geometryLicenses: Record<BrandProvenance['geometryLicense'], string> = {
+  'Proprietary (no open license)': 'Nessuna licenza aperta (marchio proprietario)',
+  'Public domain': 'Pubblico dominio',
+  CC0: 'CC0',
+  'CC0 1.0': 'CC0 1.0 (Simple Icons)',
+  'Not specified': 'Non specificata',
+}
+const trademarkNotice = 'Marchio protetto del rispettivo titolare; solo uso nominativo.'
 // Masks and clip paths must not resolve to the grid card's copy, which is not rendered while offscreen
 const ownIds = (svg: string) => svg.replace(/(\sid="|url\(#|href="#)/g, '$1inspector-')
 const downloadIcon = (
@@ -69,15 +78,28 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const previewSvg = brand && monochromePreview
     ? drawableSvg({ ...asset, svg: brand.svg }, { ...preview, color: '' })
     : drawableSvg(asset, preview)
-  const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
-  const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
+  const provenance = brand && brandProvenance(brand)
+  const fromSimpleIcons = provenance?.provider === 'Simple Icons'
+  const provider = provenance?.provider === 'Official brand asset'
+    ? `Sito ufficiale (${new URL(provenance.source).hostname.replace(/^www\./, '')})`
+    : provenance?.provider
+  const geometryLicense = provenance && geometryLicenses[provenance.geometryLicense]
+  const guidelines = brand?.guidelines
+  const minWidthNote = brand?.minWidth === undefined ? null : `Larghezza minima consigliata: ${brand.minWidth}px`
   const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
   const prompt = [
     `Integra «${asset.title}» (${brand ? 'brand' : 'icona'}) nel progetto con le impostazioni seguenti.`,
     `Registry shadcn: ${command}`,
     `Import npm: ${asset.importLine}`,
     `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
-    ...(brand ? [`${asset.title} è un marchio del rispettivo titolare. Licenza della geometria: ${license}. Fonte: ${brand.source}.`] : []),
+    ...(provenance ? [
+      `Fornitore geometria: ${provider}`,
+      `Fonte: ${provenance.source}`,
+      `Licenza geometria: ${geometryLicense}`,
+      `Avviso marchio: ${trademarkNotice}`,
+      ...(guidelines ? [`Linee guida: ${guidelines}`] : []),
+      ...(minWidthNote ? [minWidthNote] : []),
+    ] : []),
     `SVG di riferimento:\n${svg}`,
   ].join('\n')
   const shareUrl = `${location.origin}${location.pathname}${encodeAssetHash(asset, preview, official)}`
@@ -108,7 +130,11 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     >
       <div className="inspector-inner">
         <header className="inspector-head">
-          <div><div className="eyebrow">Inspector / {asset.category}</div><h2>{asset.title}</h2></div>
+          <div>
+            <div className="eyebrow">Inspector / {asset.category}</div>
+            <h2>{asset.title}</h2>
+            {minWidthNote && <p className="meta">{minWidthNote}</p>}
+          </div>
           <button type="button" className="button" onClick={onClose}>
             Chiudi
           </button>
@@ -180,23 +206,21 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               <CopyButton label="Copia link" text={shareUrl} onFeedback={onFeedback} />
               <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
             </div>
-            {brand && (
+            {provenance && (
               <p className="notice">
-                {asset.title} è un marchio del rispettivo titolare. Licenza della geometria: {license}; fonte:{' '}
-                {fromCommons ? (
-                  <a href={brand.source} target="_blank" rel="noreferrer">Wikimedia Commons</a>
-                ) : (
-                  <>
-                    Simple Icons
-                    {brand.source && (
-                      <> (<a href={brand.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
-                    )}
-                  </>
+                Fornitore geometria:{' '}
+                <a href={fromSimpleIcons ? 'https://simpleicons.org' : provenance.source} target="_blank" rel="noreferrer">{provider}</a>
+                {fromSimpleIcons && (
+                  <> (<a href={provenance.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
                 )}
-                {brand.guidelines && (
+                <br />
+                Licenza geometria: {geometryLicense}
+                <br />
+                Avviso marchio: {trademarkNotice}
+                {guidelines && (
                   <>
-                    {' · '}
-                    <a href={brand.guidelines} target="_blank" rel="noreferrer">
+                    <br />
+                    <a href={guidelines} target="_blank" rel="noreferrer">
                       linee guida
                     </a>
                   </>
