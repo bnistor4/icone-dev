@@ -162,6 +162,26 @@ describe('showcase', () => {
     expect(localStorage.getItem('theme')).toBe('cream')
   })
 
+  it('keeps themes and URL-backed effects usable if storage is blocked', async () => {
+    const u = user()
+    const storage = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Storage is blocked', 'SecurityError')
+    })
+    try {
+      history.replaceState(null, '', '?fx=md#icons')
+      render(<App />)
+      expect(document.documentElement.dataset.theme).toBe('cream')
+      await u.click(screen.getByRole('button', { name: 'Dark' }))
+      expect(document.documentElement.dataset.theme).toBe('obsidian')
+      await u.click(screen.getByText('Effetti', { selector: 'summary' }))
+      expect(screen.getByRole('button', { name: /Statico/, pressed: true })).toBeDefined()
+      await u.click(screen.getByRole('button', { name: 'Reimposta effetti' }))
+      expect(new URLSearchParams(location.search).get('fx')).toContain('ma')
+    } finally {
+      storage.mockRestore()
+    }
+  })
+
   it('selects a region on the map by click and keyboard', () => {
     const { container } = render(<App />)
     const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))

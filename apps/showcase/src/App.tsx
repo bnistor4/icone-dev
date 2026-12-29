@@ -9,7 +9,7 @@ import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { brandAssets, iconAssets, type Asset } from './lib/assets'
 import { matches } from './lib/search'
-import { readEffects, readTheme, saveEffects, themes, type Effects } from './lib/settings'
+import { readEffects, readTheme, saveEffects, saveTheme, themes, type Effects } from './lib/settings'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
@@ -34,7 +34,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
+    saveTheme(theme)
   }, [theme])
 
   useEffect(() => {

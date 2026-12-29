@@ -2,9 +2,18 @@ export const themes = [['cream', 'Crema'], ['obsidian', 'Dark'], ['stone', 'Piet
 export type Theme = (typeof themes)[number][0]
 
 export function readTheme(): Theme {
-  const saved = localStorage.getItem('theme')
-  if (saved === 'obsidian' || saved === 'dark') return 'obsidian'
-  return saved === 'stone' ? 'stone' : 'cream'
+  try {
+    const saved = localStorage.getItem('theme')
+    if (saved === 'obsidian' || saved === 'dark') return 'obsidian'
+    if (saved === 'stone') return 'stone'
+  } catch {}
+  return 'cream'
+}
+
+export function saveTheme(theme: Theme) {
+  try {
+    localStorage.setItem('theme', theme)
+  } catch {}
 }
 
 export const fxSlots = [
@@ -40,7 +49,9 @@ export function readEffects(): Effects {
 export const effectsQuery = (effects: Effects) => fxSlots.map(([slot]) => slot + effects[slot]).join(',')
 
 export function saveEffects(effects: Effects) {
-  localStorage.setItem(fxKey, JSON.stringify(effects))
+  try {
+    localStorage.setItem(fxKey, JSON.stringify(effects))
+  } catch {}
   const url = new URL(location.href)
   url.searchParams.set('fx', effectsQuery(effects))
   history.replaceState(null, '', url)
