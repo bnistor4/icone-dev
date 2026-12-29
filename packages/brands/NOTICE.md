@@ -21,18 +21,71 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Brand | Owner / Titolare |
 | --- | --- |
 | A2A | A2A S.p.A. |
+| AC Milan | A.C. Milan S.p.A. |
+| AC Monza | AC Monza S.p.A. |
 | Acea | Acea S.p.A. |
+| ACF Fiorentina | ACF Fiorentina S.r.l. |
+| Acqua Panna | Sanpellegrino S.p.A. |
 | ACTV | ACTV S.p.A. |
+| Adnkronos | GMC S.A.P.A. |
 | Aeroporti di Roma | Aeroporti di Roma S.p.A. |
+| Aeroporto di Napoli | GESAC S.p.A. |
+| Aeroporto di Torino | SAGAT S.p.A. |
+| Aeroporto di Treviso | AerTre S.p.A. |
+| Aeroporto di Venezia | SAVE S.p.A. |
+| Aeroporto di Verona | Aeroporto Valerio Catullo di Verona Villafranca S.p.A. |
+| Agenzia Spaziale Italiana | Agenzia Spaziale Italiana |
+| AGI | AGI - Agenzia Giornalistica Italia S.p.A. |
 | Agip | Eni S.p.A. |
+| AGV | Dainese S.p.A. |
 | Air Dolomiti | Air Dolomiti S.p.A. |
+| Algida | The Magnum Ice Cream Company |
+| Alpinestars | Alpinestars S.p.A. |
+| Amaro Averna | Davide Campari-Milano N.V. |
 | Amplifon | Amplifon S.p.A. |
+| Angelini Industries | Angelini Holding S.p.A. |
 | ANM Napoli | Azienda Napoletana Mobilità S.p.A. |
 | ANSA | Agenzia ANSA S.c. |
 | Ansaldo Energia | Ansaldo Energia S.p.A. |
 | Aperol | Davide Campari-Milano N.V. |
 | Aprilia | Piaggio & C. S.p.A. |
 | Arduino | Arduino S.r.l. |
+| Avvenire | Avvenire Nuova Editoriale Italiana S.p.A. |
+| Biblioteca Ambrosiana | Veneranda Biblioteca Ambrosiana |
+| Biennale di Venezia | Fondazione La Biennale di Venezia |
+| Bologna FC 1909 | Bologna F.C. 1909 S.p.A. |
+| Borsa Italiana | Borsa Italiana S.p.A. |
+| Bracco | Bracco S.p.A. |
+| Camera dei deputati | Camera dei deputati |
+| Campagnolo | Campagnolo S.r.l. |
+| Catania FC | Catania F.C. |
+| Chianti | Consorzio Vino Chianti |
+| Chiesi | Chiesi Farmaceutici S.p.A. |
+| Cinelli | Gruppo S.r.l. |
+| Cirio | Conserve Italia Soc. Coop. Agricola |
+| Colavita | Colavita S.p.A. |
+| Colnago | Colnago Ernesto & C. S.r.l. |
+| Como 1907 | Como 1907 S.r.l. |
+| Costa Crociere | Costa Crociere S.p.A. |
+| Cressi | Cressi-Sub S.p.A. |
+| De Rosa | De Rosa Ugo e Figli S.r.l. |
+| DiaSorin | DiaSorin S.p.A. |
+| EICMA | EICMA S.p.A. |
+| EMERGENCY | EMERGENCY ONG ETS |
+| Empoli FC | Empoli F.C. S.p.A. |
+| ENAV | ENAV S.p.A. |
+| ENEA | ENEA |
+| Erreà | Erreà Sport S.p.A. |
+| Faema | Gruppo Cimbali S.p.A. |
+| Federazione Italiana Pallacanestro | Federazione Italiana Pallacanestro |
+| FIDAL | Federazione Italiana di Atletica Leggera |
+| FIGC | Federazione Italiana Giuoco Calcio |
+| Fratelli Carli | Fratelli Carli S.p.A. |
+| Gaggia | Koninklijke Philips N.V. |
+| Gallerie degli Uffizi | Gallerie degli Uffizi |
+| Galup | Galup S.r.l. |
+| GEDI Gruppo Editoriale | GEDI Gruppo Editoriale S.p.A. |
+| Genertel | Genertel S.p.A. |
 | Giorgio Armani | Giorgio Armani S.p.A. |
 | Arriva Udine | Arriva Italia S.r.l. |
 | ARST | ARST S.p.A. |
@@ -108,26 +161,62 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | GARR | Consortium GARR |
 | Generali | Assicurazioni Generali S.p.A. |
 | Geox | Geox S.p.A. |
+| Giro d'Italia | RCS MediaGroup S.p.A. |
+| Givova | Givova S.r.l. |
 | GLS | General Logistics Systems B.V. |
 | GNV | Grandi Navi Veloci S.p.A. |
 | Golden Goose | Golden Goose S.p.A. |
 | Grana Padano | Consorzio Tutela Grana Padano |
 | Granarolo | Granarolo S.p.A. |
+| Grom | Grom S.r.l. |
 | GTT | Gruppo Torinese Trasporti S.p.A. |
 | Gucci | Guccio Gucci S.p.A. |
 | Hera | Hera S.p.A. |
+| IED | Istituto Europeo di Design S.p.A. |
+| Il Foglio | Il Foglio |
+| Il Giornale | Il Giornale |
+| il manifesto | il manifesto |
+| Il Messaggero | Il Messaggero S.p.A. |
 | Il Post | Il Post S.r.l. |
 | Il Sole 24 Ore | Il Sole 24 Ore S.p.A. |
 | iliad | Iliad Italia S.p.A. |
 | illy | illycaffè S.p.A. |
+| INAF | Istituto Nazionale di Astrofisica |
+| INAIL | Istituto Nazionale per l'Assicurazione contro gli Infortuni sul Lavoro |
+| INFN | Istituto Nazionale di Fisica Nucleare |
+| INPS | Istituto Nazionale della Previdenza Sociale |
+| Inter | F.C. Internazionale Milano S.p.A. |
 | Intesa Sanpaolo | Intesa Sanpaolo S.p.A. |
 | Iper La grande i | Iper Montebello S.p.A. |
 | Iren | Iren S.p.A. |
+| ISTAT | Istituto Nazionale di Statistica |
 | isybank | Intesa Sanpaolo S.p.A. |
 | ITA Airways | ITA - Italia Trasporto Aereo S.p.A. |
 | Italferr | Italferr S.p.A. |
 | Italgas | Italgas S.p.A. |
 | Italia 1 | RTI - Mediaset |
+| Juventus | Juventus F.C. S.p.A. |
+| Kimbo | Kimbo S.p.A. |
+| La Gazzetta dello Sport | RCS MediaGroup S.p.A. |
+| La Sportiva | La Sportiva S.p.A. |
+| Lega Italiana Rugby | Lega Italiana Rugby |
+| Legea | Legea S.r.l. |
+| Libera Università di Bolzano | Libera Università di Bolzano |
+| LR Vicenza | L.R. Vicenza |
+| Lube Volley | A.S. Volley Lube |
+| Luxardo | Girolamo Luxardo S.p.A. |
+| Madonna di Campiglio | Azienda per il Turismo Madonna di Campiglio |
+| Martini | Bacardi & Company Limited |
+| Melegatti | Melegatti 1894 S.p.A. |
+| Menarini | A. Menarini Industrie Farmaceutiche Riunite S.r.l. |
+| Mila | Latte Montagna Alto Adige |
+| Milano Linate | SEA S.p.A. |
+| Milano Malpensa | SEA S.p.A. |
+| Museo Cappella Sansevero | Museo Cappella Sansevero |
+| Museo Egizio | Fondazione Museo delle Antichità Egizie di Torino |
+| NABA | NABA - Nuova Accademia di Belle Arti |
+| Nazionale italiana di calcio | Federazione Italiana Giuoco Calcio |
+| Nordica | Tecnica Group S.p.A. |
 | NTV - Italo | Italo - Nuovo Trasporto Viaggiatori S.p.A. |
 | IVECO | Iveco Group N.V. |
 | Kappa | BasicNet S.p.A. |
@@ -171,15 +260,19 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Olidata | Olidata S.p.A. |
 | Olivetti | Olivetti S.p.A. |
 | OVS | OVS S.p.A. |
+| Parma Calcio 1913 | Parma Calcio 1913 S.r.l. |
 | Parmalat | Parmalat S.p.A. |
 | Parmigiano Reggiano | Consorzio del Formaggio Parmigiano-Reggiano |
 | Perugina | Société des Produits Nestlé S.A. |
 | Piaggio | Piaggio & C. S.p.A. |
+| Pinarello | Cicli Pinarello S.r.l. |
 | Pininfarina | Pininfarina S.p.A. |
 | Pinko | Cris Conf S.p.A. |
 | Pirelli | Pirelli & C. S.p.A. |
 | Be Charge | Eni Plenitude S.p.A. |
 | Banca Popolare di Sondrio | Banca Popolare di Sondrio S.p.A. |
+| Pisa Sporting Club | Pisa Sporting Club S.r.l. |
+| Politecnico di Torino | Politecnico di Torino |
 | Poste Italiane | Poste Italiane S.p.A. |
 | Postepay | Poste Italiane S.p.A. |
 | Prada | Prada S.p.A. |
@@ -193,31 +286,46 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Rai 3 | RAI - Radiotelevisione italiana S.p.A. |
 | Rai 4 | RAI - Radiotelevisione italiana S.p.A. |
 | Rai 5 | RAI - Radiotelevisione italiana S.p.A. |
+| Rai Sport | RAI - Radiotelevisione italiana S.p.A. |
 | RCS MediaGroup | RCS MediaGroup S.p.A. |
+| Recordati | Recordati S.p.A. |
 | Registro .it | Consiglio Nazionale delle Ricerche |
 | Reply | Reply S.p.A. |
 | Rete 4 | RTI - Mediaset |
 | Rete Ferroviaria Italiana | Rete Ferroviaria Italiana S.p.A. |
+| Rigoni di Asiago | Rigoni di Asiago S.r.l. |
 | Roberto Cavalli | Roberto Cavalli S.p.A. |
 | RTL 102.5 | RTL 102.500 Hit Radio S.r.l. |
+| Saclà | F.lli Saclà S.p.A. |
 | Saeco | Koninklijke Philips N.V. |
 | Saipem | Saipem S.p.A. |
 | Sanpellegrino | Sanpellegrino S.p.A. |
+| Sapienza Università di Roma | Sapienza Università di Roma |
 | Satispay | Satispay S.p.A. |
+| Scuola Normale Superiore | Scuola Normale Superiore |
 | SDA Express Courier | Poste Italiane S.p.A. |
 | Segafredo Zanetti | Massimo Zanetti Beverage Group |
 | Sergio Rossi | Sergio Rossi S.p.A. |
+| Serie D | Lega Nazionale Dilettanti |
+| SIAE | Società Italiana degli Autori ed Editori |
 | Siremar | Società Navigazione Siciliana |
 | Sisal | Sisal S.p.A. |
 | Sisley | Benetton Group S.r.l. |
 | SITA Sud | SITA Sud S.r.l. |
+| Sky Sport | Sky Italia S.r.l. |
 | Sky TG24 | Sky Italia S.r.l. |
 | Smeg | Smeg S.p.A. |
 | Sole 365 | Sole 365 |
+| SPAL | SPAL |
+| Spezia Calcio | Spezia Calcio S.r.l. |
 | SPID | Agenzia per l'Italia Digitale (AgID) |
+| SSC Napoli | S.S.C. Napoli S.p.A. |
 | STMicroelectronics | STMicroelectronics |
 | Stone Island | Sportswear Company S.p.A. |
+| Strade Bianche | RCS MediaGroup S.p.A. |
 | Superga | BasicNet S.p.A. |
+| Teatro Ariston | Teatro Ariston |
+| Technogym | Technogym S.p.A. |
 | Telepass | Telepass S.p.A. |
 | Telespazio | Telespazio S.p.A. |
 | TEP Parma | TEP S.p.A. |
@@ -226,6 +334,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | TIM | TIM S.p.A. |
 | Tinexta | Tinexta S.p.A. |
 | Tirrenia | Compagnia Italiana di Navigazione S.p.A. |
+| Tirreno-Adriatico | RCS MediaGroup S.p.A. |
 | Tiscali | Tiscali Italia S.p.A. |
 | Todis | iGES S.r.l. |
 | Tod's | Tod's S.p.A. |
@@ -233,17 +342,31 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Translated | Translated S.r.l. |
 | Trenord | Trenord S.r.l. |
 | Trentino Trasporti | Trentino Trasporti S.p.A. |
+| Trentino Volley | Trentino Volley S.r.l. |
 | Trussardi | Trussardi S.p.A. |
+| Tuttosport | Nuova Editoriale Sportiva S.r.l. |
 | TV8 | Sky Italia S.r.l. |
+| Udinese Calcio | Udinese Calcio S.p.A. |
 | UniCredit | UniCredit S.p.A. |
 | Unipol | Unipol Assicurazioni S.p.A. |
 | UnipolMove | Unipol Assicurazioni S.p.A. |
 | UnipolSai | Unipol Assicurazioni S.p.A. |
+| Università Bocconi | Università Commerciale Luigi Bocconi |
+| Università di Catania | Università degli Studi di Catania |
+| Università di Ferrara | Università degli Studi di Ferrara |
+| Università di Milano-Bicocca | Università degli Studi di Milano-Bicocca |
+| Università di Pisa | Università di Pisa |
+| Università di Roma Tor Vergata | Università degli Studi di Roma Tor Vergata |
+| Università Roma Tre | Università degli Studi Roma Tre |
+| Università Vanvitelli | Università degli Studi della Campania Luigi Vanvitelli |
 | Valentino | Valentino S.p.A. |
+| Valpadana | Consorzio Tutela Provolone Valpadana |
+| Venchi | Venchi S.p.A. |
 | Versace | Gianni Versace S.r.l. |
 | Very Mobile | Wind Tre S.p.A. |
 | Vespa | Piaggio & C. S.p.A. |
 | Virgilio | Italiaonline S.p.A. |
 | Voiello | Barilla G. e R. Fratelli S.p.A. |
+| Wilier Triestina | Wilier Triestina S.p.A. |
 | WindTre | Wind Tre S.p.A. |
 | Yamamay | Inticom S.p.A. |

@@ -15,7 +15,7 @@ mappa interattiva delle regioni) e tre pacchetti separati:
 | Pacchetto | Contenuto | Licenza |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 24 icone originali a tema italiano | MIT |
-| [`@italia-svg/brands`](packages/brands) | 227 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
+| [`@italia-svg/brands`](packages/brands) | 350 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | Le 20 regioni, con componente React | Codice MIT; confini CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 
 I pacchetti **non sono ancora pubblicati su npm**: per ora si usano da questo repository.
@@ -48,7 +48,7 @@ interactive region map) and three separate packages:
 | Package | Contents | License |
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 24 original Italian-themed icons | MIT |
-| [`@italia-svg/brands`](packages/brands) | 227 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
+| [`@italia-svg/brands`](packages/brands) | 350 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
 | [`@italia-svg/maps`](packages/maps) | The 20 regions, with a React component | MIT code; boundaries CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 
 The packages are **not published to npm yet**: for now, use them from this repository.
