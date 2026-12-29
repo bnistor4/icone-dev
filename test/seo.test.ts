@@ -2,7 +2,7 @@ import { brands, colored } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { macroAreas, regions, regionSvg } from '@italia-svg/maps'
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -153,6 +153,13 @@ describe('SEO build output', () => {
       expect(html).toContain('registry/brand-ferrari.json')
     }
     for (const { slug } of regions) expect(read(`${regionHub}/index.html`)).toContain(`href="../${regionHub}/${slug}/"`)
+  })
+
+  it.each(pairs[6])('links to every featured brand from the %s registry collection', (slug) => {
+    const html = read(`${slug}/index.html`)
+    const published = readdirSync(join(out, 'brand'))
+    expect(published).toEqual([...featuredSlugs].sort())
+    for (const brand of published) expect(html).toContain(`href="../brand/${brand}/"`)
   })
 
   it.each(featuredSlugs)('builds the selected %s brand with catalogue data and install examples', (slug) => {

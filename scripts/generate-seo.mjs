@@ -74,6 +74,7 @@ const curated = (list, names) => names.map((name) => {
   return asset
 })
 const featuredBrands = curated(brands, brandSlugs)
+const featuredBrandLinks = byName(featuredBrands).map(({ name, title }) => ({ path: `brand/${name}/`, title }))
 const banks = byName(brands.filter((brand) => brand.tags.includes('banca'))).map(brandCard)
 const payments = byName(brands.filter((brand) => brand.category === 'Pagamenti')).map(brandCard)
 const paIcons = byName(icons.filter((icon) => icon.category === 'Fintech & PA' || icon.name === 'tessera-sanitaria')).map(iconCard)
@@ -255,6 +256,7 @@ const topics = [
       heading: 'Icone italiane e loghi SVG per shadcn',
       intro: 'Installa solo i componenti che ti servono: shadcn copia il sorgente React nel progetto, senza installare i pacchetti Italia SVG da npm.',
       sections: [['Icone originali', registryIcons], ['Loghi italiani', registryBrands]],
+      featuredHeading: 'Brand in evidenza',
       note: `Le icone originali sono MIT. ${trademark.it}`,
     },
     en: {
@@ -264,6 +266,7 @@ const topics = [
       heading: 'Italian SVG icons and logos for shadcn',
       intro: 'Install only the components you need: shadcn copies the React source into your project without installing the Italia SVG packages from npm.',
       sections: [['Original icons', registryIcons], ['Italian logos', registryBrands]],
+      featuredHeading: 'Featured brands',
       note: `Original icons are MIT. ${trademark.en}`,
     },
   },
@@ -358,6 +361,7 @@ ${code ? `<h2>${text.use}</h2>\n${snippet(code)}` : ''}
 ${topic.registryItems ? `<h2>${text.install}</h2>\n${page.installNote ? `<p>${escape(page.installNote)}</p>\n` : ''}${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
 <p>${text.unpublished} <a href="${repository}">GitHub</a></p>
 <p class="note">${escape(page.note)}</p>
+${page.featuredHeading ? `<h2>${escape(page.featuredHeading)}</h2>\n<nav aria-label="${escape(page.featuredHeading)}">${featuredBrandLinks.map(({ path, title }) => `<a href="../${path}">${escape(title)}</a>`).join('')}</nav>` : ''}
 <h2>${text.more}</h2>
 <nav>${topics.filter((other) => other !== topic).map((other) => `<a href="../${other[lang].slug}/">${escape(other[lang].heading)}</a>`).join('')}</nav>
 ` })
