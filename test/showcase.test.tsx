@@ -37,13 +37,20 @@ beforeEach(() => {
 
 describe('showcase boot', () => {
   const html = new DOMParser().parseFromString(readFileSync('apps/showcase/index.html', 'utf8'), 'text/html')
-  const boot = new Function('document', 'localStorage', html.querySelector('#showcase-boot')!.textContent!)
+  const boot = new Function('document', 'localStorage', 'window', 'HTMLScriptElement', html.querySelector('#showcase-boot')!.textContent!)
+  const moduleScriptElement = {
+    prototype: { noModule: false },
+    [Symbol.hasInstance]: (target: unknown) => target instanceof HTMLScriptElement,
+  }
 
   it('starts loading in the stored theme and becomes ready when the showcase mounts', () => {
     localStorage.setItem('theme', 'graphite')
-    boot(document, localStorage)
+    const startupWindow = new EventTarget()
+    boot(document, localStorage, startupWindow, moduleScriptElement)
     expect(document.documentElement.dataset).toMatchObject({ boot: 'loading', theme: 'graphite' })
     render(<App />)
+    expect(document.documentElement.dataset.boot).toBe('ready')
+    startupWindow.dispatchEvent(new Event('error'))
     expect(document.documentElement.dataset.boot).toBe('ready')
   })
 
@@ -55,11 +62,24 @@ describe('showcase boot', () => {
 
   it('restores the fallback if the entry module fails to load, even when local storage is unavailable', () => {
     const blockedStorage = { getItem: () => { throw new Error('Storage blocked') } }
-    boot(html, blockedStorage)
+    boot(html, blockedStorage, new EventTarget(), moduleScriptElement)
     expect(html.documentElement.dataset.boot).toBe('loading')
     expect(html.documentElement.dataset.theme).toBe('porcelain')
     html.querySelector('script[type="module"]')!.dispatchEvent(new Event('error'))
     expect(html.documentElement.dataset.boot).toBeUndefined()
+  })
+
+  it('keeps the fallback available in a browser without module script support', () => {
+    boot(document, localStorage, new EventTarget(), { prototype: {} })
+    expect(document.documentElement.dataset.boot).toBeUndefined()
+  })
+
+  it.each(['error', 'unhandledrejection'])('restores the fallback after a window %s during startup', (type) => {
+    const startupWindow = new EventTarget()
+    boot(document, localStorage, startupWindow, moduleScriptElement)
+    expect(document.documentElement.dataset.boot).toBe('loading')
+    startupWindow.dispatchEvent(new Event(type))
+    expect(document.documentElement.dataset.boot).toBeUndefined()
   })
 })
 

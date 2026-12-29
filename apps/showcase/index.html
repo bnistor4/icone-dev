@@ -71,17 +71,22 @@
     </script>
     <script id="showcase-boot">
       const bootPage = document.documentElement
-      bootPage.dataset.boot = 'loading'
+      if ('noModule' in HTMLScriptElement.prototype) {
+        bootPage.dataset.boot = 'loading'
+        const restoreBootFallback = () => {
+          if (bootPage.dataset.boot === 'loading') delete bootPage.dataset.boot
+        }
+        window.addEventListener('error', restoreBootFallback)
+        window.addEventListener('unhandledrejection', restoreBootFallback)
+        document.addEventListener('error', (event) => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') restoreBootFallback()
+        }, true)
+      }
       try {
         const saved = localStorage.getItem('theme')
         bootPage.dataset.theme =
           saved === 'graphite' || saved === 'dark' || saved === 'obsidian' ? 'graphite' : 'porcelain'
       } catch {}
-      document.addEventListener('error', (event) => {
-        if (bootPage.dataset.boot === 'loading' && event.target instanceof HTMLScriptElement && event.target.type === 'module') {
-          delete bootPage.dataset.boot
-        }
-      }, true)
     </script>
     <style>
       html { --boot-bg: #f4f4fa; --boot-ink: #1b1b1c; background: var(--boot-bg); color: var(--boot-ink); }
