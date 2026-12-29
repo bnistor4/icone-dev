@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, type CSSProperties } from 'react'
-import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
+import { memo, useLayoutEffect, useMemo, useRef, type CSSProperties } from 'react'
+import { assetSvg, defaultAppearance, drawableSvg, type Appearance } from '../lib/appearance'
 import { assetKey, type Asset } from '../lib/assets'
 import { svgToJsx } from '../lib/jsx'
 import type { Effects } from '../lib/settings'
@@ -8,7 +8,7 @@ import { Svg } from './Svg'
 
 interface Props {
   assets: Asset[]
-  appearance: Appearance
+  getAppearance: () => Appearance
   effects: Effects
   featured?: readonly Asset[]
   selected?: string
@@ -18,31 +18,68 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function AssetGrid({ assets, appearance, effects, featured, selected, selection, onToggleSelection, onOpen, onFeedback }: Props) {
+interface CardProps extends Pick<Props, 'getAppearance' | 'onToggleSelection' | 'onOpen' | 'onFeedback'> {
+  asset: Asset
+  index: number
+  featured: boolean
+  selected: boolean
+  inZip: boolean
+}
+
+const AssetCard = memo(function AssetCard({ asset, index, featured, selected, inZip, getAppearance, onToggleSelection, onOpen, onFeedback }: CardProps) {
+  const preview = useMemo(() => drawableSvg(asset, defaultAppearance), [asset])
+  const copySvg = () => assetSvg(asset, getAppearance())
+  return (
+    <li className={`card ${asset.kind}${featured ? ' featured' : ''}`}
+      data-asset={asset.name} data-selected={selected} data-in-zip={inZip}
+      style={{ '--tile-index': index } as CSSProperties}>
+      <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
+        <Svg svg={preview} className="glyph" />
+        <span className="title">{asset.title}</span>
+        <span className="chip-name" aria-hidden="true">{asset.title}</span>
+      </button>
+      <button className="button zip-toggle" type="button" aria-label={`Seleziona ${asset.title} per ZIP`}
+        aria-pressed={inZip} onClick={() => onToggleSelection(assetKey(asset))}>{inZip ? '✓' : '+'}</button>
+      <div className="quick-copy">
+        <CopyButton label="SVG" text={copySvg} describe={`Copia SVG ${asset.title}`} onFeedback={onFeedback} />
+        <CopyButton label="JSX" text={() => svgToJsx(copySvg(), asset.component)} describe={`Copia JSX ${asset.title}`} onFeedback={onFeedback} />
+      </div>
+    </li>
+  )
+})
+
+export const AssetGrid = memo(function AssetGrid({ assets, getAppearance, effects, featured, selected, selection, onToggleSelection, onOpen, onFeedback }: Props) {
   const ref = useRef<HTMLUListElement>(null)
-  const positions = useRef(new Map<string, DOMRect>())
-  const signature = assets.map((asset) => asset.name).join(' ')
+  const positions = useRef(new Map<string, { x: number; y: number }>())
 
   useLayoutEffect(() => {
-    if (effects.r !== 'a' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const next = new Map<string, DOMRect>()
-    const tiles = ref.current?.querySelectorAll<HTMLElement>('[data-asset]')
-    for (const tile of tiles ?? []) {
+    const grid = ref.current
+    if (!grid || effects.r !== 'a' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      positions.current.clear()
+      return
+    }
+    const origin = grid.getBoundingClientRect()
+    const next = new Map<string, { x: number; y: number }>()
+    const moves: { tile: HTMLElement; x: number; y: number }[] = []
+    for (const tile of grid.querySelectorAll<HTMLElement>('[data-asset]')) {
       const name = tile.dataset.asset!
-      tile.getAnimations?.().forEach((animation) => animation.cancel())
       const rect = tile.getBoundingClientRect()
-      next.set(name, rect)
+      const position = { x: rect.left - origin.left, y: rect.top - origin.top }
+      next.set(name, position)
       const previous = positions.current.get(name)
-      if (!previous) continue
-      const x = previous.left - rect.left
-      const y = previous.top - rect.top
-      if (x || y) tile.animate?.([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
-        duration: 260,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      })
+      if (!previous || rect.bottom < 0 || rect.top > window.innerHeight) continue
+      const x = previous.x - position.x
+      const y = previous.y - position.y
+      if (x || y) moves.push({ tile, x, y })
     }
     positions.current = next
-  }, [effects.r, signature])
+    const animations = moves.map(({ tile, x, y }) =>
+      tile.animate?.([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
+        duration: 260,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      }))
+    return () => animations.forEach((animation) => animation?.cancel())
+  }, [assets, effects.r])
 
   return (
     <ul className="grid" ref={ref} onPointerLeave={({ currentTarget }) => {
@@ -71,31 +108,11 @@ export function AssetGrid({ assets, appearance, effects, featured, selected, sel
         tile.style.setProperty('--magnet-y', `${10 * y / height - 5}px`)
       }
     }}>
-      {assets.map((asset, index) => {
-        const svg = assetSvg(asset, appearance)
-        const key = assetKey(asset)
-        const inZip = selection.has(key)
-        return (
-          <li key={key}
-            className={`card ${asset.kind}${featured?.includes(asset) ? ' featured' : ''}`}
-            data-asset={asset.name}
-            data-selected={selected === asset.name}
-            data-in-zip={inZip}
-            style={{ '--tile-index': Math.min(index, 20) } as CSSProperties}>
-            <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
-              <Svg svg={drawableSvg(asset, appearance)} className="glyph" />
-              <span className="title">{asset.title}</span>
-              <span className="chip-name" aria-hidden="true">{asset.title}</span>
-            </button>
-            <button className="button zip-toggle" type="button" aria-label={`Seleziona ${asset.title} per ZIP`}
-              aria-pressed={inZip} onClick={() => onToggleSelection(key)}>{inZip ? '✓' : '+'}</button>
-            <div className="quick-copy">
-              <CopyButton label="SVG" text={svg} describe={`Copia SVG ${asset.title}`} onFeedback={onFeedback} />
-              <CopyButton label="JSX" text={svgToJsx(svg, asset.component)} describe={`Copia JSX ${asset.title}`} onFeedback={onFeedback} />
-            </div>
-          </li>
-        )
-      })}
+      {assets.map((asset, index) => (
+        <AssetCard key={assetKey(asset)} asset={asset} index={Math.min(index, 20)} featured={featured?.includes(asset) ?? false}
+          selected={selected === asset.name} inZip={selection.has(assetKey(asset))} getAppearance={getAppearance}
+          onToggleSelection={onToggleSelection} onOpen={onOpen} onFeedback={onFeedback} />
+      ))}
     </ul>
   )
-}
+})
