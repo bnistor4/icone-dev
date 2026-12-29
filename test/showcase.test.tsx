@@ -1077,6 +1077,27 @@ describe('showcase', () => {
     expect(location.hash).toBe('#all')
   })
 
+  it('keeps collection filters in the results and URL when switching graphic tabs', () => {
+    const filter = '?assets=icon:moka,brand:ac-milan'
+    history.replaceState(null, '', `#all${filter}`)
+    render(<App />)
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    const results = () => [...document.querySelectorAll<HTMLElement>('#results [data-asset]')].map((asset) => asset.dataset.asset)
+    fireEvent.click(tabs.getByRole('button', { name: 'Brand 1' }))
+    expect(results()).toEqual(['ac-milan'])
+    expect(location.hash).toBe(`#brands${filter}`)
+    fireEvent.click(tabs.getByRole('button', { name: 'Icone 1' }))
+    expect(results()).toEqual(['moka'])
+    expect(location.hash).toBe(`#icons${filter}`)
+    fireEvent.click(tabs.getByRole('button', { name: 'Tutto 2' }))
+    expect(results()).toEqual(['moka', 'ac-milan'])
+    expect(location.hash).toBe(`#all${filter}`)
+    fireEvent.click(tabs.getByRole('button', { name: 'Mappe 0' }))
+    expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
+    expect(screen.getByRole('list', { name: 'Regioni italiane' })).toBeDefined()
+    expect(location.hash).toBe('#maps')
+  })
+
   it('distinguishes colliding icon and brand titles in their cards', () => {
     render(<App />)
     fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'Parmigiano Reggiano' } })

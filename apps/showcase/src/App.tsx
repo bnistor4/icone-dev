@@ -202,19 +202,20 @@ export function App() {
     }
   }, [focusSearch])
 
-  const select = (next: Tab) => {
+  const select = (next: Tab, { clearCollection = false } = {}) => {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
+    const nextCollection = clearCollection || (next === 'maps' && tab !== 'maps') ? null : collection
     setTab(next)
-    setCollection(null)
+    setCollection(nextCollection)
     if (next === 'maps' && vertical !== mapVertical) setVertical('')
     setSharedHash('')
-    history.replaceState(null, '', `#${next}`)
+    history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
   const jumpTo = (link: QuickLink) => {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link === 'kits' ? 'all' : link)
+    select(link === 'kits' ? 'all' : link, { clearCollection: link === 'kits' })
     setJump({ id: `${link}-title` })
   }
   const closeSidebar = () => {
@@ -376,7 +377,7 @@ export function App() {
                   </button>
                 ))}
               </nav>
-              {collection && <button className="button" type="button" onClick={() => { setVertical(''); select(tab) }}>Rimuovi filtro raccolta</button>}
+              {collection && <button className="button" type="button" onClick={() => { setVertical(''); select(tab, { clearCollection: true }) }}>Rimuovi filtro raccolta</button>}
             </div>
             {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
@@ -406,7 +407,7 @@ export function App() {
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
                 <div className="actions empty-actions">
-                  <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
+                  <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all', { clearCollection: true }) }}>Reimposta filtri</button>
                   <button className="button" type="button" aria-haspopup="dialog" onClick={() => setRequestName(query)}>Richiedi icona</button>
                 </div>
               </section>
