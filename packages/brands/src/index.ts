@@ -13,6 +13,8 @@ export interface Brand {
   readonly source: string
   /** Brand owner's usage guidelines, when published */
   readonly guidelines?: string
+  /** Licence of the Wikimedia Commons file, for logos that do not come from Simple Icons */
+  readonly license?: string
   /** Monochrome SVG that inherits `currentColor` */
   readonly svg: string
 }
