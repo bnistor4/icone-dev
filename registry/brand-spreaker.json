@@ -3,7 +3,7 @@
   "name": "brand-spreaker",
   "type": "registry:component",
   "title": "Spreaker",
-  "description": "Spreaker (Media): SVG React component. CC0 1.0.",
+  "description": "Spreaker (Media): SVG React component. CC0-1.0.",
   "categories": [
     "brand",
     "Media"
@@ -12,16 +12,12 @@
     {
       "path": "registry/italia-svg/spreaker-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// CC0 1.0. Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com\nexport function SpreakerLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Spreaker</title>\n      <path d=\"M14.615 0l-5.64 6.54L.529 4.718l8.68 7.372-8.537 7.463 8.411-1.984L14.843 24l.71-8.601 7.918-3.483-7.963-3.33L14.621 0h-.006z\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// CC0-1.0. Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com\nexport function SpreakerLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Spreaker</title>\n      <path d=\"M14.615 0l-5.64 6.54L.529 4.718l8.68 7.372-8.537 7.463 8.411-1.984L14.843 24l.71-8.601 7.918-3.483-7.963-3.33L14.621 0h-.006z\"/>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "CC0 1.0. Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com",
+  "docs": "CC0-1.0. Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com",
   "meta": {
-    "license": "CC0 1.0",
-    "attribution": "Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com",
-    "provider": "Simple Icons",
-    "source": "https://www.spreaker.com",
-    "geometryLicense": "CC0 1.0",
-    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+    "license": "CC0-1.0",
+    "attribution": "Spreaker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.spreaker.com"
   }
 }

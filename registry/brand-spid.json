@@ -18,11 +18,6 @@
   "docs": "CC0. SPID logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
   "meta": {
     "license": "CC0",
-    "attribution": "SPID logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
-    "provider": "Wikimedia Commons",
-    "source": "https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
-    "geometryLicense": "CC0",
-    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
-    "guidelines": "https://github.com/italia/spid-graphics#spid-graphics"
+    "attribution": "SPID logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg"
   }
 }

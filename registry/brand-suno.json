@@ -3,7 +3,7 @@
   "name": "brand-suno",
   "type": "registry:component",
   "title": "Suno",
-  "description": "Suno (Media): SVG React component. CC0 1.0.",
+  "description": "Suno (Media): SVG React component. CC0-1.0.",
   "categories": [
     "brand",
     "Media"
@@ -12,16 +12,12 @@
     {
       "path": "registry/italia-svg/suno-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// CC0 1.0. Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com\nexport function SunoLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Suno</title>\n      <path d=\"M16.5 0C20.642 0 24 5.373 24 12h-9c0 6.627-3.358 12-7.5 12C3.358 24 0 18.627 0 12h9c0-6.627 3.358-12 7.5-12Z\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// CC0-1.0. Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com\nexport function SunoLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Suno</title>\n      <path d=\"M16.5 0C20.642 0 24 5.373 24 12h-9c0 6.627-3.358 12-7.5 12C3.358 24 0 18.627 0 12h9c0-6.627 3.358-12 7.5-12Z\"/>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "CC0 1.0. Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com",
+  "docs": "CC0-1.0. Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com",
   "meta": {
-    "license": "CC0 1.0",
-    "attribution": "Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com",
-    "provider": "Simple Icons",
-    "source": "https://suno.com",
-    "geometryLicense": "CC0 1.0",
-    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+    "license": "CC0-1.0",
+    "attribution": "Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com"
   }
 }

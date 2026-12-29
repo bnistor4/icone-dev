@@ -1,4 +1,4 @@
-import { brandProvenance } from '@italia-svg/brands'
+import { brandProvenance, type BrandProvenance } from '@italia-svg/brands'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
@@ -15,6 +15,14 @@ const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
+const geometryLicenses: Record<BrandProvenance['geometryLicense'], string> = {
+  'Proprietary (no open license)': 'Nessuna licenza aperta (marchio proprietario)',
+  'Public domain': 'Pubblico dominio',
+  CC0: 'CC0',
+  'CC0 1.0': 'CC0 1.0 (Simple Icons)',
+  'Not specified': 'Non specificata',
+}
+const trademarkNotice = 'Marchio protetto del rispettivo titolare; solo uso nominativo.'
 // Masks and clip paths must not resolve to the grid card's copy, which is not rendered while offscreen
 const ownIds = (svg: string) => svg.replace(/(\sid="|url\(#|href="#)/g, '$1inspector-')
 const downloadIcon = (
@@ -65,6 +73,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const bytes = new TextEncoder().encode(source).length
   const brand = asset.brand
   const provenance = brand && brandProvenance(brand)
+  const provider = provenance?.provider === 'Official brand asset'
+    ? `Sito ufficiale (${new URL(provenance.source).hostname.replace(/^www\./, '')})`
+    : provenance?.provider
+  const geometryLicense = provenance && geometryLicenses[provenance.geometryLicense]
   const guidelines = brand?.guidelines
   const minWidthNote = brand?.minWidth === undefined ? null : `Larghezza minima consigliata: ${brand.minWidth}px`
   const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
@@ -74,10 +86,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     `Import npm: ${asset.importLine}`,
     `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
     ...(provenance ? [
-      `Fornitore geometria: ${provenance.provider}`,
+      `Fornitore geometria: ${provider}`,
       `Fonte: ${provenance.source}`,
-      `Licenza geometria: ${provenance.geometryLicense}`,
-      `Avviso marchio: ${provenance.trademarkNotice}`,
+      `Licenza geometria: ${geometryLicense}`,
+      `Avviso marchio: ${trademarkNotice}`,
       ...(guidelines ? [`Linee guida: ${guidelines}`] : []),
       ...(minWidthNote ? [minWidthNote] : []),
     ] : []),
@@ -185,11 +197,11 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             {provenance && (
               <p className="notice">
                 Fornitore geometria:{' '}
-                <a href={provenance.source} target="_blank" rel="noreferrer">{provenance.provider}</a>
+                <a href={provenance.source} target="_blank" rel="noreferrer">{provider}</a>
                 <br />
-                Licenza geometria: {provenance.geometryLicense}
+                Licenza geometria: {geometryLicense}
                 <br />
-                Avviso marchio: {provenance.trademarkNotice}
+                Avviso marchio: {trademarkNotice}
                 {guidelines && (
                   <>
                     <br />
