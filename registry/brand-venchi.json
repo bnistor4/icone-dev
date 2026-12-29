@@ -18,6 +18,10 @@
   "docs": "Public domain. Venchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Venchi_logo_(2020s).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Venchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Venchi_logo_(2020s).svg"
+    "attribution": "Venchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Venchi_logo_(2020s).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Venchi_logo_(2020s).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

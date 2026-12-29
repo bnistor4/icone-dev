@@ -18,6 +18,11 @@
   "docs": "Public domain. Dolomiti Bus logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Dolomiti Bus logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg"
+    "attribution": "Dolomiti Bus logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_DolomitiBus.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 60
   }
 }

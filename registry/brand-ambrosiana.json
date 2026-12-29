@@ -18,6 +18,10 @@
   "docs": "Public domain. Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg"
+    "attribution": "Biblioteca Ambrosiana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

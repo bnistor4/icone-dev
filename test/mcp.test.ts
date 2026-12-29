@@ -176,17 +176,50 @@ describe('scripts/generate-catalog.mjs', () => {
     expect(item.files[0].content).toMatch(/^import type .*\n\n\/\/ CC-BY-4\.0\. .*ISTAT.*\nexport function ToscanaRegion/)
   })
 
+  it('includes minimum widths in the catalog, get_svg and registry only for wide marks', () => {
+    const catalog = json('catalog.json')
+    for (const [name, minWidth] of [['sisley', 132], ['arduino', undefined]] as const) {
+      for (const record of [
+        brandAssets.find((asset) => asset.name === name),
+        catalog.brands.find((asset: { name: string }) => asset.name === name),
+        call('get_svg', { type: 'brand', name }),
+        json('registry', `brand-${name}.json`).meta,
+      ]) {
+        if (minWidth === undefined) expect(record).not.toHaveProperty('minWidth')
+        else expect(record).toHaveProperty('minWidth', minWidth)
+      }
+    }
+  })
+
   it('distinguishes official brand assets from freely sourced logos', () => {
-    const official = json('registry', 'brand-scalapay.json').meta
-    expect(official.license).toBe('Official brand asset')
-    expect(official.attribution).toContain('Included solely for nominative identification.')
-
-    const simpleIcons = json('registry', 'brand-spreaker.json').meta
-    expect(simpleIcons.license).toBe('CC0-1.0')
-    expect(simpleIcons.attribution).not.toContain('Included solely for nominative identification.')
-
-    const commons = json('registry', 'brand-depop.json').meta
-    expect(commons.license).toBe('Public domain')
-    expect(commons.attribution).toContain('https://commons.wikimedia.org/wiki/File:Depop_logo.svg')
+    const catalog = json('catalog.json')
+    for (const [name, provider, geometryLicense, source, guidelines] of [
+      ['scalapay', 'Official brand asset', 'Proprietary (no open license)', 'https://cdn.prod.website-files.com/614b9948e0cc06785c60efe7/629dcbf22bc48009ef78b672_Logo_Scalapay.svg'],
+      ['spreaker', 'Simple Icons', 'CC0 1.0', 'https://www.spreaker.com'],
+      ['arduino', 'Simple Icons', 'CC0 1.0', 'https://www.arduino.cc', 'https://www.arduino.cc/en/trademark'],
+      ['depop', 'Wikimedia Commons', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Depop_logo.svg'],
+    ]) {
+      const registry = json('registry', `brand-${name}.json`)
+      for (const record of [
+        registry.meta,
+        catalog.brands.find((asset: { name: string }) => asset.name === name),
+        call('get_svg', { type: 'brand', name }),
+      ]) {
+        expect(record).toMatchObject({
+          provider, source, geometryLicense, license: geometryLicense,
+          trademarkNotice: 'Protected trademark of the respective owner; nominative use only.',
+        })
+        if (guidelines) expect(record.guidelines).toBe(guidelines)
+        else expect(record).not.toHaveProperty('guidelines')
+      }
+      if (name === 'scalapay') {
+        expect(registry.meta.attribution).toContain('Included solely for nominative identification.')
+        expect(registry.docs).toContain('Proprietary (no open license).')
+      } else if (name === 'spreaker') {
+        expect(registry.meta.attribution).not.toContain('Included solely for nominative identification.')
+      } else if (name === 'depop') {
+        expect(registry.meta.attribution).toContain('https://commons.wikimedia.org/wiki/File:Depop_logo.svg')
+      }
+    }
   })
 })

@@ -18,6 +18,10 @@
   "docs": "Public domain. Museo Egizio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Museo_Egizio_di_Torino_-_Logo_(Italia,_2015).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Museo Egizio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Museo_Egizio_di_Torino_-_Logo_(Italia,_2015).svg"
+    "attribution": "Museo Egizio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Museo_Egizio_di_Torino_-_Logo_(Italia,_2015).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Egizio_di_Torino_-_Logo_(Italia,_2015).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

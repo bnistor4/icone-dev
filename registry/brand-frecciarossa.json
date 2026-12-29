@@ -18,6 +18,10 @@
   "docs": "Public domain. Frecciarossa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Frecciarossa_TR_-_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Frecciarossa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Frecciarossa_TR_-_Logo.svg"
+    "attribution": "Frecciarossa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Frecciarossa_TR_-_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Frecciarossa_TR_-_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

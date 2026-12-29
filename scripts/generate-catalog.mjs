@@ -29,6 +29,7 @@ const register = (asset, svg) => {
   const name = `${asset.type}-${asset.name}`
   const component = componentName(asset.name, asset.type)
   const file = `${asset.name}-${{ icon: 'icon', brand: 'logo', region: 'region' }[asset.type]}.tsx`
+  const { license, attribution, provider, source, geometryLicense, trademarkNotice, guidelines, minWidth } = asset
   const summary = {
     name,
     type: 'registry:component',
@@ -50,7 +51,10 @@ const register = (asset, svg) => {
         },
       ],
       docs: `${asset.license}. ${asset.attribution}`,
-      meta: { license: asset.license, attribution: asset.attribution },
+      meta: {
+        license, attribution,
+        ...(asset.type === 'brand' && { provider, source, geometryLicense, trademarkNotice, guidelines, minWidth }),
+      },
     },
   })
   return { registryName: name, registryUrl: `${RAW}/registry/${name}.json` }

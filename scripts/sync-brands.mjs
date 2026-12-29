@@ -1,6 +1,6 @@
 // Copies the Italian brands listed below from simple-icons (CC0) into packages/brands.
 // Entries with a `license` (Commons SVGs or official brand assets) are kept as they are.
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
 
@@ -44,13 +44,18 @@ const meta = Object.fromEntries(Object.entries(current).filter(([, entry]) => en
 for (const [slug, extra] of Object.entries(italianBrands)) {
   const icon = bySlug.get(slug)
   if (!icon) throw new Error(`simple-icons has no "${slug}"`)
-  writeFileSync(`${out}svg/${slug}.svg`, `${icon.svg.replace('<svg ', '<svg fill="currentColor" ')}\n`)
+  const path = `${out}svg/${slug}.svg`
+  const svg = `${icon.svg.replace('<svg ', '<svg fill="currentColor" ')}\n`
+  const minWidth = current[slug]?.minWidth
+  const keepMinWidth = minWidth !== undefined && existsSync(path) && readFileSync(path, 'utf8').trim() === svg.trim()
+  writeFileSync(path, svg)
   meta[slug] = {
     title: icon.title,
     ...extra,
     hex: `#${icon.hex}`,
     source: icon.source,
     ...(icon.guidelines && { guidelines: icon.guidelines }),
+    ...(keepMinWidth && { minWidth }),
   }
 }
 for (const file of readdirSync(`${out}svg`)) {

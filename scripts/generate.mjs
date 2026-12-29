@@ -27,7 +27,8 @@ const lines = entries.map((entry) => {
 // Spelled out because the type inferred for a large `all` is too long for the compiler to emit (TS7056)
 const fields = [...new Set(entries.flatMap((entry) => Object.keys(entry)))].map((key) => {
   const optional = entries.every((entry) => key in entry) ? '' : '?'
-  const type = entries.some((entry) => Array.isArray(entry[key])) ? 'readonly string[]' : 'string'
+  const value = entries.find((entry) => key in entry)[key]
+  const type = Array.isArray(value) ? 'readonly string[]' : typeof value
   return `readonly ${key}${optional}: ${type}`
 })
 

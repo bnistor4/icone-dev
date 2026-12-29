@@ -18,6 +18,10 @@
   "docs": "Public domain. TIM logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TIM_logo_(2016-present).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "TIM logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TIM_logo_(2016-present).svg"
+    "attribution": "TIM logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TIM_logo_(2016-present).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:TIM_logo_(2016-present).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

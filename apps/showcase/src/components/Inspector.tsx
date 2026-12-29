@@ -1,3 +1,4 @@
+import { brandProvenance } from '@italia-svg/brands'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
@@ -63,15 +64,23 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     : `${asset.name}.${format === 'CSS URI' ? 'css' : 'svg'}`
   const bytes = new TextEncoder().encode(source).length
   const brand = asset.brand
-  const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
-  const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
+  const provenance = brand && brandProvenance(brand)
+  const guidelines = brand?.guidelines
+  const minWidthNote = brand?.minWidth === undefined ? null : `Larghezza minima consigliata: ${brand.minWidth}px`
   const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
   const prompt = [
     `Integra «${asset.title}» (${brand ? 'brand' : 'icona'}) nel progetto con le impostazioni seguenti.`,
     `Registry shadcn: ${command}`,
     `Import npm: ${asset.importLine}`,
     `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
-    ...(brand ? [`${asset.title} è un marchio del rispettivo titolare. Licenza della geometria: ${license}. Fonte: ${brand.source}.`] : []),
+    ...(provenance ? [
+      `Fornitore geometria: ${provenance.provider}`,
+      `Fonte: ${provenance.source}`,
+      `Licenza geometria: ${provenance.geometryLicense}`,
+      `Avviso marchio: ${provenance.trademarkNotice}`,
+      ...(guidelines ? [`Linee guida: ${guidelines}`] : []),
+      ...(minWidthNote ? [minWidthNote] : []),
+    ] : []),
     `SVG di riferimento:\n${assetSvg(asset, preview)}`,
   ].join('\n')
   const shareUrl = `${location.origin}${location.pathname}${encodeAssetHash(asset, preview, official)}`
@@ -102,7 +111,11 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     >
       <div className="inspector-inner">
         <header className="inspector-head">
-          <div><div className="eyebrow">Inspector / {asset.category}</div><h2>{asset.title}</h2></div>
+          <div>
+            <div className="eyebrow">Inspector / {asset.category}</div>
+            <h2>{asset.title}</h2>
+            {minWidthNote && <p className="meta">{minWidthNote}</p>}
+          </div>
           <button type="button" className="button" onClick={onClose}>
             Chiudi
           </button>
@@ -169,23 +182,18 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               <CopyButton label="Copia link" text={shareUrl} onFeedback={onFeedback} />
               <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
             </div>
-            {brand && (
+            {provenance && (
               <p className="notice">
-                {asset.title} è un marchio del rispettivo titolare. Licenza della geometria: {license}; fonte:{' '}
-                {fromCommons ? (
-                  <a href={brand.source} target="_blank" rel="noreferrer">Wikimedia Commons</a>
-                ) : (
+                Fornitore geometria:{' '}
+                <a href={provenance.source} target="_blank" rel="noreferrer">{provenance.provider}</a>
+                <br />
+                Licenza geometria: {provenance.geometryLicense}
+                <br />
+                Avviso marchio: {provenance.trademarkNotice}
+                {guidelines && (
                   <>
-                    Simple Icons
-                    {brand.source && (
-                      <> (<a href={brand.source} target="_blank" rel="noreferrer">sito di riferimento</a>)</>
-                    )}
-                  </>
-                )}
-                {brand.guidelines && (
-                  <>
-                    {' · '}
-                    <a href={brand.guidelines} target="_blank" rel="noreferrer">
+                    <br />
+                    <a href={guidelines} target="_blank" rel="noreferrer">
                       linee guida
                     </a>
                   </>

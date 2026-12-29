@@ -18,6 +18,10 @@
   "docs": "Public domain. Fastweb logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Fastweb logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg"
+    "attribution": "Fastweb logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Fastweb_logo_(2020-present).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }
