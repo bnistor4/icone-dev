@@ -37,7 +37,7 @@ export function ItalyMap({ selected, highlighted, fills, onSelect, onHover, ...p
             role="button"
             tabIndex={0}
             aria-label={region.name}
-            aria-pressed={selected === region.id}
+            aria-pressed={selected === region.id || Boolean(fills?.[region.id])}
             onClick={() => onSelect?.(region)}
             onKeyDown={onKeyDown(region)}
             onMouseEnter={() => onHover?.(region)}

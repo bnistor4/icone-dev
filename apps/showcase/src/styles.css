@@ -160,7 +160,6 @@ code, kbd, pre { font-family: var(--font-mono); }
 .count { font-size: var(--text-2xs); }
 
 .catalog { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 350px; }
-.catalog.maps-only { grid-template-columns: minmax(0, 1fr); }
 .categories { min-width: 0; border-right: var(--border-hair); background: var(--color-surface); padding-block: 12px; }
 .categories .eyebrow { margin: 2px 14px 8px; }
 .categories button {
@@ -202,16 +201,32 @@ code, kbd, pre { font-family: var(--font-mono); }
 .empty { display: grid; justify-items: center; align-content: center; min-height: 300px; padding: 24px; text-align: center; }
 .empty p { margin: 8px 0 18px; color: var(--color-ink-secondary); overflow-wrap: anywhere; }
 
+.kits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); }
+.kit {
+  display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 6px; min-width: 0; padding: 14px;
+  border-right: var(--border-hair); border-bottom: var(--border-hair); background: var(--color-surface);
+}
+.kit h3, .kit p { margin: 0; }
+.kit p { color: var(--color-ink-secondary); font-size: var(--text-xs); }
+.kit-previews { display: flex; flex-wrap: wrap; gap: 4px; }
+.kit-previews span { display: grid; place-items: center; width: 36px; height: 36px; background: var(--px-cream); color: var(--px-obsidian); border: var(--border-hair); }
+.kit-previews svg { width: 24px; height: 24px; }
+.kit .actions { margin-top: 6px; }
+
 .map-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); border-bottom: var(--border-hair); }
+.map-modes { padding: 10px 16px; border-bottom: var(--border-hair); background: var(--color-surface); }
+.map-modes .button[aria-pressed='true'], .map-studio .button[aria-pressed='true'] { background: var(--color-accent-soft); border-color: var(--color-accent); }
 .map-canvas, .panel { padding: var(--space-4); background-color: var(--color-surface); }
 .map-canvas { border-right: var(--border-hair); }
 .map-side { min-width: 0; }
 .map-label { margin: 0 0 8px; text-align: center; color: var(--color-muted); font: var(--text-xs)/1.5 var(--font-mono); }
+.map-preview-title { margin: 0 0 8px; text-align: center; overflow-wrap: anywhere; }
 .map { display: block; width: 100%; max-height: 72vh; }
 .italy-region { fill: var(--color-accent-soft); stroke: var(--color-ink-secondary); stroke-width: 1.2; cursor: pointer; transition: fill var(--dur-fast), opacity var(--dur-fast); }
 .italy-region:hover, .italy-region:focus-visible, .italy-region.is-selected { fill: var(--color-accent); }
 .italy-region:focus-visible { stroke-width: 2.2; }
 .italy-region.is-dimmed { opacity: .3; }
+.is-painting .italy-region:hover, .is-painting .italy-region:focus-visible { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 2.2; }
 .panel { border-bottom: var(--border-hair); }
 .panel h3 { margin: 8px 0 2px; }
 .panel .actions { margin-top: 10px; }
@@ -220,6 +235,20 @@ code, kbd, pre { font-family: var(--font-mono); }
 .region-list button { padding: 5px 7px; font: var(--text-2xs) var(--font-mono); background: var(--color-surface); border: var(--border-hair); border-radius: var(--radius-grid); }
 .region-list button.is-selected { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 .map-side > .notice { padding: 0 12px 12px; }
+.map-studio { display: grid; gap: 12px; }
+.map-studio .actions { margin-top: 0; }
+.map-field { display: grid; gap: 5px; font: var(--text-xs)/1.5 var(--font-mono); }
+.map-field input {
+  width: 100%; min-width: 0; padding: 7px 8px; color: var(--color-ink); background: var(--color-surface);
+  border: var(--border-strong); border-radius: var(--radius-grid); font: inherit;
+}
+.paint-palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.paint-palette button, .paint-palette input { width: 28px; height: 28px; }
+.map-legend { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 8px; border: var(--border-hair); }
+.map-legend legend { padding-inline: 4px; font: var(--text-xs) var(--font-mono); }
+.map-legend p { margin: 0; }
+.legend-line { grid-template-columns: 16px minmax(0, 1fr); align-items: center; }
+.legend-line span { height: 16px; border: var(--border-hair); }
 
 .inspector {
   position: fixed; inset: 0 0 0 auto; width: min(100%, 560px); max-width: 100%; height: 100dvh; max-height: 100dvh;
