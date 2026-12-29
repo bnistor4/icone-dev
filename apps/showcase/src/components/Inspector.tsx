@@ -56,7 +56,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     `Integra «${asset.title}» (${brand ? 'brand' : 'icona'}) nel progetto con le impostazioni seguenti.`,
     `Registry shadcn: ${command}`,
     `Import npm: ${asset.importLine}`,
-    `Dimensione: ${size}px · Spessore: ${appearance.stroke} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
+    `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
     ...(brand ? [`${asset.title} è un marchio del rispettivo titolare. Licenza della geometria: ${license}. Fonte: ${brand.source}.`] : []),
     `SVG di riferimento:\n${assetSvg(asset, preview)}`,
   ].join('\n')
