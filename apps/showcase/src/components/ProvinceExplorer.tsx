@@ -1,21 +1,34 @@
 import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
 
 interface Props {
   region: Region
+  onBack: () => void
   onFeedback: (message: string) => void
 }
 
-export function ProvinceExplorer({ region, onFeedback }: Props) {
+const provinceTypes = [['', 'Tutte'], ['Provincia', 'Province'], ['Città metropolitana', 'Città metropolitane']] as const
+type ProvinceType = (typeof provinceTypes)[number][0]
+
+export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
   const [map, setMap] = useState<ProvinceMap | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [selected, setSelected] = useState<Province | null>(null)
   const [hovered, setHovered] = useState<Province | null>(null)
+  const [filter, setFilter] = useState<ProvinceType>('')
+  const back = useRef<HTMLButtonElement>(null)
+  const provinces = map?.provinces ?? []
+  const visible = filter ? provinces.filter((province) => province.type === filter) : provinces
+  const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
+
+  useEffect(() => {
+    back.current?.focus()
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -30,6 +43,25 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
   }, [region.istatCode, attempt])
 
   return (
+    <>
+    <div className="map-province-head">
+      <button className="button" type="button" ref={back} onClick={onBack}>
+        <span aria-hidden="true">←</span> Torna alle regioni
+      </button>
+      <div>
+        <h3>{region.name}</h3>
+        {map && <span className="meta" aria-live="polite">{visible.length} {visible.length === 1 ? 'provincia' : 'province'}</span>}
+      </div>
+      {canFilter && <div className="map-pills" role="group" aria-label="Tipo di provincia">
+        {provinceTypes.map(([type, label]) => (
+          <button className="button" type="button" key={type} aria-pressed={filter === type} onClick={() => {
+            setFilter(type)
+            setHovered(null)
+            if (type && selected?.type !== type) setSelected(null)
+          }}>{label}</button>
+        ))}
+      </div>}
+    </div>
     <div className="map-layout">
       <div className="map-canvas dots">
         <p className="map-label" aria-live="polite">
@@ -38,7 +70,7 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
         </p>
         {map ? (
           <svg className="map" viewBox={map.viewBox} role="group" aria-label={`Province: ${region.name}`}>
-            {map.provinces.map((province) => (
+            {provinces.map((province) => visible.includes(province) ? (
               <path key={province.id} d={province.path} role="button" tabIndex={0} aria-label={province.name}
                 aria-pressed={selected === province} className={selected === province ? 'italy-region is-selected' : 'italy-region'}
                 onClick={() => setSelected(province)}
@@ -49,7 +81,7 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
                 }}
                 onMouseEnter={() => setHovered(province)} onMouseLeave={() => setHovered(null)}
                 onFocus={() => setHovered(province)} onBlur={() => setHovered(null)} />
-            ))}
+            ) : <path key={province.id} d={province.path} className="italy-region is-dimmed province-context" aria-hidden="true" />)}
           </svg>
         ) : <svg className="map" viewBox={viewBox} aria-hidden="true" />}
       </div>
@@ -77,7 +109,7 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
         </section>
         {map && (
           <ul className="region-list" aria-label={`Elenco province: ${region.name}`}>
-            {map.provinces.map((province) => (
+            {visible.map((province) => (
               <li key={province.id}>
                 <button type="button" className={selected === province ? 'is-selected' : undefined}
                   aria-pressed={selected === province} onClick={() => setSelected(province)}>{province.name}</button>
@@ -88,5 +120,6 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
         <p className="notice">Confini: <a href={provinceSource}>ISTAT ProvCM, 1 gennaio 2026</a>, <a href={provinceLicense}>CC BY 4.0</a>.</p>
       </aside>
     </div>
+    </>
   )
 }

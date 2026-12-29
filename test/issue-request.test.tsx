@@ -92,11 +92,13 @@ describe('showcase requests', () => {
     await user.click(screen.getAllByRole('button', { name: 'Richiedi icona' }).find((button) => button.closest('.empty'))!)
     const dialog = within(screen.getByRole('dialog'))
     expect((dialog.getByLabelText('Nome icona o brand') as HTMLInputElement).value).toBe('Fontanella pubblica')
-    const select = dialog.getByRole('combobox', { name: /^Categoria/ })
-    expect(within(select).getAllByRole('option').map((option) => option.textContent)).toEqual([
+    const select = dialog.getByRole('button', { name: /^Categoria/ })
+    await user.click(select)
+    const listbox = dialog.getByRole('listbox', { name: /^Categoria/ })
+    expect(within(listbox).getAllByRole('option').map((option) => option.textContent)).toEqual([
       'Seleziona una categoria', ...verticals, 'Altra / nuova',
     ])
-    await user.selectOptions(select, 'Altra / nuova')
+    await user.click(within(listbox).getByRole('option', { name: 'Altra / nuova' }))
     const email = new URL((dialog.getByRole('link', { name: 'Email' }) as HTMLAnchorElement).href)
     expect(email.protocol + email.pathname).toBe('mailto:bnistor4@gmail.com')
     expect(email.searchParams.get('subject')).toBe('[Icona] Fontanella pubblica')

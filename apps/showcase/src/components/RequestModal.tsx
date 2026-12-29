@@ -1,9 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { CONTACT_LINKEDIN, emailRequestUrl, issueRequestUrl, limitRequestName, requestFieldLimits, type IssueRequest } from '../lib/issueRequest'
 import { verticals } from '../lib/verticals'
+import { Select } from './Select'
 import { Toast, type Feedback } from './Toast'
 
 const kinds = [['icon', 'Nuova icona'], ['category', 'Nuova categoria']] as const
+const categories = [
+  { value: '', label: 'Seleziona una categoria' },
+  ...verticals.map((name) => ({ value: name, label: name })),
+  { value: 'Altra / nuova', label: 'Altra / nuova' },
+]
 
 export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
   initialName?: string
@@ -13,6 +19,7 @@ export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const categoryId = useId()
   const [kind, setKind] = useState<IssueRequest['kind']>('icon')
   const [icon, setIcon] = useState({ name: limitRequestName(initialName), category: '', description: '', reference: '' })
   const [category, setCategory] = useState({ name: '', examples: '', description: '' })
@@ -60,13 +67,11 @@ export function RequestModal({ initialName = '', toast, onFeedback, onClose }: {
                   <input required maxLength={requestFieldLimits.name} pattern={'.*\\S.*'} placeholder="Es. Fontanella pubblica" value={icon.name}
                     onChange={({ target }) => setIcon({ ...icon, name: target.value })} />
                 </label>
-                <label>Categoria <span>(facoltativa)</span>
-                  <select value={icon.category} onChange={({ target }) => setIcon({ ...icon, category: target.value })}>
-                    <option value="">Seleziona una categoria</option>
-                    {verticals.map((name) => <option key={name}>{name}</option>)}
-                    <option>Altra / nuova</option>
-                  </select>
-                </label>
+                <div>
+                  <div className="request-field-label" id={categoryId}>Categoria <span>(facoltativa)</span></div>
+                  <Select labelId={categoryId} options={categories} value={icon.category}
+                    onChange={(value) => setIcon({ ...icon, category: value })} />
+                </div>
                 <label>Descrizione o caso d’uso <span>(facoltativo)</span>
                   <textarea rows={2} maxLength={requestFieldLimits.description} value={icon.description}
                     onChange={({ target }) => setIcon({ ...icon, description: target.value })} />
