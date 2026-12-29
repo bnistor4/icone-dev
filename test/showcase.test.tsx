@@ -1273,8 +1273,14 @@ describe('showcase', () => {
     await u.click(inspector.getByRole('button', { name: 'SVG' }))
     expect(inspector.getByLabelText('Codice SVG').textContent).toMatch(/^<svg[^\n]*>\n  <path [^\n]*\/>\n<\/svg>\n$/)
     expect(inspector.getByText('moka.svg')).toBeDefined()
+    const importLine = iconAssets.find((i) => i.name === 'moka')!.importLine
+    const command = 'npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-moka.json'
+    expect(inspector.getByTitle(importLine).textContent).toBe(importLine)
+    expect(inspector.getByTitle(command).textContent).toBe(command)
     await u.click(inspector.getByRole('button', { name: 'Copia import' }))
     expect(await navigator.clipboard.readText()).toBe(iconAssets.find((i) => i.name === 'moka')!.importLine)
+    await u.click(inspector.getByRole('button', { name: 'Copia comando shadcn' }))
+    expect(await navigator.clipboard.readText()).toBe(command)
   })
 
   it('hides the effects button while keeping URL effects working', () => {

@@ -160,12 +160,12 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             <div className="snippets">
               <div className="snippet">
                 <h3 className="eyebrow">Import npm</h3>
-                <code tabIndex={0}><Code line={asset.importLine} /></code>
+                <code tabIndex={0} title={asset.importLine}><Code line={asset.importLine} /></code>
                 <CopyButton label="Copia" describe="Copia import" text={asset.importLine} onFeedback={onFeedback} />
               </div>
               <div className="snippet">
                 <h3 className="eyebrow">Registry shadcn</h3>
-                <code tabIndex={0}>{command}</code>
+                <code tabIndex={0} title={command}>{command}</code>
                 <CopyButton label="Copia" describe="Copia comando shadcn" text={command} onFeedback={onFeedback} />
               </div>
             </div>
