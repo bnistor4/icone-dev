@@ -1098,6 +1098,22 @@ describe('showcase', () => {
     expect(location.hash).toBe('#maps')
   })
 
+  it.each([
+    ['#maps?assets=map:piemonte', 'Sezioni catalogo', 'Icone 0', '#icons'],
+    ['#maps?assets=map:piemonte', 'Sezioni catalogo', 'Brand 0', '#brands'],
+    ['#maps?assets=map:piemonte', 'Link rapidi', 'Icone', '#icons'],
+    ['#maps?assets=map:piemonte', 'Link rapidi', 'Brand', '#brands'],
+    ['#all?assets=icon:moka,brand:ac-milan', 'Link rapidi', 'Brand', '#brands'],
+  ])('clears the collection at %s when choosing %s → %s', (url, navigation, label, hash) => {
+    history.replaceState(null, '', url)
+    render(<App />)
+    const links = within(screen.getByRole('navigation', { name: navigation }))
+    fireEvent.click(links.getByRole('button', { name: label }))
+    expect(location.hash).toBe(hash)
+    expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
+    expect(document.querySelectorAll('#results [data-asset]').length).toBeGreaterThan(1)
+  })
+
   it('distinguishes colliding icon and brand titles in their cards', () => {
     render(<App />)
     fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'Parmigiano Reggiano' } })

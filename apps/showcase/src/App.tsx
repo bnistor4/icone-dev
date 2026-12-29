@@ -204,10 +204,12 @@ export function App() {
 
   const select = (next: Tab, { clearCollection = false } = {}) => {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
-    const nextCollection = clearCollection || (next === 'maps' && tab !== 'maps') ? null : collection
+    const leavingMapCollection = (next === 'icons' || next === 'brands')
+      && collection && [...collection].every((key) => key.startsWith('map:'))
+    const nextCollection = clearCollection || leavingMapCollection || (next === 'maps' && tab !== 'maps') ? null : collection
     setTab(next)
     setCollection(nextCollection)
-    if (next === 'maps' && vertical !== mapVertical) setVertical('')
+    if (leavingMapCollection || (next === 'maps' && vertical !== mapVertical)) setVertical('')
     setSharedHash('')
     history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
@@ -215,7 +217,7 @@ export function App() {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link === 'kits' ? 'all' : link, { clearCollection: link === 'kits' })
+    select(link === 'kits' ? 'all' : link, { clearCollection: true })
     setJump({ id: `${link}-title` })
   }
   const closeSidebar = () => {
