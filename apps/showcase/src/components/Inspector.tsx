@@ -22,6 +22,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   onClose: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
   const [format, setFormat] = useState<Format>('SVG')
   const [replay, setReplay] = useState(0)
   const [stage, setStage] = useState<(typeof stages)[number][0]>('light')
@@ -64,7 +65,9 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const downloadPng = async () => {
     setExportingPng(true)
     try {
-      const color = appearance.color || (stage === 'dark' ? '#FFFFFF' : '#07080F')
+      const checkerInk = stage === 'checker' && previewRef.current
+        ? getComputedStyle(previewRef.current).color : ''
+      const color = appearance.color || checkerInk || (stage === 'dark' ? '#FFFFFF' : '#07080F')
       await downloadSvgPng(assetSvg(asset, { ...preview, color }), size, size, `${asset.name}.png`)
       onFeedback('Download PNG avviato')
     } catch {
@@ -91,7 +94,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
           </button>
         </header>
         <div className="inspector-columns">
-          <div className="inspector-preview" data-stage={stage}>
+          <div className="inspector-preview" data-stage={stage} ref={previewRef}>
             <div className="stage-switch" role="group" aria-label="Sfondo anteprima">
               {stages.map(([id, label]) => (
                 <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>

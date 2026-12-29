@@ -417,6 +417,37 @@ describe('showcase', () => {
     expect(files).toEqual(['moka.png'])
   })
 
+  it('uses the Graphite checkerboard preview ink when exporting an asset without a custom color', async () => {
+    const u = user()
+    const { createObjectURL } = downloads()
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue({ drawImage: vi.fn() } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob')
+      .mockImplementation((done) => done(new Blob([], { type: 'image/png' })))
+    vi.stubGlobal('Image', class {
+      onload?: () => void
+      set src(_: string) { queueMicrotask(() => this.onload?.()) }
+    })
+    localStorage.setItem('theme', 'graphite')
+    history.replaceState(null, '', encodeAssetHash(moka, defaultAppearance))
+    render(<App />)
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    await u.click(inspector.getByRole('button', { name: 'Scacchiera' }))
+    const preview = dialog.querySelector<HTMLDivElement>('.inspector-preview')!
+    const css = document.createElement('style')
+    css.textContent = '[data-theme="graphite"] .inspector-preview[data-stage="checker"] { color: #f4f4fa }'
+    document.head.append(css)
+    try {
+      await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
+      const svg = new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))
+      expect(getComputedStyle(preview).color).toBe('rgb(244, 244, 250)')
+      expect(svg).toContain('stroke="rgb(244, 244, 250)"')
+    } finally {
+      css.remove()
+    }
+  })
+
   it('uses both the asset type and vertical while updating search counts', async () => {
     const u = user()
     render(<App />)
