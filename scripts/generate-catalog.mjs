@@ -3,12 +3,13 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { getRegion, regionSvg } from '@italia-svg/maps'
+import { getMacroArea, getRegion, macroAreaSvg, regionSvg } from '@italia-svg/maps'
 import {
   brandAssets,
   componentName,
   iconAssets,
   listCategories,
+  macroAreaAssets,
   reactSnippet,
   regionAssets,
   regionLicense,
@@ -28,7 +29,7 @@ const registryItems = []
 const register = (asset, svg) => {
   const name = `${asset.type}-${asset.name}`
   const component = componentName(asset.name, asset.type)
-  const file = `${asset.name}-${{ icon: 'icon', brand: 'logo', region: 'region' }[asset.type]}.tsx`
+  const file = `${asset.name}-${{ icon: 'icon', brand: 'logo', region: 'region', 'macro-area': 'macro-area' }[asset.type]}.tsx`
   const summary = {
     name,
     type: 'registry:component',
@@ -65,21 +66,38 @@ const graphic = (folder) => (asset) => {
 const icons = iconAssets.map(graphic('icons'))
 const brands = brandAssets.map(graphic('brands'))
 
-const regions = regionAssets.map((asset) => {
-  const region = getRegion(asset.name)
-  const svgPath = `packages/maps/svg/regions/${region.slug}.svg`
-  const { license, attribution } = regionLicense
+const mapVariants = (asset, folder, render) => {
+  const svgPath = `packages/maps/svg/${folder}/${asset.name}.svg`
+  const smallSvgPath = `packages/maps/svg/small/${folder}/${asset.name}.svg`
+  const { registryName, registryUrl } = register(asset, render('detailed'))
+  const { registryName: smallRegistryName, registryUrl: smallRegistryUrl } = register(
+    { ...asset, name: `${asset.name}-small`, title: `${asset.title} (small)` },
+    render('small'),
+  )
   return {
-    ...region,
     title: asset.title,
     category: asset.category,
     tags: asset.tags,
-    license,
-    attribution,
+    ...regionLicense,
     svgPath,
     svgUrl: `${RAW}/${svgPath}`,
-    ...register(asset, regionSvg(region)),
+    registryName,
+    registryUrl,
+    smallSvgPath,
+    smallSvgUrl: `${RAW}/${smallSvgPath}`,
+    smallRegistryName,
+    smallRegistryUrl,
   }
+}
+
+const regions = regionAssets.map((asset) => {
+  const region = getRegion(asset.name)
+  return { ...region, ...mapVariants(asset, 'regions', (variant) => regionSvg(region, { variant })) }
+})
+
+const macroAreas = macroAreaAssets.map((asset) => {
+  const area = getMacroArea(asset.name)
+  return { ...area, ...mapVariants(asset, 'macro-areas', (variant) => macroAreaSvg(area.id, { variant })) }
 })
 
 mkdirSync(out, { recursive: true })
@@ -92,11 +110,12 @@ write('catalog.json', {
   homepage: HOMEPAGE,
   notice: `Licences differ per asset. Brand logos are trademarks of their owners: ${HOMEPAGE}/blob/main/packages/brands/NOTICE.md`,
   registry: `${RAW}/registry/index.json`,
-  counts: { icons: icons.length, brands: brands.length, regions: regions.length },
+  counts: { icons: icons.length, brands: brands.length, regions: regions.length, macroAreas: macroAreas.length },
   categories: listCategories(),
   icons,
   brands,
   regions,
+  macroAreas,
 })
 
 write('registry/index.json', {

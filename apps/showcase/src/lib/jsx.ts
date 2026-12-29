@@ -10,6 +10,8 @@ export function svgToJsx(svg: string, name: string): string {
   const markup = svg
     .replace(/ class=/g, ' className=')
     .replace(/ (?!data-|aria-)([a-z]+(?:[-:][a-z]+)+)=/g, (_, attr: string) => ` ${camel(attr)}=`)
+    .replace(/^(<svg\b[^>]*?) stroke="[^"]*" style="stroke:var\(--italia-svg-map-stroke,\s*#fff\)"/,
+      '$1 stroke="var(--italia-svg-map-stroke, #fff)"')
     .replace(/^(<svg[^>]*)>/, '$1 {...props}>')
     .replace(/></g, '>\n<')
     .split('\n')
