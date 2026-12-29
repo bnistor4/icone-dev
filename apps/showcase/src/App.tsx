@@ -4,16 +4,20 @@ import { AssetGrid } from './components/AssetGrid'
 import { EffectsPanel } from './components/EffectsPanel'
 import { Hero, heroAssets } from './components/Hero'
 import { Inspector } from './components/Inspector'
+import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { brandAssets, iconAssets, type Asset } from './lib/assets'
+import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { matches } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, themes, type Effects } from './lib/settings'
+import { assetVertical, mapVertical, verticals, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
-const readTab = () => tabs.find(([id]) => `#${id}` === location.hash)?.[0]
+const readTab = () => location.hash.startsWith(mapHashPrefix)
+  ? 'maps' : tabs.find(([id]) => `#${id}` === location.hash)?.[0]
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
@@ -22,7 +26,11 @@ const monochromeBrands = brandAssets(false)
 export function App() {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>(() => readTab() ?? 'all')
-  const [category, setCategory] = useState('')
+  const [vertical, setVertical] = useState<Vertical | ''>('')
+  const [sharedHash, setSharedHash] = useState(location.hash)
+  const [initialMap] = useState(() => decodeMapHash(location.hash))
+  const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
+  const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
   const [effects, setEffects] = useState(readEffects)
   const [appearance, setAppearance] = useState(defaultAppearance)
@@ -30,6 +38,7 @@ export function App() {
   const [open, setOpen] = useState<Asset | null>(null)
   const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
+  const catalogControls = useRef<HTMLElement>(null)
   const feedbackId = useRef(0)
 
   useEffect(() => {
@@ -44,6 +53,10 @@ export function App() {
   }, [toast])
 
   useEffect(() => {
+    if (decodeMapHash(sharedHash)) catalogControls.current?.scrollIntoView?.()
+  }, [sharedHash])
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey
         || document.querySelector('dialog[open]')
@@ -55,7 +68,14 @@ export function App() {
       const next = readTab()
       if (next || !location.hash) {
         setTab(next ?? 'all')
-        setCategory('')
+        setVertical('')
+        setSharedHash(location.hash)
+        const shared = decodeMapHash(location.hash)
+        if (shared) {
+          setQuery('')
+          setPainting(true)
+          setMapState(shared)
+        }
       }
     }
     window.addEventListener('keydown', onKey)
@@ -67,8 +87,9 @@ export function App() {
   }, [])
 
   const select = (next: Tab) => {
+    if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
     setTab(next)
-    setCategory('')
+    setSharedHash('')
     history.replaceState(null, '', `#${next}`)
   }
   const changeEffects = (next: Effects) => {
@@ -81,26 +102,30 @@ export function App() {
   const brands = brandColor ? officialBrands : monochromeBrands
   const matchedIcons = iconAssets.filter(find)
   const matchedBrands = brands.filter(find)
-  const foundRegions = regions.filter((r) => matches(query, [r.name, r.id, r.slug, 'regione mappa map']))
-  const categories = new Map<string, number>()
+  const foundRegions = regions.filter((r) => matches(query, [r.name, r.id, r.slug, 'regione mappa']))
+  const inVertical = (asset: Asset) => !vertical || assetVertical(asset) === vertical
   const scopedAssets = tab === 'all' ? [...iconAssets, ...brands] : tab === 'icons' ? iconAssets : tab === 'brands' ? brands : []
-  for (const asset of scopedAssets) {
-    const count = categories.get(asset.category) ?? 0
-    categories.set(asset.category, count + Number(find(asset)))
+  const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
+  const verticalCounts = new Map<Vertical, number>(scopedAssets.map((asset) => [assetVertical(asset), 0]))
+  if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, foundRegions.length)
+  for (const asset of scopedMatches) {
+    const group = assetVertical(asset)
+    verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
   }
   const featured = heroAssets.slice(0, 2)
-  const iconsShown = [...featured, ...matchedIcons.filter((asset) => !featured.includes(asset))]
-    .filter((asset) => matchedIcons.includes(asset) && (!category || asset.category === category))
-  const brandsShown = matchedBrands.filter((asset) => !category || asset.category === category)
+  const iconsShown = [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]
+    .filter(inVertical)
+  const brandsShown = matchedBrands.filter(inVertical)
+  const mapCount = !vertical || vertical === mapVertical ? foundRegions.length : 0
   const counts = {
-    all: matchedIcons.length + matchedBrands.length + foundRegions.length,
-    icons: matchedIcons.length,
-    brands: matchedBrands.length,
-    maps: foundRegions.length,
+    all: iconsShown.length + brandsShown.length + mapCount,
+    icons: iconsShown.length,
+    brands: brandsShown.length,
+    maps: mapCount,
   }
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
   const showBrands = (tab === 'all' || tab === 'brands') && brandsShown.length > 0
-  const showMaps = (tab === 'maps' || (tab === 'all' && !category)) && foundRegions.length > 0
+  const showMaps = (tab === 'maps' || tab === 'all') && mapCount > 0
   const showOfficial = open?.kind === 'brand' && brandColor
 
   return (
@@ -138,7 +163,7 @@ export function App() {
       </header>
       <main className="shell" id="top">
         <Hero effects={effects} onOpen={setOpen} />
-        <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1}>
+        <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1} ref={catalogControls}>
           <div className="control-row">
             {([['size', 'Size', 16, 48, 1], ['stroke', 'Stroke', 1, 3, 0.25]] as const).map(([key, label, min, max, step]) => (
               <label className="ctrl-group" key={key}>
@@ -170,31 +195,32 @@ export function App() {
             ))}
           </nav>
         </section>
-        <div className={`catalog crosshair-box${tab === 'maps' ? ' maps-only' : ''}`}>
-          {tab !== 'maps' && <aside className="categories" aria-label="Categorie">
-            <div className="eyebrow">Categorie</div>
-            <button type="button" aria-pressed={!category} onClick={() => setCategory('')}>
-              Tutte <span className="count">{counts[tab]}</span>
+        <div className="catalog crosshair-box">
+          <aside className="categories" aria-label="Categorie">
+            <div className="eyebrow">Per caso d’uso</div>
+            <button type="button" aria-pressed={!vertical} onClick={() => setVertical('')}>
+              Tutte <span className="count">{scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}</span>
             </button>
-            {[...categories.keys()].sort((a, b) => a.localeCompare(b, 'it')).map((name) => (
-              <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>
-                {name} <span className="count">{categories.get(name)}</span>
+            {verticals.filter((name) => verticalCounts.has(name) || name === vertical).map((name) => (
+              <button key={name} type="button" aria-pressed={vertical === name} onClick={() => setVertical(name)}>
+                {name} <span className="count">{verticalCounts.get(name) ?? 0}</span>
               </button>
             ))}
-          </aside>}
+          </aside>
           <div className="catalog-content">
+            {tab === 'all' && !query.trim() && !vertical && <KitsStrip onFeedback={feedback} />}
             {!showIcons && !showBrands && !showMaps && (
               <section className="empty dots">
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
-                <button className="button primary" type="button" onClick={() => { setQuery(''); select('all') }}>Reimposta filtri</button>
+                <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
               </section>
             )}
             {showIcons && <section aria-labelledby="icons-title">
               <div className="section-head">
                 <h2 id="icons-title">Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
               </div>
-              <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${category}:${query}`}
+              <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${vertical}:${query}`}
                 effects={effects} assets={iconsShown} appearance={appearance} featured={featured}
                 selected={open?.kind === 'icon' ? open.name : undefined} onOpen={setOpen} onFeedback={feedback} />
             </section>}
@@ -205,7 +231,7 @@ export function App() {
                 approvazione è implicita.
               </p>
               <div className={brandColor ? 'official' : undefined}>
-                <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${category}:${query}`}
+                <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${vertical}:${query}`}
                   effects={effects} assets={brandsShown} appearance={appearance} selected={open?.kind === 'brand' ? open.name : undefined}
                   onOpen={setOpen} onFeedback={feedback} />
               </div>
@@ -214,7 +240,8 @@ export function App() {
               <div className="section-head">
                 <h2 id="maps-title">Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
               </div>
-              <MapExplorer matching={foundRegions} onFeedback={feedback} />
+              <MapExplorer matching={foundRegions} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
+                state={mapState} onStateChange={setMapState} />
             </section>}
           </div>
         </div>

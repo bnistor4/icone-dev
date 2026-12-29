@@ -1,71 +1,183 @@
 import { italySvg, regions, regionSvg, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
-import { useState } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
+import { copyText } from '../lib/clipboard'
+import { downloadBlob, svgBlob } from '../lib/download'
 import { componentName, svgToJsx } from '../lib/jsx'
+import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
 
-export function MapExplorer({ matching, onFeedback }: { matching: readonly Region[]; onFeedback: (message: string) => void }) {
+const palette = ['#1f4bff', '#e8382c', '#ff8f2b', '#f9ce54', '#19966d', '#00a1bb', '#854fce', '#334155']
+const full = italySvg()
+
+interface Props {
+  matching: readonly Region[]
+  painting: boolean
+  state: MapState
+  onPaintingChange: (painting: boolean) => void
+  onStateChange: Dispatch<SetStateAction<MapState>>
+  onFeedback: (message: string) => void
+}
+
+export function MapExplorer({ matching, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
   const [hovered, setHovered] = useState<Region | null>(null)
+  const [color, setColor] = useState(palette[0])
+  const [eraser, setEraser] = useState(false)
+  const [exportingPng, setExportingPng] = useState(false)
   const filtered = matching.length < regions.length
-  const full = italySvg()
+
+  const chooseColor = (next: string) => {
+    setColor(next)
+    setEraser(false)
+  }
+  const chooseRegion = (region: Region) => {
+    if (!painting) {
+      setSelected(region)
+      return
+    }
+    onStateChange((previous) => {
+      const fills = { ...previous.fills }
+      if (eraser || fills[region.id] === color) delete fills[region.id]
+      else fills[region.id] = color
+      return { ...previous, fills }
+    })
+  }
+  const downloadSvg = () => {
+    try {
+      downloadBlob(svgBlob(paintPoster(state).svg), 'mappa-italia.svg')
+    } catch {
+      onFeedback('Impossibile scaricare la mappa SVG')
+    }
+  }
+  const downloadPng = async () => {
+    setExportingPng(true)
+    try {
+      await downloadPaintPng(state)
+    } catch {
+      onFeedback('Impossibile scaricare la mappa PNG')
+    } finally {
+      setExportingPng(false)
+    }
+  }
+  const share = async () => {
+    const url = new URL(location.href)
+    url.hash = encodeMapHash(state)
+    try {
+      await copyText(url.href)
+      onFeedback('Link della mappa copiato')
+    } catch {
+      onFeedback('Impossibile copiare il link della mappa')
+    }
+  }
 
   return (
-    <div className="map-layout">
-      <div className="map-canvas dots">
-        <p className="map-label" aria-live="polite">
-          {(hovered ?? selected)?.name ?? 'Passa sopra o seleziona una regione'}
-        </p>
-        <ItalyMap
-          className="map"
-          selected={selected?.id}
-          highlighted={filtered ? matching.map((r) => r.id) : undefined}
-          onSelect={setSelected}
-          onHover={setHovered}
-        />
+    <>
+      <div className="actions map-modes" role="group" aria-label="Modalità mappa">
+        <button className="button" type="button" aria-pressed={!painting} onClick={() => onPaintingChange(false)}>Esplora</button>
+        <button className="button" type="button" aria-pressed={painting} onClick={() => onPaintingChange(true)}>Colora la tua mappa d’Italia</button>
       </div>
-      <aside className="map-side">
-        <section className="panel" aria-label="Regione selezionata">
-          {selected ? (
-            <>
-              <Svg svg={regionSvg(selected)} className="region-shape" />
-              <h3>{selected.name}</h3>
-              <p className="meta">
-                ISO {selected.id} · ISTAT {selected.istatCode}
-              </p>
-              <div className="actions">
-                <CopyButton label="SVG regione" text={regionSvg(selected)} onFeedback={onFeedback} />
-                <CopyButton
-                  label="JSX regione"
-                  text={svgToJsx(regionSvg(selected), componentName(selected.slug, 'Map'))}
-                  onFeedback={onFeedback}
-                />
+      <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
+        <div className="map-canvas dots">
+          {painting && state.title.trim() && <h3 className="map-preview-title">{state.title}</h3>}
+          <p className="map-label" aria-live="polite">
+            {(hovered ?? (painting ? null : selected))?.name
+              ?? (painting ? 'Seleziona una regione per colorarla' : 'Passa sopra o seleziona una regione')}
+          </p>
+          <ItalyMap
+            className="map"
+            selected={painting ? undefined : selected?.id}
+            highlighted={!painting && filtered ? matching.map((r) => r.id) : undefined}
+            fills={painting ? state.fills : undefined}
+            onSelect={chooseRegion}
+            onHover={setHovered}
+          />
+        </div>
+        <aside className="map-side">
+          {painting ? (
+            <section className="panel map-studio" aria-label="Personalizza la mappa">
+              <label className="map-field">
+                <span>Titolo della mappa</span>
+                <input value={state.title} maxLength={titleLimit} placeholder="Le mie regioni visitate"
+                  onChange={(event) => {
+                    const title = event.target.value
+                    onStateChange((previous) => ({ ...previous, title }))
+                  }} />
+              </label>
+              <div className="paint-palette swatches" role="group" aria-label="Tavolozza della mappa">
+                {palette.map((swatch) => (
+                  <button key={swatch} type="button" aria-label={`Usa ${swatch}`} aria-pressed={!eraser && color === swatch}
+                    style={{ backgroundColor: swatch }} onClick={() => chooseColor(swatch)} />
+                ))}
+                <input type="color" aria-label="Colore mappa personalizzato" value={color}
+                  onChange={(event) => chooseColor(event.target.value)} />
               </div>
-            </>
-          ) : (
-            <p className="meta">Clicca sulla mappa o sull’elenco per copiare una singola regione.</p>
-          )}
-          <div className="actions">
-            <CopyButton label="SVG Italia" text={full} onFeedback={onFeedback} />
-            <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
-          </div>
-        </section>
-        <ul className="region-list">
-          {matching.map((region) => (
-            <li key={region.id}>
-              <button
-                type="button"
-                className={selected?.id === region.id ? 'is-selected' : ''}
-                onClick={() => setSelected(region)}
-              >
-                {region.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="notice">Confini: ISTAT via openpolis/geojson-italy, CC BY 4.0.</p>
-      </aside>
-    </div>
+              <div className="actions">
+                <button className="button" type="button" aria-pressed={eraser} onClick={() => setEraser(!eraser)}>Gomma</button>
+                <button className="button" type="button" onClick={() => onStateChange(blankMap)}>Reimposta mappa</button>
+              </div>
+              <fieldset className="map-legend">
+                <legend>Legenda</legend>
+                {usedColors(state.fills).length === 0 && <p className="meta">Colora una regione per aggiungere una voce.</p>}
+                {usedColors(state.fills).map((entry) => (
+                  <label key={entry} className="map-field legend-line">
+                    <span aria-hidden="true" style={{ backgroundColor: entry }} />
+                    <input aria-label={`Etichetta ${entry}`} placeholder={entry} maxLength={labelLimit} value={state.legend[entry] ?? ''}
+                      onChange={(event) => {
+                        const label = event.target.value
+                        onStateChange((previous) => ({ ...previous, legend: { ...previous.legend, [entry]: label } }))
+                      }} />
+                  </label>
+                ))}
+              </fieldset>
+              <div className="actions">
+                <button className="button" type="button" onClick={downloadSvg}>Scarica SVG</button>
+                <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica PNG</button>
+                <button className="button primary" type="button" onClick={share}>Copia link</button>
+              </div>
+            </section>
+          ) : <section className="panel" aria-label="Regione selezionata">
+            {selected ? (
+              <>
+                <Svg svg={regionSvg(selected)} className="region-shape" />
+                <h3>{selected.name}</h3>
+                <p className="meta">
+                  ISO {selected.id} · ISTAT {selected.istatCode}
+                </p>
+                <div className="actions">
+                  <CopyButton label="SVG regione" text={regionSvg(selected)} onFeedback={onFeedback} />
+                  <CopyButton
+                    label="JSX regione"
+                    text={svgToJsx(regionSvg(selected), componentName(selected.slug, 'Map'))}
+                    onFeedback={onFeedback}
+                  />
+                </div>
+              </>
+            ) : (
+              <p className="meta">Clicca sulla mappa o sull’elenco per copiare una singola regione.</p>
+            )}
+            <div className="actions">
+              <CopyButton label="SVG Italia" text={full} onFeedback={onFeedback} />
+              <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
+            </div>
+          </section>}
+          {!painting && <ul className="region-list">
+            {matching.map((region) => (
+              <li key={region.id}>
+                <button
+                  type="button"
+                  className={selected?.id === region.id ? 'is-selected' : ''}
+                  onClick={() => chooseRegion(region)}
+                >
+                  {region.name}
+                </button>
+              </li>
+            ))}
+          </ul>}
+          <p className="notice">Confini: ISTAT via openpolis/geojson-italy, CC BY 4.0.</p>
+        </aside>
+      </div>
+    </>
   )
 }

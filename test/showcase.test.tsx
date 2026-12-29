@@ -9,10 +9,17 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../apps/showcase/src/App'
+import { brandAssets, iconAssets } from '../apps/showcase/src/lib/assets'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
+import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches } from '../apps/showcase/src/lib/search'
+import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
 
 afterEach(cleanup)
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 beforeEach(() => {
   localStorage.clear()
   history.replaceState(null, '', '#all')
@@ -58,10 +65,174 @@ describe('search', () => {
     expect(matches('pizza roma', ['pizza'])).toBe(false)
     expect(matches('', ['anything'])).toBe(true)
   })
+
+  it.each([
+    ['bank', 'banca'], ['train', 'treni'], ['football', 'calcio'],
+    ['health', 'sanità'], ['coffee', 'caffè'], ['hospital', 'ospedale'],
+  ])('matches %s and %s in both directions', (english, italian) => {
+    expect(matches(english, [italian])).toBe(true)
+    expect(matches(italian, [english])).toBe(true)
+    expect(matches(`${english} roma`, [italian, 'Milano'])).toBe(false)
+  })
+})
+
+describe('verticals', () => {
+  it('assigns every current icon and brand to a valid use case', () => {
+    const assets = [...iconAssets, ...brandAssets(true)]
+    expect(new Set(assets.map(assetVertical))).toEqual(new Set(verticals))
+    for (const [name, vertical] of [
+      ['iban', 'Finanza'], ['spid', 'Pagamenti & PA'], ['football', 'Sport'],
+      ['violino', 'Media & Cultura'], ['farmacia', 'Sanità'],
+    ]) {
+      expect(assetVertical(assets.find((asset) => asset.name === name)!)).toBe(vertical)
+    }
+  })
+})
+
+describe('map sharing', () => {
+  it('round-trips Unicode, blank maps and rejects invalid hashes', () => {
+    const state = { title: 'Città d’Italia 🇮🇹', fills: { 'IT-62': '#1f4bff' }, legend: { '#1f4bff': 'Già visitata' } }
+    const hash = encodeMapHash(state)
+    expect(hash).toMatch(/^#maps\?s=[a-z0-9_-]+$/i)
+    expect(decodeMapHash(hash)).toEqual(state)
+    expect(decodeMapHash(encodeMapHash(blankMap))).toEqual(blankMap)
+    expect(decodeMapHash('#maps?s=invalid!')).toBeNull()
+    expect(decodeMapHash('#maps?s=bm90LWpzb24')).toBeNull()
+    expect(decodeMapHash('#icons')).toBeNull()
+    const invalid = { title: '', fills: { 'IT-62': 'url(https://example.com/)', unknown: '#111111' }, legend: {} }
+    expect(decodeMapHash(encodeMapHash(invalid))).toEqual(blankMap)
+  })
+
+  it('exports valid SVG with a default title and escapes title and legend', () => {
+    const blank = paintPoster(blankMap).svg
+    expect(blank).toContain('La mia mappa d’Italia')
+    const { svg } = paintPoster({ title: '<Italia & isole>', fills: { 'IT-62': '#1f4bff' }, legend: { '#1f4bff': '<Visitate>' } })
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    expect(doc.querySelector('parsererror')).toBeNull()
+    expect(doc.querySelector('title')?.textContent).toBe('<Italia & isole>')
+    expect(doc.querySelector('[id="IT-62"]')?.getAttribute('fill')).toBe('#1f4bff')
+    expect(svg).toContain('&lt;Visitate&gt;')
+    expect(doc.querySelector('a')?.textContent).toBe('italia-svg')
+    expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://github.com/bnistor4/italia-svg')
+  })
 })
 
 describe('showcase', () => {
   const user = () => userEvent.setup()
+  const downloads = () => {
+    const createObjectURL = vi.fn(() => 'blob:italia-svg')
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL = createObjectURL
+      static revokeObjectURL = vi.fn()
+    })
+    const files: string[] = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      files.push(this.download)
+    })
+    return { files, createObjectURL }
+  }
+
+  it('uses both the asset type and vertical while updating search counts', async () => {
+    const u = user()
+    render(<App />)
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    await u.click(categories.getByRole('button', { name: /^Sport / }))
+    expect(screen.getByLabelText('Anteprima Juventus')).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Pizza')).toBeNull()
+    await u.type(screen.getByLabelText('Cerca'), 'football')
+    expect(screen.getByLabelText('Anteprima Juventus')).toBeDefined()
+    expect(categories.getByRole('button', { name: 'Food & DOP 0' })).toBeDefined()
+    await u.click(screen.getByRole('button', { name: /^Brand / }))
+    expect(categories.getByRole('button', { name: /^Sport /, pressed: true })).toBeDefined()
+    expect(screen.queryByRole('heading', { name: 'Icone' })).toBeNull()
+    expect(screen.getByLabelText('Anteprima Juventus')).toBeDefined()
+  })
+
+  it('shows four kits and copies or downloads their SVG sprites', async () => {
+    const u = user()
+    const { files, createObjectURL } = downloads()
+    vi.stubGlobal('isSecureContext', true)
+    render(<App />)
+    const section = within(screen.getByRole('region', { name: 'Kits' }))
+    for (const title of ['Checkout Italia', 'PA & SPID', 'Serie A', 'Regioni d’Italia']) {
+      expect(section.getByRole('heading', { name: title })).toBeDefined()
+    }
+    await u.click(section.getByRole('button', { name: 'Copia kit Checkout Italia' }))
+    const svg = new DOMParser().parseFromString(await navigator.clipboard.readText(), 'image/svg+xml')
+    expect(svg.querySelector('parsererror')).toBeNull()
+    expect(svg.querySelectorAll('symbol')).toHaveLength(8)
+    expect(svg.querySelector('symbol#brand-satispay')?.hasAttribute('viewBox')).toBe(true)
+    await u.click(section.getByRole('button', { name: 'Scarica SVG kit Regioni d’Italia' }))
+    expect(files).toEqual(['regioni-italia.svg'])
+    createObjectURL.mockImplementationOnce(() => { throw new Error('Unavailable') })
+    await u.click(section.getByRole('button', { name: 'Scarica SVG kit Regioni d’Italia' }))
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare il kit')
+  })
+
+  it('paints and erases regions, exports SVG, copies a URL and resets the draft', async () => {
+    const u = user()
+    const { files, createObjectURL } = downloads()
+    vi.stubGlobal('isSecureContext', true)
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const paint = screen.getByRole('button', { name: 'Colora la tua mappa d’Italia' })
+    await u.click(paint)
+    const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))
+    const lazio = map.getByRole('button', { name: 'Lazio' })
+    expect(screen.getByText('Colora una regione per aggiungere una voce.')).toBeDefined()
+    fireEvent.click(lazio)
+    expect(lazio.style.fill).toBe('rgb(31, 75, 255)')
+    fireEvent.keyDown(lazio, { key: 'Enter' })
+    expect(lazio.style.fill).toBe('')
+    fireEvent.change(screen.getByLabelText('Colore mappa personalizzato'), { target: { value: '#123456' } })
+    fireEvent.click(lazio)
+    expect(lazio.style.fill).toBe('rgb(18, 52, 86)')
+    await u.click(screen.getByRole('button', { name: 'Gomma' }))
+    fireEvent.click(lazio)
+    expect(lazio.style.fill).toBe('')
+    await u.click(screen.getByRole('button', { name: 'Usa #1f4bff' }))
+    fireEvent.click(lazio)
+    fireEvent.change(screen.getByLabelText('Titolo della mappa'), { target: { value: 'Giro d’Italia' } })
+    fireEvent.change(screen.getByLabelText('Etichetta #1f4bff'), { target: { value: 'Visitata' } })
+    await u.click(screen.getByRole('button', { name: 'Scarica SVG' }))
+    expect(files).toEqual(['mappa-italia.svg'])
+    expect(createObjectURL).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/svg+xml;charset=utf-8' }))
+    await u.click(screen.getByRole('button', { name: 'Copia link' }))
+    const url = new URL(await navigator.clipboard.readText())
+    expect(decodeMapHash(url.hash)).toEqual({ title: 'Giro d’Italia', fills: { 'IT-62': '#1f4bff' }, legend: { '#1f4bff': 'Visitata' } })
+    await u.click(screen.getByRole('button', { name: 'Reimposta mappa' }))
+    expect(screen.getByLabelText('Titolo della mappa')).toHaveProperty('value', '')
+    expect(lazio.style.fill).toBe('')
+  })
+
+  it('hydrates shared maps on load and hashchange and supports PNG export', async () => {
+    const u = user()
+    const { files } = downloads()
+    const drawImage = vi.fn()
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((done) => done(new Blob([], { type: 'image/png' })))
+    vi.stubGlobal('Image', class {
+      onload?: () => void
+      set src(_: string) { queueMicrotask(() => this.onload?.()) }
+    })
+    const blueLazio = { title: 'A Roma', fills: { 'IT-62': '#1f4bff' }, legend: {} }
+    history.replaceState(null, '', encodeMapHash(blueLazio))
+    render(<App />)
+    expect(screen.getByRole('button', { name: /^Mappe /, current: 'page' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Colora la tua mappa d’Italia', pressed: true })).toBeDefined()
+    expect(screen.getByLabelText('Titolo della mappa')).toHaveProperty('value', 'A Roma')
+    const second = { ...blankMap, title: 'A Venezia' }
+    history.replaceState(null, '', encodeMapHash(second))
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.getByLabelText('Titolo della mappa')).toHaveProperty('value', 'A Venezia')
+    await u.click(screen.getByRole('button', { name: 'Scarica PNG' }))
+    const { width, height } = paintPoster(second)
+    expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, width * 2, height * 2)
+    expect(files).toEqual(['mappa-italia.png'])
+    vi.mocked(HTMLCanvasElement.prototype.toBlob).mockImplementationOnce((done) => done(null))
+    await u.click(screen.getByRole('button', { name: 'Scarica PNG' }))
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare la mappa PNG')
+  })
 
   it('renders the live catalog and focuses search with the keyboard shortcut', async () => {
     const u = user()
