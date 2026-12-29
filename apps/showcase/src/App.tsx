@@ -23,6 +23,17 @@ const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
 const mobileQuery = '(max-width: 767px)'
+type Edges = 'chroma' | 'scallop'
+
+function EdgeSwitch({ edges, onChange, mobile = false }: { edges: Edges; onChange: (edges: Edges) => void; mobile?: boolean }) {
+  return (
+    <div className={mobile ? 'edge-switch mobile-edge-switch' : 'edge-switch'} role="group" aria-label="Bordi">
+      <span>Bordi</span>
+      <button type="button" aria-pressed={edges === 'chroma'} onClick={() => onChange('chroma')}>Chroma</button>
+      <button type="button" aria-pressed={edges === 'scallop'} onClick={() => onChange('scallop')}>Scallop</button>
+    </div>
+  )
+}
 
 export function App() {
   const [query, setQuery] = useState('')
@@ -33,7 +44,7 @@ export function App() {
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
-  const [edges, setEdges] = useState<'chroma' | 'scallop'>('chroma')
+  const [edges, setEdges] = useState<Edges>('chroma')
   const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileQuery).matches)
   const [mapJump, setMapJump] = useState(0)
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -211,11 +222,7 @@ export function App() {
               </svg>
               <span>Cerca</span><kbd>Ctrl/⌘ K</kbd>
             </button>
-            <div className="edge-switch" role="group" aria-label="Bordi">
-              <span>Bordi</span>
-              <button type="button" aria-pressed={edges === 'chroma'} onClick={() => setEdges('chroma')}>Chroma</button>
-              <button type="button" aria-pressed={edges === 'scallop'} onClick={() => setEdges('scallop')}>Scallop</button>
-            </div>
+            <EdgeSwitch edges={edges} onChange={setEdges} />
             <div className="theme-switch" role="group" aria-label="Tema">
               {themes.map(([id, label]) => (
                 <button key={id} type="button" aria-pressed={theme === id} onClick={() => setTheme(id)}>{label}</button>
@@ -286,6 +293,7 @@ export function App() {
                 <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
                 Colori ufficiali
               </label>}
+              <EdgeSwitch edges={edges} onChange={setEdges} mobile />
               <button className="button reset-appearance" type="button" aria-label="Reimposta anteprima"
                 onClick={() => setAppearance(defaultAppearance)}>↺</button>
             </div>}
