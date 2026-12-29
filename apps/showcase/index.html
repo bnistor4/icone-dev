@@ -3,7 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Loghi, icone e mappe SVG italiane per sviluppatori. Open source." />
+    <meta name="description" content="Loghi, icone e mappe SVG italiane per sviluppatori: loghi di banche e brand, icone pagoPA e SPID, mappa delle regioni. Open source." />
+    <link rel="canonical" href="__SITE_URL__" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Italia SVG" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:title" content="Italia SVG — loghi, icone e mappe italiane" />
+    <meta property="og:description" content="Loghi, icone e mappe SVG italiane per sviluppatori. Italian SVG logos, icons and maps. Open source." />
+    <meta property="og:image" content="__SITE_URL__og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Italia SVG: loghi, icone e mappe italiane in SVG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Italia SVG — loghi, icone e mappe italiane" />
+    <meta name="twitter:description" content="Loghi, icone e mappe SVG italiane per sviluppatori. Italian SVG logos, icons and maps. Open source." />
+    <meta name="twitter:image" content="__SITE_URL__og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Italia SVG",
+            "url": "__SITE_URL__",
+            "image": "__SITE_URL__og-image.png",
+            "description": "Italian SVG logos, icons and interactive region maps for developers.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "it",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "sameAs": "https://github.com/bnistor4/italia-svg"
+          },
+          {
+            "@type": "Dataset",
+            "name": "Italia SVG assets",
+            "url": "__SITE_URL__",
+            "description": "__ASSET_COUNT__ Italian SVG assets: __ICON_COUNT__ icons, __BRAND_COUNT__ brand logos and __REGION_COUNT__ regions. Licences differ per collection; brand logos are trademarks of their owners.",
+            "keywords": ["SVG", "Italia", "loghi", "icone", "mappa regioni", "pagoPA", "SPID", "banche italiane"],
+            "creator": { "@type": "Person", "name": "bnistor4", "url": "https://github.com/bnistor4" },
+            "isAccessibleForFree": true,
+            "hasPart": [
+              {
+                "@type": "Dataset",
+                "name": "@italia-svg/icons",
+                "description": "__ICON_COUNT__ original Italian-themed SVG icons on a 24×24 grid.",
+                "license": "https://github.com/bnistor4/italia-svg/blob/main/packages/icons/LICENSE"
+              },
+              {
+                "@type": "Dataset",
+                "name": "@italia-svg/brands",
+                "description": "__BRAND_COUNT__ SVG logos of Italian brands. Trademarks of their owners.",
+                "license": "https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md"
+              },
+              {
+                "@type": "Dataset",
+                "name": "@italia-svg/maps",
+                "description": "SVG map of the __REGION_COUNT__ Italian regions, with boundaries from ISTAT.",
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
