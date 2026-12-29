@@ -6,7 +6,9 @@
   "type": "module",
   "sideEffects": ["./dist/cli.js"],
   "bin": { "italia-svg-mcp": "./dist/cli.js" },
-  "files": ["dist", "LICENSE"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./package.json": "./package.json"
@@ -20,5 +22,9 @@
     "@italia-svg/maps": "0.1.0"
   },
   "engines": { "node": ">=22.12" },
-  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/mcp" }
+  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/mcp" },
+  "homepage": "https://github.com/bnistor4/italia-svg/tree/main/packages/mcp#readme",
+  "bugs": { "url": "https://github.com/bnistor4/italia-svg/issues" },
+  "keywords": ["mcp", "model-context-protocol", "svg", "italy"],
+  "publishConfig": { "access": "public" }
 }

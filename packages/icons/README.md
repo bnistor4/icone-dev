@@ -1,9 +1,13 @@
 # @italia-svg/icons
 
-Original Italian-themed icons, 24×24, `currentColor`. MIT.
+Original Italian-themed icons, 24×24, `currentColor`. [MIT](./LICENSE).
+
+```sh
+npm install @italia-svg/icons
+```
 
 ```ts
-import { moka, icons, getIcon } from '@italia-svg/icons'
+import { moka } from '@italia-svg/icons'
 element.innerHTML = moka.svg
 ```
 

@@ -5,7 +5,9 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist", "svg", "LICENSE"],
+  "files": ["dist", "svg", "README.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./svg/*": "./svg/*",
@@ -14,5 +16,9 @@
   "scripts": {
     "build": "node ../../scripts/generate.mjs . && tsc -p tsconfig.json"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/icons" }
+  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/icons" },
+  "homepage": "https://github.com/bnistor4/italia-svg/tree/main/packages/icons#readme",
+  "bugs": { "url": "https://github.com/bnistor4/italia-svg/issues" },
+  "keywords": ["svg", "icons", "italy", "italian"],
+  "publishConfig": { "access": "public" }
 }

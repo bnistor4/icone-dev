@@ -5,7 +5,9 @@
   "license": "SEE LICENSE IN NOTICE.md",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist", "svg", "LICENSE", "NOTICE.md"],
+  "files": ["dist", "svg", "meta.json", "README.md", "LICENSE", "NOTICE.md"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./svg/*": "./svg/*",
@@ -14,5 +16,9 @@
   "scripts": {
     "build": "node ../../scripts/generate.mjs . && tsc -p tsconfig.json"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/brands" }
+  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/brands" },
+  "homepage": "https://github.com/bnistor4/italia-svg/tree/main/packages/brands#readme",
+  "bugs": { "url": "https://github.com/bnistor4/italia-svg/issues" },
+  "keywords": ["svg", "logos", "brands", "italy"],
+  "publishConfig": { "access": "public" }
 }
