@@ -159,6 +159,8 @@ describe('showcase', () => {
     render(<App />)
     await u.click(screen.getByLabelText('Copia SVG Ferrari'))
     expect(await navigator.clipboard.readText()).toContain('fill="#D40000"')
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bwidth="24"/)
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bheight="24"/)
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
