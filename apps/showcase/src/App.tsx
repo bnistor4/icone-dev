@@ -22,7 +22,7 @@ const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
-const mobileSidebarQuery = '(max-width: 767px)'
+const mobileQuery = '(max-width: 767px)'
 
 export function App() {
   const [query, setQuery] = useState('')
@@ -34,7 +34,9 @@ export function App() {
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
   const [edges, setEdges] = useState<'chroma' | 'scallop'>('chroma')
-  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileSidebarQuery).matches)
+  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileQuery).matches)
+  const [mapJump, setMapJump] = useState(0)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [effects, setEffects] = useState(readEffects)
   const [appearance, setAppearance] = useState(defaultAppearance)
   const [brandColor, setBrandColor] = useState(true)
@@ -42,11 +44,12 @@ export function App() {
   const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
   const catalogControls = useRef<HTMLElement>(null)
+  const mapHeading = useRef<HTMLHeadingElement>(null)
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
 
   const focusSearch = useCallback(() => {
-    if (window.matchMedia?.(mobileSidebarQuery).matches) setSidebarOpen(false)
+    if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     search.current?.focus()
   }, [])
 
@@ -68,6 +71,15 @@ export function App() {
   useEffect(() => {
     if (decodeMapHash(sharedHash)) catalogControls.current?.scrollIntoView?.()
   }, [sharedHash])
+
+  useEffect(() => {
+    if (!mapJump) return
+    const heading = mapHeading.current
+    heading?.focus({ preventScroll: true })
+    heading?.scrollIntoView?.({
+      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }, [mapJump])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -105,6 +117,21 @@ export function App() {
     setTab(next)
     setSharedHash('')
     history.replaceState(null, '', `#${next}`)
+  }
+  const jumpToMap = () => {
+    setSidebarOpen(false)
+    setQuery('')
+    setVertical('')
+    select('maps')
+    setMapJump((request) => request + 1)
+  }
+  const closeSidebar = () => {
+    setSidebarOpen(false)
+    sidebarToggle.current?.focus()
+  }
+  const selectVertical = (next: Vertical | '') => {
+    setVertical(next)
+    if (window.matchMedia?.(mobileQuery).matches) closeSidebar()
   }
   const changeEffects = (next: Effects) => {
     setEffects(next)
@@ -176,6 +203,8 @@ export function App() {
             <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
           </nav>
           <div className="header-actions">
+            <button className="button map-jump" type="button" aria-current={tab === 'maps' ? 'page' : undefined}
+              onClick={jumpToMap}>Mappa</button>
             <button className="button search-trigger" type="button" aria-label="Apri ricerca" onClick={focusSearch}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
@@ -197,18 +226,18 @@ export function App() {
         </div>
       </header>
       <main className="shell" id="top" data-sidebar={sidebarOpen}>
+        {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
+          aria-label="Chiudi categorie" onClick={closeSidebar} />}
         <aside id="catalog-categories" className="categories" aria-label="Categorie" hidden={!sidebarOpen}
           onKeyDown={(event) => {
-            if (event.key !== 'Escape') return
-            setSidebarOpen(false)
-            sidebarToggle.current?.focus()
+            if (event.key === 'Escape') closeSidebar()
           }}>
           <div className="eyebrow">Per caso d’uso</div>
-          <button type="button" aria-pressed={!vertical} onClick={() => setVertical('')}>
+          <button type="button" aria-pressed={!vertical} onClick={() => selectVertical('')}>
             Tutte <span className="count">{scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}</span>
           </button>
           {verticals.filter((name) => verticalCounts.has(name) || name === vertical).map((name) => (
-            <button key={name} type="button" aria-pressed={vertical === name} onClick={() => setVertical(name)}>
+            <button key={name} type="button" aria-pressed={vertical === name} onClick={() => selectVertical(name)}>
               {name} <span className="count">{verticalCounts.get(name) ?? 0}</span>
             </button>
           ))}
@@ -225,6 +254,8 @@ export function App() {
                   aria-label="Cerca" value={query} onChange={(event) => setQuery(event.target.value)} />
                 <kbd>/</kbd>
               </div>
+              {tab !== 'maps' && <button className="button filters-toggle" type="button" aria-expanded={filtersOpen}
+                aria-controls="appearance-controls" onClick={() => setFiltersOpen(!filtersOpen)}>Filtri</button>}
               <nav className="tabs" aria-label="Sezioni catalogo">
                 {tabs.map(([id, label]) => (
                   <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
@@ -233,7 +264,7 @@ export function App() {
                 ))}
               </nav>
             </div>
-            <div className="control-row">
+            {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
                 <label className="ctrl-group" key={key}>
                   <span>{label}</span>
@@ -257,7 +288,7 @@ export function App() {
               </label>}
               <button className="button reset-appearance" type="button" aria-label="Reimposta anteprima"
                 onClick={() => setAppearance(defaultAppearance)}>↺</button>
-            </div>
+            </div>}
           </section>
           <div className="catalog-content">
             {tab === 'all' && !query.trim() && !vertical && <KitsStrip onFeedback={feedback} />}
@@ -290,7 +321,7 @@ export function App() {
             </section>}
             {showMaps && <section aria-labelledby="maps-title">
               <div className="section-head">
-                <h2 id="maps-title">Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+                <h2 id="maps-title" ref={mapHeading} tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
               </div>
               <MapExplorer matching={foundRegions} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 state={mapState} onStateChange={setMapState} />
