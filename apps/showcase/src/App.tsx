@@ -8,6 +8,8 @@ import { Inspector } from './components/Inspector'
 import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
 import { RequestModal } from './components/RequestModal'
+import { Sidebar, type QuickLink } from './components/Sidebar'
+import { ThemeSwitch } from './components/ThemeSwitch'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { decodeAssetHash } from './lib/assetShare'
@@ -16,8 +18,8 @@ import { buildAssetZip, regionKey } from './lib/bulkExport'
 import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { matches } from './lib/search'
-import { readEffects, readTheme, saveEffects, saveTheme, themes, type Effects } from './lib/settings'
-import { assetVertical, mapVertical, verticals, type Vertical } from './lib/verticals'
+import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
+import { assetVertical, mapVertical, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
@@ -37,18 +39,6 @@ const readSharedAsset = () => {
   return asset ? { ...shared, asset } : null
 }
 const mobileQuery = '(max-width: 767px)'
-type Edges = 'chroma' | 'scallop'
-
-function EdgeSwitch({ edges, onChange, mobile = false }: { edges: Edges; onChange: (edges: Edges) => void; mobile?: boolean }) {
-  return (
-    <div className={mobile ? 'edge-switch mobile-edge-switch' : 'edge-switch'} role="group" aria-label="Bordi">
-      <span>Bordi</span>
-      <button type="button" aria-pressed={edges === 'chroma'} onClick={() => onChange('chroma')}>Chroma</button>
-      <button type="button" aria-pressed={edges === 'scallop'} onClick={() => onChange('scallop')}>Scallop</button>
-    </div>
-  )
-}
-
 export function App() {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>(() => readTab() ?? 'all')
@@ -59,9 +49,8 @@ export function App() {
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
-  const [edges, setEdges] = useState<Edges>('chroma')
   const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileQuery).matches)
-  const [mapJump, setMapJump] = useState(0)
+  const [jump, setJump] = useState<{ id: string } | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [effects, setEffects] = useState(readEffects)
   const [appearance, setAppearance] = useState(initialAsset?.appearance ?? defaultAppearance)
@@ -77,7 +66,6 @@ export function App() {
   const appliedColor = useRef('')
   const colorFrame = useRef<number | null>(null)
   const pendingColor = useRef('')
-  const mapHeading = useRef<HTMLHeadingElement>(null)
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
 
@@ -139,10 +127,6 @@ export function App() {
   }, [theme])
 
   useEffect(() => {
-    document.documentElement.dataset.edges = edges
-  }, [edges])
-
-  useEffect(() => {
     if (!toast) return
     const timer = setTimeout(() => setToast(null), 2400)
     return () => clearTimeout(timer)
@@ -153,13 +137,17 @@ export function App() {
   }, [sharedHash])
 
   useEffect(() => {
-    if (!mapJump) return
-    const heading = mapHeading.current
-    heading?.focus({ preventScroll: true })
-    heading?.scrollIntoView?.({
+    const target = jump && document.getElementById(jump.id)
+    if (!target) return
+    // headings rise in on tab change, and scrollIntoView would aim at where they start
+    const head = target.closest('.section-head')
+    const rise = Number(head && getComputedStyle(head).transform.split(',')[5]?.replace(')', '')) || 0
+    target.style.scrollMarginTop = `calc(var(--header-h) + ${(catalogControls.current?.offsetHeight ?? 0) + 18 + rise}px)`
+    target.focus({ preventScroll: true })
+    target.scrollIntoView?.({
       behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
-  }, [mapJump])
+  }, [jump])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -210,12 +198,12 @@ export function App() {
     setSharedHash('')
     history.replaceState(null, '', `#${next}`)
   }
-  const jumpToMap = () => {
-    setSidebarOpen(false)
+  const jumpTo = (link: QuickLink) => {
+    if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select('maps')
-    setMapJump((request) => request + 1)
+    select(link === 'kits' ? 'all' : link)
+    setJump({ id: `${link}-title` })
   }
   const closeSidebar = () => {
     setSidebarOpen(false)
@@ -224,6 +212,7 @@ export function App() {
   const selectVertical = (next: Vertical | '') => {
     setVertical(next)
     if (window.matchMedia?.(mobileQuery).matches) closeSidebar()
+    setJump({ id: 'results' })
   }
   const changeEffects = (next: Effects) => {
     setEffects(next)
@@ -328,40 +317,24 @@ export function App() {
           </nav>
           <div className="header-actions">
             <button className="button map-jump" type="button" aria-current={tab === 'maps' ? 'page' : undefined}
-              onClick={jumpToMap}>Mappa</button>
+              onClick={() => jumpTo('maps')}>Mappa</button>
             <button className="button search-trigger" type="button" aria-label="Apri ricerca" onClick={focusSearch}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
               </svg>
               <span>Cerca</span><kbd>Ctrl/⌘ K</kbd>
             </button>
-            <EdgeSwitch edges={edges} onChange={setEdges} />
-            <div className="theme-switch" role="group" aria-label="Tema">
-              {themes.map(([id, label]) => (
-                <button key={id} type="button" aria-pressed={theme === id} onClick={() => setTheme(id)}>{label}</button>
-              ))}
-            </div>
-            <EffectsPanel effects={effects} onChange={changeEffects} />
+            <ThemeSwitch theme={theme} onChange={setTheme} />
+            {showEffectsButton && <EffectsPanel effects={effects} onChange={changeEffects} />}
           </div>
         </div>
       </header>
       <main className="shell" id="top" data-sidebar={sidebarOpen}>
         {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
           aria-label="Chiudi categorie" onClick={closeSidebar} />}
-        <aside id="catalog-categories" className="categories" aria-label="Categorie" hidden={!sidebarOpen}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') closeSidebar()
-          }}>
-          <div className="eyebrow">Per caso d’uso</div>
-          <button type="button" aria-pressed={!vertical} onClick={() => selectVertical('')}>
-            Tutte <span className="count">{scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}</span>
-          </button>
-          {verticals.filter((name) => verticalCounts.has(name) || name === vertical).map((name) => (
-            <button key={name} type="button" aria-pressed={vertical === name} onClick={() => selectVertical(name)}>
-              {name} <span className="count">{verticalCounts.get(name) ?? 0}</span>
-            </button>
-          ))}
-        </aside>
+        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts}
+          total={scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}
+          onJump={jumpTo} onSelect={selectVertical} onClose={closeSidebar} />
         <div className="workspace">
           <Hero onOpen={setOpen} />
           <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1} ref={catalogControls}>
@@ -398,12 +371,11 @@ export function App() {
                 <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
                 Colori ufficiali
               </label>}
-              <EdgeSwitch edges={edges} onChange={setEdges} mobile />
               <button className="button reset-appearance" type="button" aria-label="Reimposta anteprima"
                 onClick={() => { syncCatalogColor(defaultAppearance.color); setAppearance(defaultAppearance) }}>↺</button>
             </div>}
           </section>
-          <div className="catalog-content" data-tab={tab} style={{
+          <div className="catalog-content" id="results" data-tab={tab} tabIndex={-1} style={{
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>
@@ -420,7 +392,7 @@ export function App() {
             )}
             {showIcons && <section aria-labelledby="icons-title">
               <div className="section-head">
-                <h2 id="icons-title">Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
+                <h2 id="icons-title" tabIndex={-1}>Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
                 <button className="button" type="button" aria-label="Scarica ZIP icone"
                   onClick={() => downloadZip(iconsShown, [], 'italia-svg-icone')}>Scarica ZIP</button>
               </div>
@@ -430,7 +402,7 @@ export function App() {
             </section>}
             {showBrands && <section aria-labelledby="brands-title">
               <div className="section-head">
-                <h2 id="brands-title">Brand</h2><code>@italia-svg/brands</code>
+                <h2 id="brands-title" tabIndex={-1}>Brand</h2><code>@italia-svg/brands</code>
                 <button className="button" type="button" aria-label="Scarica ZIP brand"
                   onClick={() => downloadZip(brandsShown, [], 'italia-svg-brand')}>Scarica ZIP</button>
               </div>
@@ -446,7 +418,7 @@ export function App() {
             </section>}
             {showMaps && <section aria-labelledby="maps-title">
               <div className="section-head">
-                <h2 id="maps-title" ref={mapHeading} tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+                <h2 id="maps-title" tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
                 <button className="button" type="button" aria-label="Scarica ZIP mappe"
                   onClick={() => downloadZip([], foundRegions, 'italia-svg-mappe')}>Scarica ZIP</button>
               </div>

@@ -23,12 +23,19 @@ import { matches } from '../apps/showcase/src/lib/search'
 import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
 import { buildZip } from '../apps/showcase/src/lib/zip'
 
+const flags = vi.hoisted(() => ({ effectsButton: true }))
+vi.mock('../apps/showcase/src/lib/settings', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../apps/showcase/src/lib/settings')>(),
+  get showEffectsButton() { return flags.effectsButton },
+}))
+
 afterEach(cleanup)
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 beforeEach(() => {
+  flags.effectsButton = true
   localStorage.clear()
   history.replaceState(null, '', '#all')
   document.documentElement.dataset.theme = 'light'
@@ -694,12 +701,6 @@ describe('showcase', () => {
     await u.click(filters)
     expect(filters.getAttribute('aria-expanded')).toBe('true')
     expect(row?.dataset.expanded).toBe('true')
-    const edges = within(screen.getByRole('region', { name: 'Controlli catalogo' })).getByRole('group', { name: 'Bordi' })
-    await u.click(within(edges).getByRole('button', { name: 'Scallop' }))
-    expect(document.documentElement.dataset.edges).toBe('scallop')
-    expect(within(edges).getByRole('button', { name: 'Scallop', pressed: true })).toBeDefined()
-    await u.click(within(edges).getByRole('button', { name: 'Chroma' }))
-    expect(document.documentElement.dataset.edges).toBe('chroma')
     await u.click(filters)
     expect(row?.dataset.expanded).toBe('false')
 
@@ -710,15 +711,11 @@ describe('showcase', () => {
     expect(screen.getByRole('searchbox', { name: 'Cerca' })).toBeDefined()
   })
 
-  it('switches tile edges live and collapses or reopens the categories', async () => {
+  it('keeps chroma edges without a selector and collapses or reopens the categories', async () => {
     const u = user()
     render(<App />)
-    expect(document.documentElement.dataset.edges).toBe('chroma')
-    const edges = within(screen.getByRole('banner')).getByRole('group', { name: 'Bordi' })
-    await u.click(within(edges).getByRole('button', { name: 'Scallop' }))
-    expect(document.documentElement.dataset.edges).toBe('scallop')
-    await u.click(within(edges).getByRole('button', { name: 'Chroma' }))
-    expect(document.documentElement.dataset.edges).toBe('chroma')
+    expect(screen.queryByRole('group', { name: 'Bordi' })).toBeNull()
+    expect(document.documentElement.dataset.edges).toBeUndefined()
     const toggle = screen.getByRole('button', { name: 'Mostra o nascondi categorie' })
     await u.click(toggle)
     expect(screen.queryByRole('complementary', { name: 'Categorie' })).toBeNull()
@@ -998,9 +995,13 @@ describe('showcase', () => {
     expect(document.documentElement.dataset.theme).toBe(theme)
     expect(localStorage.getItem('theme')).toBe(theme)
     const u = user()
-    await u.click(screen.getByRole('button', { name: 'Graphite' }))
+    const dark = screen.getByRole('switch', { name: 'Tema scuro' })
+    if (theme === 'graphite') await u.click(dark)
+    await u.click(dark)
+    expect(dark.getAttribute('aria-checked')).toBe('true')
     expect(localStorage.getItem('theme')).toBe('graphite')
-    await u.click(screen.getByRole('button', { name: 'Porcelain' }))
+    await u.click(dark)
+    expect(dark.getAttribute('aria-checked')).toBe('false')
     expect(localStorage.getItem('theme')).toBe('porcelain')
   })
 
@@ -1013,7 +1014,7 @@ describe('showcase', () => {
       history.replaceState(null, '', '?fx=md#icons')
       render(<App />)
       expect(document.documentElement.dataset.theme).toBe('porcelain')
-      await u.click(screen.getByRole('button', { name: 'Graphite' }))
+      await u.click(screen.getByRole('switch', { name: 'Tema scuro' }))
       expect(document.documentElement.dataset.theme).toBe('graphite')
       await u.click(screen.getByText('Effetti', { selector: 'summary' }))
       expect(screen.getByRole('button', { name: /Instant/, pressed: true })).toBeDefined()
@@ -1105,25 +1106,73 @@ describe('showcase', () => {
     expect(await navigator.clipboard.readText()).toBe(iconAssets.find((i) => i.name === 'moka')!.importLine)
   })
 
-  it('starts on the six Porcelain defaults without reading old effects', async () => {
-    localStorage.setItem('italia-svg-fx-v1', JSON.stringify({ i: 'b', m: 'c' }))
+  it('hides the effects button while keeping URL effects working', () => {
+    flags.effectsButton = false
+    history.replaceState(null, '', '?fx=ib#icons')
+    onTestFinished(() => history.replaceState(null, '', location.pathname))
+    const { container } = render(<App />)
+    expect(screen.queryByText('Effetti')).toBeNull()
+    expect(container.querySelector('.showcase')?.getAttribute('data-fx-i')).toBe('b')
+  })
+
+  it('jumps from the sidebar quick links to each section without closing it on desktop', async () => {
+    const u = user()
+    render(<App />)
+    const links = within(screen.getByRole('navigation', { name: 'Link rapidi' }))
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    for (const [link, heading, hash] of [
+      ['Mappa d’Italia', 'Mappa delle regioni', '#maps'], ['Icone', 'Icone', '#icons'],
+      ['Brand', 'Brand', '#brands'], ['Kit pronti', 'Kits', '#all'],
+    ]) {
+      await u.click(categories.getByRole('button', { name: /^Territorio / }))
+      await u.click(links.getByRole('button', { name: link }))
+      expect(location.hash).toBe(hash)
+      expect(document.activeElement).toBe(screen.getByRole('heading', { name: heading }))
+      expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+    }
+  })
+
+  it('allows for a heading still rising when it jumps to it', async () => {
+    const u = user()
+    render(<App />)
+    const link = within(screen.getByRole('navigation', { name: 'Link rapidi' })).getByRole('button', { name: 'Brand' })
+    await u.click(link)
+    const heading = screen.getByRole('heading', { name: 'Brand' })
+    expect(heading.style.scrollMarginTop).toContain('18px')
+    heading.parentElement!.style.transform = 'matrix(1, 0, 0, 1, 0, 10)'
+    await u.click(link)
+    expect(heading.style.scrollMarginTop).toContain('28px')
+  })
+
+  it('scrolls to the results when a category is picked', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    onTestFinished(() => { delete (Element.prototype as Partial<Element>).scrollIntoView })
+    render(<App />)
+    await user().click(within(screen.getByRole('complementary', { name: 'Categorie' })).getByRole('button', { name: /^Sport / }))
+    expect(scroll.mock.contexts).toEqual([document.getElementById('results')])
+    expect(document.activeElement).toBe(document.getElementById('results'))
+  })
+
+  it('starts on the six defaults without reading old effects', async () => {
+    localStorage.setItem('italia-svg-fx-v2', JSON.stringify({ i: 'b', m: 'c' }))
     const { container } = render(<App />)
     const showcase = container.querySelector('.showcase')
-    for (const [slot, variant] of Object.entries({ i: 'a', g: 'b', r: 'd', c: 'b', m: 'a', b: 'b' })) {
+    for (const [slot, variant] of Object.entries({ i: 'c', g: 'b', r: 'd', c: 'b', m: 'a', b: 'b' })) {
       expect(showcase?.getAttribute(`data-fx-${slot}`)).toBe(variant)
     }
     await user().click(screen.getByText('Effetti', { selector: 'summary' }))
     const panel = within(screen.getByRole('region', { name: 'Pannello Effetti' }))
     expect(panel.getAllByRole('group')).toHaveLength(6)
     expect(panel.getAllByRole('button', { pressed: false })).toHaveLength(18)
-    for (const variant of ['Chroma Lift', 'Spotlight', 'Hero Rise', 'Particles', 'Spring Up', 'Dot Matrix']) {
+    for (const variant of ['Wiggle', 'Spotlight', 'Hero Rise', 'Particles', 'Spring Up', 'Dot Matrix']) {
       expect(panel.getByRole('button', { name: new RegExp(variant), pressed: true })).toBeDefined()
     }
   })
 
   it('restores effect settings with URL precedence, persists changes, and can reset', async () => {
     const u = user()
-    localStorage.setItem('italia-svg-fx-v2', JSON.stringify({ i: 'b', m: 'c' }))
+    localStorage.setItem('italia-svg-fx-v3', JSON.stringify({ i: 'b', m: 'c' }))
     history.replaceState(null, '', '?fx=id,mx#icons')
     render(<App />)
     await u.click(screen.getByText('Effetti', { selector: 'summary' }))
@@ -1132,11 +1181,11 @@ describe('showcase', () => {
     expect(panel.getByRole('button', { name: /Crisp Rise/, pressed: true })).toBeDefined()
     await u.click(panel.getByRole('button', { name: /Instant/ }))
     expect(new URLSearchParams(location.search).get('fx')).toContain('md')
-    expect(JSON.parse(localStorage.getItem('italia-svg-fx-v2')!).m).toBe('d')
+    expect(JSON.parse(localStorage.getItem('italia-svg-fx-v3')!).m).toBe('d')
     expect(location.hash).toBe('#icons')
     await u.click(panel.getByRole('button', { name: 'Reimposta effetti' }))
     expect(panel.getByRole('button', { name: /Spring Up/, pressed: true })).toBeDefined()
-    expect(new URLSearchParams(location.search).get('fx')).toBe('ia,gb,rd,cb,ma,bb')
+    expect(new URLSearchParams(location.search).get('fx')).toBe('ic,gb,rd,cb,ma,bb')
     await u.click(screen.getByRole('button', { name: '❚❚ Pausa', pressed: false }))
     expect(screen.getByRole('button', { name: '❚❚ Pausa', pressed: true })).toBeDefined()
   })
