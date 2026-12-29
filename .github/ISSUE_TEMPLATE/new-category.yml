@@ -1,0 +1,19 @@
+name: Nuova categoria
+description: Proponi una nuova categoria per Italia SVG.
+title: "[Categoria] "
+labels: [category-request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nome categoria
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Icone di esempio
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrizione o caso d'uso

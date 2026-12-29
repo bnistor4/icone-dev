@@ -1,0 +1,23 @@
+name: Nuova icona
+description: Proponi un'icona o un brand per Italia SVG.
+title: "[Icona] "
+labels: [icon-request]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nome icona o brand
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Categoria
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrizione o caso d'uso
+  - type: input
+    id: reference
+    attributes:
+      label: Link di riferimento
