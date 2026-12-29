@@ -139,7 +139,10 @@ export function App() {
   useEffect(() => {
     const target = jump && document.getElementById(jump.id)
     if (!target) return
-    target.style.scrollMarginTop = `calc(var(--header-h) + ${(catalogControls.current?.offsetHeight ?? 0) + 18}px)`
+    // headings rise in on tab change, and scrollIntoView would aim at where they start
+    const head = target.closest('.section-head')
+    const rise = Number(head && getComputedStyle(head).transform.split(',')[5]?.replace(')', '')) || 0
+    target.style.scrollMarginTop = `calc(var(--header-h) + ${(catalogControls.current?.offsetHeight ?? 0) + 18 + rise}px)`
     target.focus({ preventScroll: true })
     target.scrollIntoView?.({
       behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',

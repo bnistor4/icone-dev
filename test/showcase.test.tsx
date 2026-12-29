@@ -1132,6 +1132,18 @@ describe('showcase', () => {
     }
   })
 
+  it('allows for a heading still rising when it jumps to it', async () => {
+    const u = user()
+    render(<App />)
+    const link = within(screen.getByRole('navigation', { name: 'Link rapidi' })).getByRole('button', { name: 'Brand' })
+    await u.click(link)
+    const heading = screen.getByRole('heading', { name: 'Brand' })
+    expect(heading.style.scrollMarginTop).toContain('18px')
+    heading.parentElement!.style.transform = 'matrix(1, 0, 0, 1, 0, 10)'
+    await u.click(link)
+    expect(heading.style.scrollMarginTop).toContain('28px')
+  })
+
   it('scrolls to the results when a category is picked', async () => {
     const scroll = vi.fn()
     Element.prototype.scrollIntoView = scroll
