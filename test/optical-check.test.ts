@@ -23,6 +23,26 @@ describe('icon optical check', () => {
     ]))
   })
 
+  it('accepts an in-bounds Bézier with an out-of-bounds control point', () => {
+    const curve = '<path d="M8 4Q-3 12 8 20" stroke="currentColor" stroke-width="2"/>'
+    expect(checkIcons([icon('curve', curve)])).toEqual([])
+  })
+
+  it('measures overflow against the viewBox, not the declared dimensions', () => {
+    const line = '<path d="M20 4V20" stroke="currentColor" stroke-width="2"/>'
+    const source = icon('smaller-viewport', line)
+    source.svg = source.svg.replace('<svg ', '<svg width="16" height="16" ')
+    expect(checkIcons([source])).toEqual([])
+  })
+
+  it('flags ink entirely outside a shifted viewBox', () => {
+    const source = icon('outside', '<path d="M0 4V20" stroke="currentColor" stroke-width="2"/>')
+    source.svg = source.svg.replace('viewBox="0 0 24 24"', 'viewBox="2 2 24 24"')
+    expect(checkIcons([source])).toEqual([
+      expect.objectContaining({ check: 'grid', slugs: ['outside'], metric: 'overflow', value: 3 }),
+    ])
+  })
+
   it('flags dense strokes forming a solid block at 16px', () => {
     const dense = '<path d="M6 5.5H18 M6 7H18 M6 8.5H18 M6 10H18 M6 11.5H18" stroke="currentColor" stroke-width="2"/>'
     expect(checkIcons([icon('dense', dense)])).toContainEqual(

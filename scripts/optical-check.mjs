@@ -7,6 +7,8 @@ const smallSize = 16
 const largeSize = 48
 const sizes = [smallSize, gridSize, largeSize]
 const similarityLimit = 0.94
+const inkAlpha = 32
+const rasterOptions = { font: { loadSystemFonts: false } }
 
 export function readIconSources(directory) {
   return readdirSync(directory)
@@ -15,27 +17,44 @@ export function readIconSources(directory) {
     .map((file) => ({ slug: file.slice(0, -4), svg: readFileSync(join(directory, file), 'utf8') }))
 }
 
+function measureOverflow(renderer) {
+  const source = renderer.toString()
+  const root = source.slice(0, source.indexOf('>'))
+  const viewBox = root.match(/\bviewBox="([^"]+)"/)?.[1].split(/\s+/).map(Number)
+  const [x, y, width, height] = viewBox ?? [0, 0, renderer.width, renderer.height]
+  const pixelsPerUnit = largeSize / gridSize
+  const padding = largeSize
+  const size = largeSize + 2 * padding
+  const expanded = [x - width, y - height, 3 * width, 3 * height].join(' ')
+  const attributes = root.replace(/ (?:viewBox|width|height|preserveAspectRatio)="[^"]*"/g, '')
+  const padded = `${attributes} viewBox="${expanded}" width="${size}" height="${size}" preserveAspectRatio="none"${source.slice(root.length)}`
+  const { pixels } = new Resvg(padded, rasterOptions).render()
+
+  let overflow = 0
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      if (pixels[(row * size + col) * 4 + 3] < inkAlpha) continue
+      overflow = Math.max(overflow, padding - col, padding - row,
+        col - (padding + largeSize - 1), row - (padding + largeSize - 1))
+    }
+  }
+  return overflow / pixelsPerUnit
+}
+
 function rasterize(svg) {
   const source = svg.replace(/\bcurrentColor\b/gi, '#000000')
   const masks = new Map()
   let overflow = 0
   for (const size of sizes) {
     const renderer = new Resvg(source, {
+      ...rasterOptions,
       fitTo: { mode: 'width', value: size },
-      font: { loadSystemFonts: false },
     })
     const { width, height, pixels } = renderer.render()
     if (width !== size || height !== size || renderer.width !== renderer.height) {
       throw new Error('Expected a square SVG viewport')
     }
-    if (size === gridSize) {
-      const bounds = renderer.getBBox()
-      if (bounds) {
-        const scale = gridSize / renderer.width
-        const { x, y, width, height } = bounds
-        overflow = Math.max(0, -x, -y, x + width - renderer.width, y + height - renderer.height) * scale
-      }
-    }
+    if (size === gridSize) overflow = measureOverflow(renderer)
     const mask = new Uint8Array(size * size)
     for (let i = 0; i < mask.length; i++) mask[i] = pixels[i * 4 + 3]
     masks.set(size, mask)
@@ -50,7 +69,7 @@ function edgePixels(mask, size) {
   let count = 0
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      if ((x === 0 || y === 0 || x === size - 1 || y === size - 1) && mask[y * size + x] >= 32) count++
+      if ((x === 0 || y === 0 || x === size - 1 || y === size - 1) && mask[y * size + x] >= inkAlpha) count++
     }
   }
   return count
@@ -132,8 +151,8 @@ export function checkIcons(sources) {
       const edge = edgePixels(masks.get(size), size)
       if (edge) add('grid', [slug], `edge${size}`, edge, `ink reaches the outer pixel ring at ${size}px`)
     }
-    if (overflow >= 0.05) {
-      add('grid', [slug], 'overflow', Math.round(overflow * 1000) / 1000, 'bounds extend outside the 24×24 viewport (grid units)')
+    if (overflow) {
+      add('grid', [slug], 'overflow', overflow, 'ink extends outside the 24×24 viewport (grid units)')
     }
 
     const small = masks.get(smallSize)
