@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/auto-formula-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AutoFormulaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M6 3h12M12 3v5l-3 3v5l3 2 3-2v-5l-3-3m0 10v3M5 21h14\"/>\n      <path d=\"M4 5v4m16-4v4M4 14v4m16-4v4\"/>\n      <path d=\"M4 7h16M4 16h5m6 0h5\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AutoFormulaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M8 3h8m-4 0v6m0 0-2.5 3v5h5v-5zM6 6.5h6m0 0h6M6 17.5h3.5m5 0H18M7 21h10m-5-4v4\"/>\n      <rect x=\"3\" y=\"4\" width=\"2\" height=\"5\" rx=\"1\"/>\n      <rect x=\"19\" y=\"4\" width=\"2\" height=\"5\" rx=\"1\"/>\n      <rect x=\"3\" y=\"15\" width=\"2\" height=\"5\" rx=\"1\"/>\n      <rect x=\"19\" y=\"15\" width=\"2\" height=\"5\" rx=\"1\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",
