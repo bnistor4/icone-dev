@@ -7,7 +7,7 @@ const groups = [
   'football soccer calcio pallone calciatore',
   'health healthcare salute sanita sanitario sanitaria',
   'hospital ospedale ospedali emergenza triage',
-  'coffee caffe moka espresso cappuccino',
+  'coffee caffe moka cappuccino',
   'payment payments pagamento pagamenti checkout pos pagopa',
   'food alimentari cibo cucina gastronomia',
   'wine vino vini enologia',

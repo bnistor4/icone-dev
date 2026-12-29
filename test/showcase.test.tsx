@@ -75,6 +75,15 @@ describe('search', () => {
     expect(matches(italian, [english])).toBe(true)
     expect(matches(`${english} roma`, [italian, 'Milano'])).toBe(false)
   })
+
+  it('finds espresso coffee without matching express delivery', () => {
+    const searchFor = (query: string) => iconAssets
+      .filter((icon) => matches(query, [icon.name, icon.title, icon.category, ...icon.tags]))
+      .map((icon) => icon.name)
+    expect(searchFor('coffee')).toEqual(expect.arrayContaining(['moka', 'espresso', 'cappuccino']))
+    expect(searchFor('coffee')).not.toContain('corriere-espresso')
+    expect(searchFor('corriere espresso')).toContain('corriere-espresso')
+  })
 })
 
 describe('verticals', () => {
