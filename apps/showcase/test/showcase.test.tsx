@@ -1,0 +1,142 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { App } from '../src/App'
+import { ColorPicker } from '../src/components/ColorPicker'
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+const trigger = () => screen.getByRole('button', { name: 'Colore personalizzato' })
+const panel = () => screen.getByRole('dialog', { name: 'Selettore colore' })
+const hexField = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Colore HEX' })
+const cssColor = (hex: string) => {
+  const sample = document.createElement('span')
+  sample.style.color = hex
+  return sample.style.color
+}
+
+describe('ColorPicker', () => {
+  it('selects a preset and resets to the theme default', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<App />)
+    const glyph = container.querySelector('.catalog-content .card .glyph')!
+    const defaultColor = getComputedStyle(glyph).color
+    const preset = screen.getByRole('button', { name: '#FF8F2B' })
+
+    await user.click(preset)
+    expect(preset.getAttribute('aria-pressed')).toBe('true')
+    expect(trigger().textContent).toBe('#FF8F2B')
+    expect(getComputedStyle(glyph).color).toBe('rgb(255, 143, 43)')
+
+    await user.click(trigger())
+    expect(trigger().getAttribute('aria-expanded')).toBe('true')
+    expect(hexField().value).toBe('#FF8F2B')
+    await user.click(within(panel()).getByRole('button', { name: 'Predefinito' }))
+
+    expect(preset.getAttribute('aria-pressed')).toBe('false')
+    expect(trigger().textContent).toBe('Personalizza')
+    expect(hexField().value).toBe('')
+    expect(getComputedStyle(glyph).color).toBe(defaultColor)
+  })
+
+  it('previews valid HEX locally, commits normalized HEX, and rejects malformed HEX', async () => {
+    const user = userEvent.setup()
+    const onCommitColor = vi.fn()
+    const onPreviewColor = vi.fn()
+    render(<ColorPicker color="" presets={['#1F4BFF']} {...{ onCommitColor, onPreviewColor }} />)
+
+    await user.click(trigger())
+    await user.type(hexField(), '#aB3')
+    expect(trigger().textContent).toBe('#AABB33')
+    expect(onCommitColor).not.toHaveBeenCalled()
+    await user.keyboard('{Enter}')
+    expect(hexField().value).toBe('#AABB33')
+    expect(onCommitColor).toHaveBeenLastCalledWith('#AABB33')
+
+    await user.clear(hexField())
+    await user.type(hexField(), '#123456{Enter}')
+    expect(onCommitColor).toHaveBeenLastCalledWith('#123456')
+    await user.clear(hexField())
+    await user.type(hexField(), '#oops{Enter}')
+    expect(hexField().getAttribute('aria-invalid')).toBe('true')
+    expect(onCommitColor).toHaveBeenCalledTimes(2)
+    expect(onPreviewColor).not.toHaveBeenCalled()
+  })
+
+  it('dismisses on Escape and outside clicks, returning focus without committing a draft', async () => {
+    const user = userEvent.setup()
+    const onCommitColor = vi.fn()
+    render(<><button type="button">Esterno</button>
+      <ColorPicker color="" presets={[]} onCommitColor={onCommitColor} onPreviewColor={vi.fn()} /></>)
+
+    await user.click(trigger())
+    expect(document.activeElement).toBe(within(panel()).getByRole('slider', { name: 'Saturazione e luminosità' }))
+    await user.type(hexField(), 'abc{Escape}')
+    expect(screen.queryByRole('dialog', { name: 'Selettore colore' })).toBeNull()
+    expect(trigger().getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(trigger())
+    expect(onCommitColor).not.toHaveBeenCalled()
+
+    await user.click(trigger())
+    await user.click(screen.getByRole('button', { name: 'Esterno' }))
+    expect(screen.queryByRole('dialog', { name: 'Selettore colore' })).toBeNull()
+    expect(document.activeElement).toBe(trigger())
+  })
+
+  it('coalesces drag previews, keeps them uncommitted, and commits immediately on release', async () => {
+    const user = userEvent.setup()
+    let frame: FrameRequestCallback | undefined
+    const schedule = vi.fn((callback: FrameRequestCallback) => { frame = callback; return 1 })
+    vi.stubGlobal('requestAnimationFrame', schedule)
+    vi.stubGlobal('cancelAnimationFrame', () => { frame = undefined })
+    const { container } = render(<App />)
+    const catalog = container.querySelector<HTMLElement>('.catalog-content')!
+    const glyph = catalog.querySelector('.card .glyph')!
+    const root = container.querySelector<HTMLElement>('.showcase')!
+    const preset = screen.getByRole('button', { name: '#1F4BFF' })
+    await user.click(preset)
+    await user.click(trigger())
+    const area = within(panel()).getByRole('slider', { name: 'Saturazione e luminosità' })
+    vi.spyOn(area, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100))
+
+    fireEvent.pointerDown(area, { pointerId: 1, button: 0, clientX: 10, clientY: 20 })
+    fireEvent.pointerMove(area, { pointerId: 1, clientX: 30, clientY: 40 })
+    expect(schedule).toHaveBeenCalledTimes(1)
+    expect(getComputedStyle(glyph).color).toBe('rgb(31, 75, 255)')
+    const live = hexField().value
+    act(() => frame?.(0))
+    expect(getComputedStyle(glyph).color).toBe(cssColor(live))
+    expect(catalog.style.getPropertyValue('--icon-color')).toBe('')
+    expect(catalog.style.getPropertyValue('--preview-color')).toBe('')
+    expect(root.style.getPropertyValue('--icon-color')).toBe('')
+    expect(preset.getAttribute('aria-pressed')).toBe('true')
+
+    fireEvent.pointerMove(area, { pointerId: 1, clientX: 60, clientY: 60 })
+    fireEvent.pointerUp(area, { pointerId: 1, clientX: 65, clientY: 65 })
+    expect(frame).toBeUndefined()
+    expect(getComputedStyle(glyph).color).toBe(cssColor(hexField().value))
+    expect(preset.getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('supports keyboard adjustment of both color sliders', async () => {
+    const user = userEvent.setup()
+    const onCommitColor = vi.fn()
+    render(<ColorPicker color="#FF0000" presets={[]} onCommitColor={onCommitColor} onPreviewColor={vi.fn()} />)
+    await user.click(trigger())
+    await user.keyboard('{ArrowDown}')
+    expect(onCommitColor).toHaveBeenLastCalledWith('#FC0000')
+
+    const hue = within(panel()).getByRole('slider', { name: 'Tonalità' })
+    hue.focus()
+    await user.keyboard('{End}')
+    expect(hue.getAttribute('aria-valuenow')).toBe('360')
+    await user.keyboard('{ArrowLeft}')
+    expect(hue.getAttribute('aria-valuenow')).toBe('359')
+    expect(onCommitColor).toHaveBeenLastCalledWith('#FC0004')
+  })
+})

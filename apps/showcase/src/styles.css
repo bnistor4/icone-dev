@@ -135,14 +135,75 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .ctrl-group input { accent-color: var(--accent); margin: 0; }
 .ctrl-group input[type='range'] { width: 72px; cursor: ew-resize; }
 .brand-toggle { cursor: pointer; }
-.swatches button, .swatches input {
-  width: 19px; height: 19px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%;
-  cursor: pointer; overflow: hidden; background: transparent;
+.picker-presets { display: flex; align-items: center; gap: 4px; }
+.color-swatch {
+  position: relative; display: grid; place-items: center; width: 24px; height: 28px; padding: 0;
+  border: 0; border-radius: var(--radius-control); background: transparent; cursor: pointer;
 }
-.swatches input::-webkit-color-swatch-wrapper { padding: 0; }
-.swatches input::-webkit-color-swatch { border: 0; border-radius: 50%; }
-.swatches input::-moz-color-swatch { border: 0; border-radius: 50%; }
-.swatches button[aria-pressed='true'] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.color-swatch::before {
+  content: ''; position: absolute; width: 16px; height: 16px; border: 1px solid var(--line-strong);
+  border-radius: 50%; background: var(--swatch);
+}
+.color-swatch[aria-pressed='true']::before { outline: 1px solid var(--accent); outline-offset: 2px; }
+.color-swatch svg { position: relative; width: 13px; height: 13px; fill: none; stroke: white; stroke-width: 2; filter: drop-shadow(0 1px 1px #0008); }
+.picker-trigger {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 28px; min-width: 124px;
+  padding: 0 4px 0 9px; border: 0; border-inline-start: 1px solid var(--line);
+  color: var(--ink); background: transparent; font: inherit; cursor: pointer;
+}
+.picker-trigger:hover, .picker-trigger[aria-expanded='true'] { color: var(--accent); background: var(--surface); }
+.picker-indicator {
+  display: grid; place-items: center; flex: none; width: 17px; height: 17px; border-radius: 50%;
+  background: conic-gradient(#e76a73, #daa244, #73ad83, #678dd6, #a981cc, #e76a73);
+}
+.picker-indicator::after {
+  content: ''; width: 11px; height: 11px; border: 1px solid var(--surface-inset);
+  border-radius: inherit; background: var(--picker-color, var(--ink));
+}
+.picker-chevron { margin-inline-start: auto; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.picker-trigger[aria-expanded='true'] .picker-chevron { rotate: 180deg; }
+.picker-popover {
+  position: fixed; display: grid; width: min(308px, calc(100% - 16px)); gap: 10px;
+  padding: 12px; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--panel-border); border-radius: var(--panel-radius);
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-dialog);
+}
+.picker-heading, .picker-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.picker-heading strong { font: 800 var(--text-sm)/1.3 var(--font-sans); }
+.picker-heading span { color: var(--ink-3); font: var(--text-xs) var(--font-mono); }
+.picker-canvas, .picker-hue {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius-control);
+  cursor: crosshair; touch-action: none;
+}
+.picker-canvas {
+  height: 136px; border-radius: var(--radius-tile); background: linear-gradient(to top, black, transparent),
+    linear-gradient(to right, white, hsl(var(--picker-hue, 0) 100% 50%));
+}
+.picker-hue { height: 20px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.picker-canvas span, .picker-hue span {
+  position: absolute; width: 14px; height: 14px; transform: translate(-50%, -50%); pointer-events: none;
+  border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #0008;
+}
+.picker-canvas span {
+  left: clamp(7px, var(--picker-saturation, 0%), calc(100% - 7px));
+  top: clamp(7px, var(--picker-brightness, 0%), calc(100% - 7px));
+}
+.picker-hue span { left: clamp(7px, var(--picker-hue-position, 0%), calc(100% - 7px)); top: 50%; }
+.picker-hex {
+  display: flex; align-items: center; gap: 8px; padding: 0 8px; min-height: 36px;
+  border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface-inset);
+  color: var(--ink-3); font: var(--text-xs-plus) var(--font-mono);
+}
+.picker-hex:focus-within { border-color: var(--focus-ring); }
+.picker-hex input { flex: 1; min-width: 0; min-height: 32px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+.picker-hex input[aria-invalid='true'] { text-decoration: underline wavy; text-underline-offset: 3px; }
+.picker-hex-preview { flex: none; width: 17px; height: 17px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--picker-color, var(--ink)); }
+.picker-footer { padding-top: 8px; border-top: 1px solid var(--line); }
+.picker-default {
+  min-height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface-inset); color: var(--ink); font: inherit; cursor: pointer;
+}
+.picker-default:hover { border-color: var(--accent); }
 .reset-appearance { width: 34px; padding: 0; font-size: var(--text-base); }
 
 .catalog-content { display: grid; gap: 20px; margin-block: 18px 30px; }
@@ -172,11 +233,11 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .button.zip-toggle[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .card > .zip-toggle { position: absolute; inset: 4px 4px auto auto; }
-.card .glyph, .inspector-preview .glyph { color: var(--icon-color); }
+.inspector-preview .glyph { color: var(--icon-color); }
 .card .glyph > svg { width: var(--preview-size); height: var(--preview-size); }
 .card.icon .glyph > svg { stroke-width: var(--preview-stroke); }
 [data-theme='graphite'] .official .card .glyph {
-  padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: var(--preview-color, #1b1b1c);
+  padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: #1b1b1c;
 }
 .preview {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-content: center;
