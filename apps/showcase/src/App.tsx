@@ -1,6 +1,7 @@
 import { regions, type Region } from '@italia-svg/maps'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
+import { ColorPicker } from './components/ColorPicker'
 import { EffectsPanel } from './components/EffectsPanel'
 import { Hero, heroAssets } from './components/Hero'
 import { Inspector } from './components/Inspector'
@@ -23,6 +24,7 @@ type Tab = (typeof tabs)[number][0]
 const readTab = () => location.hash.startsWith(mapHashPrefix)
   ? 'maps' : tabs.find(([id]) => `#${id}` === location.hash)?.[0]
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
+const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"] .catalog-content .official .card .glyph {}'
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
@@ -71,6 +73,10 @@ export function App() {
   const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
   const catalogControls = useRef<HTMLElement>(null)
+  const catalogColors = useRef<HTMLStyleElement>(null)
+  const appliedColor = useRef('')
+  const colorFrame = useRef<number | null>(null)
+  const pendingColor = useRef('')
   const mapHeading = useRef<HTMLHeadingElement>(null)
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
@@ -79,6 +85,44 @@ export function App() {
     appearanceRef.current = appearance
   }, [appearance])
   const getAppearance = useCallback(() => appearanceRef.current, [])
+
+  const writeCatalogColor = useCallback((color: string) => {
+    if (appliedColor.current === color) return
+    const rule = catalogColors.current?.sheet?.cssRules[0] as CSSStyleRule | undefined
+    if (!rule) return
+    rule.style.color = color
+    appliedColor.current = color
+  }, [])
+
+  const cancelColorFrame = useCallback(() => {
+    if (colorFrame.current === null) return
+    cancelAnimationFrame(colorFrame.current)
+    colorFrame.current = null
+  }, [])
+
+  const onPreviewColor = useCallback((color: string) => {
+    pendingColor.current = color
+    if (colorFrame.current !== null) return
+    colorFrame.current = requestAnimationFrame(() => {
+      colorFrame.current = null
+      writeCatalogColor(pendingColor.current)
+    })
+  }, [writeCatalogColor])
+
+  const syncCatalogColor = useCallback((color: string) => {
+    cancelColorFrame()
+    writeCatalogColor(color)
+  }, [cancelColorFrame, writeCatalogColor])
+
+  useLayoutEffect(() => {
+    syncCatalogColor(appearance.color)
+    return cancelColorFrame
+  }, [appearance.color, cancelColorFrame, syncCatalogColor])
+
+  const commitColor = useCallback((color: string) => {
+    syncCatalogColor(color)
+    setAppearance((previous) => previous.color === color ? previous : { ...previous, color })
+  }, [syncCatalogColor])
 
   const focusSearch = useCallback(() => {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
@@ -246,9 +290,10 @@ export function App() {
         currentTarget.style.setProperty('--lamp-on', '1')
       }}
       onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--lamp-on')}
-      style={{
+      style={open ? {
         '--icon-color': appearance.color || 'currentColor',
-      } as CSSProperties}>
+      } as CSSProperties : undefined}>
+      <style ref={catalogColors}>{catalogColorRule}</style>
       <header className="topbar">
         <div className="topbar-inner">
           <button ref={sidebarToggle} className="button sidebar-toggle" type="button" aria-label="Mostra o nascondi categorie"
@@ -344,28 +389,19 @@ export function App() {
                   <span>{appearance[key]}px</span>
                 </label>
               ))}
-              <div className="ctrl-group swatches" role="group" aria-label="Colori">
-                <span>Colori</span>
-                {palette.map((color) => (
-                  <button key={color} type="button" aria-label={color} aria-pressed={appearance.color === color}
-                    style={{ background: color }} onClick={() => setAppearance({ ...appearance, color })} />
-                ))}
-                <input type="color" aria-label="Colore personalizzato" value={(appearance.color || palette[0]).toLowerCase()}
-                  onChange={(event) => setAppearance({ ...appearance, color: event.target.value.toUpperCase() })} />
-              </div>
+              <ColorPicker color={appearance.color} presets={palette} onPreviewColor={onPreviewColor} onCommitColor={commitColor} />
               {(tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
                 <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
                 Colori ufficiali
               </label>}
               <EdgeSwitch edges={edges} onChange={setEdges} mobile />
               <button className="button reset-appearance" type="button" aria-label="Reimposta anteprima"
-                onClick={() => setAppearance(defaultAppearance)}>↺</button>
+                onClick={() => { syncCatalogColor(defaultAppearance.color); setAppearance(defaultAppearance) }}>↺</button>
             </div>}
           </section>
           <div className="catalog-content" style={{
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
-            '--preview-color': appearance.color || undefined,
           } as CSSProperties}>
             {tab === 'all' && !query.trim() && !vertical && <KitsStrip onFeedback={feedback} />}
             {!showIcons && !showBrands && !showMaps && (

@@ -997,7 +997,9 @@ describe('showcase', () => {
     const style = opener.closest<HTMLElement>('.catalog-content')!.style
     expect(style.getPropertyValue('--preview-size')).toBe('32px')
     expect(style.getPropertyValue('--preview-stroke')).toBe('2.5')
-    expect(opener.closest<HTMLElement>('.showcase')!.style.getPropertyValue('--icon-color')).toBe('#E8382C')
+    expect(getComputedStyle(preview!.parentElement!).color).toBe('rgb(232, 56, 44)')
+    expect(style.getPropertyValue('--icon-color')).toBe('')
+    expect(opener.closest<HTMLElement>('.showcase')!.style.getPropertyValue('--icon-color')).toBe('')
     await u.click(opener)
     const dialog = screen.getByRole('dialog', { name: 'Moka' })
     const inspector = within(dialog)
