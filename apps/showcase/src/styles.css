@@ -521,7 +521,8 @@ body:has(.request-dialog[open]) { overflow: hidden; }
     animation: aicHeroRise var(--dur-base) var(--ease-out) backwards;
   }
   .button:not(.card *, .request-kinds *),
-  :is(.edge-switch, .theme-switch, .tabs, .categories, .fx-options, .format-tabs, .region-list, .swatches) button {
+  .theme-switch,
+  :is(.tabs, .categories, .fx-options, .format-tabs, .region-list, .swatches) button {
     transition: scale var(--dur-fast) var(--ease-out), background-color var(--dur-fast), border-color var(--dur-fast);
   }
   .logo, .header-nav a { transition: scale var(--dur-fast) var(--ease-out), color var(--dur-fast); }
@@ -540,7 +541,7 @@ body:has(.request-dialog[open]) { overflow: hidden; }
 @keyframes showcase-slide-in { from { opacity: 0; transform: translateX(-8px); } }
 
 @media (hover: hover) {
-  :is(.theme-switch, .edge-switch, .fx-options, .format-tabs) button:not([aria-pressed='true']):hover,
+  :is(.fx-options, .format-tabs) button:not([aria-pressed='true']):hover,
   .region-list button:not(.is-selected, .zip-toggle):hover { background: var(--hover-fill); }
 }
 
