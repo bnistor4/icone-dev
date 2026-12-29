@@ -1,7 +1,7 @@
 const camel = (s: string) => s.replace(/[-:]([a-z])/g, (_, c: string) => c.toUpperCase())
 
 export const componentName = (name: string, suffix: string) => {
-  const c = camel(`-${name}`)
+  const c = name.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')
   return `${/^\d/.test(c) ? 'Svg' : ''}${c}${suffix}`
 }
 

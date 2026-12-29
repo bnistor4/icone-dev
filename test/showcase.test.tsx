@@ -30,6 +30,18 @@ const compile = (jsx: string, name: string) => {
   }) as (props: object) => ReactNode
 }
 
+describe('componentName', () => {
+  it.each([
+    ['como-1907', 'Como1907Icon'],
+    ['serie-1-finale', 'Serie1FinaleIcon'],
+    ['1907-como', 'Svg1907ComoIcon'],
+    ['alta-velocita', 'AltaVelocitaIcon'],
+    ['', 'Icon'],
+  ])('converts "%s" to %s', (slug, expected) => {
+    expect(componentName(slug, 'Icon')).toBe(expected)
+  })
+})
+
 describe('svgToJsx', () => {
   const all = [...icons, ...brands, { name: 'italy', svg: italySvg() }]
 
@@ -186,6 +198,26 @@ describe('showcase', () => {
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
+  })
+
+  it('credits Wikimedia Commons and displays the file license from brand metadata', async () => {
+    render(<App />)
+    await user().click(screen.getByLabelText('Anteprima A2A'))
+    const inspector = within(screen.getByRole('dialog', { name: 'A2A' }))
+    expect(inspector.getByText(/Licenza della geometria: Public domain/)).toBeDefined()
+    expect(inspector.getByRole('link', { name: 'Wikimedia Commons' })).toHaveProperty(
+      'href', 'https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg',
+    )
+    expect(inspector.queryByText(/Simple Icons/)).toBeNull()
+  })
+
+  it('credits Simple Icons when the brand has no explicit license and keeps guidelines', async () => {
+    render(<App />)
+    await user().click(screen.getByLabelText('Anteprima Arduino'))
+    const inspector = within(screen.getByRole('dialog', { name: 'Arduino' }))
+    expect(inspector.getByText(/Licenza della geometria: CC0-1\.0.*Simple Icons/)).toBeDefined()
+    expect(inspector.getByRole('link', { name: 'sito di riferimento' })).toHaveProperty('href', 'https://www.arduino.cc/')
+    expect(inspector.getByRole('link', { name: 'linee guida' })).toHaveProperty('href', 'https://www.arduino.cc/en/trademark')
   })
 
   it('migrates and remembers legacy themes and switches between all three', async () => {
