@@ -6,6 +6,7 @@ import { Hero, heroAssets } from './components/Hero'
 import { Inspector } from './components/Inspector'
 import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
+import { RequestModal } from './components/RequestModal'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { decodeAssetHash } from './lib/assetShare'
@@ -65,6 +66,7 @@ export function App() {
   const appearanceRef = useRef(appearance)
   const [brandColor, setBrandColor] = useState(initialAsset?.official ?? true)
   const [open, setOpen] = useState<Asset | null>(initialAsset?.asset ?? null)
+  const [requestName, setRequestName] = useState<string | null>(null)
   const [selection, setSelection] = useState<ReadonlySet<string>>(() => new Set())
   const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
@@ -267,6 +269,13 @@ export function App() {
               catalogControls.current?.scrollIntoView?.()
             }}>Catalogo</a>
             <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <button className="button header-request" type="button" aria-haspopup="dialog"
+              onClick={() => setRequestName('')}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Richiedi icona</span>
+            </button>
           </nav>
           <div className="header-actions">
             <button className="button map-jump" type="button" aria-current={tab === 'maps' ? 'page' : undefined}
@@ -363,7 +372,10 @@ export function App() {
               <section className="empty">
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
-                <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
+                <div className="actions empty-actions">
+                  <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
+                  <button className="button" type="button" aria-haspopup="dialog" onClick={() => setRequestName(query)}>Richiedi icona</button>
+                </div>
               </section>
             )}
             {showIcons && <section aria-labelledby="icons-title">
@@ -414,7 +426,10 @@ export function App() {
               <a href="./loghi-moda-motori-italiani-svg/">Loghi di moda e motori</a>
               <a href="./icone-shadcn-italia/">Registry shadcn</a>
             </div>
-            <div><a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a></div>
+            <div>
+              <button className="button" type="button" aria-haspopup="dialog" onClick={() => setRequestName('')}>Richiedi icona</button>
+              <a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a>
+            </div>
           </footer>
         </div>
       </main>
@@ -428,8 +443,10 @@ export function App() {
           <button className="button" type="button" onClick={() => setSelection(new Set())}>Deseleziona</button>
         </aside>
       )}
-      {open ? <Inspector key={assetKey(open)} asset={open} appearance={appearance} official={brandColor} toast={toast}
-        onFeedback={feedback} onClose={() => setOpen(null)} /> : <Toast feedback={toast} />}
+      {requestName !== null
+        ? <RequestModal initialName={requestName} toast={toast} onFeedback={feedback} onClose={() => { setRequestName(null); setToast(null) }} />
+        : open ? <Inspector key={assetKey(open)} asset={open} appearance={appearance} official={brandColor} toast={toast}
+          onFeedback={feedback} onClose={() => setOpen(null)} /> : <Toast feedback={toast} />}
     </div>
   )
 }
