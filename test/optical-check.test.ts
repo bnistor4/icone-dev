@@ -43,6 +43,15 @@ describe('icon optical check', () => {
     ])
   })
 
+  it('flags a detached stroke far outside the viewBox alongside in-bounds ink', () => {
+    const strokes = '<path d="M12 4V20 M100 4V20" stroke="currentColor" stroke-width="2"/>'
+    const findings = checkIcons([icon('distant-stroke', strokes)])
+    expect(findings).toEqual([
+      expect.objectContaining({ check: 'grid', slugs: ['distant-stroke'], metric: 'overflow', value: expect.any(Number) }),
+    ])
+    expect(findings[0].value).toBeGreaterThan(0)
+  })
+
   it('flags dense strokes forming a solid block at 16px', () => {
     const dense = '<path d="M6 5.5H18 M6 7H18 M6 8.5H18 M6 10H18 M6 11.5H18" stroke="currentColor" stroke-width="2"/>'
     expect(checkIcons([icon('dense', dense)])).toContainEqual(

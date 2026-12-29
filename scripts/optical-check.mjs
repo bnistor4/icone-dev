@@ -22,23 +22,33 @@ function measureOverflow(renderer) {
   const root = source.slice(0, source.indexOf('>'))
   const viewBox = root.match(/\bviewBox="([^"]+)"/)?.[1].split(/\s+/).map(Number)
   const [x, y, width, height] = viewBox ?? [0, 0, renderer.width, renderer.height]
-  const pixelsPerUnit = largeSize / gridSize
-  const padding = largeSize
-  const size = largeSize + 2 * padding
-  const expanded = [x - width, y - height, 3 * width, 3 * height].join(' ')
+  const size = 3 * largeSize
+  const bounds = renderer.getBBox()
+  // The approximate bounds locate the scan area; only rasterized ink counts as overflow.
+  const left = Math.min(x - width, bounds?.x ?? x)
+  const top = Math.min(y - height, bounds?.y ?? y)
+  const right = Math.max(x + 2 * width, bounds ? bounds.x + bounds.width : x + width)
+  const bottom = Math.max(y + 2 * height, bounds ? bounds.y + bounds.height : y + height)
+  const expanded = [left, top, right - left, bottom - top].join(' ')
   const attributes = root.replace(/ (?:viewBox|width|height|preserveAspectRatio)="[^"]*"/g, '')
   const padded = `${attributes} viewBox="${expanded}" width="${size}" height="${size}" preserveAspectRatio="none"${source.slice(root.length)}`
   const { pixels } = new Resvg(padded, rasterOptions).render()
 
+  const stepX = (right - left) / size
+  const stepY = (bottom - top) / size
   let overflow = 0
   for (let row = 0; row < size; row++) {
+    const pixelTop = top + row * stepY
     for (let col = 0; col < size; col++) {
       if (pixels[(row * size + col) * 4 + 3] < inkAlpha) continue
-      overflow = Math.max(overflow, padding - col, padding - row,
-        col - (padding + largeSize - 1), row - (padding + largeSize - 1))
+      const pixelLeft = left + col * stepX
+      if (pixelLeft + stepX <= x) overflow = Math.max(overflow, (x - pixelLeft) / width)
+      if (pixelLeft >= x + width) overflow = Math.max(overflow, (pixelLeft + stepX - x - width) / width)
+      if (pixelTop + stepY <= y) overflow = Math.max(overflow, (y - pixelTop) / height)
+      if (pixelTop >= y + height) overflow = Math.max(overflow, (pixelTop + stepY - y - height) / height)
     }
   }
-  return overflow / pixelsPerUnit
+  return Math.round(overflow * gridSize * 1000) / 1000
 }
 
 function rasterize(svg) {
