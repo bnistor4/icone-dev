@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brandAssets, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 // jsdom replaces the global URL, so paths are built with node:path
@@ -75,6 +75,12 @@ describe('@italia-svg/mcp protocol', () => {
 })
 
 describe('@italia-svg/mcp tools', () => {
+  it('prefers an icon title over a normalized brand slug while preserving explicit slug and type lookups', () => {
+    expect(findGraphic('Parmigiano Reggiano')).toMatchObject({ type: 'icon', name: 'parmigiano' })
+    expect(findGraphic('Parmigiano Reggiano', 'brand')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })
+    expect(findGraphic('parmigiano-reggiano')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })
+  })
+
   it('searches without accents, by type and category, exact names first', () => {
     expect(call('search_assets', { query: 'caffe', type: 'icon' }).total).toBeGreaterThan(0)
     expect(call('search_assets', { query: 'Ferrari' }).results[0]).toMatchObject({ type: 'brand', name: 'ferrari' })

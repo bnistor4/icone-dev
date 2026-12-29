@@ -116,10 +116,12 @@ export function listCategories(type?: AssetType) {
 export function findGraphic(key: string, type?: 'icon' | 'brand'): GraphicAsset | undefined {
   const wanted = normalize(key)
   if (!wanted) return undefined
+  const slug = key.trim().toLowerCase()
   const pool = [...iconAssets, ...brandAssets].filter((asset) => !type || asset.type === type)
   return (
-    pool.find((asset) => normalize(asset.name) === wanted)
+    pool.find((asset) => asset.name === slug)
       ?? pool.find((asset) => normalize(asset.title) === wanted)
+      ?? pool.find((asset) => normalize(asset.name) === wanted)
       ?? pool.find((asset) => asset.aliases?.some((alias) => normalize(alias) === wanted))
   )
 }
