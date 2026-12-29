@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
 import type { Asset } from '../lib/assets'
+import { indentSvg } from '../lib/code'
 import { downloadSvgPng } from '../lib/download'
 import { svgToJsx } from '../lib/jsx'
+import { Code } from './Code'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
 import { Toast, type Feedback } from './Toast'
@@ -45,9 +47,14 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const svg = assetSvg(asset, appearance)
   const uri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
   const source = format === 'React JSX' ? svgToJsx(svg, asset.component)
-    : format === 'Vue' ? `<template>\n  ${svg}\n</template>`
+    : format === 'Vue' ? `<template>\n${indentSvg(svg).replace(/^/gm, '  ')}\n</template>`
     : format === 'CSS URI' ? `.icon-${asset.name} {\n  background: center / contain no-repeat url("${uri}");\n  width: ${appearance.size}px;\n  height: ${appearance.size}px;\n}`
-    : svg
+    : indentSvg(svg)
+  const lines = source.replace(/\n$/, '').split('\n')
+  const filename = format === 'React JSX' ? `${asset.component}.jsx`
+    : format === 'Vue' ? `${asset.component}.vue`
+    : `${asset.name}.${format === 'CSS URI' ? 'css' : 'svg'}`
+  const bytes = new TextEncoder().encode(source).length
   const brand = asset.brand
   const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
   const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
@@ -114,30 +121,40 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
             )}
           </div>
           <div className="inspector-body">
-            <div className="format-tabs" role="group" aria-label="Formato codice">
-              {formats.map((item) => (
-                <button key={item} type="button" aria-pressed={format === item} onClick={() => setFormat(item)}>{item}</button>
-              ))}
+            <section className="code-panel" aria-label="Codice">
+              <div className="code-head">
+                <div className="format-tabs" role="group" aria-label="Formato codice">
+                  {formats.map((item) => (
+                    <button key={item} type="button" aria-pressed={format === item} onClick={() => setFormat(item)}>{item}</button>
+                  ))}
+                </div>
+                <CopyButton key={format} label={`Copia ${format}`} text={source} onFeedback={onFeedback} />
+              </div>
+              <pre key={format} aria-label={`Codice ${format}`} tabIndex={0}><code>{lines.map((line, index) => (
+                <span key={index} className="code-line"><Code line={line} />{'\n'}</span>
+              ))}</code></pre>
+              <div className="code-meta">
+                <span>{filename}</span>
+                <span>{lines.length} {lines.length === 1 ? 'riga' : 'righe'} · {bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`}</span>
+              </div>
+            </section>
+            <div className="snippet">
+              <h3 className="eyebrow">Import npm</h3>
+              <CopyButton label="Copia" describe="Copia import" text={asset.importLine} onFeedback={onFeedback} />
+              <code><Code line={asset.importLine} /></code>
             </div>
-            <pre aria-label={`Codice ${format}`} tabIndex={0}><code>{source.split(/(<\/?[A-Za-z][\w:-]*|\b(?:export|function|return)\b)/g)
-              .map((part, index) => index % 2 === 0 ? part
-                : <span key={index} className={part.startsWith('<') ? 'code-tag' : 'code-keyword'}>{part}</span>)}</code></pre>
+            <div className="snippet">
+              <h3 className="eyebrow">Registry shadcn</h3>
+              <CopyButton label="Copia" describe="Copia comando shadcn" text={command} onFeedback={onFeedback} />
+              <code>{command}</code>
+            </div>
             <div className="actions">
-              <CopyButton label={`Copia ${format}`} text={source} onFeedback={onFeedback} />
-              <CopyButton label="Copia import" text={asset.importLine} onFeedback={onFeedback} />
               <a className="button" href={uri} download={`${asset.name}.svg`} onClick={() => onFeedback('Download SVG avviato')}>
                 Scarica .svg
               </a>
               <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica .png</button>
               <CopyButton label="Copia link" text={shareUrl} onFeedback={onFeedback} />
-            </div>
-            <div className="registry-install">
-              <h3 className="eyebrow">Registry shadcn</h3>
-              <code>{command}</code>
-              <div className="actions">
-                <CopyButton label="Copia comando shadcn" text={command} onFeedback={onFeedback} />
-                <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
-              </div>
+              <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
             </div>
             {brand && (
               <p className="notice">

@@ -940,6 +940,27 @@ describe('showcase', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it('shows indented code and copies exactly what the inspector renders', async () => {
+    const u = user()
+    render(<App />)
+    Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
+    await u.click(screen.getByLabelText('Anteprima Moka'))
+    const inspector = within(screen.getByRole('dialog', { name: 'Moka' }))
+    for (const format of ['SVG', 'React JSX', 'Vue', 'CSS URI']) {
+      await u.click(inspector.getByRole('button', { name: format }))
+      const code = inspector.getByLabelText(`Codice ${format}`)
+      await u.click(inspector.getByRole('button', { name: `Copia ${format}` }))
+      const copied = await navigator.clipboard.readText()
+      expect(code.textContent).toBe(`${copied.replace(/\n$/, '')}\n`)
+      expect(code.querySelectorAll('.code-line')).toHaveLength(copied.replace(/\n$/, '').split('\n').length)
+    }
+    await u.click(inspector.getByRole('button', { name: 'SVG' }))
+    expect(inspector.getByLabelText('Codice SVG').textContent).toMatch(/^<svg[^\n]*>\n  <path [^\n]*\/>\n<\/svg>\n$/)
+    expect(inspector.getByText('moka.svg')).toBeDefined()
+    await u.click(inspector.getByRole('button', { name: 'Copia import' }))
+    expect(await navigator.clipboard.readText()).toBe(iconAssets.find((i) => i.name === 'moka')!.importLine)
+  })
+
   it('starts on the six Porcelain defaults without reading old effects', async () => {
     localStorage.setItem('italia-svg-fx-v1', JSON.stringify({ i: 'b', m: 'c' }))
     const { container } = render(<App />)
