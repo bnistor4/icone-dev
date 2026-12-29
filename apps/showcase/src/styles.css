@@ -175,6 +175,11 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .card .glyph, .inspector-preview .glyph { color: var(--icon-color); }
 .card .glyph > svg { width: var(--preview-size); height: var(--preview-size); }
 .card.icon .glyph > svg { stroke-width: var(--preview-stroke); }
+/* Logos are mostly wide lettering, which reads much smaller than an icon at the same size */
+.card.brand .glyph > svg, .preview-sizes.brand .glyph > svg {
+  width: calc(var(--preview-size) * 2); height: calc(var(--preview-size) * 1.5); max-width: 100%;
+}
+.card.brand { width: 100%; min-height: max(112px, calc(var(--preview-size) * 1.5 + 74px)); }
 [data-theme='graphite'] .official .card .glyph {
   padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: var(--preview-color, #1b1b1c);
 }

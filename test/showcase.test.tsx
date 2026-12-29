@@ -10,7 +10,7 @@ import { crc32 } from 'node:zlib'
 import { createElement, isValidElement, type FC, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
@@ -837,6 +837,27 @@ describe('showcase', () => {
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
+  })
+
+  it('crops brand previews to the drawing, leaving icons and copied files square', async () => {
+    const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
+    proto.getBBox = () => ({ x: -1, y: 9, width: 26, height: 6 })
+    onTestFinished(() => { delete proto.getBBox })
+    const u = user()
+    render(<App />)
+    const viewBox = (root: Element) => root.querySelector('.glyph > svg')!.getAttribute('viewBox')
+    expect(viewBox(screen.getByLabelText('Anteprima Ferrari'))).toBe('0 9 24 6')
+    expect(viewBox(screen.getByLabelText('Anteprima Moka'))).toBe('0 0 24 24')
+
+    await u.click(screen.getByLabelText('Copia SVG Ferrari'))
+    expect(await navigator.clipboard.readText()).toContain('viewBox="0 0 24 24"')
+
+    await u.click(screen.getByLabelText('Anteprima Ferrari'))
+    const dialog = screen.getByRole('dialog', { name: 'Ferrari' })
+    await u.click(within(dialog).getByRole('button', { name: '48px' }))
+    const stage = dialog.querySelector<HTMLElement>('.preview-sizes')!
+    expect(stage.style.getPropertyValue('--preview-size')).toBe('48px')
+    expect(viewBox(stage)).toBe('0 9 24 6')
   })
 
   it('credits Wikimedia Commons and displays the file license from brand metadata', async () => {

@@ -34,7 +34,7 @@ const AssetCard = memo(function AssetCard({ asset, index, featured, selected, in
       data-asset={asset.name} data-selected={selected} data-in-zip={inZip}
       style={{ '--tile-index': index } as CSSProperties}>
       <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
-        <Svg svg={preview} className="glyph" />
+        <Svg svg={preview} className="glyph" crop={asset.kind === 'brand'} />
         <span className="title">{asset.title}</span>
         <span className="chip-name" aria-hidden="true">{asset.title}</span>
       </button>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
 import type { Asset } from '../lib/assets'
@@ -100,8 +100,9 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
                 <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>
               ))}
             </div>
-            <div className="preview-sizes" data-replay={replay > 0} key={replay}>
-              <Svg svg={drawableSvg(asset, preview)} className="glyph" />
+            <div className={`preview-sizes ${asset.kind}`} data-replay={replay > 0} key={replay}
+              style={{ '--preview-size': `${size}px` } as CSSProperties}>
+              <Svg svg={drawableSvg(asset, preview)} className="glyph" crop={asset.kind === 'brand'} />
             </div>
             <div className="ruler" role="group" aria-label="Dimensione anteprima">
               {ruler.map((sample) => (
