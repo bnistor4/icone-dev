@@ -15,6 +15,7 @@ const full = italySvg()
 
 interface Props {
   matching: readonly Region[]
+  query: string
   selection: ReadonlySet<string>
   onToggleSelection: (key: string) => void
   painting: boolean
@@ -24,17 +25,20 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ matching, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ matching, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
   const [hovered, setHovered] = useState<Region | null>(null)
   const [showProvinces, setShowProvinces] = useState(false)
+  const [previousQuery, setPreviousQuery] = useState(query)
   const [color, setColor] = useState(palette[0])
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const filtered = matching.length < regions.length
-  const provinceSelection = !painting ? matching.find((region) => region.id === selected?.id) : undefined
-  const provinceRegion = showProvinces ? provinceSelection : undefined
-  if (showProvinces && !provinceSelection) setShowProvinces(false)
+  const provinceRegion = !painting && showProvinces ? selected : null
+  if (query !== previousQuery) {
+    setPreviousQuery(query)
+    if (provinceRegion && !matching.some((region) => region.id === provinceRegion.id)) setShowProvinces(false)
+  }
 
   const chooseMode = (next: boolean) => {
     setShowProvinces(false)
@@ -90,11 +94,11 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
       <div className="actions map-modes" role="group" aria-label="Modalità mappa">
         <button className="button" type="button" aria-pressed={!painting} onClick={() => chooseMode(false)}>Esplora</button>
         <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
-        {provinceSelection && (
+        {!painting && selected && (
           <button className="button" type="button" onClick={() => {
             setHovered(null)
             setShowProvinces(!showProvinces)
-          }}>{provinceRegion ? 'Torna alle regioni' : `Esplora province: ${provinceSelection.name}`}</button>
+          }}>{provinceRegion ? 'Torna alle regioni' : `Esplora province: ${selected.name}`}</button>
         )}
       </div>
       {provinceRegion ? <ProvinceExplorer key={provinceRegion.istatCode} region={provinceRegion} onFeedback={onFeedback} /> :

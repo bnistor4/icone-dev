@@ -593,7 +593,6 @@ describe('showcase', () => {
     const search = screen.getByRole('searchbox', { name: 'Cerca' })
     await u.type(search, 'lomb')
     expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Esplora province: Lazio' })).toBeNull()
     const matches = within(screen.getByRole('list', { name: 'Regioni italiane' }))
     expect(matches.getByRole('button', { name: 'Lombardia' })).toBeDefined()
     expect(matches.queryByRole('button', { name: 'Lazio' })).toBeNull()
@@ -601,6 +600,25 @@ describe('showcase', () => {
     await u.clear(search)
     expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Esplora province: Lazio' })).toBeDefined()
+  })
+
+  it('opens provinces for a dimmed region explicitly selected under an existing search', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'lomb' } })
+    const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))
+    const lazio = map.getByRole('button', { name: 'Lazio' })
+    expect(lazio.classList.contains('is-dimmed')).toBe(true)
+    fireEvent.click(lazio)
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
+    await screen.findByRole('group', { name: 'Province: Lazio' })
+    expect(search).toHaveProperty('value', 'lomb')
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    expect(screen.getByRole('group', { name: 'Province: Lazio' })).toBeDefined()
+    fireEvent.change(search, { target: { value: 'lomb' } })
+    expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
+    expect(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lombardia' })).toBeDefined()
   })
 
   it('paints and erases regions, exports SVG, copies a URL and resets the draft', async () => {
