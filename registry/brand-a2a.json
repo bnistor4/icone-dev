@@ -18,6 +18,10 @@
   "docs": "Public domain. A2A logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "A2A logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg"
+    "attribution": "A2A logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

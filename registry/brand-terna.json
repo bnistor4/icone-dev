@@ -18,6 +18,10 @@
   "docs": "Public domain. Terna logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Terna logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Terna.svg"
+    "attribution": "Terna logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

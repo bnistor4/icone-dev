@@ -18,6 +18,10 @@
   "docs": "Public domain. GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg"
+    "attribution": "GEDI Gruppo Editoriale logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:GEDI_Gruppo_Editoriale.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }
