@@ -107,6 +107,9 @@ describe('verticals', () => {
     for (const [name, vertical] of [
       ['iban', 'Finanza'], ['spid', 'Pagamenti & PA'], ['football', 'Sport'],
       ['violino', 'Media & Cultura'], ['farmacia', 'Sanità'],
+      ['dare-precedenza', 'Trasporti'], ['taralli', 'Food & DOP'],
+      ['calza-befana', 'Media & Cultura'], ['pioggia', 'Territorio'],
+      ['pagamento-contactless', 'Pagamenti & PA'],
     ]) {
       expect(assetVertical(assets.find((asset) => asset.name === name)!)).toBe(vertical)
     }

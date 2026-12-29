@@ -276,6 +276,22 @@
       ]
     },
     {
+      "name": "icon-binario-ferroviario",
+      "type": "registry:component",
+      "title": "Binario ferroviario",
+      "description": "Binario ferroviario (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/binario-ferroviario-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-borgo",
       "type": "registry:component",
       "title": "Borgo",
@@ -303,6 +319,22 @@
       "files": [
         {
           "path": "registry/italia-svg/borraccia-ciclismo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-borsa-acquisti",
+      "type": "registry:component",
+      "title": "Borsa acquisti",
+      "description": "Borsa acquisti (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/borsa-acquisti-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -372,6 +404,38 @@
       ]
     },
     {
+      "name": "icon-buono-sconto",
+      "type": "registry:component",
+      "title": "Buono sconto",
+      "description": "Buono sconto (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/buono-sconto-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-burnia-nduja",
+      "type": "registry:component",
+      "title": "Vasetto di ’nduja",
+      "description": "Vasetto di ’nduja (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/burnia-nduja-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-busta-paga",
       "type": "registry:component",
       "title": "Busta paga",
@@ -399,6 +463,22 @@
       "files": [
         {
           "path": "registry/italia-svg/cabina-balneare-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-calza-befana",
+      "type": "registry:component",
+      "title": "Calza della Befana",
+      "description": "Calza della Befana (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/calza-befana-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -511,6 +591,22 @@
       "files": [
         {
           "path": "registry/italia-svg/cannolo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-cantucci",
+      "type": "registry:component",
+      "title": "Cantucci",
+      "description": "Cantucci (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cantucci-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -932,6 +1028,22 @@
       ]
     },
     {
+      "name": "icon-dare-precedenza",
+      "type": "registry:component",
+      "title": "Dare precedenza",
+      "description": "Dare precedenza (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dare-precedenza-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-divieto-sosta",
       "type": "registry:component",
       "title": "Divieto di sosta",
@@ -1108,6 +1220,22 @@
       ]
     },
     {
+      "name": "icon-fiocco-di-neve",
+      "type": "registry:component",
+      "title": "Fiocco di neve",
+      "description": "Fiocco di neve (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fiocco-di-neve-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-firma-digitale",
       "type": "registry:component",
       "title": "Firma digitale",
@@ -1268,6 +1396,22 @@
       ]
     },
     {
+      "name": "icon-gianduiotto",
+      "type": "registry:component",
+      "title": "Gianduiotto",
+      "description": "Gianduiotto (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/gianduiotto-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-girasole",
       "type": "registry:component",
       "title": "Girasole",
@@ -1295,6 +1439,22 @@
       "files": [
         {
           "path": "registry/italia-svg/gondola-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-grappino",
+      "type": "registry:component",
+      "title": "Grappino",
+      "description": "Grappino (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/grappino-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1412,6 +1572,22 @@
       ]
     },
     {
+      "name": "icon-lanterna-processione",
+      "type": "registry:component",
+      "title": "Lanterna da processione",
+      "description": "Lanterna da processione (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lanterna-processione-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-lasagna",
       "type": "registry:component",
       "title": "Lasagna",
@@ -1503,6 +1679,22 @@
       "files": [
         {
           "path": "registry/italia-svg/limoncello-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-livello-idrometrico",
+      "type": "registry:component",
+      "title": "Livello idrometrico",
+      "description": "Livello idrometrico (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/livello-idrometrico-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1748,6 +1940,22 @@
       ]
     },
     {
+      "name": "icon-nebbia",
+      "type": "registry:component",
+      "title": "Nebbia",
+      "description": "Nebbia (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nebbia-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-nuraghe",
       "type": "registry:component",
       "title": "Nuraghe",
@@ -1860,6 +2068,22 @@
       ]
     },
     {
+      "name": "icon-pagamento-contactless",
+      "type": "registry:component",
+      "title": "Pagamento contactless",
+      "description": "Pagamento contactless (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pagamento-contactless-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-pagopa",
       "type": "registry:component",
       "title": "pagoPA",
@@ -1887,6 +2111,22 @@
       "files": [
         {
           "path": "registry/italia-svg/palco-opera-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-palio-bandiera",
+      "type": "registry:component",
+      "title": "Drappellone del Palio",
+      "description": "Drappellone del Palio (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/palio-bandiera-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1935,6 +2175,22 @@
       "files": [
         {
           "path": "registry/italia-svg/panettone-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pannello-solare",
+      "type": "registry:component",
+      "title": "Pannello solare",
+      "description": "Pannello solare (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pannello-solare-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2084,6 +2340,22 @@
       ]
     },
     {
+      "name": "icon-piadina-romagnola",
+      "type": "registry:component",
+      "title": "Piadina romagnola",
+      "description": "Piadina romagnola (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/piadina-romagnola-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-pianoforte-coda",
       "type": "registry:component",
       "title": "Pianoforte a coda",
@@ -2127,6 +2399,22 @@
       "files": [
         {
           "path": "registry/italia-svg/pino-marittimo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pioggia",
+      "type": "registry:component",
+      "title": "Pioggia",
+      "description": "Pioggia (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pioggia-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2356,6 +2644,22 @@
       ]
     },
     {
+      "name": "icon-reso-ordine",
+      "type": "registry:component",
+      "title": "Reso ordine",
+      "description": "Reso ordine (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/reso-ordine-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-rete-pallavolo",
       "type": "registry:component",
       "title": "Rete da pallavolo",
@@ -2404,6 +2708,22 @@
       ]
     },
     {
+      "name": "icon-rimborso",
+      "type": "registry:component",
+      "title": "Rimborso",
+      "description": "Rimborso (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rimborso-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-risotto",
       "type": "registry:component",
       "title": "Risotto",
@@ -2415,6 +2735,22 @@
       "files": [
         {
           "path": "registry/italia-svg/risotto-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-ritiro-armadietto",
+      "type": "registry:component",
+      "title": "Ritiro in armadietto",
+      "description": "Ritiro in armadietto (Pagamenti & E-commerce): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Pagamenti & E-commerce"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ritiro-armadietto-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2612,6 +2948,54 @@
       ]
     },
     {
+      "name": "icon-segnale-ferroviario",
+      "type": "registry:component",
+      "title": "Segnale ferroviario",
+      "description": "Segnale ferroviario (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/segnale-ferroviario-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-segnale-galleria",
+      "type": "registry:component",
+      "title": "Segnale di galleria",
+      "description": "Segnale di galleria (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/segnale-galleria-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-segnale-pericolo",
+      "type": "registry:component",
+      "title": "Segnale di pericolo",
+      "description": "Segnale di pericolo (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/segnale-pericolo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-semaforo",
       "type": "registry:component",
       "title": "Semaforo",
@@ -2623,6 +3007,22 @@
       "files": [
         {
           "path": "registry/italia-svg/semaforo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-senso-vietato",
+      "type": "registry:component",
+      "title": "Senso vietato",
+      "description": "Senso vietato (Segnaletica Stradale & Ferroviaria): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Segnaletica Stradale & Ferroviaria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/senso-vietato-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2740,6 +3140,22 @@
       ]
     },
     {
+      "name": "icon-stella-presepe",
+      "type": "registry:component",
+      "title": "Stella del presepe",
+      "description": "Stella del presepe (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/stella-presepe-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-stetoscopio",
       "type": "registry:component",
       "title": "Stetoscopio",
@@ -2799,6 +3215,22 @@
       "files": [
         {
           "path": "registry/italia-svg/tabellone-calcio-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-taralli",
+      "type": "registry:component",
+      "title": "Taralli",
+      "description": "Taralli (Enogastronomia Regionale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Enogastronomia Regionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/taralli-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2948,6 +3380,22 @@
       ]
     },
     {
+      "name": "icon-tombola-cartella",
+      "type": "registry:component",
+      "title": "Cartella della tombola",
+      "description": "Cartella della tombola (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/tombola-cartella-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-traghetto",
       "type": "registry:component",
       "title": "Traghetto",
@@ -3076,6 +3524,22 @@
       ]
     },
     {
+      "name": "icon-uovo-di-pasqua",
+      "type": "registry:component",
+      "title": "Uovo di Pasqua",
+      "description": "Uovo di Pasqua (Festività & Tradizioni): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Festività & Tradizioni"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/uovo-di-pasqua-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-vaccino-siringa",
       "type": "registry:component",
       "title": "Siringa per vaccino",
@@ -3167,6 +3631,22 @@
       "files": [
         {
           "path": "registry/italia-svg/vela-regata-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-vento-di-bora",
+      "type": "registry:component",
+      "title": "Vento di bora",
+      "description": "Vento di bora (Meteo & Ambiente): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Meteo & Ambiente"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vento-di-bora-icon.tsx",
           "type": "registry:component"
         }
       ]

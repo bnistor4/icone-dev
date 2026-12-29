@@ -5,7 +5,7 @@
   "notice": "Licences differ per asset. Brand logos are trademarks of their owners: https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md",
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
-    "icons": 207,
+    "icons": 237,
     "brands": 350,
     "regions": 20
   },
@@ -52,7 +52,27 @@
     },
     {
       "type": "icon",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "count": 6
+    },
+    {
+      "type": "icon",
+      "category": "Pagamenti & E-commerce",
+      "count": 6
+    },
+    {
+      "type": "icon",
+      "category": "Enogastronomia Regionale",
+      "count": 6
+    },
+    {
+      "type": "icon",
       "category": "Turismo & Balneare",
+      "count": 6
+    },
+    {
+      "type": "icon",
+      "category": "Festività & Tradizioni",
       "count": 6
     },
     {
@@ -69,6 +89,11 @@
       "type": "icon",
       "category": "Natura & Territorio",
       "count": 15
+    },
+    {
+      "type": "icon",
+      "category": "Meteo & Ambiente",
+      "count": 6
     },
     {
       "type": "icon",
@@ -505,6 +530,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bici-da-corsa.json"
     },
     {
+      "name": "binario-ferroviario",
+      "title": "Binario ferroviario",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "rotaie",
+        "traversine",
+        "railway track",
+        "sleepers"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/binario-ferroviario.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/binario-ferroviario.svg",
+      "registryName": "icon-binario-ferroviario",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-binario-ferroviario.json"
+    },
+    {
       "name": "borgo",
       "title": "Borgo",
       "category": "Landmarks & Architettura",
@@ -541,6 +583,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/borraccia-ciclismo.svg",
       "registryName": "icon-borraccia-ciclismo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-borraccia-ciclismo.json"
+    },
+    {
+      "name": "borsa-acquisti",
+      "title": "Borsa acquisti",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "negozio",
+        "checkout",
+        "shopping bag",
+        "retail"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/borsa-acquisti.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/borsa-acquisti.svg",
+      "registryName": "icon-borsa-acquisti",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-borsa-acquisti.json"
     },
     {
       "name": "borsa-moda",
@@ -613,6 +672,40 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bruschetta.json"
     },
     {
+      "name": "buono-sconto",
+      "title": "Buono sconto",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "coupon",
+        "offerta",
+        "discount code",
+        "voucher"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/buono-sconto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/buono-sconto.svg",
+      "registryName": "icon-buono-sconto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-buono-sconto.json"
+    },
+    {
+      "name": "burnia-nduja",
+      "title": "Vasetto di ’nduja",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "calabria",
+        "peperoncino",
+        "spicy spread",
+        "nduja jar"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/burnia-nduja.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/burnia-nduja.svg",
+      "registryName": "icon-burnia-nduja",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-burnia-nduja.json"
+    },
+    {
       "name": "busta-paga",
       "title": "Busta paga",
       "category": "Fintech & PA",
@@ -647,6 +740,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cabina-balneare.svg",
       "registryName": "icon-cabina-balneare",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cabina-balneare.json"
+    },
+    {
+      "name": "calza-befana",
+      "title": "Calza della Befana",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "epifania",
+        "dolci",
+        "epiphany",
+        "stocking"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/calza-befana.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/calza-befana.svg",
+      "registryName": "icon-calza-befana",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-calza-befana.json"
     },
     {
       "name": "campana",
@@ -778,6 +888,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cannolo.svg",
       "registryName": "icon-cannolo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cannolo.json"
+    },
+    {
+      "name": "cantucci",
+      "title": "Cantucci",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "toscana",
+        "mandorle",
+        "almond biscuits",
+        "biscotti"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/cantucci.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cantucci.svg",
+      "registryName": "icon-cantucci",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cantucci.json"
     },
     {
       "name": "cappuccino",
@@ -1254,6 +1381,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-curva-stadio.json"
     },
     {
+      "name": "dare-precedenza",
+      "title": "Dare precedenza",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "viabilità",
+        "incrocio",
+        "yield sign",
+        "right of way"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/dare-precedenza.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/dare-precedenza.svg",
+      "registryName": "icon-dare-precedenza",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-dare-precedenza.json"
+    },
+    {
       "name": "divieto-sosta",
       "title": "Divieto di sosta",
       "category": "Trasporti & Segnaletica stradale",
@@ -1441,6 +1585,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-fico-dindia.json"
     },
     {
+      "name": "fiocco-di-neve",
+      "title": "Fiocco di neve",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "nevicata",
+        "gelo",
+        "snowflake",
+        "snow"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/fiocco-di-neve.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/fiocco-di-neve.svg",
+      "registryName": "icon-fiocco-di-neve",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-fiocco-di-neve.json"
+    },
+    {
       "name": "firma-digitale",
       "title": "Firma digitale",
       "category": "Fintech & PA",
@@ -1618,6 +1779,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-gelato.json"
     },
     {
+      "name": "gianduiotto",
+      "title": "Gianduiotto",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "piemonte",
+        "nocciole",
+        "hazelnut chocolate",
+        "gianduja"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/gianduiotto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/gianduiotto.svg",
+      "registryName": "icon-gianduiotto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-gianduiotto.json"
+    },
+    {
       "name": "girasole",
       "title": "Girasole",
       "category": "Natura & Territorio",
@@ -1650,6 +1828,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/gondola.svg",
       "registryName": "icon-gondola",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-gondola.json"
+    },
+    {
+      "name": "grappino",
+      "title": "Grappino",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "grappa",
+        "distillato",
+        "grappa glass",
+        "digestif"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/grappino.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/grappino.svg",
+      "registryName": "icon-grappino",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-grappino.json"
     },
     {
       "name": "grissini",
@@ -1776,6 +1971,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lampada-design.json"
     },
     {
+      "name": "lanterna-processione",
+      "title": "Lanterna da processione",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "festa patronale",
+        "fiaccolata",
+        "procession lantern",
+        "candlelight"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/lanterna-processione.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/lanterna-processione.svg",
+      "registryName": "icon-lanterna-processione",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lanterna-processione.json"
+    },
+    {
       "name": "lasagna",
       "title": "Lasagna",
       "category": "Food & DOP",
@@ -1880,6 +2092,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/limoncello.svg",
       "registryName": "icon-limoncello",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-limoncello.json"
+    },
+    {
+      "name": "livello-idrometrico",
+      "title": "Livello idrometrico",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "fiume",
+        "piena",
+        "river gauge",
+        "water level"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/livello-idrometrico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/livello-idrometrico.svg",
+      "registryName": "icon-livello-idrometrico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-livello-idrometrico.json"
     },
     {
       "name": "macchina-cucire",
@@ -2154,6 +2383,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-mozzarella.json"
     },
     {
+      "name": "nebbia",
+      "title": "Nebbia",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "foschia",
+        "visibilità",
+        "fog",
+        "mist"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/nebbia.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/nebbia.svg",
+      "registryName": "icon-nebbia",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-nebbia.json"
+    },
+    {
       "name": "nuraghe",
       "title": "Nuraghe",
       "category": "Landmarks & Architettura",
@@ -2272,6 +2518,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pacco-spedizione.json"
     },
     {
+      "name": "pagamento-contactless",
+      "title": "Pagamento contactless",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "senza contatto",
+        "cassa",
+        "tap to pay",
+        "contactless payment"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/pagamento-contactless.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pagamento-contactless.svg",
+      "registryName": "icon-pagamento-contactless",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pagamento-contactless.json"
+    },
+    {
       "name": "pagopa",
       "title": "pagoPA",
       "category": "Fintech & PA",
@@ -2308,6 +2571,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/palco-opera.svg",
       "registryName": "icon-palco-opera",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-palco-opera.json"
+    },
+    {
+      "name": "palio-bandiera",
+      "title": "Drappellone del Palio",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "siena",
+        "contrada",
+        "palio banner",
+        "horse race"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/palio-bandiera.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/palio-bandiera.svg",
+      "registryName": "icon-palio-bandiera",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-palio-bandiera.json"
     },
     {
       "name": "pallavolo",
@@ -2360,6 +2640,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/panettone.svg",
       "registryName": "icon-panettone",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-panettone.json"
+    },
+    {
+      "name": "pannello-solare",
+      "title": "Pannello solare",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "fotovoltaico",
+        "rinnovabili",
+        "solar panel",
+        "renewable energy"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/pannello-solare.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pannello-solare.svg",
+      "registryName": "icon-pannello-solare",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pannello-solare.json"
     },
     {
       "name": "pantheon",
@@ -2518,6 +2815,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pergamena-laurea.json"
     },
     {
+      "name": "piadina-romagnola",
+      "title": "Piadina romagnola",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "romagna",
+        "crescione",
+        "flatbread",
+        "street food"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/piadina-romagnola.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/piadina-romagnola.svg",
+      "registryName": "icon-piadina-romagnola",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-piadina-romagnola.json"
+    },
+    {
       "name": "pianoforte-coda",
       "title": "Pianoforte a coda",
       "category": "Cultura & Sport",
@@ -2573,6 +2887,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pino-marittimo.svg",
       "registryName": "icon-pino-marittimo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pino-marittimo.json"
+    },
+    {
+      "name": "pioggia",
+      "title": "Pioggia",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "precipitazioni",
+        "nuvola",
+        "rain",
+        "showers"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/pioggia.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pioggia.svg",
+      "registryName": "icon-pioggia",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pioggia.json"
     },
     {
       "name": "pisa-tower",
@@ -2823,6 +3154,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ravioli.json"
     },
     {
+      "name": "reso-ordine",
+      "title": "Reso ordine",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "restituzione",
+        "spedizione",
+        "order return",
+        "parcel return"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/reso-ordine.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/reso-ordine.svg",
+      "registryName": "icon-reso-ordine",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-reso-ordine.json"
+    },
+    {
       "name": "rete-pallavolo",
       "title": "Rete da pallavolo",
       "category": "Cultura & Sport",
@@ -2880,6 +3228,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-riciclo-differenziata.json"
     },
     {
+      "name": "rimborso",
+      "title": "Rimborso",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "storno",
+        "riaccredito",
+        "refund",
+        "money back"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/rimborso.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/rimborso.svg",
+      "registryName": "icon-rimborso",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-rimborso.json"
+    },
+    {
       "name": "risotto",
       "title": "Risotto",
       "category": "Food & DOP",
@@ -2895,6 +3260,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/risotto.svg",
       "registryName": "icon-risotto",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-risotto.json"
+    },
+    {
+      "name": "ritiro-armadietto",
+      "title": "Ritiro in armadietto",
+      "category": "Pagamenti & E-commerce",
+      "tags": [
+        "punto di ritiro",
+        "consegna",
+        "parcel locker",
+        "pickup point"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/ritiro-armadietto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/ritiro-armadietto.svg",
+      "registryName": "icon-ritiro-armadietto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ritiro-armadietto.json"
     },
     {
       "name": "rocchetto-filo",
@@ -3117,6 +3499,57 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-scultura-classica.json"
     },
     {
+      "name": "segnale-ferroviario",
+      "title": "Segnale ferroviario",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "ferrovia",
+        "segnalamento",
+        "railway signal",
+        "rail safety"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/segnale-ferroviario.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/segnale-ferroviario.svg",
+      "registryName": "icon-segnale-ferroviario",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-segnale-ferroviario.json"
+    },
+    {
+      "name": "segnale-galleria",
+      "title": "Segnale di galleria",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "traforo",
+        "tunnel stradale",
+        "tunnel sign",
+        "portal"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/segnale-galleria.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/segnale-galleria.svg",
+      "registryName": "icon-segnale-galleria",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-segnale-galleria.json"
+    },
+    {
+      "name": "segnale-pericolo",
+      "title": "Segnale di pericolo",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "attenzione",
+        "pericolo generico",
+        "warning sign",
+        "road safety"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/segnale-pericolo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/segnale-pericolo.svg",
+      "registryName": "icon-segnale-pericolo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-segnale-pericolo.json"
+    },
+    {
       "name": "semaforo",
       "title": "Semaforo",
       "category": "Trasporti & Segnaletica stradale",
@@ -3133,6 +3566,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/semaforo.svg",
       "registryName": "icon-semaforo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-semaforo.json"
+    },
+    {
+      "name": "senso-vietato",
+      "title": "Senso vietato",
+      "category": "Segnaletica Stradale & Ferroviaria",
+      "tags": [
+        "divieto",
+        "accesso",
+        "no entry",
+        "road sign"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/senso-vietato.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/senso-vietato.svg",
+      "registryName": "icon-senso-vietato",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-senso-vietato.json"
     },
     {
       "name": "sole-mediterraneo",
@@ -3264,6 +3714,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-stella-alpina.json"
     },
     {
+      "name": "stella-presepe",
+      "title": "Stella del presepe",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "natale",
+        "cometa",
+        "nativity",
+        "christmas star"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/stella-presepe.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/stella-presepe.svg",
+      "registryName": "icon-stella-presepe",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-stella-presepe.json"
+    },
+    {
       "name": "stetoscopio",
       "title": "Stetoscopio",
       "category": "Sanità & Farmacia",
@@ -3337,6 +3804,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tabellone-calcio.svg",
       "registryName": "icon-tabellone-calcio",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tabellone-calcio.json"
+    },
+    {
+      "name": "taralli",
+      "title": "Taralli",
+      "category": "Enogastronomia Regionale",
+      "tags": [
+        "puglia",
+        "forno",
+        "bread rings",
+        "apulian snack"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/taralli.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/taralli.svg",
+      "registryName": "icon-taralli",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-taralli.json"
     },
     {
       "name": "tartufo",
@@ -3503,6 +3987,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tocco-laurea.json"
     },
     {
+      "name": "tombola-cartella",
+      "title": "Cartella della tombola",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "natale",
+        "gioco",
+        "bingo card",
+        "holiday game"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/tombola-cartella.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tombola-cartella.svg",
+      "registryName": "icon-tombola-cartella",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tombola-cartella.json"
+    },
+    {
       "name": "traghetto",
       "title": "Traghetto",
       "category": "Trasporti & Segnaletica stradale",
@@ -3648,6 +4149,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ulivo.json"
     },
     {
+      "name": "uovo-di-pasqua",
+      "title": "Uovo di Pasqua",
+      "category": "Festività & Tradizioni",
+      "tags": [
+        "pasqua",
+        "cioccolato",
+        "easter egg",
+        "easter"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/uovo-di-pasqua.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/uovo-di-pasqua.svg",
+      "registryName": "icon-uovo-di-pasqua",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-uovo-di-pasqua.json"
+    },
+    {
       "name": "vaccino-siringa",
       "title": "Siringa per vaccino",
       "category": "Sanità & Farmacia",
@@ -3760,6 +4278,23 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/vela-regata.svg",
       "registryName": "icon-vela-regata",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-vela-regata.json"
+    },
+    {
+      "name": "vento-di-bora",
+      "title": "Vento di bora",
+      "category": "Meteo & Ambiente",
+      "tags": [
+        "trieste",
+        "raffiche",
+        "bora wind",
+        "gusts"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/vento-di-bora.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/vento-di-bora.svg",
+      "registryName": "icon-vento-di-bora",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-vento-di-bora.json"
     },
     {
       "name": "vesuvio",

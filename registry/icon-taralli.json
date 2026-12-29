@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-taralli",
+  "type": "registry:component",
+  "title": "Taralli",
+  "description": "Taralli (Enogastronomia Regionale): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Enogastronomia Regionale"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/taralli-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function TaralliIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 7a5.5 5.5 0 1 1 6 7m-1.5-5h.01\"/>\n      <circle cx=\"10\" cy=\"14\" r=\"6\"/>\n      <circle cx=\"10\" cy=\"14\" r=\"1.5\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

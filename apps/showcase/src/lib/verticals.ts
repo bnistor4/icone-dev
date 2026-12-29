@@ -20,6 +20,11 @@ const iconCategories: Readonly<Record<string, Vertical>> = {
   'Agricoltura & Vino DOP': 'Food & DOP',
   'Artigianato & Moda': 'Marchi & Lifestyle',
   'Casa & Ufficio': 'Marchi & Lifestyle',
+  'Segnaletica Stradale & Ferroviaria': 'Trasporti',
+  'Enogastronomia Regionale': 'Food & DOP',
+  'Festività & Tradizioni': 'Media & Cultura',
+  'Meteo & Ambiente': 'Territorio',
+  'Pagamenti & E-commerce': 'Pagamenti & PA',
 }
 
 const brandCategories: Readonly<Record<string, Vertical>> = {
