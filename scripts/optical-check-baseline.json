@@ -1,0 +1,13 @@
+[
+  { "check": "clogging", "slugs": ["bandiera-scacchi"], "metric": "solidBlocks", "value": 2 },
+  { "check": "clogging", "slugs": ["borraccia-ciclismo"], "metric": "collapsedCounters", "value": 1 },
+  { "check": "clogging", "slugs": ["canestro-basket"], "metric": "collapsedCounters", "value": 1 },
+  { "check": "clogging", "slugs": ["edicola"], "metric": "collapsedCounters", "value": 1 },
+  { "check": "clogging", "slugs": ["limoncello"], "metric": "collapsedCounters", "value": 1 },
+  { "check": "clogging", "slugs": ["macchina-cucire"], "metric": "collapsedCounters", "value": 2 },
+  { "check": "grid", "slugs": ["olive"], "metric": "edge24", "value": 2 },
+  { "check": "clogging", "slugs": ["pagopa"], "metric": "collapsedCounters", "value": 1 },
+  { "check": "clogging", "slugs": ["ponte-vecchio"], "metric": "collapsedCounters", "value": 2 },
+  { "check": "grid", "slugs": ["sci-alpino"], "metric": "edge24", "value": 2 },
+  { "check": "grid", "slugs": ["stella-alpina"], "metric": "edge24", "value": 4 }
+]
