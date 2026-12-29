@@ -14,6 +14,8 @@ export interface Asset {
   brand?: Brand
 }
 
+export const assetKey = ({ kind, name }: Pick<Asset, 'kind' | 'name'>) => `${kind}:${name}`
+
 const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 
 const byTitle = (a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title, 'it')

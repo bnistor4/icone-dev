@@ -1,5 +1,5 @@
 import { italySvg, regions } from '@italia-svg/maps'
-import { downloadBlob, svgBlob } from './download'
+import { downloadSvgPng } from './download'
 
 export interface MapState {
   title: string
@@ -94,27 +94,7 @@ export function paintPoster({ title, fills, legend }: MapState) {
   return { svg, width, height }
 }
 
-export async function downloadPaintPng(state: MapState) {
+export function downloadPaintPng(state: MapState) {
   const { svg, width, height } = paintPoster(state)
-  const url = URL.createObjectURL(svgBlob(svg))
-  try {
-    const picture = new Image()
-    await new Promise<void>((resolve, reject) => {
-      picture.onload = () => resolve()
-      picture.onerror = () => reject(new Error('Unable to render SVG'))
-      picture.src = url
-    })
-    const canvas = document.createElement('canvas')
-    canvas.width = width * 2
-    canvas.height = height * 2
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas unavailable')
-    ctx.drawImage(picture, 0, 0, canvas.width, canvas.height)
-    const png = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Unable to create PNG')), 'image/png')
-    })
-    downloadBlob(png, 'mappa-italia.png')
-  } finally {
-    URL.revokeObjectURL(url)
-  }
+  return downloadSvgPng(svg, width * 2, height * 2, 'mappa-italia.png')
 }

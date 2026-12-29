@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
+import { encodeAssetHash } from '../lib/assetShare'
 import type { Asset } from '../lib/assets'
+import { downloadSvgPng } from '../lib/download'
 import { svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
@@ -11,18 +13,23 @@ type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
 
-export function Inspector({ asset, appearance, toast, onFeedback, onClose }: {
+export function Inspector({ asset, appearance, official, toast, onFeedback, onClose }: {
   asset: Asset
   appearance: Appearance
+  official: boolean
   toast: Feedback | null
   onFeedback: (message: string) => void
   onClose: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
   const [format, setFormat] = useState<Format>('SVG')
   const [replay, setReplay] = useState(0)
   const [stage, setStage] = useState<(typeof stages)[number][0]>('light')
-  const [size, setSize] = useState(appearance.size)
+  const [sampleSize, setSampleSize] = useState<{ from: Appearance; size: number }>()
+  const [exportingPng, setExportingPng] = useState(false)
+  const size = sampleSize?.from === appearance ? sampleSize.size : appearance.size
+  const preview = { ...appearance, size }
 
   useEffect(() => {
     const dialog = ref.current
@@ -44,6 +51,31 @@ export function Inspector({ asset, appearance, toast, onFeedback, onClose }: {
   const brand = asset.brand
   const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
   const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
+  const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
+  const prompt = [
+    `Integra «${asset.title}» (${brand ? 'brand' : 'icona'}) nel progetto con le impostazioni seguenti.`,
+    `Registry shadcn: ${command}`,
+    `Import npm: ${asset.importLine}`,
+    `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
+    ...(brand ? [`${asset.title} è un marchio del rispettivo titolare. Licenza della geometria: ${license}. Fonte: ${brand.source}.`] : []),
+    `SVG di riferimento:\n${assetSvg(asset, preview)}`,
+  ].join('\n')
+  const shareUrl = `${location.origin}${location.pathname}${encodeAssetHash(asset, preview, official)}`
+
+  const downloadPng = async () => {
+    setExportingPng(true)
+    try {
+      const checkerInk = stage === 'checker' && previewRef.current
+        ? getComputedStyle(previewRef.current).color : ''
+      const color = appearance.color || checkerInk || (stage === 'dark' ? '#FFFFFF' : '#07080F')
+      await downloadSvgPng(assetSvg(asset, { ...preview, color }), size, size, `${asset.name}.png`)
+      onFeedback('Download PNG avviato')
+    } catch {
+      onFeedback('Impossibile scaricare il PNG')
+    } finally {
+      setExportingPng(false)
+    }
+  }
 
   return (
     <dialog
@@ -62,19 +94,19 @@ export function Inspector({ asset, appearance, toast, onFeedback, onClose }: {
           </button>
         </header>
         <div className="inspector-columns">
-          <div className="inspector-preview" data-stage={stage}>
+          <div className="inspector-preview" data-stage={stage} ref={previewRef}>
             <div className="stage-switch" role="group" aria-label="Sfondo anteprima">
               {stages.map(([id, label]) => (
                 <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>
               ))}
             </div>
             <div className="preview-sizes" data-replay={replay > 0} key={replay}>
-              <Svg svg={drawableSvg(asset, { ...appearance, size })} className="glyph" />
+              <Svg svg={drawableSvg(asset, preview)} className="glyph" />
             </div>
             <div className="ruler" role="group" aria-label="Dimensione anteprima">
               {ruler.map((sample) => (
                 <button className="button" key={sample} type="button" aria-pressed={size === sample}
-                  onClick={() => setSize(sample)}>{sample}px</button>
+                  onClick={() => setSampleSize({ from: appearance, size: sample })}>{sample}px</button>
               ))}
             </div>
             {asset.kind === 'icon' && (
@@ -96,6 +128,16 @@ export function Inspector({ asset, appearance, toast, onFeedback, onClose }: {
               <a className="button" href={uri} download={`${asset.name}.svg`} onClick={() => onFeedback('Download SVG avviato')}>
                 Scarica .svg
               </a>
+              <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica .png</button>
+              <CopyButton label="Copia link" text={shareUrl} onFeedback={onFeedback} />
+            </div>
+            <div className="registry-install">
+              <h3 className="eyebrow">Registry shadcn</h3>
+              <code>{command}</code>
+              <div className="actions">
+                <CopyButton label="Copia comando shadcn" text={command} onFeedback={onFeedback} />
+                <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
+              </div>
             </div>
             {brand && (
               <p className="notice">

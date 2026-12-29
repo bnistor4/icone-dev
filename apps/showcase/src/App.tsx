@@ -1,4 +1,4 @@
-import { regions } from '@italia-svg/maps'
+import { regions, type Region } from '@italia-svg/maps'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
 import { EffectsPanel } from './components/EffectsPanel'
@@ -8,7 +8,10 @@ import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
-import { brandAssets, iconAssets, type Asset } from './lib/assets'
+import { decodeAssetHash } from './lib/assetShare'
+import { assetKey, brandAssets, iconAssets, type Asset } from './lib/assets'
+import { buildAssetZip, regionKey } from './lib/bulkExport'
+import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { matches } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, themes, type Effects } from './lib/settings'
@@ -22,6 +25,13 @@ const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
+const readSharedAsset = () => {
+  const shared = decodeAssetHash(location.hash)
+  if (!shared) return null
+  const catalog = shared.kind === 'icon' ? iconAssets : shared.official ? officialBrands : monochromeBrands
+  const asset = catalog.find(({ name }) => name === shared.name)
+  return asset ? { ...shared, asset } : null
+}
 const mobileQuery = '(max-width: 767px)'
 type Edges = 'chroma' | 'scallop'
 
@@ -41,6 +51,7 @@ export function App() {
   const [vertical, setVertical] = useState<Vertical | ''>('')
   const [sharedHash, setSharedHash] = useState(location.hash)
   const [initialMap] = useState(() => decodeMapHash(location.hash))
+  const [initialAsset] = useState(readSharedAsset)
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
@@ -49,9 +60,10 @@ export function App() {
   const [mapJump, setMapJump] = useState(0)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [effects, setEffects] = useState(readEffects)
-  const [appearance, setAppearance] = useState(defaultAppearance)
-  const [brandColor, setBrandColor] = useState(true)
-  const [open, setOpen] = useState<Asset | null>(null)
+  const [appearance, setAppearance] = useState(initialAsset?.appearance ?? defaultAppearance)
+  const [brandColor, setBrandColor] = useState(initialAsset?.official ?? true)
+  const [open, setOpen] = useState<Asset | null>(initialAsset?.asset ?? null)
+  const [selection, setSelection] = useState<ReadonlySet<string>>(() => new Set())
   const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
   const catalogControls = useRef<HTMLElement>(null)
@@ -102,8 +114,20 @@ export function App() {
       focusSearch()
     }
     const onHash = () => {
+      const sharedAsset = readSharedAsset()
+      if (sharedAsset) {
+        setTab('all')
+        setVertical('')
+        setQuery('')
+        setSharedHash(location.hash)
+        setAppearance(sharedAsset.appearance)
+        if (sharedAsset.asset.kind === 'brand') setBrandColor(sharedAsset.official)
+        setOpen(sharedAsset.asset)
+        return
+      }
       const next = readTab()
       if (next || !location.hash) {
+        setOpen(null)
         setTab(next ?? 'all')
         setVertical('')
         setSharedHash(location.hash)
@@ -149,6 +173,20 @@ export function App() {
     saveEffects(next)
   }
   const feedback = (message: string) => setToast({ message, id: ++feedbackId.current })
+
+  const toggleSelection = (key: string) => setSelection((previous) => {
+    const next = new Set(previous)
+    if (!next.delete(key)) next.add(key)
+    return next
+  })
+  const downloadZip = (assets: readonly Asset[], mapRegions: readonly Region[], name: string) => {
+    try {
+      downloadBlob(buildAssetZip(assets, mapRegions, appearance), `${name}.zip`)
+      feedback('Download ZIP avviato')
+    } catch {
+      feedback('Impossibile scaricare lo ZIP')
+    }
+  }
 
   const find = (asset: Asset) => matches(query, [asset.name, asset.title, asset.category, ...asset.tags])
   const brands = brandColor ? officialBrands : monochromeBrands
@@ -310,13 +348,20 @@ export function App() {
             {showIcons && <section aria-labelledby="icons-title">
               <div className="section-head">
                 <h2 id="icons-title">Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
+                <button className="button" type="button" aria-label="Scarica ZIP icone"
+                  onClick={() => downloadZip(iconsShown, [], 'italia-svg-icone')}>Scarica ZIP</button>
               </div>
               <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${tab}:${vertical}:${query}`}
                 effects={effects} assets={iconsShown} appearance={appearance} featured={featured}
+                selection={selection} onToggleSelection={toggleSelection}
                 selected={open?.kind === 'icon' ? open.name : undefined} onOpen={setOpen} onFeedback={feedback} />
             </section>}
             {showBrands && <section aria-labelledby="brands-title">
-              <div className="section-head"><h2 id="brands-title">Brand</h2><code>@italia-svg/brands</code></div>
+              <div className="section-head">
+                <h2 id="brands-title">Brand</h2><code>@italia-svg/brands</code>
+                <button className="button" type="button" aria-label="Scarica ZIP brand"
+                  onClick={() => downloadZip(brandsShown, [], 'italia-svg-brand')}>Scarica ZIP</button>
+              </div>
               <p className="notice catalog-notice">
                 I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o
                 approvazione è implicita.
@@ -324,14 +369,18 @@ export function App() {
               <div className={brandColor ? 'official' : undefined}>
                 <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${tab}:${vertical}:${query}`}
                   effects={effects} assets={brandsShown} appearance={appearance} selected={open?.kind === 'brand' ? open.name : undefined}
+                  selection={selection} onToggleSelection={toggleSelection}
                   onOpen={setOpen} onFeedback={feedback} />
               </div>
             </section>}
             {showMaps && <section aria-labelledby="maps-title">
               <div className="section-head">
                 <h2 id="maps-title" ref={mapHeading} tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+                <button className="button" type="button" aria-label="Scarica ZIP mappe"
+                  onClick={() => downloadZip([], foundRegions, 'italia-svg-mappe')}>Scarica ZIP</button>
               </div>
               <MapExplorer matching={foundRegions} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
+                selection={selection} onToggleSelection={toggleSelection}
                 state={mapState} onStateChange={setMapState} />
             </section>}
           </div>
@@ -350,7 +399,17 @@ export function App() {
           </footer>
         </div>
       </main>
-      {open ? <Inspector asset={open} appearance={appearance} toast={toast}
+      {selection.size > 0 && (
+        <aside className="selection-bar" aria-label="Selezione per ZIP">
+          <span className="count" aria-live="polite">{selection.size === 1 ? '1 selezionato' : `${selection.size} selezionati`}</span>
+          <button className="button primary" type="button" onClick={() => downloadZip(
+            [...iconAssets, ...brands].filter((asset) => selection.has(assetKey(asset))),
+            regions.filter((region) => selection.has(regionKey(region))), 'italia-svg-selezione',
+          )}>Scarica ZIP ({selection.size})</button>
+          <button className="button" type="button" onClick={() => setSelection(new Set())}>Deseleziona</button>
+        </aside>
+      )}
+      {open ? <Inspector key={assetKey(open)} asset={open} appearance={appearance} official={brandColor} toast={toast}
         onFeedback={feedback} onClose={() => setOpen(null)} /> : <Toast feedback={toast} />}
     </div>
   )

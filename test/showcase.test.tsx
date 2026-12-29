@@ -1,22 +1,27 @@
 // @vitest-environment jsdom
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
-import { italySvg } from '@italia-svg/maps'
+import { getRegion, italySvg } from '@italia-svg/maps'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { crc32 } from 'node:zlib'
 import { createElement, isValidElement, type FC, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../apps/showcase/src/App'
+import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
+import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
 import { brandAssets, iconAssets } from '../apps/showcase/src/lib/assets'
+import { buildAssetZip } from '../apps/showcase/src/lib/bulkExport'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
 import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches } from '../apps/showcase/src/lib/search'
 import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
+import { buildZip } from '../apps/showcase/src/lib/zip'
 
 afterEach(cleanup)
 afterEach(() => {
@@ -39,6 +44,100 @@ const compile = (jsx: string, name: string) => {
     createElement,
   }) as (props: object) => ReactNode
 }
+
+function blobBuffer(blob: Blob) {
+  return new Promise<ArrayBuffer>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as ArrayBuffer)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsArrayBuffer(blob)
+  })
+}
+
+async function zipFiles(blob: Blob) {
+  expect(blob.type).toBe('application/zip')
+  const buffer = await blobBuffer(blob)
+  const view = new DataView(buffer)
+  const u16 = (offset: number) => view.getUint16(offset, true)
+  const u32 = (offset: number) => view.getUint32(offset, true)
+  const bytes = (start: number, length: number) => new Uint8Array(buffer, start, length)
+  const decoder = new TextDecoder()
+  const end = view.byteLength - 22
+  expect(u32(end)).toBe(0x06054b50)
+  const files = new Map<string, string>()
+  let central = u32(end + 16)
+  expect(central + u32(end + 12)).toBe(end)
+  for (let i = 0; i < u16(end + 10); i++) {
+    expect(u32(central)).toBe(0x02014b50)
+    expect(u16(central + 8) & 0x800).toBe(0x800)
+    expect(u16(central + 10)).toBe(0)
+    const nameLength = u16(central + 28)
+    const path = decoder.decode(bytes(central + 46, nameLength))
+    const local = u32(central + 42)
+    expect(u32(local)).toBe(0x04034b50)
+    expect(u16(local + 8)).toBe(0)
+    expect(decoder.decode(bytes(local + 30, u16(local + 26)))).toBe(path)
+    const data = bytes(local + 30 + u16(local + 26) + u16(local + 28), u32(local + 18))
+    expect(crc32(data)).toBe(u32(central + 16))
+    expect(crc32(data)).toBe(u32(local + 14))
+    files.set(path, decoder.decode(data))
+    central += 46 + nameLength + u16(central + 30) + u16(central + 32)
+  }
+  expect(central).toBe(end)
+  return files
+}
+
+const moka = { kind: 'icon', name: 'moka' } as const
+
+describe('asset exports', () => {
+  it('writes valid STORE records, including UTF-8 and empty archives, and rejects empty names', async () => {
+    expect(await zipFiles(buildZip([{ path: 'città.svg', text: '<svg>Forlì</svg>' }]))).toEqual(
+      new Map([['città.svg', '<svg>Forlì</svg>']]),
+    )
+    expect(await zipFiles(buildZip([]))).toEqual(new Map())
+    expect(() => buildZip([{ path: '', text: 'test' }])).toThrow(RangeError)
+  })
+
+  it('includes asset metadata and relevant notices without duplicating selected assets', async () => {
+    const icon = iconAssets.find(({ name }) => name === 'moka')!
+    const brand = brandAssets(true).find(({ name }) => name === 'a2a')!
+    const region = getRegion('lazio')!
+    const appearance = { size: 48, stroke: 1.5, color: '#1F4BFF' }
+    const files = await zipFiles(buildAssetZip([icon, brand, icon], [region, region], appearance))
+    expect([...files.keys()]).toEqual([
+      'icons/moka.svg', 'brands/a2a.svg', 'maps/lazio.svg', 'metadata.json', 'LICENSE', 'NOTICE.md', 'NOTICE-MAPS.md',
+    ])
+    expect(files.get('icons/moka.svg')).toContain('stroke="#1F4BFF"')
+    expect(files.get('brands/a2a.svg')).toContain(`fill="${brand.brand!.hex}"`)
+    expect(files.get('maps/lazio.svg')).toContain('<svg')
+    expect(files.get('LICENSE')).toBe(readFileSync(join('packages', 'icons', 'LICENSE'), 'utf8'))
+    expect(files.get('NOTICE.md')).toContain('# Trademarks / Marchi')
+    expect(files.get('NOTICE-MAPS.md')).toContain('CC BY 4.0')
+    expect(JSON.parse(files.get('metadata.json')!)).toMatchObject({ appearance, items: [
+      { name: 'moka', kind: 'icon', license: 'MIT' },
+      { name: 'a2a', kind: 'brand', license: brand.brand!.license, source: brand.brand!.source },
+      { name: 'lazio', kind: 'map', id: 'IT-62', license: 'CC BY 4.0' },
+    ] })
+    expect([...(await zipFiles(buildAssetZip([icon], [], appearance))).keys()]).toEqual(['icons/moka.svg', 'metadata.json', 'LICENSE'])
+    expect(JSON.parse((await zipFiles(buildAssetZip([], [], appearance))).get('metadata.json')!).items).toEqual([])
+  })
+
+  it('round-trips icon and monochrome brand settings and rejects malformed hashes', () => {
+    const appearance = { size: 32, stroke: 1.5, color: '#1F4BFF' }
+    const hash = encodeAssetHash(moka, appearance)
+    expect(hash).toBe('#asset?kind=icon&name=moka&size=32&stroke=1.5&color=%231F4BFF')
+    expect(decodeAssetHash(hash)).toEqual({ ...moka, appearance, official: true })
+    const brand = { kind: 'brand', name: 'ferrari' } as const
+    expect(decodeAssetHash(encodeAssetHash(brand, defaultAppearance, false))).toEqual(
+      { ...brand, appearance: defaultAppearance, official: false },
+    )
+    for (const invalid of [
+      '', '#icons', '#maps?s=bad', hash.replace('icon', 'map'), hash.replace('moka', 'Moka'),
+      hash.replace('32', '15'), hash.replace('32', '65'), hash.replace('32', '32.5'),
+      hash.replace('1.5', '0'), hash.replace('1.5', '2.75'), hash.replace('%231F4BFF', '%231F4'),
+    ]) expect(decodeAssetHash(invalid)).toBeNull()
+  })
+})
 
 describe('componentName', () => {
   it.each([
@@ -182,7 +281,7 @@ describe('kit sprites', () => {
 describe('showcase', () => {
   const user = () => userEvent.setup()
   const downloads = () => {
-    const createObjectURL = vi.fn(() => 'blob:italia-svg')
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:italia-svg')
     vi.stubGlobal('URL', class extends URL {
       static createObjectURL = createObjectURL
       static revokeObjectURL = vi.fn()
@@ -193,6 +292,163 @@ describe('showcase', () => {
     })
     return { files, createObjectURL }
   }
+
+  it('exports filtered sections and a mixed selection across tabs, then clears the selection', async () => {
+    const u = user()
+    const { files, createObjectURL } = downloads()
+    render(<App />)
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'moka' } })
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP icone' }))
+    expect([...(await zipFiles(createObjectURL.mock.calls[0][0])).keys()]).toEqual([
+      'icons/moka.svg', 'icons/cappuccino.svg', 'icons/espresso.svg', 'icons/tiramisu.svg', 'metadata.json', 'LICENSE',
+    ])
+    await u.click(screen.getByRole('button', { name: 'Seleziona Moka per ZIP' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.change(search, { target: { value: 'ferrari' } })
+    await u.click(screen.getByRole('button', { name: /^Brand \d/ }))
+    await u.click(screen.getByRole('button', { name: 'Seleziona Ferrari per ZIP' }))
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP brand' }))
+    expect((await zipFiles(createObjectURL.mock.calls[1][0])).has('NOTICE.md')).toBe(true)
+    expect((await zipFiles(createObjectURL.mock.calls[1][0])).has('LICENSE')).toBe(false)
+
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    await u.click(screen.getByRole('button', { name: /^Mappe \d/ }))
+    await u.click(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP' }))
+    expect(within(screen.getByRole('list', { name: 'Regioni italiane' }))
+      .getByRole('button', { name: 'Lazio', pressed: false })).toBeDefined()
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    expect([...(await zipFiles(createObjectURL.mock.calls[2][0])).keys()]).toEqual(['maps/lazio.svg', 'metadata.json', 'NOTICE-MAPS.md'])
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP (3)' }))
+    expect([...(await zipFiles(createObjectURL.mock.calls[3][0])).keys()]).toEqual([
+      'icons/moka.svg', 'brands/ferrari.svg', 'maps/lazio.svg', 'metadata.json', 'LICENSE', 'NOTICE.md', 'NOTICE-MAPS.md',
+    ])
+    expect(files).toEqual(['italia-svg-icone.zip', 'italia-svg-brand.zip', 'italia-svg-mappe.zip', 'italia-svg-selezione.zip'])
+    await u.click(screen.getByRole('button', { name: 'Deseleziona' }))
+    expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP', pressed: false })).toBeDefined()
+    createObjectURL.mockImplementationOnce(() => { throw new Error('Failed download') })
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare lo ZIP')
+  })
+
+  it('copies the registry command, AI prompt and share link for the active asset', async () => {
+    const u = user()
+    vi.stubGlobal('isSecureContext', true)
+    history.replaceState(null, '', encodeAssetHash(moka, { size: 32, stroke: 1.5, color: '#1F4BFF' }))
+    render(<App />)
+    const inspector = within(screen.getByRole('dialog', { name: 'Moka' }))
+    const command = 'npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-moka.json'
+    expect(inspector.getByText(command)).toBeDefined()
+    await u.click(inspector.getByRole('button', { name: 'Copia comando shadcn' }))
+    expect(await navigator.clipboard.readText()).toBe(command)
+    await u.click(inspector.getByRole('button', { name: '48px' }))
+    await u.click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
+    const prompt = await navigator.clipboard.readText()
+    for (const text of ['Moka', command, "import { moka } from '@italia-svg/icons'", '48px', '1.5', '#1F4BFF', '<svg']) {
+      expect(prompt).toContain(text)
+    }
+    await u.click(inspector.getByRole('button', { name: 'Copia link' }))
+    const link = new URL(await navigator.clipboard.readText())
+    expect(link.search).toBe('')
+    expect(decodeAssetHash(link.hash)).toMatchObject({ ...moka, appearance: { size: 48, stroke: 1.5, color: '#1F4BFF' } })
+    expect(inspector.getByRole('status').textContent).toBe('Copiato negli appunti')
+    await u.click(inspector.getByRole('button', { name: 'Chiudi' }))
+    await u.click(screen.getByRole('button', { name: 'Anteprima A2A' }))
+    const brandInspector = within(screen.getByRole('dialog', { name: 'A2A' }))
+    await u.click(brandInspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
+    const brandPrompt = await navigator.clipboard.readText()
+    expect(brandPrompt).toMatch(/marchio del rispettivo titolare.*Public domain.*commons\.wikimedia\.org/)
+    expect(brandPrompt).not.toContain('Spessore:')
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('Denied'))
+    await u.click(brandInspector.getByRole('button', { name: 'Copia link' }))
+    expect(brandInspector.getByRole('status').textContent).toBe('Impossibile copiare negli appunti')
+  })
+
+  it('restores asset appearance on load and hashchange, ignoring unknown asset names', async () => {
+    const u = user()
+    const first = { size: 32, stroke: 1.5, color: '#1F4BFF' }
+    history.replaceState(null, '', encodeAssetHash(moka, first))
+    render(<App />)
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('32')
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('stroke')).toBe('#1F4BFF')
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('stroke-width')).toBe('1.5')
+    await u.click(within(dialog).getByRole('button', { name: '48px' }))
+    history.replaceState(null, '', encodeAssetHash(moka, { ...first, size: 64 }))
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('64')
+    history.replaceState(null, '', '#icons')
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
+    history.replaceState(null, '', encodeAssetHash({ ...moka, name: 'non-esiste' }, first))
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    history.replaceState(null, '', encodeAssetHash({ kind: 'brand', name: 'ferrari' }, first, false))
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.getByRole('dialog', { name: 'Ferrari' }).querySelector('.preview-sizes svg')?.getAttribute('fill')).toBe('#1F4BFF')
+  })
+
+  it('downloads a PNG at the active size with a visible fallback color and reports canvas errors', async () => {
+    const u = user()
+    const { files, createObjectURL } = downloads()
+    const drawImage = vi.fn()
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage } as unknown as CanvasRenderingContext2D)
+    const toBlob = vi.spyOn(HTMLCanvasElement.prototype, 'toBlob')
+      .mockImplementation((done) => done(new Blob([], { type: 'image/png' })))
+    vi.stubGlobal('Image', class {
+      onload?: () => void
+      set src(_: string) { queueMicrotask(() => this.onload?.()) }
+    })
+    history.replaceState(null, '', encodeAssetHash(moka, { ...defaultAppearance, stroke: 1.5 }))
+    render(<App />)
+    const inspector = within(screen.getByRole('dialog', { name: 'Moka' }))
+    await u.click(inspector.getByRole('button', { name: 'Scuro' }))
+    await u.click(inspector.getByRole('button', { name: '48px' }))
+    await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
+    expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 48, 48)
+    expect(files).toEqual(['moka.png'])
+    const svg = new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))
+    expect(svg).toContain('stroke="#FFFFFF"')
+    expect(svg).toContain('stroke-width="1.5"')
+    toBlob.mockImplementationOnce((done) => done(null))
+    await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
+    expect(inspector.getByRole('status').textContent).toBe('Impossibile scaricare il PNG')
+    expect(files).toEqual(['moka.png'])
+  })
+
+  it('uses the Graphite checkerboard preview ink when exporting an asset without a custom color', async () => {
+    const u = user()
+    const { createObjectURL } = downloads()
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue({ drawImage: vi.fn() } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob')
+      .mockImplementation((done) => done(new Blob([], { type: 'image/png' })))
+    vi.stubGlobal('Image', class {
+      onload?: () => void
+      set src(_: string) { queueMicrotask(() => this.onload?.()) }
+    })
+    localStorage.setItem('theme', 'graphite')
+    history.replaceState(null, '', encodeAssetHash(moka, defaultAppearance))
+    render(<App />)
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    await u.click(inspector.getByRole('button', { name: 'Scacchiera' }))
+    const preview = dialog.querySelector<HTMLDivElement>('.inspector-preview')!
+    const css = document.createElement('style')
+    css.textContent = '[data-theme="graphite"] .inspector-preview[data-stage="checker"] { color: #f4f4fa }'
+    document.head.append(css)
+    try {
+      await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
+      const svg = new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))
+      expect(getComputedStyle(preview).color).toBe('rgb(244, 244, 250)')
+      expect(svg).toContain('stroke="rgb(244, 244, 250)"')
+    } finally {
+      css.remove()
+    }
+  })
 
   it('uses both the asset type and vertical while updating search counts', async () => {
     const u = user()
