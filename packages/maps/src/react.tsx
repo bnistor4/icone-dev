@@ -1,5 +1,5 @@
 import type { KeyboardEvent, SVGProps } from 'react'
-import { regions, viewBox, type Region } from './index.js'
+import { regions, viewBox, type EnrichedRegion } from './index.js'
 
 export interface ItalyMapProps extends Omit<SVGProps<SVGSVGElement>, 'onSelect'> {
   /** ISO code of the selected region */
@@ -8,12 +8,12 @@ export interface ItalyMapProps extends Omit<SVGProps<SVGSVGElement>, 'onSelect'>
   highlighted?: readonly string[]
   /** Per-region fill keyed by ISO code */
   fills?: Readonly<Record<string, string>>
-  onSelect?: (region: Region) => void
-  onHover?: (region: Region | null) => void
+  onSelect?: (region: EnrichedRegion) => void
+  onHover?: (region: EnrichedRegion | null) => void
 }
 
 export function ItalyMap({ selected, highlighted, fills, onSelect, onHover, ...props }: ItalyMapProps) {
-  const onKeyDown = (region: Region) => (event: KeyboardEvent) => {
+  const onKeyDown = (region: EnrichedRegion) => (event: KeyboardEvent) => {
     if (event.key !== 'Enter' && event.key !== ' ') return
     event.preventDefault()
     onSelect?.(region)

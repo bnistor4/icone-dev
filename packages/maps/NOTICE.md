@@ -7,4 +7,13 @@ Region geometry (`svg/`, `src/data.ts`): © [ISTAT](https://www.istat.it/), publ
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed,
 reprojected to Web Mercator.
 
+Territorial metadata (`src/territory.ts`): © ISTAT, [Elenco dei comuni italiani](https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx)
+(21 February 2026 edition, including the Sardinian recoding effective 1 January 2026)
+and [2021 locality points](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/)
+([source archive](https://www.istat.it/storage/cartografia/basi_territoriali/2021/LocalitaPuntuali_21.zip)),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coordinates use the points marked
+`CENTRO_CL = 1` for the capital municipalities, transformed from WGS84 / UTM zone 32N
+(EPSG:32632) to WGS84 (EPSG:4326) and rounded to five decimal places.
+Trento's status is defined in [Article 1 of the special statute](https://www.normattiva.it/eli/id/1972/11/20/072U0670/CONSOLIDATED/).
+
 Keep this attribution when you redistribute or publish the maps.
