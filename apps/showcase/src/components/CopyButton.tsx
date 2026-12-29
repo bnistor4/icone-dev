@@ -6,9 +6,10 @@ interface Props {
   text: string
   /** Accessible name, when the visible label is ambiguous */
   describe?: string
+  onFeedback?: (message: string) => void
 }
 
-export function CopyButton({ label, text, describe }: Props) {
+export function CopyButton({ label, text, describe, onFeedback }: Props) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
@@ -19,13 +20,19 @@ export function CopyButton({ label, text, describe }: Props) {
 
   const copy = () =>
     copyText(text).then(
-      () => setStatus('copied'),
-      () => setStatus('failed'),
+      () => {
+        setStatus('copied')
+        onFeedback?.('Copiato negli appunti')
+      },
+      () => {
+        setStatus('failed')
+        onFeedback?.('Impossibile copiare negli appunti')
+      },
     )
 
   return (
     <button type="button" className={`button ${status}`} onClick={copy} aria-label={describe}>
-      <span aria-live="polite">{status === 'idle' ? label : status === 'copied' ? 'Copiato ✓' : 'Errore'}</span>
+      <span aria-live={onFeedback ? undefined : 'polite'}>{status === 'idle' ? label : status === 'copied' ? 'Copiato ✓' : 'Errore'}</span>
     </button>
   )
 }

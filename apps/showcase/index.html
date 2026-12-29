@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="cream">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Loghi, icone e mappe SVG italiane per sviluppatori. Open source." />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
     <title>Italia SVG — loghi, icone e mappe italiane</title>
     <script>
       try {
         const saved = localStorage.getItem('theme')
         document.documentElement.dataset.theme =
-          saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          saved === 'dark' || saved === 'obsidian' ? 'obsidian' : saved === 'stone' ? 'stone' : 'cream'
       } catch {}
     </script>
   </head>

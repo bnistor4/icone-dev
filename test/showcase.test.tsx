@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event'
 import { createElement, isValidElement, type FC, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
 import { matches } from '../apps/showcase/src/lib/search'
@@ -63,6 +63,16 @@ describe('search', () => {
 describe('showcase', () => {
   const user = () => userEvent.setup()
 
+  it('renders the live catalog and focuses search with the keyboard shortcut', async () => {
+    const u = user()
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Italia SVG')
+    expect(screen.getByText(`${icons.length + brands.length} asset`)).toBeDefined()
+    expect(screen.getByRole('link', { name: /Esplora catalogo/ })).toBeDefined()
+    await u.keyboard('/')
+    expect(document.activeElement).toBe(screen.getByLabelText('Cerca'))
+  })
+
   it('filters instantly across icons, brands and regions', async () => {
     const u = user()
     render(<App />)
@@ -78,6 +88,67 @@ describe('showcase', () => {
     await u.clear(screen.getByLabelText('Cerca'))
     await u.type(screen.getByLabelText('Cerca'), 'zzzz')
     expect(screen.getByText(/Nessun risultato/)).toBeDefined()
+    await u.click(screen.getByRole('button', { name: 'Reimposta filtri' }))
+    expect(screen.getByLabelText('Cerca')).toHaveProperty('value', '')
+    expect(screen.getByLabelText('Anteprima Pizza')).toBeDefined()
+    expect(location.hash).toBe('#all')
+  })
+
+  it('syncs section tabs with the URL and filters by category', async () => {
+    const u = user()
+    history.replaceState(null, '', '#brands')
+    render(<App />)
+    const sections = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    expect(sections.getByRole('button', { name: /^Brand/, current: 'page' })).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Pizza')).toBeNull()
+    await u.click(sections.getByRole('button', { name: /^Icone/ }))
+    expect(location.hash).toBe('#icons')
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    const category = icons.find((icon) => icon.name === 'pizza')!.category
+    await u.click(categories.getByRole('button', { name: new RegExp(`^${category} `) }))
+    expect(categories.getByRole('button', { pressed: true, name: new RegExp(`^${category} `) })).toBeDefined()
+    expect(screen.getByLabelText('Anteprima Pizza')).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Gondola')).toBeNull()
+    location.hash = '#maps'
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(sections.getByRole('button', { name: /^Mappe/, current: 'page' })).toBeDefined()
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
+  })
+
+  it('scrolls to the top from the logo without losing the selected section', async () => {
+    history.replaceState(null, '', '#icons')
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    try {
+      render(<App />)
+      await user().click(screen.getByRole('link', { name: 'Italia SVG' }))
+      expect(scroll).toHaveBeenCalledWith(0, 0)
+      expect(location.hash).toBe('#icons')
+      expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
+    } finally {
+      scroll.mockRestore()
+    }
+  })
+
+  it('preserves default logo navigation for modified and non-primary clicks', () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const wasPrevented: boolean[] = []
+    const record = (event: MouseEvent) => {
+      wasPrevented.push(event.defaultPrevented)
+      event.preventDefault()
+    }
+    try {
+      render(<App />)
+      window.addEventListener('click', record)
+      const logo = screen.getByRole('link', { name: 'Italia SVG' })
+      for (const options of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+        fireEvent.click(logo, options)
+      }
+      expect(wasPrevented).toEqual([false, false, false, false, false])
+      expect(scroll).not.toHaveBeenCalled()
+    } finally {
+      window.removeEventListener('click', record)
+      scroll.mockRestore()
+    }
   })
 
   it('copies SVG and JSX in one click', async () => {
@@ -86,8 +157,23 @@ describe('showcase', () => {
     Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
     await u.click(screen.getByLabelText('Copia SVG Pizza'))
     expect(await navigator.clipboard.readText()).toBe(icons.find((i) => i.name === 'pizza')!.svg)
-    await u.click(screen.getByLabelText('Copia JSX Pizza'))
+    await u.click(screen.getByLabelText('Anteprima Pizza'))
+    const inspector = within(screen.getByRole('dialog', { name: 'Pizza' }))
+    await u.click(inspector.getByRole('button', { name: 'React JSX' }))
+    await u.click(inspector.getByRole('button', { name: 'Copia React JSX' }))
     expect(await navigator.clipboard.readText()).toContain('export function PizzaIcon(props)')
+  })
+
+  it('reports clipboard errors in the live toast', async () => {
+    const u = user()
+    render(<App />)
+    const write = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('Denied'))
+    try {
+      await u.click(screen.getByLabelText('Copia SVG Pizza'))
+      expect(screen.getByRole('status').textContent).toBe('Impossibile copiare negli appunti')
+    } finally {
+      write.mockRestore()
+    }
   })
 
   it('copies brands in the official colour unless turned off', async () => {
@@ -95,16 +181,43 @@ describe('showcase', () => {
     render(<App />)
     await u.click(screen.getByLabelText('Copia SVG Ferrari'))
     expect(await navigator.clipboard.readText()).toContain('fill="#D40000"')
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bwidth="24"/)
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bheight="24"/)
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
   })
 
-  it('toggles and remembers the theme', async () => {
+  it('migrates and remembers legacy themes and switches between all three', async () => {
+    localStorage.setItem('theme', 'dark')
     render(<App />)
-    await user().click(screen.getByRole('button', { name: /Scuro/ }))
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(localStorage.getItem('theme')).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('obsidian')
+    expect(localStorage.getItem('theme')).toBe('obsidian')
+    const u = user()
+    await u.click(screen.getByRole('button', { name: 'Pietra' }))
+    expect(localStorage.getItem('theme')).toBe('stone')
+    await u.click(screen.getByRole('button', { name: 'Crema' }))
+    expect(localStorage.getItem('theme')).toBe('cream')
+  })
+
+  it('keeps themes and URL-backed effects usable if storage is blocked', async () => {
+    const u = user()
+    const storage = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Storage is blocked', 'SecurityError')
+    })
+    try {
+      history.replaceState(null, '', '?fx=md#icons')
+      render(<App />)
+      expect(document.documentElement.dataset.theme).toBe('cream')
+      await u.click(screen.getByRole('button', { name: 'Dark' }))
+      expect(document.documentElement.dataset.theme).toBe('obsidian')
+      await u.click(screen.getByText('Effetti', { selector: 'summary' }))
+      expect(screen.getByRole('button', { name: /Statico/, pressed: true })).toBeDefined()
+      await u.click(screen.getByRole('button', { name: 'Reimposta effetti' }))
+      expect(new URLSearchParams(location.search).get('fx')).toContain('ma')
+    } finally {
+      storage.mockRestore()
+    }
   })
 
   it('selects a region on the map by click and keyboard', () => {
@@ -117,10 +230,49 @@ describe('showcase', () => {
     expect(container.querySelector('path[data-region="IT-34"]')?.classList).toContain('is-selected')
   })
 
-  it('shows light and dark previews in the detail dialog', async () => {
+  it('updates SVG previews and offers all four formats in the inspector drawer', async () => {
+    const u = user()
     render(<App />)
-    await user().click(screen.getByLabelText('Anteprima Moka'))
-    expect(screen.getByText('Chiaro')).toBeDefined()
-    expect(screen.getByText('Scuro')).toBeDefined()
+    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '32' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Stroke' }), { target: { value: '2.5' } })
+    await u.click(screen.getByRole('button', { name: '#E8382C' }))
+    const opener = screen.getByLabelText('Anteprima Moka')
+    expect(opener.querySelector('svg')?.getAttribute('width')).toBe('32')
+    expect(opener.querySelector('svg')?.getAttribute('stroke')).toBe('#E8382C')
+    await u.click(opener)
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    for (const size of [16, 24, 48]) expect(inspector.getByText(`${size}px`)).toBeDefined()
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('stroke-width')).toBe('2.5')
+    expect(inspector.getByLabelText('Codice SVG').textContent).toContain('stroke-width="2.5"')
+    await u.click(inspector.getByRole('button', { name: 'Riproduci stroke-draw' }))
+    expect(dialog.querySelector('[data-replay="true"]')).not.toBeNull()
+    await u.click(inspector.getByRole('button', { name: 'Vue' }))
+    expect(inspector.getByLabelText('Codice Vue').textContent).toContain('<template>')
+    await u.click(inspector.getByRole('button', { name: 'CSS URI' }))
+    expect(inspector.getByLabelText('Codice CSS URI').textContent).toContain('data:image/svg+xml;')
+    expect(inspector.getByRole('link', { name: 'Scarica .svg' }).getAttribute('download')).toBe('moka.svg')
+    await u.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog', { name: 'Moka' })).toBeNull()
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('restores effect settings with URL precedence, persists changes, and can reset', async () => {
+    const u = user()
+    localStorage.setItem('italia-svg-fx-v1', JSON.stringify({ i: 'b', m: 'c' }))
+    history.replaceState(null, '', '?fx=id,mx#icons')
+    render(<App />)
+    await u.click(screen.getByText('Effetti', { selector: 'summary' }))
+    const panel = within(screen.getByRole('region', { name: 'Pannello Effetti' }))
+    expect(panel.getByRole('button', { name: /Duotone Split/, pressed: true })).toBeDefined()
+    expect(panel.getByRole('button', { name: /Stepped Ticker/, pressed: true })).toBeDefined()
+    await u.click(panel.getByRole('button', { name: /Statico/ }))
+    expect(new URLSearchParams(location.search).get('fx')).toContain('md')
+    expect(JSON.parse(localStorage.getItem('italia-svg-fx-v1')!).m).toBe('d')
+    expect(location.hash).toBe('#icons')
+    await u.click(panel.getByRole('button', { name: 'Reimposta effetti' }))
+    expect(panel.getByRole('button', { name: /Velocity Scroll/, pressed: true })).toBeDefined()
+    await u.click(screen.getByRole('button', { name: '❚❚ Pausa', pressed: false }))
+    expect(screen.getByRole('button', { name: '❚❚ Pausa', pressed: true })).toBeDefined()
   })
 })
