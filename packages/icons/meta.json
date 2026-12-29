@@ -1846,5 +1846,437 @@
       "bellows",
       "folk music"
     ]
+  },
+  "ricetta-medica": {
+    "title": "Ricetta medica",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "prescrizione",
+      "medicinale",
+      "farmaci",
+      "ricetta elettronica",
+      "prescription",
+      "medical form"
+    ]
+  },
+  "tessera-sanitaria": {
+    "title": "Tessera sanitaria",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "salute",
+      "SSN",
+      "CNS",
+      "codice fiscale",
+      "health card",
+      "medical ID"
+    ]
+  },
+  "ambulanza": {
+    "title": "Ambulanza 118",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "soccorso",
+      "emergenza",
+      "118",
+      "mezzo sanitario",
+      "ambulance",
+      "emergency vehicle"
+    ]
+  },
+  "pronto-soccorso": {
+    "title": "Pronto soccorso",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "ospedale",
+      "emergenza",
+      "triage",
+      "accettazione",
+      "emergency room",
+      "hospital entrance"
+    ]
+  },
+  "stetoscopio": {
+    "title": "Stetoscopio",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "visita",
+      "auscultazione",
+      "medico",
+      "diagnosi",
+      "stethoscope",
+      "checkup"
+    ]
+  },
+  "vaccino-siringa": {
+    "title": "Siringa per vaccino",
+    "category": "Sanità & Farmacia",
+    "tags": [
+      "vaccinazione",
+      "iniezione",
+      "ago",
+      "profilassi",
+      "vaccine",
+      "syringe"
+    ]
+  },
+  "tocco-laurea": {
+    "title": "Tocco di laurea",
+    "category": "Università & Scuola",
+    "tags": [
+      "laurea",
+      "università",
+      "tocco accademico",
+      "cappello",
+      "graduation",
+      "mortarboard"
+    ]
+  },
+  "corona-alloro": {
+    "title": "Corona d'alloro",
+    "category": "Università & Scuola",
+    "tags": [
+      "laurea",
+      "alloro",
+      "corona",
+      "neolaureato",
+      "laurel wreath",
+      "graduation tradition"
+    ]
+  },
+  "pergamena-laurea": {
+    "title": "Pergamena di laurea",
+    "category": "Università & Scuola",
+    "tags": [
+      "diploma",
+      "titolo di studio",
+      "pergamena",
+      "sigillo",
+      "degree certificate",
+      "diploma scroll"
+    ]
+  },
+  "zaino-scuola": {
+    "title": "Zaino di scuola",
+    "category": "Università & Scuola",
+    "tags": [
+      "cartella",
+      "materiale scolastico",
+      "studenti",
+      "scuola",
+      "schoolbag",
+      "backpack"
+    ]
+  },
+  "lavagna-aula": {
+    "title": "Lavagna d'aula",
+    "category": "Università & Scuola",
+    "tags": [
+      "classe",
+      "gesso",
+      "lezione",
+      "insegnamento",
+      "classroom",
+      "chalkboard"
+    ]
+  },
+  "campus-universitario": {
+    "title": "Campus universitario",
+    "category": "Università & Scuola",
+    "tags": [
+      "ateneo",
+      "facoltà",
+      "edificio didattico",
+      "università",
+      "university campus",
+      "academic building"
+    ]
+  },
+  "lettino-spiaggia": {
+    "title": "Lettino da spiaggia",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "stabilimento balneare",
+      "prendisole",
+      "sdraio",
+      "lido",
+      "sun lounger",
+      "beach chair"
+    ]
+  },
+  "cabina-balneare": {
+    "title": "Cabina balneare",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "spogliatoio",
+      "spiaggia",
+      "lido",
+      "stabilimento balneare",
+      "beach hut",
+      "changing cabin"
+    ]
+  },
+  "valigia-viaggio": {
+    "title": "Valigia da viaggio",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "trolley",
+      "bagaglio",
+      "vacanza",
+      "trasferta",
+      "suitcase",
+      "carry-on"
+    ]
+  },
+  "passaporto": {
+    "title": "Passaporto",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "documento di viaggio",
+      "frontiera",
+      "espatrio",
+      "visto",
+      "passport",
+      "travel document"
+    ]
+  },
+  "cartolina-italia": {
+    "title": "Cartolina dall'Italia",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "souvenir",
+      "posta",
+      "viaggio",
+      "stivale",
+      "postcard",
+      "Italian holiday"
+    ]
+  },
+  "campanello-hotel": {
+    "title": "Campanello d'hotel",
+    "category": "Turismo & Balneare",
+    "tags": [
+      "reception",
+      "albergo",
+      "portineria",
+      "accoglienza",
+      "hotel desk",
+      "service bell"
+    ]
+  },
+  "botte-vino": {
+    "title": "Botte da vino",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "cantina",
+      "rovere",
+      "barrique",
+      "affinamento",
+      "wine barrel",
+      "winemaking"
+    ]
+  },
+  "cavatappi": {
+    "title": "Cavatappi",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "tirabusciò",
+      "tappo",
+      "bottiglia",
+      "sommelier",
+      "corkscrew",
+      "wine opener"
+    ]
+  },
+  "spiga-grano": {
+    "title": "Spiga di grano",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "frumento",
+      "cereali",
+      "mietitura",
+      "campo",
+      "ear of wheat",
+      "grain"
+    ]
+  },
+  "trattore": {
+    "title": "Trattore",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "mezzo agricolo",
+      "campo",
+      "agricoltura",
+      "fattoria",
+      "tractor",
+      "farm machinery"
+    ]
+  },
+  "ampolla-olio": {
+    "title": "Ampolla d'olio",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "olio extravergine",
+      "oliera",
+      "EVO",
+      "olio d'oliva",
+      "olive oil",
+      "oil cruet"
+    ]
+  },
+  "cassetta-raccolto": {
+    "title": "Cassetta del raccolto",
+    "category": "Agricoltura & Vino DOP",
+    "tags": [
+      "ortofrutta",
+      "vendemmia",
+      "frutta",
+      "raccolta",
+      "harvest crate",
+      "produce basket"
+    ]
+  },
+  "macchina-cucire": {
+    "title": "Macchina da cucire",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "sartoria",
+      "cucitura",
+      "stoffa",
+      "laboratorio",
+      "sewing machine",
+      "tailoring"
+    ]
+  },
+  "forbici-sarto": {
+    "title": "Forbici da sarto",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "sartoria",
+      "taglio",
+      "tessuto",
+      "cucito",
+      "tailor's shears",
+      "fabric scissors"
+    ]
+  },
+  "manichino-sartoria": {
+    "title": "Manichino da sartoria",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "modelleria",
+      "abito",
+      "atelier",
+      "busto",
+      "dress form",
+      "tailor mannequin"
+    ]
+  },
+  "vaso-ceramica": {
+    "title": "Vaso di ceramica",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "maiolica",
+      "terracotta",
+      "artigiano",
+      "tornio",
+      "ceramic vase",
+      "pottery"
+    ]
+  },
+  "scarpa-artigianale": {
+    "title": "Scarpa artigianale",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "calzolaio",
+      "calzatura",
+      "cuoio",
+      "scarpa stringata",
+      "handmade shoe",
+      "shoemaking"
+    ]
+  },
+  "rocchetto-filo": {
+    "title": "Rocchetto di filo",
+    "category": "Artigianato & Moda",
+    "tags": [
+      "spoletta",
+      "filato",
+      "sartoria",
+      "ricamo",
+      "thread spool",
+      "sewing thread"
+    ]
+  },
+  "chiave-casa": {
+    "title": "Chiave di casa",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "serratura",
+      "ingresso",
+      "abitazione",
+      "porta",
+      "house key",
+      "lock"
+    ]
+  },
+  "scrivania-ufficio": {
+    "title": "Scrivania da ufficio",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "postazione",
+      "scrittoio",
+      "cassetti",
+      "arredo ufficio",
+      "office desk",
+      "workstation"
+    ]
+  },
+  "lampada-design": {
+    "title": "Lampada di design",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "lampada da tavolo",
+      "illuminazione",
+      "arredo",
+      "lampada orientabile",
+      "design lamp",
+      "task light"
+    ]
+  },
+  "poltrona-salotto": {
+    "title": "Poltrona da salotto",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "arredo",
+      "soggiorno",
+      "seduta",
+      "imbottito",
+      "armchair",
+      "living room"
+    ]
+  },
+  "cassetta-postale": {
+    "title": "Cassetta postale",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "buca delle lettere",
+      "corrispondenza",
+      "posta",
+      "ingresso",
+      "mailbox",
+      "letter box"
+    ]
+  },
+  "pianta-vaso": {
+    "title": "Pianta in vaso",
+    "category": "Casa & Ufficio",
+    "tags": [
+      "pianta da interni",
+      "verde",
+      "arredo",
+      "foglie",
+      "potted plant",
+      "houseplant"
+    ]
   }
 }
