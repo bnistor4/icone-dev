@@ -1,7 +1,1209 @@
 {
+  "cappuccino": {
+    "title": "Cappuccino",
+    "category": "Food & DOP",
+    "tags": [
+      "caffè",
+      "schiuma",
+      "coffee",
+      "milk"
+    ]
+  },
+  "cornetto": {
+    "title": "Cornetto",
+    "category": "Food & DOP",
+    "tags": [
+      "colazione",
+      "lievitato",
+      "croissant",
+      "pastry"
+    ]
+  },
+  "cannolo": {
+    "title": "Cannolo",
+    "category": "Food & DOP",
+    "tags": [
+      "sicilia",
+      "ricotta",
+      "pastry",
+      "dessert"
+    ]
+  },
+  "tiramisu": {
+    "title": "Tiramisù",
+    "category": "Food & DOP",
+    "tags": [
+      "dolce",
+      "mascarpone",
+      "coffee",
+      "dessert"
+    ]
+  },
+  "panettone": {
+    "title": "Panettone",
+    "category": "Food & DOP",
+    "tags": [
+      "natale",
+      "uvetta",
+      "holiday",
+      "sweet bread"
+    ]
+  },
+  "parmigiano": {
+    "title": "Parmigiano Reggiano",
+    "category": "Food & DOP",
+    "tags": [
+      "formaggio",
+      "dop",
+      "parmesan",
+      "cheese"
+    ]
+  },
+  "mozzarella": {
+    "title": "Mozzarella",
+    "category": "Food & DOP",
+    "tags": [
+      "bufala",
+      "formaggio",
+      "cheese",
+      "curd"
+    ]
+  },
+  "prosciutto": {
+    "title": "Prosciutto",
+    "category": "Food & DOP",
+    "tags": [
+      "salume",
+      "parma",
+      "cured ham",
+      "pork"
+    ]
+  },
+  "focaccia": {
+    "title": "Focaccia",
+    "category": "Food & DOP",
+    "tags": [
+      "liguria",
+      "forno",
+      "flatbread",
+      "bakery"
+    ]
+  },
+  "bruschetta": {
+    "title": "Bruschetta",
+    "category": "Food & DOP",
+    "tags": [
+      "antipasto",
+      "pane",
+      "toast",
+      "tomato"
+    ]
+  },
+  "ravioli": {
+    "title": "Ravioli",
+    "category": "Food & DOP",
+    "tags": [
+      "pasta ripiena",
+      "ricotta",
+      "stuffed pasta",
+      "dumpling"
+    ]
+  },
+  "lasagna": {
+    "title": "Lasagna",
+    "category": "Food & DOP",
+    "tags": [
+      "sfoglia",
+      "ragù",
+      "layered pasta",
+      "casserole"
+    ]
+  },
+  "risotto": {
+    "title": "Risotto",
+    "category": "Food & DOP",
+    "tags": [
+      "riso",
+      "zafferano",
+      "rice",
+      "first course"
+    ]
+  },
+  "arancino": {
+    "title": "Arancino",
+    "category": "Food & DOP",
+    "tags": [
+      "sicilia",
+      "riso",
+      "rice ball",
+      "street food"
+    ]
+  },
+  "spritz": {
+    "title": "Spritz",
+    "category": "Food & DOP",
+    "tags": [
+      "aperitivo",
+      "prosecco",
+      "cocktail",
+      "orange"
+    ]
+  },
+  "limoncello": {
+    "title": "Limoncello",
+    "category": "Food & DOP",
+    "tags": [
+      "liquore",
+      "limone",
+      "liqueur",
+      "lemon"
+    ]
+  },
+  "tartufo": {
+    "title": "Tartufo",
+    "category": "Food & DOP",
+    "tags": [
+      "bosco",
+      "piemonte",
+      "truffle",
+      "fungus"
+    ]
+  },
+  "basilico": {
+    "title": "Basilico",
+    "category": "Food & DOP",
+    "tags": [
+      "erba",
+      "genova",
+      "basil",
+      "herb"
+    ]
+  },
+  "pomodoro": {
+    "title": "Pomodoro",
+    "category": "Food & DOP",
+    "tags": [
+      "orto",
+      "sugo",
+      "tomato",
+      "vegetable"
+    ]
+  },
+  "aceto-balsamico": {
+    "title": "Aceto balsamico",
+    "category": "Food & DOP",
+    "tags": [
+      "modena",
+      "condimento",
+      "balsamic",
+      "vinegar"
+    ]
+  },
+  "grissini": {
+    "title": "Grissini",
+    "category": "Food & DOP",
+    "tags": [
+      "torino",
+      "forno",
+      "breadsticks",
+      "bread"
+    ]
+  },
+  "pandoro": {
+    "title": "Pandoro",
+    "category": "Food & DOP",
+    "tags": [
+      "verona",
+      "natale",
+      "christmas",
+      "cake"
+    ]
+  },
+  "mole-antonelliana": {
+    "title": "Mole Antonelliana",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "torino",
+      "cupola",
+      "spire",
+      "landmark"
+    ]
+  },
+  "ponte-vecchio": {
+    "title": "Ponte Vecchio",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "firenze",
+      "arno",
+      "bridge",
+      "florence"
+    ]
+  },
+  "ponte-di-rialto": {
+    "title": "Ponte di Rialto",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "venezia",
+      "canal grande",
+      "bridge",
+      "venice"
+    ]
+  },
+  "trullo": {
+    "title": "Trullo",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "alberobello",
+      "puglia",
+      "stone house",
+      "cone"
+    ]
+  },
+  "nuraghe": {
+    "title": "Nuraghe",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "sardegna",
+      "megalite",
+      "stone tower",
+      "archaeology"
+    ]
+  },
+  "arena-di-verona": {
+    "title": "Arena di Verona",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "veneto",
+      "anfiteatro",
+      "arena",
+      "opera"
+    ]
+  },
+  "fontana-di-trevi": {
+    "title": "Fontana di Trevi",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "roma",
+      "barocco",
+      "fountain",
+      "rome"
+    ]
+  },
+  "pantheon": {
+    "title": "Pantheon",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "roma",
+      "colonne",
+      "temple",
+      "rome"
+    ]
+  },
+  "san-pietro": {
+    "title": "Basilica di San Pietro",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "vaticano",
+      "basilica",
+      "dome",
+      "rome"
+    ]
+  },
+  "due-torri": {
+    "title": "Due Torri",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "bologna",
+      "asinelli",
+      "towers",
+      "medieval"
+    ]
+  },
+  "campanile-san-marco": {
+    "title": "Campanile di San Marco",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "venezia",
+      "piazza",
+      "bell tower",
+      "venice"
+    ]
+  },
+  "castello-sforzesco": {
+    "title": "Castello Sforzesco",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "milano",
+      "fortezza",
+      "castle",
+      "milan"
+    ]
+  },
+  "arco-della-pace": {
+    "title": "Arco della Pace",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "milano",
+      "monumento",
+      "triumphal arch",
+      "milan"
+    ]
+  },
+  "portico": {
+    "title": "Portico",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "bologna",
+      "arcata",
+      "arcade",
+      "colonnade"
+    ]
+  },
+  "acquedotto": {
+    "title": "Acquedotto",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "acqua",
+      "romano",
+      "aqueduct",
+      "arches"
+    ]
+  },
+  "borgo": {
+    "title": "Borgo",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "paese",
+      "collina",
+      "village",
+      "hamlet"
+    ]
+  },
+  "faro-mediterraneo": {
+    "title": "Faro mediterraneo",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "costa",
+      "lanterna",
+      "lighthouse",
+      "beacon"
+    ]
+  },
+  "villa-palladiana": {
+    "title": "Villa palladiana",
+    "category": "Landmarks & Architettura",
+    "tags": [
+      "vicenza",
+      "palladio",
+      "villa",
+      "neoclassical"
+    ]
+  },
+  "spid": {
+    "title": "SPID",
+    "category": "Fintech & PA",
+    "tags": [
+      "identità digitale",
+      "accesso",
+      "digital identity",
+      "login"
+    ]
+  },
+  "cie": {
+    "title": "Carta d'identità elettronica",
+    "category": "Fintech & PA",
+    "tags": [
+      "anagrafe",
+      "documento",
+      "identity card",
+      "chip"
+    ]
+  },
+  "pagopa": {
+    "title": "pagoPA",
+    "category": "Fintech & PA",
+    "tags": [
+      "pagamenti",
+      "avviso",
+      "payment",
+      "public services"
+    ]
+  },
+  "f24": {
+    "title": "Modello F24",
+    "category": "Fintech & PA",
+    "tags": [
+      "tributi",
+      "versamento",
+      "tax form",
+      "payment"
+    ]
+  },
+  "modello730": {
+    "title": "Modello 730",
+    "category": "Fintech & PA",
+    "tags": [
+      "dichiarazione",
+      "redditi",
+      "tax return",
+      "income"
+    ]
+  },
+  "isee": {
+    "title": "ISEE",
+    "category": "Fintech & PA",
+    "tags": [
+      "reddito",
+      "famiglia",
+      "means test",
+      "household"
+    ]
+  },
+  "visura-camerale": {
+    "title": "Visura camerale",
+    "category": "Fintech & PA",
+    "tags": [
+      "impresa",
+      "registro",
+      "business registry",
+      "extract"
+    ]
+  },
+  "firma-digitale": {
+    "title": "Firma digitale",
+    "category": "Fintech & PA",
+    "tags": [
+      "certificato",
+      "sottoscrizione",
+      "digital signature",
+      "signing"
+    ]
+  },
+  "busta-paga": {
+    "title": "Busta paga",
+    "category": "Fintech & PA",
+    "tags": [
+      "stipendio",
+      "lavoro",
+      "payslip",
+      "payroll"
+    ]
+  },
+  "scontrino": {
+    "title": "Scontrino",
+    "category": "Fintech & PA",
+    "tags": [
+      "cassa",
+      "acquisto",
+      "receipt",
+      "retail"
+    ]
+  },
+  "pos-terminale": {
+    "title": "Terminale POS",
+    "category": "Fintech & PA",
+    "tags": [
+      "bancomat",
+      "pagamento",
+      "card reader",
+      "terminal"
+    ]
+  },
+  "assegno": {
+    "title": "Assegno",
+    "category": "Fintech & PA",
+    "tags": [
+      "banca",
+      "beneficiario",
+      "cheque",
+      "check"
+    ]
+  },
+  "carta-di-credito": {
+    "title": "Carta di credito",
+    "category": "Fintech & PA",
+    "tags": [
+      "pagamento",
+      "circuito",
+      "credit card",
+      "banking"
+    ]
+  },
+  "catasto": {
+    "title": "Catasto",
+    "category": "Fintech & PA",
+    "tags": [
+      "mappa",
+      "immobili",
+      "land registry",
+      "property"
+    ]
+  },
+  "protocollo": {
+    "title": "Protocollo amministrativo",
+    "category": "Fintech & PA",
+    "tags": [
+      "archivio",
+      "registrazione",
+      "filing",
+      "records"
+    ]
+  },
+  "autostrada": {
+    "title": "Autostrada",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "strada",
+      "viabilità",
+      "motorway",
+      "highway",
+      "transport"
+    ]
+  },
+  "casello": {
+    "title": "Casello autostradale",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "pedaggio",
+      "barriera",
+      "toll booth",
+      "motorway",
+      "transport"
+    ]
+  },
+  "ztl": {
+    "title": "Zona a traffico limitato",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "accesso",
+      "divieto",
+      "limited traffic",
+      "zone",
+      "transport"
+    ]
+  },
+  "passaggio-livello": {
+    "title": "Passaggio a livello",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "ferrovia",
+      "barriera",
+      "railway",
+      "crossing",
+      "transport"
+    ]
+  },
+  "rotatoria": {
+    "title": "Rotatoria",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "circolazione",
+      "incrocio",
+      "roundabout",
+      "traffic",
+      "transport"
+    ]
+  },
+  "divieto-sosta": {
+    "title": "Divieto di sosta",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "segnale",
+      "sosta",
+      "no parking",
+      "restriction",
+      "transport"
+    ]
+  },
+  "strisce-pedonali": {
+    "title": "Strisce pedonali",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "attraversamento",
+      "pedone",
+      "zebra crossing",
+      "pedestrian",
+      "transport"
+    ]
+  },
+  "tram": {
+    "title": "Tram",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "binari",
+      "città",
+      "streetcar",
+      "transit",
+      "transport"
+    ]
+  },
+  "metropolitana": {
+    "title": "Metropolitana",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "mezzi pubblici",
+      "stazione",
+      "subway",
+      "metro",
+      "transport"
+    ]
+  },
+  "traghetto": {
+    "title": "Traghetto",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "porto",
+      "imbarco",
+      "ferry",
+      "ship",
+      "transport"
+    ]
+  },
+  "vaporetto": {
+    "title": "Vaporetto",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "venezia",
+      "laguna",
+      "water bus",
+      "boat",
+      "transport"
+    ]
+  },
+  "funivia": {
+    "title": "Funivia",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "montagna",
+      "impianto",
+      "cable car",
+      "gondola lift",
+      "transport"
+    ]
+  },
+  "bici-da-corsa": {
+    "title": "Bici da corsa",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "ciclismo",
+      "giro",
+      "road bike",
+      "cycling",
+      "transport"
+    ]
+  },
+  "apecar": {
+    "title": "Motocarro a tre ruote",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "trasporto",
+      "motocarro",
+      "three wheeler",
+      "cargo",
+      "transport"
+    ]
+  },
+  "semaforo": {
+    "title": "Semaforo",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "incrocio",
+      "luci",
+      "traffic light",
+      "signal",
+      "transport"
+    ]
+  },
+  "parcheggio-blu": {
+    "title": "Parcheggio a pagamento",
+    "category": "Trasporti & Segnaletica stradale",
+    "tags": [
+      "sosta",
+      "strisce blu",
+      "paid parking",
+      "sign",
+      "transport"
+    ]
+  },
+  "teatro-opera": {
+    "title": "Teatro d'opera",
+    "category": "Cultura & Sport",
+    "tags": [
+      "lirica",
+      "palcoscenico",
+      "opera",
+      "theatre",
+      "culture"
+    ]
+  },
+  "mandolino": {
+    "title": "Mandolino",
+    "category": "Cultura & Sport",
+    "tags": [
+      "musica",
+      "liuteria",
+      "mandolin",
+      "strings",
+      "culture"
+    ]
+  },
+  "violino": {
+    "title": "Violino",
+    "category": "Cultura & Sport",
+    "tags": [
+      "archetto",
+      "cremona",
+      "violin",
+      "strings",
+      "culture"
+    ]
+  },
+  "cinema-pellicola": {
+    "title": "Pellicola cinematografica",
+    "category": "Cultura & Sport",
+    "tags": [
+      "film",
+      "cinecittà",
+      "film strip",
+      "cinema",
+      "culture"
+    ]
+  },
+  "scultura-classica": {
+    "title": "Scultura classica",
+    "category": "Cultura & Sport",
+    "tags": [
+      "busto",
+      "marmo",
+      "sculpture",
+      "statue",
+      "culture"
+    ]
+  },
+  "tavolozza-arte": {
+    "title": "Tavolozza",
+    "category": "Cultura & Sport",
+    "tags": [
+      "pittura",
+      "colori",
+      "palette",
+      "painting",
+      "culture"
+    ]
+  },
+  "libro-antico": {
+    "title": "Libro antico",
+    "category": "Cultura & Sport",
+    "tags": [
+      "biblioteca",
+      "manoscritto",
+      "book",
+      "manuscript",
+      "culture"
+    ]
+  },
+  "scudetto": {
+    "title": "Scudetto",
+    "category": "Cultura & Sport",
+    "tags": [
+      "campionato",
+      "calcio",
+      "shield",
+      "championship",
+      "culture"
+    ]
+  },
+  "trofeo-coppa": {
+    "title": "Coppa",
+    "category": "Cultura & Sport",
+    "tags": [
+      "premio",
+      "vittoria",
+      "trophy",
+      "cup",
+      "culture"
+    ]
+  },
+  "fischietto": {
+    "title": "Fischietto",
+    "category": "Cultura & Sport",
+    "tags": [
+      "arbitro",
+      "segnale",
+      "whistle",
+      "referee",
+      "culture"
+    ]
+  },
+  "maglia-rosa": {
+    "title": "Maglia rosa",
+    "category": "Cultura & Sport",
+    "tags": [
+      "giro",
+      "ciclismo",
+      "jersey",
+      "cycling",
+      "culture"
+    ]
+  },
+  "sci-alpino": {
+    "title": "Sci alpino",
+    "category": "Cultura & Sport",
+    "tags": [
+      "neve",
+      "discesa",
+      "skiing",
+      "winter",
+      "culture"
+    ]
+  },
+  "vela-regata": {
+    "title": "Vela da regata",
+    "category": "Cultura & Sport",
+    "tags": [
+      "barca",
+      "vento",
+      "sailing",
+      "regatta",
+      "culture"
+    ]
+  },
+  "scherma": {
+    "title": "Scherma",
+    "category": "Cultura & Sport",
+    "tags": [
+      "fioretto",
+      "pedana",
+      "fencing",
+      "foil",
+      "culture"
+    ]
+  },
+  "pallavolo": {
+    "title": "Pallavolo",
+    "category": "Cultura & Sport",
+    "tags": [
+      "rete",
+      "palla",
+      "volleyball",
+      "sport",
+      "culture"
+    ]
+  },
+  "tennis": {
+    "title": "Tennis",
+    "category": "Cultura & Sport",
+    "tags": [
+      "racchetta",
+      "campo",
+      "racket",
+      "ball",
+      "culture"
+    ]
+  },
+  "cipresso": {
+    "title": "Cipresso",
+    "category": "Natura & Territorio",
+    "tags": [
+      "toscana",
+      "albero",
+      "cypress",
+      "tree"
+    ]
+  },
+  "pino-marittimo": {
+    "title": "Pino marittimo",
+    "category": "Natura & Territorio",
+    "tags": [
+      "pineta",
+      "costa",
+      "umbrella pine",
+      "tree"
+    ]
+  },
+  "ulivo": {
+    "title": "Ulivo",
+    "category": "Natura & Territorio",
+    "tags": [
+      "oliveto",
+      "ramo",
+      "olive tree",
+      "grove"
+    ]
+  },
+  "vite-uva": {
+    "title": "Grappolo d'uva",
+    "category": "Natura & Territorio",
+    "tags": [
+      "vigneto",
+      "vendemmia",
+      "grapes",
+      "vine"
+    ]
+  },
+  "dolomiti": {
+    "title": "Dolomiti",
+    "category": "Natura & Territorio",
+    "tags": [
+      "alpi",
+      "montagna",
+      "dolomites",
+      "peaks"
+    ]
+  },
+  "ombrellone": {
+    "title": "Ombrellone",
+    "category": "Natura & Territorio",
+    "tags": [
+      "spiaggia",
+      "estate",
+      "beach umbrella",
+      "seaside"
+    ]
+  },
+  "isola": {
+    "title": "Isola",
+    "category": "Natura & Territorio",
+    "tags": [
+      "arcipelago",
+      "costa",
+      "island",
+      "shore"
+    ]
+  },
+  "lago-alpino": {
+    "title": "Lago alpino",
+    "category": "Natura & Territorio",
+    "tags": [
+      "alpi",
+      "acqua",
+      "alpine lake",
+      "mountains"
+    ]
+  },
+  "colline-toscane": {
+    "title": "Colline toscane",
+    "category": "Natura & Territorio",
+    "tags": [
+      "toscana",
+      "paesaggio",
+      "rolling hills",
+      "countryside"
+    ]
+  },
+  "girasole": {
+    "title": "Girasole",
+    "category": "Natura & Territorio",
+    "tags": [
+      "fiore",
+      "campo",
+      "sunflower",
+      "bloom"
+    ]
+  },
+  "fico-dindia": {
+    "title": "Fico d'India",
+    "category": "Natura & Territorio",
+    "tags": [
+      "sicilia",
+      "cactus",
+      "prickly pear",
+      "plant"
+    ]
+  },
+  "stella-alpina": {
+    "title": "Stella alpina",
+    "category": "Natura & Territorio",
+    "tags": [
+      "fiore",
+      "alpi",
+      "edelweiss",
+      "alpine flower"
+    ]
+  },
+  "sole-mediterraneo": {
+    "title": "Sole mediterraneo",
+    "category": "Natura & Territorio",
+    "tags": [
+      "estate",
+      "clima",
+      "sun",
+      "sunshine"
+    ]
+  },
+  "onda-mare": {
+    "title": "Onda del mare",
+    "category": "Natura & Territorio",
+    "tags": [
+      "mare",
+      "costa",
+      "wave",
+      "surf"
+    ]
+  },
+  "terme": {
+    "title": "Terme",
+    "category": "Natura & Territorio",
+    "tags": [
+      "acqua termale",
+      "benessere",
+      "hot springs",
+      "spa"
+    ]
+  },
+  "carrello-spesa": {
+    "title": "Carrello della spesa",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "spesa",
+      "supermercato",
+      "shopping cart",
+      "groceries"
+    ]
+  },
+  "pacco-spedizione": {
+    "title": "Pacco da spedire",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "consegna",
+      "imballaggio",
+      "shipping",
+      "parcel"
+    ]
+  },
+  "corriere-espresso": {
+    "title": "Corriere espresso",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "consegna",
+      "furgone",
+      "courier",
+      "delivery"
+    ]
+  },
+  "bottega": {
+    "title": "Bottega",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "negozio",
+      "artigiano",
+      "shop",
+      "storefront"
+    ]
+  },
+  "mercato-rionale": {
+    "title": "Mercato rionale",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "bancarella",
+      "quartiere",
+      "market",
+      "stall"
+    ]
+  },
+  "farmacia": {
+    "title": "Farmacia",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "salute",
+      "croce",
+      "pharmacy",
+      "medicine"
+    ]
+  },
+  "tabaccheria": {
+    "title": "Tabaccheria",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "negozio",
+      "rivendita",
+      "tobacconist",
+      "shop"
+    ]
+  },
+  "edicola": {
+    "title": "Edicola",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "giornale",
+      "rivista",
+      "newsstand",
+      "newspaper"
+    ]
+  },
+  "menu-ristorante": {
+    "title": "Menù del ristorante",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "ristorazione",
+      "lista",
+      "menu",
+      "dining"
+    ]
+  },
+  "agriturismo": {
+    "title": "Agriturismo",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "campagna",
+      "ospitalità",
+      "farm stay",
+      "countryside"
+    ]
+  },
+  "borsa-moda": {
+    "title": "Borsa di moda",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "accessorio",
+      "moda",
+      "handbag",
+      "fashion"
+    ]
+  },
+  "occhiali-sole": {
+    "title": "Occhiali da sole",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "estate",
+      "moda",
+      "sunglasses",
+      "eyewear"
+    ]
+  },
+  "ombrello": {
+    "title": "Ombrello",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "pioggia",
+      "maltempo",
+      "umbrella",
+      "rain"
+    ]
+  },
+  "campana": {
+    "title": "Campana",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "avviso",
+      "suoneria",
+      "bell",
+      "notification"
+    ]
+  },
+  "riciclo-differenziata": {
+    "title": "Raccolta differenziata",
+    "category": "Vita quotidiana & E-commerce",
+    "tags": [
+      "rifiuti",
+      "riciclo",
+      "recycling",
+      "waste sorting"
+    ]
+  },
   "moka": {
     "title": "Moka",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "caffe",
       "coffee",
@@ -10,7 +1212,7 @@
   },
   "espresso": {
     "title": "Espresso",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "caffe",
       "coffee",
@@ -20,7 +1222,7 @@
   },
   "pizza": {
     "title": "Pizza",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "napoli",
       "slice",
@@ -29,15 +1231,16 @@
   },
   "gelato": {
     "title": "Gelato",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "ice cream",
-      "cono"
+      "cono",
+      "crema"
     ]
   },
   "pasta": {
     "title": "Pasta",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "spaghetti",
       "fork",
@@ -46,7 +1249,7 @@
   },
   "wine": {
     "title": "Vino",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "wine",
       "calice",
@@ -55,7 +1258,7 @@
   },
   "olive": {
     "title": "Oliva",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "olio",
       "oil",
@@ -64,7 +1267,7 @@
   },
   "lemon": {
     "title": "Limone",
-    "category": "Food",
+    "category": "Food & DOP",
     "tags": [
       "lemon",
       "amalfi",
@@ -73,7 +1276,7 @@
   },
   "colosseum": {
     "title": "Colosseo",
-    "category": "Landmarks",
+    "category": "Landmarks & Architettura",
     "tags": [
       "roma",
       "rome",
@@ -82,7 +1285,7 @@
   },
   "pisa-tower": {
     "title": "Torre di Pisa",
-    "category": "Landmarks",
+    "category": "Landmarks & Architettura",
     "tags": [
       "pisa",
       "tower",
@@ -91,7 +1294,7 @@
   },
   "duomo": {
     "title": "Duomo",
-    "category": "Landmarks",
+    "category": "Landmarks & Architettura",
     "tags": [
       "firenze",
       "cupola",
@@ -101,7 +1304,7 @@
   },
   "gondola": {
     "title": "Gondola",
-    "category": "Landmarks",
+    "category": "Landmarks & Architettura",
     "tags": [
       "venezia",
       "venice",
@@ -111,7 +1314,7 @@
   },
   "vesuvio": {
     "title": "Vulcano",
-    "category": "Landmarks",
+    "category": "Landmarks & Architettura",
     "tags": [
       "vesuvio",
       "etna",
@@ -121,47 +1324,53 @@
   },
   "flag": {
     "title": "Tricolore",
-    "category": "Culture",
+    "category": "Cultura & Sport",
     "tags": [
       "bandiera",
       "italia",
-      "flag"
+      "flag",
+      "culture"
     ]
   },
   "carnival-mask": {
     "title": "Maschera",
-    "category": "Culture",
+    "category": "Cultura & Sport",
     "tags": [
       "carnevale",
       "venezia",
-      "mask"
+      "mask",
+      "culture"
     ]
   },
   "football": {
     "title": "Calcio",
-    "category": "Culture",
+    "category": "Cultura & Sport",
     "tags": [
       "soccer",
       "pallone",
-      "serie a"
+      "serie a",
+      "culture"
     ]
   },
   "scooter": {
     "title": "Scooter",
-    "category": "Transport",
+    "category": "Trasporti & Segnaletica stradale",
     "tags": [
       "motorino",
       "moto",
-      "due ruote"
+      "due ruote",
+      "moped",
+      "transport"
     ]
   },
   "train": {
     "title": "Treno",
-    "category": "Transport",
+    "category": "Trasporti & Segnaletica stradale",
     "tags": [
       "ferrovia",
       "alta velocita",
-      "train"
+      "train",
+      "transport"
     ]
   },
   "codice-fiscale": {
