@@ -5,7 +5,7 @@ import { componentName, svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
 
-export function MapExplorer({ matching }: { matching: readonly Region[] }) {
+export function MapExplorer({ matching, onFeedback }: { matching: readonly Region[]; onFeedback: (message: string) => void }) {
   const [selected, setSelected] = useState<Region | null>(null)
   const [hovered, setHovered] = useState<Region | null>(null)
   const filtered = matching.length < regions.length
@@ -13,7 +13,7 @@ export function MapExplorer({ matching }: { matching: readonly Region[] }) {
 
   return (
     <div className="map-layout">
-      <div className="map-canvas">
+      <div className="map-canvas dots">
         <p className="map-label" aria-live="polite">
           {(hovered ?? selected)?.name ?? 'Passa sopra o seleziona una regione'}
         </p>
@@ -35,10 +35,11 @@ export function MapExplorer({ matching }: { matching: readonly Region[] }) {
                 ISO {selected.id} · ISTAT {selected.istatCode}
               </p>
               <div className="actions">
-                <CopyButton label="SVG regione" text={regionSvg(selected)} />
+                <CopyButton label="SVG regione" text={regionSvg(selected)} onFeedback={onFeedback} />
                 <CopyButton
                   label="JSX regione"
                   text={svgToJsx(regionSvg(selected), componentName(selected.slug, 'Map'))}
+                  onFeedback={onFeedback}
                 />
               </div>
             </>
@@ -46,8 +47,8 @@ export function MapExplorer({ matching }: { matching: readonly Region[] }) {
             <p className="meta">Clicca sulla mappa o sull’elenco per copiare una singola regione.</p>
           )}
           <div className="actions">
-            <CopyButton label="SVG Italia" text={full} />
-            <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} />
+            <CopyButton label="SVG Italia" text={full} onFeedback={onFeedback} />
+            <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
           </div>
         </section>
         <ul className="region-list">

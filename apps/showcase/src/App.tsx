@@ -1,41 +1,63 @@
 import { regions } from '@italia-svg/maps'
-import { useEffect, useRef, useState } from 'react'
-import { AssetDialog } from './components/AssetDialog'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
+import { EffectsPanel } from './components/EffectsPanel'
+import { Hero, heroAssets } from './components/Hero'
+import { Inspector } from './components/Inspector'
 import { MapExplorer } from './components/MapExplorer'
+import { Toast, type Feedback } from './components/Toast'
+import { defaultAppearance } from './lib/appearance'
 import { brandAssets, iconAssets, type Asset } from './lib/assets'
 import { matches } from './lib/search'
+import { readEffects, readTheme, saveEffects, themes, type Effects } from './lib/settings'
 
-const tabs = [
-  ['all', 'Tutto'],
-  ['icons', 'Icone'],
-  ['brands', 'Brand'],
-  ['maps', 'Mappe'],
-] as const
-
+const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
-
-const readTab = (): Tab => tabs.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'all'
+const readTab = () => tabs.find(([id]) => `#${id}` === location.hash)?.[0]
+const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
+const repository = 'https://github.com/bnistor4/italia-svg'
+const officialBrands = brandAssets(true)
+const monochromeBrands = brandAssets(false)
 
 export function App() {
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState<Tab>(readTab)
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light')
+  const [tab, setTab] = useState<Tab>(() => readTab() ?? 'all')
+  const [category, setCategory] = useState('')
+  const [theme, setTheme] = useState(readTheme)
+  const [effects, setEffects] = useState(readEffects)
+  const [appearance, setAppearance] = useState(defaultAppearance)
   const [brandColor, setBrandColor] = useState(true)
   const [open, setOpen] = useState<Asset | null>(null)
+  const [toast, setToast] = useState<Feedback | null>(null)
   const search = useRef<HTMLInputElement>(null)
+  const feedbackId = useRef(0)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
   }, [theme])
 
   useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), 2400)
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '/' || document.activeElement === search.current) return
+      if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey
+        || document.querySelector('dialog[open]')
+        || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]'))) return
       event.preventDefault()
       search.current?.focus()
     }
-    const onHash = () => setTab(readTab())
+    const onHash = () => {
+      const next = readTab()
+      if (next || !location.hash) {
+        setTab(next ?? 'all')
+        setCategory('')
+      }
+    }
     window.addEventListener('keydown', onKey)
     window.addEventListener('hashchange', onHash)
     return () => {
@@ -44,108 +66,161 @@ export function App() {
     }
   }, [])
 
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    localStorage.setItem('theme', next)
-  }
-
   const select = (next: Tab) => {
     setTab(next)
+    setCategory('')
     history.replaceState(null, '', `#${next}`)
   }
+  const changeEffects = (next: Effects) => {
+    setEffects(next)
+    saveEffects(next)
+  }
+  const feedback = (message: string) => setToast({ message, id: ++feedbackId.current })
 
   const find = (asset: Asset) => matches(query, [asset.name, asset.title, asset.category, ...asset.tags])
-  const icons = iconAssets.filter(find)
-  const brands = brandAssets(brandColor).filter(find)
+  const brands = brandColor ? officialBrands : monochromeBrands
+  const matchedIcons = iconAssets.filter(find)
+  const matchedBrands = brands.filter(find)
   const foundRegions = regions.filter((r) => matches(query, [r.name, r.id, r.slug, 'regione mappa map']))
-
-  const counts: Record<Tab, number> = {
-    all: icons.length + brands.length + foundRegions.length,
-    icons: icons.length,
-    brands: brands.length,
+  const categories = new Map<string, number>()
+  const scopedAssets = tab === 'all' ? [...iconAssets, ...brands] : tab === 'icons' ? iconAssets : tab === 'brands' ? brands : []
+  for (const asset of scopedAssets) {
+    const count = categories.get(asset.category) ?? 0
+    categories.set(asset.category, count + Number(find(asset)))
+  }
+  const featured = heroAssets.slice(0, 2)
+  const iconsShown = [...featured, ...matchedIcons.filter((asset) => !featured.includes(asset))]
+    .filter((asset) => matchedIcons.includes(asset) && (!category || asset.category === category))
+  const brandsShown = matchedBrands.filter((asset) => !category || asset.category === category)
+  const counts = {
+    all: matchedIcons.length + matchedBrands.length + foundRegions.length,
+    icons: matchedIcons.length,
+    brands: matchedBrands.length,
     maps: foundRegions.length,
   }
-  const shows = (section: Tab) => (tab === 'all' || tab === section) && counts[section] > 0
+  const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
+  const showBrands = (tab === 'all' || tab === 'brands') && brandsShown.length > 0
+  const showMaps = (tab === 'maps' || (tab === 'all' && !category)) && foundRegions.length > 0
+  const showOfficial = open?.kind === 'brand' && brandColor
 
   return (
-    <>
+    <div className="showcase" data-fx-i={effects.i} data-fx-g={effects.g} data-fx-r={effects.r}
+      data-fx-c={effects.c} data-fx-h={effects.h} data-fx-m={effects.m}
+      style={{
+        '--icon-size': `${appearance.size}px`,
+        '--icon-color': appearance.color || 'var(--color-accent)',
+      } as CSSProperties}>
       <header className="topbar">
-        <div className="logo">
-          <img src="./favicon.svg" alt="" width="32" height="32" />
-          <h1>Italia SVG</h1>
+        <div className="topbar-inner">
+          <a className="logo" href="#top"><img src="./favicon.svg" alt="" width="28" height="28" />Italia SVG</a>
+          <div className="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, regioni…"
+              aria-label="Cerca" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <kbd>/</kbd>
+          </div>
+          <div className="header-actions">
+            <div className="theme-switch" role="group" aria-label="Tema">
+              {themes.map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={theme === id} onClick={() => setTheme(id)}>{label}</button>
+              ))}
+            </div>
+            <EffectsPanel effects={effects} onChange={changeEffects} />
+            <a className="button github" href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
         </div>
-        <input
-          ref={search}
-          type="search"
-          className="search"
-          placeholder="Cerca icone, brand, regioni…  ( / )"
-          aria-label="Cerca"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <button type="button" className="button" onClick={toggleTheme}>
-          {theme === 'dark' ? '☀ Chiaro' : '☾ Scuro'}
-        </button>
-        <a className="button" href="https://github.com/bnistor4/italia-svg" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
       </header>
-      <main>
-        <p className="lead">Loghi, icone e mappe SVG italiane per sviluppatori. Copia SVG o JSX con un clic.</p>
-        <nav className="tabs" aria-label="Categorie">
-          {tabs.map(([id, label]) => (
-            <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
-              {label} <span className="count">{counts[id]}</span>
-            </button>
-          ))}
-        </nav>
-
-        {counts[tab] === 0 && <p className="empty">Nessun risultato per “{query}”.</p>}
-
-        {shows('icons') && (
-          <section aria-labelledby="icons-title">
-            <div className="section-head">
-              <h2 id="icons-title">Icone</h2>
-              <code>@italia-svg/icons</code>
-              <span className="meta">Originali, licenza MIT</span>
-            </div>
-            <AssetGrid assets={icons} onOpen={setOpen} />
-          </section>
-        )}
-
-        {shows('brands') && (
-          <section aria-labelledby="brands-title">
-            <div className="section-head">
-              <h2 id="brands-title">Brand</h2>
-              <code>@italia-svg/brands</code>
-              <label className="toggle">
-                <input type="checkbox" checked={brandColor} onChange={(e) => setBrandColor(e.target.checked)} />
-                Colori ufficiali
+      <main className="shell" id="top">
+        <Hero effects={effects} onOpen={setOpen} />
+        <section className="controls" id="catalog" aria-label="Controlli catalogo" tabIndex={-1}>
+          <div className="control-row">
+            {([['size', 'Size', 16, 48, 1], ['stroke', 'Stroke', 1, 3, 0.25]] as const).map(([key, label, min, max, step]) => (
+              <label className="ctrl-group" key={key}>
+                <span>{label}</span>
+                <input type="range" aria-label={label} min={min} max={max} step={step} value={appearance[key]}
+                  onChange={(event) => setAppearance({ ...appearance, [key]: event.target.valueAsNumber })} />
+                <span>{appearance[key]}px</span>
               </label>
+            ))}
+            <div className="ctrl-group swatches" role="group" aria-label="Colori">
+              <span>Colori</span>
+              {palette.map((color) => (
+                <button key={color} type="button" aria-label={color} aria-pressed={appearance.color === color}
+                  style={{ background: color }} onClick={() => setAppearance({ ...appearance, color })} />
+              ))}
+              <input type="color" aria-label="Colore personalizzato" value={(appearance.color || palette[0]).toLowerCase()}
+                onChange={(event) => setAppearance({ ...appearance, color: event.target.value.toUpperCase() })} />
             </div>
-            <p className="notice">
-              I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o
-              approvazione è implicita.
-            </p>
-            <div className={brandColor ? 'on-light' : undefined}>
-              <AssetGrid assets={brands} onOpen={setOpen} />
-            </div>
-          </section>
-        )}
-
-        {shows('maps') && (
-          <section aria-labelledby="maps-title">
-            <div className="section-head">
-              <h2 id="maps-title">Mappa delle regioni</h2>
-              <code>@italia-svg/maps</code>
-              <span className="meta">Componente React interattivo</span>
-            </div>
-            <MapExplorer matching={foundRegions} />
-          </section>
-        )}
+            {(tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
+              <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
+              Colori ufficiali
+            </label>}
+          </div>
+          <nav className="tabs" aria-label="Sezioni catalogo">
+            {tabs.map(([id, label]) => (
+              <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
+                {label} <span className="count">{counts[id]}</span>
+              </button>
+            ))}
+          </nav>
+        </section>
+        <div className={`catalog crosshair-box${tab === 'maps' ? ' maps-only' : ''}`}>
+          {tab !== 'maps' && <aside className="categories" aria-label="Categorie">
+            <div className="eyebrow">Categorie</div>
+            <button type="button" aria-pressed={!category} onClick={() => setCategory('')}>
+              Tutte <span className="count">{counts[tab]}</span>
+            </button>
+            {[...categories.keys()].sort((a, b) => a.localeCompare(b, 'it')).map((name) => (
+              <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>
+                {name} <span className="count">{categories.get(name)}</span>
+              </button>
+            ))}
+          </aside>}
+          <div className="catalog-content">
+            {!showIcons && !showBrands && !showMaps && (
+              <section className="empty dots">
+                <h2>Nessun risultato</h2>
+                <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
+                <button className="button primary" type="button" onClick={() => { setQuery(''); select('all') }}>Reimposta filtri</button>
+              </section>
+            )}
+            {showIcons && <section aria-labelledby="icons-title">
+              <div className="section-head">
+                <h2 id="icons-title">Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
+              </div>
+              <AssetGrid key={effects.r === 'a' ? 'icons' : `${effects.r}:${category}:${query}`}
+                effects={effects} assets={iconsShown} appearance={appearance} featured={featured}
+                selected={open?.kind === 'icon' ? open.name : undefined} onOpen={setOpen} onFeedback={feedback} />
+            </section>}
+            {showBrands && <section aria-labelledby="brands-title">
+              <div className="section-head"><h2 id="brands-title">Brand</h2><code>@italia-svg/brands</code></div>
+              <p className="notice catalog-notice">
+                I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o
+                approvazione è implicita.
+              </p>
+              <div className={brandColor ? 'official' : undefined}>
+                <AssetGrid key={effects.r === 'a' ? 'brands' : `${effects.r}:${category}:${query}`}
+                  effects={effects} assets={brandsShown} appearance={appearance} selected={open?.kind === 'brand' ? open.name : undefined}
+                  onOpen={setOpen} onFeedback={feedback} />
+              </div>
+            </section>}
+            {showMaps && <section aria-labelledby="maps-title">
+              <div className="section-head">
+                <h2 id="maps-title">Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+              </div>
+              <MapExplorer matching={foundRegions} onFeedback={feedback} />
+            </section>}
+          </div>
+        </div>
+        <footer className="site-footer">
+          <div><strong>Italia SVG</strong><span>Icone, brand e mappe italiane.</span></div>
+          <div><a href={repository}>GitHub ↗</a><a href={`${repository}/blob/main/LICENSE`}>Licenza MIT ↗</a></div>
+        </footer>
       </main>
-      {open && <AssetDialog asset={open} onClose={() => setOpen(null)} />}
-    </>
+      {open ? <Inspector asset={open} appearance={appearance} official={showOfficial} toast={toast}
+        onFeedback={feedback} onClose={() => setOpen(null)} /> : <Toast feedback={toast} />}
+    </div>
   )
 }
