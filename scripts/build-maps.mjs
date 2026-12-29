@@ -18,9 +18,14 @@ const response = await fetch(URL_)
 if (!response.ok) throw new Error(`${response.status} fetching ${URL_}`)
 const input = await response.text()
 
+// The source joins Sant'Antioco to Sardinia at the causeway. Cut across it for the detailed coastline.
+const santAntiocoChannel = JSON.stringify({
+  type: 'Polygon',
+  coordinates: [[[8.4698, 39.0606], [8.476, 39.046], [8.4745, 39.046], [8.4683, 39.0606], [8.4698, 39.0606]]],
+})
 const output = await mapshaper.applyCommands(
-  '-i in.geojson -simplify 2.5% weighted keep-shapes -filter-islands min-area=8km2 -o out.geojson format=geojson',
-  { 'in.geojson': input },
+  '-i in.geojson -erase channel.geojson -filter-islands min-area=0.4km2 -simplify dp interval=50m keep-shapes -o out.geojson format=geojson',
+  { 'in.geojson': input, 'channel.geojson': santAntiocoChannel },
 )
 const { features } = JSON.parse(output['out.geojson'].toString())
 
@@ -100,13 +105,29 @@ writeFileSync(
   ].join('\n'),
 )
 
-const svg = (box, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="currentColor" stroke="#fff" stroke-width="1" stroke-linejoin="round">\n${body}\n</svg>\n`
-const pathTag = (r, includeIstatCode = false) =>
-  `<path id="${r.id}" data-name="${r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"${includeIstatCode ? ` data-istat-code="${r.istatCode}"` : ''} d="${r.path}"/>`
+const escape = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const svg = (box, name, body, small = false) => {
+  const title = escape(name)
+  const border = small ? '' : ' stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)" stroke-width="0.35" stroke-linejoin="round"'
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="img" aria-label="${title}" fill="currentColor" fill-rule="evenodd"${border}>\n<title>${title}</title>\n${body}\n</svg>\n`
+}
+const pathTag = ({ id, name, istatCode, path }) =>
+  `<path id="${id}" data-name="${escape(name)}" data-istat-code="${istatCode}"${id.startsWith('IT-') ? ` data-iso="${id}"` : ''} d="${path}"/>`
 
-writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, regions.map((r) => pathTag(r)).join('\n')))
-for (const r of regions) writeFileSync(`${out}svg/regions/${r.slug}.svg`, svg(r.viewBox, pathTag(r)))
+writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, 'Mappa delle regioni italiane', regions.map(pathTag).join('\n')))
+for (const r of regions) writeFileSync(`${out}svg/regions/${r.slug}.svg`, svg(r.viewBox, r.name, pathTag(r)))
+
+mkdirSync(`${out}svg/macro-areas`, { recursive: true })
+for (const area of macroAreaData) {
+  const members = regions.filter((r) => territoryByRegionCode[r.istatCode].macroArea === area.id)
+  const boxes = members.map((r) => r.viewBox.split(' ').map(Number))
+  const left = Math.min(...boxes.map(([x]) => x))
+  const top = Math.min(...boxes.map(([, y]) => y))
+  const right = Math.max(...boxes.map(([x, , width]) => x + width))
+  const bottom = Math.max(...boxes.map(([, y, , height]) => y + height))
+  const box = [left, top, right - left, bottom - top].map((n) => Math.round(n * 10) / 10).join(' ')
+  writeFileSync(`${out}svg/macro-areas/${area.id}.svg`, svg(box, area.name, members.map(pathTag).join('\n')))
+}
 
 const tagged = JSON.parse(input)
 for (const { properties } of tagged.features) {
@@ -260,10 +281,9 @@ for (const { name, dir, entries } of compact) {
   source.push(`export const ${name} = {`)
   for (const [id, slug, name, istatCode, { viewBox, path }] of entries) {
     source.push(`  '${id}': ${JSON.stringify({ viewBox, path })},`)
-    const tag = pathTag({ id, name, istatCode, path }, true)
     writeFileSync(
       `${out}svg/small/${dir}/${slug}.svg`,
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="currentColor">\n${tag}\n</svg>\n`,
+      svg(viewBox, name, pathTag({ id, name, istatCode, path }), true),
     )
   }
   source.push('} as const')

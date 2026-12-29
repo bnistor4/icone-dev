@@ -327,7 +327,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .panel { border-bottom: 1px solid var(--line); }
 .panel h3 { margin: 8px 0 2px; }
 .panel .actions { margin-top: 10px; }
-.region-shape svg { max-width: 100%; width: 120px; height: 120px; fill: var(--accent); }
+.region-shape svg { max-width: 100%; width: 120px; height: 120px; fill: var(--accent); --italia-svg-map-stroke: var(--surface); }
 .region-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 12px; list-style: none; }
 .region-list li { display: flex; }
 .region-list button {

@@ -1,4 +1,4 @@
-import { regionSvg } from '@italia-svg/maps'
+import { getMacroArea, macroAreaSvg, regionGeometry, regionSvg } from '@italia-svg/maps'
 import {
   assetTypes,
   findGraphic,
@@ -52,12 +52,15 @@ const integer = (args: Args, key: string, min: number, max: number): number | un
 }
 
 const typeSchema = (values: readonly string[]) => ({ type: 'string', enum: values })
+const variants = ['detailed', 'small'] as const
+const variantSchema = { ...typeSchema(variants), default: 'detailed' }
+const mapVariant = (args: Args) => oneOf(args, 'variant', variants) ?? 'detailed'
 
 export const tools: readonly Tool[] = [
   {
     name: 'search_assets',
     description:
-      'Search Italian-themed icons, Italian brand logos and Italian regions. All arguments are optional; query words match names, titles, aliases, categories and tags, including common synonyms.',
+      'Search Italian-themed icons, Italian brand logos, regions and ISTAT macro-areas. All arguments are optional; query words match names, titles, aliases, categories and tags, including common synonyms.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -87,7 +90,7 @@ export const tools: readonly Tool[] = [
   {
     name: 'get_svg',
     description:
-      'Get an icon or brand logo as a clean 24x24 SVG plus React, Vue and Svelte components, with its licence and attribution. For regions use get_region.',
+      'Get an icon or brand logo as a clean 24x24 SVG plus React, Vue and Svelte components, with its licence and attribution. For maps use get_region or get_macro_area.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -118,6 +121,7 @@ export const tools: readonly Tool[] = [
       type: 'object',
       properties: {
         region: { type: 'string', description: 'Name, slug, ISO 3166-2 code (IT-52) or ISTAT code (09)' },
+        variant: variantSchema,
       },
       required: ['region'],
     },
@@ -125,7 +129,26 @@ export const tools: readonly Tool[] = [
       const key = requiredString(args, 'region')
       const region = getRegion(key)
       if (!region) throw new Error(`No region "${key}". Use search_assets with type "region" to list them.`)
-      return { ...region, svg: regionSvg(region), ...regionLicense }
+      const variant = mapVariant(args)
+      return { ...region, ...regionGeometry(region, variant), svg: regionSvg(region, { variant }), ...regionLicense }
+    },
+  },
+  {
+    name: 'get_macro_area',
+    description: 'Get an ISTAT macro-area: standalone SVG, division code, member region codes and attribution.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        macroArea: { type: 'string', description: 'Name, slug or ISTAT division code, e.g. "Isole" or "5"' },
+        variant: variantSchema,
+      },
+      required: ['macroArea'],
+    },
+    run: (args) => {
+      const key = requiredString(args, 'macroArea')
+      const area = getMacroArea(key)
+      if (!area) throw new Error(`No macro-area "${key}". Use search_assets with type "macro-area" to list them.`)
+      return { ...area, svg: macroAreaSvg(area.id, { variant: mapVariant(args) }), ...regionLicense }
     },
   },
   {
