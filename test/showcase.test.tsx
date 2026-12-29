@@ -32,6 +32,35 @@ beforeEach(() => {
   localStorage.clear()
   history.replaceState(null, '', '#all')
   document.documentElement.dataset.theme = 'light'
+  delete document.documentElement.dataset.boot
+})
+
+describe('showcase boot', () => {
+  const html = new DOMParser().parseFromString(readFileSync('apps/showcase/index.html', 'utf8'), 'text/html')
+  const boot = new Function('document', 'localStorage', html.querySelector('#showcase-boot')!.textContent!)
+
+  it('starts loading in the stored theme and becomes ready when the showcase mounts', () => {
+    localStorage.setItem('theme', 'graphite')
+    boot(document, localStorage)
+    expect(document.documentElement.dataset).toMatchObject({ boot: 'loading', theme: 'graphite' })
+    render(<App />)
+    expect(document.documentElement.dataset.boot).toBe('ready')
+  })
+
+  it('keeps a static fallback without JavaScript', () => {
+    expect(html.documentElement.dataset.boot).toBeUndefined()
+    expect(html.querySelector('#root > main > h1')?.textContent).toBe('Loghi, icone e mappe SVG italiane open source')
+    expect(html.querySelector('#root + .boot-loader')?.getAttribute('role')).toBe('status')
+  })
+
+  it('restores the fallback if the entry module fails to load, even when local storage is unavailable', () => {
+    const blockedStorage = { getItem: () => { throw new Error('Storage blocked') } }
+    boot(html, blockedStorage)
+    expect(html.documentElement.dataset.boot).toBe('loading')
+    expect(html.documentElement.dataset.theme).toBe('porcelain')
+    html.querySelector('script[type="module"]')!.dispatchEvent(new Event('error'))
+    expect(html.documentElement.dataset.boot).toBeUndefined()
+  })
 })
 
 const compile = (jsx: string, name: string) => {
