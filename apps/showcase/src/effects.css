@@ -24,9 +24,9 @@
 [data-fx-r='c'] .card { animation: cdBlurReveal 300ms var(--ease-out) both; animation-delay: calc(var(--tile-index) * 16ms); }
 [data-fx-r='d'] .card { animation: aicHeroRise 340ms ease-out both; animation-delay: calc(var(--tile-index) * 20ms); }
 
-[data-fx-m='a'] .inspector[open] { animation: cdModalSpring 280ms var(--ease-spring) both; }
-[data-fx-m='b'] .inspector[open] { animation: cdModalBlur 240ms var(--ease-out) both; }
-[data-fx-m='c'] .inspector[open] { animation: aicHeroRise 180ms ease-out both; }
+[data-fx-m='a'] .inspector[open] { animation: cdModalSpring 280ms var(--ease-spring); }
+[data-fx-m='b'] .inspector[open] { animation: cdModalBlur 240ms var(--ease-out); }
+[data-fx-m='c'] .inspector[open] { animation: aicHeroRise 180ms ease-out; }
 
 [data-fx-c='a'] .toast[data-copied='true'] { mask: var(--scallop); border-radius: var(--radius-chip); padding-bottom: 16px; }
 [data-fx-c='c'] .toast[data-copied='true'] { padding-inline-start: 38px; }
