@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { brandAssets, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { italySvg } from '@italia-svg/maps'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 // jsdom replaces the global URL, so paths are built with node:path
@@ -34,11 +35,12 @@ describe('@italia-svg/mcp protocol', () => {
     expect(request('initialize', { protocolVersion: '1999-01-01' }).result.protocolVersion).toBe('2025-11-25')
   })
 
-  it('lists the four tools', () => {
+  it('lists the five tools', () => {
     expect(request('tools/list').result.tools.map((t: { name: string }) => t.name)).toEqual([
       'search_assets',
       'get_svg',
       'get_region',
+      'get_macro_area',
       'list_categories',
     ])
   })
@@ -120,11 +122,46 @@ describe('@italia-svg/mcp tools', () => {
     }
   })
 
+  it('lets React props override the map stroke without an inline style', () => {
+    const svg = italySvg()
+    const component = reactSnippet(svg, 'ItalyMap')
+    expect(component).toMatch(/<svg[^>]* stroke="var\(--italia-svg-map-stroke, #fff\)"[^>]* \{\.\.\.props\}>/)
+    expect(component).not.toContain(' style=')
+  })
+
   it('returns a region by name or code', () => {
     const region = call('get_region', { region: 'IT-52' })
     expect(region).toMatchObject({ slug: 'toscana', license: 'CC-BY-4.0' })
     expect(call('get_region', { region: '09' }).id).toBe('IT-52')
     expect(parse(region.svg).getAttribute('viewBox')).toBe(region.viewBox)
+  })
+
+  it('returns a small region with matching geometry and unchanged metadata', () => {
+    const detailed = call('get_region', { region: 'Liguria' })
+    const small = call('get_region', { region: 'Liguria', variant: 'small' })
+    expect(call('get_region', { region: 'Liguria', variant: 'detailed' })).toEqual(detailed)
+    expect(small).toMatchObject({ id: detailed.id, capital: detailed.capital, macroArea: detailed.macroArea })
+    const svg = parse(small.svg)
+    expect(svg.getAttribute('viewBox')).toBe(small.viewBox)
+    expect(svg.querySelector('path')?.getAttribute('d')).toBe(small.path)
+    expect(small.path).not.toBe(detailed.path)
+    expect(svg.hasAttribute('stroke')).toBe(false)
+  })
+
+  it('finds ISTAT macro-areas and returns either variant by slug, code or name', () => {
+    expect(call('search_assets', { query: 'Sicilia', type: 'macro-area' }).results).toMatchObject([{ name: 'isole' }])
+    expect(call('search_assets', { query: 'zzzz', type: 'macro-area' })).toEqual({ total: 0, results: [] })
+    expect(call('list_categories', { type: 'macro-area' }).categories).toEqual([
+      { type: 'macro-area', category: 'Ripartizioni ISTAT', count: 5 },
+    ])
+    const detailed = call('get_macro_area', { macroArea: 'Isole' })
+    expect(detailed).toMatchObject({ id: 'isole', istatCode: '5', regionCodes: ['19', '20'], license: 'CC-BY-4.0' })
+    expect(detailed.attribution).toContain('ISTAT')
+    expect(call('get_macro_area', { macroArea: 'isole', variant: 'detailed' })).toEqual(detailed)
+    expect(parse(detailed.svg).querySelectorAll('path')).toHaveLength(2)
+    const small = call('get_macro_area', { macroArea: '5', variant: 'small' })
+    expect(parse(small.svg).querySelectorAll('path')).toHaveLength(1)
+    expect(parse(small.svg).getAttribute('viewBox')).toBe('-2 -2 104 104')
   })
 
   it('counts categories', () => {
@@ -137,6 +174,10 @@ describe('@italia-svg/mcp tools', () => {
     ['get_svg', {}],
     ['get_svg', { name: 'nope' }],
     ['get_region', { region: 'nope' }],
+    ['get_region', { region: 'Lazio', variant: 'tiny' }],
+    ['get_macro_area', {}],
+    ['get_macro_area', { macroArea: 'nope' }],
+    ['get_macro_area', { macroArea: 'Centro', variant: 'tiny' }],
     ['search_assets', { type: 'font' }],
     ['search_assets', { limit: 0 }],
     ['search_assets', { query: 3 }],
@@ -157,23 +198,49 @@ describe('scripts/generate-catalog.mjs', () => {
 
   it('catalogues every asset with a file that exists', () => {
     const catalog = json('catalog.json')
-    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20 })
-    for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions]) {
+    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20, macroAreas: 5 })
+    for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions, ...catalog.macroAreas]) {
       expect(existsSync(join(root, asset.svgPath)), asset.svgPath).toBe(true)
       expect(asset.license).toEqual(expect.any(String))
     }
   })
 
-  it('writes one shadcn item per asset', () => {
+  it('writes one shadcn item per graphic and two per map', () => {
     const { items } = json('registry', 'index.json')
     const names = items.map((i: { name: string }) => i.name)
-    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 20)
+    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 2 * (20 + 5))
     expect(readdirSync(join(out, 'registry')).sort()).toEqual(
       [...names.map((n: string) => `${n}.json`), 'index.json'].sort(),
     )
     const item = json('registry', 'region-toscana.json')
     expect(item).toMatchObject({ type: 'registry:component', meta: { license: 'CC-BY-4.0' } })
     expect(item.files[0].content).toMatch(/^import type .*\n\n\/\/ CC-BY-4\.0\. .*ISTAT.*\nexport function ToscanaRegion/)
+  })
+
+  it('links both variants of every map to SVGs and registry components', () => {
+    const { regions, macroAreas } = json('catalog.json')
+    for (const [type, assets] of [['region', regions], ['macro-area', macroAreas]]) {
+      for (const asset of assets) {
+        const name = `${type}-${asset.slug ?? asset.id}`
+        expect(asset.registryName).toBe(name)
+        expect(asset.smallRegistryName).toBe(`${name}-small`)
+        for (const [path, url, registryName, registryUrl] of [
+          [asset.svgPath, asset.svgUrl, asset.registryName, asset.registryUrl],
+          [asset.smallSvgPath, asset.smallSvgUrl, asset.smallRegistryName, asset.smallRegistryUrl],
+        ]) {
+          expect(url).toMatch(new RegExp(`/${path}$`))
+          expect(registryUrl).toContain(`/registry/${registryName}.json`)
+          const svg = parse(readFileSync(join(root, path), 'utf8'))
+          const item = json('registry', `${registryName}.json`)
+          expect(item.files[0].content).toContain(`viewBox="${svg.getAttribute('viewBox')}"`)
+          expect(item.files[0].content).toContain(`d="${svg.querySelector('path')!.getAttribute('d')}"`)
+          if (svg.hasAttribute('style')) {
+            expect(item.files[0].content).toContain('stroke="var(--italia-svg-map-stroke, #fff)"')
+            expect(item.files[0].content).not.toContain(' style=')
+          }
+        }
+      }
+    }
   })
 
   it('distinguishes official brand assets from freely sourced logos', () => {

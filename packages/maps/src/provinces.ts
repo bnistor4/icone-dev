@@ -31,5 +31,6 @@ const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&q
 
 /** Static SVG of a single province, cropped to its bounding box. */
 export function provinceSvg(province: Province): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(province.viewBox)}" fill="currentColor" stroke="#fff" stroke-width="1" stroke-linejoin="round"><metadata>${provinceAttribution}</metadata><path id="${escape(province.id)}" data-name="${escape(province.name)}" data-istat-code="${escape(province.istatCode)}" d="${escape(province.path)}"/></svg>`
+  const name = escape(province.name)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(province.viewBox)}" role="img" aria-label="${name}" fill="currentColor" fill-rule="evenodd" stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)" stroke-width="0.35" stroke-linejoin="round"><title>${name}</title><metadata>${provinceAttribution}</metadata><path id="${escape(province.id)}" data-name="${name}" data-istat-code="${escape(province.istatCode)}" d="${escape(province.path)}"/></svg>`
 }

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="467.3 452 130.7 124.4" fill="currentColor" stroke="#fff" stroke-width="1" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="467.3 452 130.7 124.4" role="img" aria-label="Trieste" fill="currentColor" fill-rule="evenodd" stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)" stroke-width="0.35" stroke-linejoin="round">
+<title>Trieste</title>
 <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>
 <path id="province-032" data-name="Trieste" data-istat-code="032" d="M476.7 454L469.3 460.9L471 467.9L477.7 472.7L489.6 475.2L494.3 481.4L508.1 493.4L519.5 505.8L519.6 508.5L527.4 513.3L535 521.7L538.3 532.8L540.8 536.3L532.7 543.5L539.6 548.2L542.6 548.6L543.4 554.1L546.3 557.5L554.6 559L546.9 564.9L542.2 562L529.8 559.3L522.6 561.3L523.7 567.2L532.2 565.6L545.2 572.8L557.5 574.4L570.5 572.4L579.7 558.9L596 547.9L590.5 541.8L581.6 536.8L573.8 529.6L568.9 521.7L564.7 518.2L565.2 511L562.3 503.8L556.4 499.2L550.9 488.7L535.7 481.9L528.5 479.7L525.1 475.5L516.9 470.4L510.6 464L504.2 459.2L499 458.2L486.7 459.2Z"/>
 </svg>

@@ -5,7 +5,8 @@ Code: MIT.
 Region and division geometry (`svg/italy-regions.svg`, `svg/regions/`, `svg/small/`, `src/data.ts`, `src/small-data.ts`): © [ISTAT](https://www.istat.it/), published by
 [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed,
-reprojected to Web Mercator. Small silhouettes further simplify and round the main
+reprojected to Web Mercator, and the Sant'Antioco causeway is omitted from the detailed coastline.
+Small silhouettes further simplify and round the main
 landmass, omit holes, widen narrow features, compact proportions, and remove internal
 division borders. The Sud boot is redrawn; Sicily and Sardinia are repositioned in Isole.
 
