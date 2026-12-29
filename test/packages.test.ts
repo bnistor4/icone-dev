@@ -155,7 +155,7 @@ describe('@italia-svg/maps', () => {
     expect(regionMetadata).toHaveLength(20)
     expect(regionMetadata.map((r) => r.capital.istatCode)).toEqual([
       '001272', '007003', '015146', '022205', '027042', '032006', '010025', '037006', '048017', '054039',
-      '042002', '058091', '066049', '070006', '063049', '072006', '076063', '079023', '082053', '092009',
+      '042002', '058091', '066049', '070006', '063049', '072006', '076063', '079023', '082053', '118006',
     ])
     for (const { id, istatCode, name, slug, macroArea, capital } of regionMetadata) {
       expect(getRegion(istatCode)).toMatchObject({ id, istatCode, name, slug, macroArea, capital })

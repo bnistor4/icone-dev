@@ -7,8 +7,8 @@ Region geometry (`svg/`, `src/data.ts`): © [ISTAT](https://www.istat.it/), publ
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed,
 reprojected to Web Mercator.
 
-Territorial metadata (`src/territory.ts`): © ISTAT, [administrative codes and geographical
-divisions](https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/)
+Territorial metadata (`src/territory.ts`): © ISTAT, [Elenco dei comuni italiani](https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx)
+(21 February 2026 edition, including the Sardinian recoding effective 1 January 2026)
 and [2021 locality points](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/)
 ([source archive](https://www.istat.it/storage/cartografia/basi_territoriali/2021/LocalitaPuntuali_21.zip)),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coordinates use the points marked

@@ -38,5 +38,5 @@ export const territoryByRegionCode = {
   '17': { macroArea: 'sud', capital: { name: 'Potenza', istatCode: '076063', latitude: 40.64169, longitude: 15.80802 } },
   '18': { macroArea: 'sud', capital: { name: 'Catanzaro', istatCode: '079023', latitude: 38.82759, longitude: 16.62196 } },
   '19': { macroArea: 'isole', capital: { name: 'Palermo', istatCode: '082053', latitude: 38.13122, longitude: 13.33588 } },
-  '20': { macroArea: 'isole', capital: { name: 'Cagliari', istatCode: '092009', latitude: 39.23042, longitude: 9.11929 } },
+  '20': { macroArea: 'isole', capital: { name: 'Cagliari', istatCode: '118006', latitude: 39.23042, longitude: 9.11929 } },
 } as const satisfies Record<string, { macroArea: MacroAreaId; capital: RegionalCapital }>
