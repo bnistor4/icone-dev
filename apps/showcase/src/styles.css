@@ -282,7 +282,7 @@ body:has(.inspector[open]) { overflow: hidden; }
   gap: 12px; padding: 0 14px 14px;
 }
 .inspector-preview {
-  display: flex; flex-direction: column; align-items: start; min-height: 260px; gap: 8px; padding: 12px;
+  display: flex; flex-direction: column; align-items: start; min-height: 0; overflow: auto; gap: 8px; padding: 12px;
   border: 1px solid var(--line); border-radius: var(--radius-card);
   --stage-bg: #fff; --stage-ink: #1b1b1c; background-color: var(--stage-bg); color: var(--stage-ink);
 }
@@ -397,6 +397,7 @@ body:has(.inspector[open]) { overflow: hidden; }
   .map-layout, .inspector-columns { grid-template-columns: minmax(0, 1fr); }
   .inspector { height: calc(100dvh - 24px); }
   .inspector-columns { grid-template-rows: none; align-content: start; overflow: auto; }
+  .inspector-preview { min-height: 260px; overflow: visible; }
   .inspector-body { overflow: visible; }
   .inspector-body > .code-panel { flex: none; height: 440px; }
   .code-head .format-tabs { width: 100%; }
