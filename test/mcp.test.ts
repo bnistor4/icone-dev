@@ -81,6 +81,11 @@ describe('@italia-svg/mcp tools', () => {
     expect(findGraphic('parmigiano-reggiano')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })
   })
 
+  it('still retrieves the carnival mask by its original title', () => {
+    expect(findGraphic('Maschera')).toMatchObject({ type: 'icon', name: 'carnival-mask' })
+    expect(call('get_svg', { name: 'Maschera' })).toMatchObject({ type: 'icon', name: 'carnival-mask' })
+  })
+
   it('searches without accents, by type and category, exact names first', () => {
     expect(call('search_assets', { query: 'caffe', type: 'icon' }).total).toBeGreaterThan(0)
     expect(call('search_assets', { query: 'Ferrari' }).results[0]).toMatchObject({ type: 'brand', name: 'ferrari' })

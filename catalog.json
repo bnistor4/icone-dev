@@ -1042,6 +1042,9 @@
         "mask",
         "culture"
       ],
+      "aliases": [
+        "Maschera"
+      ],
       "license": "MIT",
       "attribution": "© Italia SVG contributors, MIT License",
       "svgPath": "packages/icons/svg/carnival-mask.svg",
