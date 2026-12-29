@@ -19,7 +19,7 @@ import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { matches } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
-import { assetVertical, mapVertical, type Vertical } from './lib/verticals'
+import { assetVerticals, mapVertical, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
@@ -246,16 +246,15 @@ export function App() {
   const { scopedMatches, verticalCounts } = useMemo(() => {
     const scopedAssets = tab === 'all' ? [...iconAssets, ...brands] : tab === 'icons' ? iconAssets : tab === 'brands' ? brands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
-    const verticalCounts = new Map<Vertical, number>(scopedAssets.map((asset) => [assetVertical(asset), 0]))
+    const verticalCounts = new Map<Vertical, number>(scopedAssets.flatMap(assetVerticals).map((name) => [name, 0]))
     if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, foundRegions.length)
-    for (const asset of scopedMatches) {
-      const group = assetVertical(asset)
+    for (const group of scopedMatches.flatMap(assetVerticals)) {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
     return { scopedMatches, verticalCounts }
   }, [brands, foundRegions, matchedBrands, matchedIcons, tab])
   const { iconsShown, brandsShown } = useMemo(() => {
-    const inVertical = (asset: Asset) => !vertical || assetVertical(asset) === vertical
+    const inVertical = (asset: Asset) => !vertical || assetVerticals(asset).includes(vertical)
     return {
       iconsShown: [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]
         .filter(inVertical),
