@@ -60,11 +60,15 @@ const trademark = {
 
 const brandCard = (brand) => ({
   title: brand.title, path: `svg/brands/${brand.name}.svg`, svg: colored(brand),
+  key: `brand:${brand.name}`, package: 'brands',
   ...(brandSlugs.includes(brand.name) ? { detail: `brand/${brand.name}/` } : {}),
 })
-const iconCard = (icon) => ({ title: icon.title, path: `svg/icons/${icon.name}.svg`, svg: icon.svg })
+const iconCard = (icon) => ({
+  title: icon.title, path: `svg/icons/${icon.name}.svg`, svg: icon.svg, key: `icon:${icon.name}`, package: 'icons',
+})
 const regionCard = (region) => ({
   title: region.name, path: `svg/regions/${region.slug}.svg`, svg: regionSvg(region), detail: `${regionHub}/${region.slug}/`,
+  key: `map:${region.slug}`, package: 'maps',
 })
 
 const byName = (list) => [...list].sort((a, b) => a.title.localeCompare(b.title, 'it'))
@@ -99,6 +103,7 @@ const usage = {
   maps: `import { ItalyMap } from '@italia-svg/maps/react'\n\n<ItalyMap selected={id} onSelect={(region) => setId(region.id)} />`,
   icons: `import { spidAccess, cie, pagopa } from '@italia-svg/icons'\nelement.innerHTML = pagopa.svg`,
 }
+const npmInstall = (pkg) => `npm install @italia-svg/${pkg}`
 
 const topics = [
   {
@@ -149,7 +154,7 @@ const topics = [
     },
   },
   {
-    hash: 'icons',
+    hash: 'all',
     code: usage.icons,
     it: {
       slug: 'icone-pagopa-spid',
@@ -202,7 +207,7 @@ const topics = [
     },
   },
   {
-    hash: 'brands',
+    hash: 'all',
     code: `<img src="${siteUrl}svg/brands/inter.svg" alt="Inter" />`,
     registryItems: ['brand-inter'],
     it: {
@@ -248,7 +253,7 @@ const topics = [
     },
   },
   {
-    hash: 'icons',
+    hash: 'all',
     registryItems: ['icon-moka', 'brand-ferrari'],
     it: {
       slug: 'icone-shadcn-italia',
@@ -274,8 +279,8 @@ const topics = [
 ]
 
 const strings = {
-  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', unpublished: 'I pacchetti non sono ancora pubblicati su npm: si usano dal repository.', more: 'Altre raccolte', detail: 'Scheda', install: 'Installa con shadcn' },
-  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', unpublished: 'The packages are not published to npm yet: use them from the repository.', more: 'More collections', detail: 'Details', install: 'Install with shadcn' },
+  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', npm: 'Installa da npm', more: 'Altre raccolte', detail: 'Scheda', install: 'Installa con shadcn' },
+  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', npm: 'Install from npm', more: 'More collections', detail: 'Details', install: 'Install with shadcn' },
 }
 
 const style = `:root{color-scheme:light}body{margin:0;background:#fff0dc;color:#07080f;font:16px/1.6 Inter,system-ui,sans-serif}
@@ -338,6 +343,8 @@ const landing = (topic, lang) => {
   const text = strings[lang]
   const card = ({ title, path, svg, detail }) => `<li><a class="preview" href="../${path}">${svg}<span>${escape(title)}</span></a>${detail ? `<a class="detail" href="../${detail}" aria-label="${text.detail}: ${escape(title)}">${text.detail}</a>` : ''}</li>`
   const items = page.sections.flatMap(([, list]) => list)
+  const assetKeys = [...new Set(items.map((item) => item.key))].join(',')
+  const packages = [...new Set(items.map((item) => item.package))]
   const alternate = `<link rel="alternate" hreflang="it" href="${siteUrl}${topic.it.slug}/">
 <link rel="alternate" hreflang="en" href="${siteUrl}${topic.en.slug}/">
 <link rel="alternate" hreflang="x-default" href="${siteUrl}${topic.it.slug}/">`
@@ -354,13 +361,14 @@ const landing = (topic, lang) => {
 <nav><a href="../">Italia SVG</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
 <h1>${escape(page.heading)}</h1>
 <p>${escape(page.intro)}</p>
-<p><a class="cta" href="../#${topic.hash}">${text.open}</a></p>
+<p><a class="cta" href="../#${topic.hash}?assets=${assetKeys}">${text.open}</a></p>
 ${topic.map ? `<div class="map">${topic.map}</div>\n<p><a href="../svg/italia.svg" download>${escape(page.download)}</a></p>` : ''}
 ${topic.preview ? `<figure class="asset" role="img" aria-label="${escape(page.previewLabel)}">${topic.preview.svg}</figure>\n<p><a href="../${topic.preview.path}" download>${escape(page.download)}</a></p>` : ''}
 ${page.sections.map(([heading, list]) => `<h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul>`).join('\n')}
 ${code ? `<h2>${text.use}</h2>\n${snippet(code)}` : ''}
+<h2>${text.npm}</h2>
+${packages.map((pkg) => snippet(npmInstall(pkg)) + (code === usage[pkg] ? '' : snippet(usage[pkg]))).join('\n')}
 ${topic.registryItems ? `<h2>${text.install}</h2>\n${page.installNote ? `<p>${escape(page.installNote)}</p>\n` : ''}${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
-<p>${text.unpublished} <a href="${repository}">GitHub</a></p>
 <p class="note">${escape(page.note)}</p>
 ${page.featuredHeading ? `<h2>${escape(page.featuredHeading)}</h2>\n<nav aria-label="${escape(page.featuredHeading)}">${featuredBrandLinks.map(({ path, title }) => `<a href="../${path}">${escape(title)}</a>`).join('')}</nav>` : ''}
 <h2>${text.more}</h2>
@@ -413,9 +421,10 @@ ${detailNav('brands')}
 <figure class="asset logo" role="img" aria-label="${escape(page.heading)}">${svg}</figure>
 ${download(path, 'Scarica il logo (SVG)')}
 <p>Colore ufficiale nel catalogo: <code>${escape(hex)}</code>.</p>
+<h2>${strings.it.npm}</h2>
+${snippet(npmInstall('brands'))}
 <h2>React</h2>
 ${snippet(react)}
-<p>${strings.it.unpublished} <a href="${repository}">GitHub</a></p>
 <h2>HTML, Vue e Svelte</h2>
 ${snippet(html)}
 <h2>${strings.it.install}</h2>
@@ -461,9 +470,10 @@ ${capital ? `<dt>Capoluogo</dt><dd>${escape(capital.name)}</dd>` : ''}
 <dt>ISO 3166-2</dt><dd>${escape(id)}</dd>
 <dt>Macro-area</dt><dd>${escape(area.name)}</dd>
 </dl>
+<h2>${strings.it.npm}</h2>
+${snippet(npmInstall('maps'))}
 <h2>Evidenzia la regione con React</h2>
 ${snippet(code)}
-<p>${strings.it.unpublished} <a href="${repository}">GitHub</a></p>
 <p class="note">Confini regionali © <a href="https://www.istat.it/">ISTAT</a>, via <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a>. Licenza <a href="${license}">CC BY 4.0</a>. Confini semplificati e riproiettati; mantieni l'attribuzione quando pubblichi la mappa.</p>
 <h2>Esplora altre mappe</h2>
 <nav><a href="../">Mappa di tutte le regioni</a>${otherRegions.map((other) => `<a href="../${other.slug}/">${escape(other.name)}</a>`).join('')}</nav>
@@ -510,13 +520,12 @@ const llms = `# Italia SVG
 
 - Website: ${siteUrl}
 - Source: ${repository}
-- The packages are not published to npm yet: clone the repository, then run \`npm install && npm run build:packages\` (Node.js 22.12 or newer).
 
 ## Packages
 
-- \`@italia-svg/icons\`: ${icons.length} original 24×24 icons using \`currentColor\`. MIT.
-- \`@italia-svg/brands\`: ${brands.length} single-colour 24×24 logos of Italian brands. Code is MIT; logos are trademarks of their owners and are not MIT. See ${repository}/blob/main/packages/brands/NOTICE.md
-- \`@italia-svg/maps\`: the ${regions.length} regions with ISO 3166-2 and ISTAT codes, ${macroAreas.length} macro-areas and a React component. Code is MIT; ${attribution}.
+- \`${npmInstall('icons')}\`: ${icons.length} original 24×24 icons using \`currentColor\`. MIT.
+- \`${npmInstall('brands')}\`: ${brands.length} single-colour 24×24 logos of Italian brands. Code is MIT; logos are trademarks of their owners and are not MIT. See ${repository}/blob/main/packages/brands/NOTICE.md
+- \`${npmInstall('maps')}\`: the ${regions.length} regions with ISO 3166-2 and ISTAT codes, ${macroAreas.length} macro-areas and a React component. Code is MIT; ${attribution}.
 
 ## Usage
 

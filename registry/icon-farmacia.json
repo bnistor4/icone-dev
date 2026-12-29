@@ -3,10 +3,10 @@
   "name": "icon-farmacia",
   "type": "registry:component",
   "title": "Farmacia",
-  "description": "Farmacia (Vita quotidiana & E-commerce): SVG React component. MIT.",
+  "description": "Farmacia (Sanità & Farmacia): SVG React component. MIT.",
   "categories": [
     "icon",
-    "Vita quotidiana & E-commerce"
+    "Sanità & Farmacia"
   ],
   "files": [
     {
