@@ -581,6 +581,28 @@ describe('showcase', () => {
     expect(screen.getByRole('group', { name: 'Mappa delle regioni italiane' })).toBeDefined()
   })
 
+  it('returns to filtered regions when a search excludes the open province map', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const regions = within(screen.getByRole('list', { name: 'Regioni italiane' }))
+    await u.click(regions.getByRole('button', { name: 'Lazio' }))
+    await u.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
+    await screen.findByRole('group', { name: 'Province: Lazio' })
+
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    await u.type(search, 'lomb')
+    expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Esplora province: Lazio' })).toBeNull()
+    const matches = within(screen.getByRole('list', { name: 'Regioni italiane' }))
+    expect(matches.getByRole('button', { name: 'Lombardia' })).toBeDefined()
+    expect(matches.queryByRole('button', { name: 'Lazio' })).toBeNull()
+
+    await u.clear(search)
+    expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Esplora province: Lazio' })).toBeDefined()
+  })
+
   it('paints and erases regions, exports SVG, copies a URL and resets the draft', async () => {
     const u = user()
     const { files, createObjectURL } = downloads()

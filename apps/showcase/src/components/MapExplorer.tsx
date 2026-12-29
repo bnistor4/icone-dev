@@ -32,7 +32,9 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const filtered = matching.length < regions.length
-  const provinceRegion = !painting && showProvinces ? selected : null
+  const provinceSelection = !painting ? matching.find((region) => region.id === selected?.id) : undefined
+  const provinceRegion = showProvinces ? provinceSelection : undefined
+  if (showProvinces && !provinceSelection) setShowProvinces(false)
 
   const chooseMode = (next: boolean) => {
     setShowProvinces(false)
@@ -88,11 +90,11 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
       <div className="actions map-modes" role="group" aria-label="Modalità mappa">
         <button className="button" type="button" aria-pressed={!painting} onClick={() => chooseMode(false)}>Esplora</button>
         <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
-        {!painting && selected && (
+        {provinceSelection && (
           <button className="button" type="button" onClick={() => {
             setHovered(null)
             setShowProvinces(!showProvinces)
-          }}>{provinceRegion ? 'Torna alle regioni' : `Esplora province: ${selected.name}`}</button>
+          }}>{provinceRegion ? 'Torna alle regioni' : `Esplora province: ${provinceSelection.name}`}</button>
         )}
       </div>
       {provinceRegion ? <ProvinceExplorer key={provinceRegion.istatCode} region={provinceRegion} onFeedback={onFeedback} /> :
