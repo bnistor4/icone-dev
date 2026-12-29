@@ -18,6 +18,11 @@
   "docs": "Public domain. Poste Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Poste Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg"
+    "attribution": "Poste Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Poste_Italiane_(senza_sfondo).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 64
   }
 }

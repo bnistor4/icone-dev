@@ -18,6 +18,10 @@
   "docs": "Public domain. TicketOne logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TicketOne_logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "TicketOne logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TicketOne_logo.svg"
+    "attribution": "TicketOne logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TicketOne_logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:TicketOne_logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

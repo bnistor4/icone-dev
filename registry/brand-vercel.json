@@ -3,7 +3,7 @@
   "name": "brand-vercel",
   "type": "registry:component",
   "title": "Vercel",
-  "description": "Vercel (Tech): SVG React component. CC0-1.0.",
+  "description": "Vercel (Tech): SVG React component. CC0 1.0.",
   "categories": [
     "brand",
     "Tech"
@@ -12,12 +12,17 @@
     {
       "path": "registry/italia-svg/vercel-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// CC0-1.0. Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands\nexport function VercelLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Vercel</title>\n      <path d=\"m12 1.608 12 20.784H0Z\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// CC0 1.0. Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands\nexport function VercelLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Vercel</title>\n      <path d=\"m12 1.608 12 20.784H0Z\"/>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "CC0-1.0. Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands",
+  "docs": "CC0 1.0. Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands",
   "meta": {
-    "license": "CC0-1.0",
-    "attribution": "Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands"
+    "license": "CC0 1.0",
+    "attribution": "Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands",
+    "provider": "Simple Icons",
+    "source": "https://vercel.com/geist/brands",
+    "geometryLicense": "CC0 1.0",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "guidelines": "https://vercel.com/geist/brands"
   }
 }

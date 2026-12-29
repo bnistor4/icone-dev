@@ -18,6 +18,11 @@
   "docs": "Public domain. Banca di Asti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Banca di Asti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg"
+    "attribution": "Banca di Asti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_di_Asti_-_logo_(Italy).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 60
   }
 }
