@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import mapshaper from 'mapshaper'
+import { provinceAttribution, provinceSource } from '../packages/maps/src/province-source.ts'
 import { macroAreaData, territoryByRegionCode } from '../packages/maps/src/territory.ts'
 
 const COMMIT = 'ba3347df3a53352891109f8198c597a0273684c0'
@@ -18,8 +19,9 @@ const response = await fetch(URL_)
 if (!response.ok) throw new Error(`${response.status} fetching ${URL_}`)
 const input = await response.text()
 
+const simplifyBoundaries = (retention) => `-simplify ${retention}% weighted keep-shapes -filter-islands min-area=8km2`
 const output = await mapshaper.applyCommands(
-  '-i in.geojson -simplify 2.5% weighted keep-shapes -filter-islands min-area=8km2 -o out.geojson format=geojson',
+  `-i in.geojson ${simplifyBoundaries(2.5)} -o out.geojson format=geojson`,
   { 'in.geojson': input },
 )
 const { features } = JSON.parse(output['out.geojson'].toString())
@@ -30,24 +32,31 @@ const mercator = ([lon, lat]) => [
 ]
 const polygons = (geometry) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
 
-const projected = features.map((f) => ({
+const project = (features) => features.map((f) => ({
   properties: f.properties,
   polygons: polygons(f.geometry).map((rings) => rings.map((ring) => ring.map(mercator))),
 }))
 
-const points = projected.flatMap((f) => f.polygons.flat(2))
-const [minX, maxX] = [Math.min(...points.map((p) => p[0])), Math.max(...points.map((p) => p[0]))]
-const [minY, maxY] = [Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1]))]
-const scale = (WIDTH - 2 * PADDING) / (maxX - minX)
-const height = Math.ceil((maxY - minY) * scale + 2 * PADDING)
-const viewBox = `0 0 ${WIDTH} ${height}`
+const fitMap = (projected, maxDimension = Infinity) => {
+  const points = projected.flatMap((f) => f.polygons.flat(2))
+  const [minX, maxX] = [Math.min(...points.map((p) => p[0])), Math.max(...points.map((p) => p[0]))]
+  const [minY, maxY] = [Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1]))]
+  const scale = Math.min((WIDTH - 2 * PADDING) / (maxX - minX), (maxDimension - 2 * PADDING) / (maxY - minY))
+  const width = Math.min(WIDTH, Math.ceil((maxX - minX) * scale + 2 * PADDING))
+  const height = Math.ceil((maxY - minY) * scale + 2 * PADDING)
+  return {
+    viewBox: `0 0 ${width} ${height}`,
+    fit: ([x, y]) => [
+      Math.round(((x - minX) * scale + PADDING) * 10) / 10,
+      Math.round(((y - minY) * scale + PADDING) * 10) / 10,
+    ],
+  }
+}
 
-const fit = ([x, y]) => [
-  Math.round(((x - minX) * scale + PADDING) * 10) / 10,
-  Math.round(((y - minY) * scale + PADDING) * 10) / 10,
-]
+const projected = project(features)
+const { viewBox, fit } = fitMap(projected)
 
-const ringPath = (ring) => {
+const ringPath = (ring, fit) => {
   const pts = ring.map(fit).slice(0, -1)
   const unique = pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1])
   return `M${unique.map((p) => p.join(' ')).join('L')}Z`
@@ -56,7 +65,7 @@ const ringPath = (ring) => {
 const slugify = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
 
-const bounds = (rings) => {
+const bounds = (rings, fit) => {
   const xs = rings[0].map((p) => fit(p)[0])
   const ys = rings[0].map((p) => fit(p)[1])
   const x = Math.min(...xs)
@@ -64,22 +73,27 @@ const bounds = (rings) => {
   return [x, y, Math.max(...xs) - x, Math.max(...ys) - y]
 }
 
+const geometry = (polygons, fit) => {
+  const boxes = polygons.map((polygon) => bounds(polygon, fit))
+  const x = Math.min(...boxes.map((b) => b[0]))
+  const y = Math.min(...boxes.map((b) => b[1]))
+  const w = Math.max(...boxes.map((b) => b[0] + b[2])) - x
+  const h = Math.max(...boxes.map((b) => b[1] + b[3])) - y
+  return {
+    viewBox: [x - 2, y - 2, w + 4, h + 4].map((n) => Math.round(n * 10) / 10).join(' '),
+    path: polygons.flat().map((ring) => ringPath(ring, fit)).join(''),
+  }
+}
+
 const regions = projected
   .map(({ properties: p, polygons }) => {
     const name = NAMES[p.reg_istat_code] ?? p.reg_name
-    const all = polygons.flat()
-    const boxes = polygons.map(bounds)
-    const x = Math.min(...boxes.map((b) => b[0]))
-    const y = Math.min(...boxes.map((b) => b[1]))
-    const w = Math.max(...boxes.map((b) => b[0] + b[2])) - x
-    const h = Math.max(...boxes.map((b) => b[1] + b[3])) - y
     return {
       id: p.reg_iso_3166_2,
       istatCode: p.reg_istat_code,
       name,
       slug: slugify(name),
-      viewBox: [x - 2, y - 2, w + 4, h + 4].map((n) => Math.round(n * 10) / 10).join(' '),
-      path: all.map(ringPath).join(''),
+      ...geometry(polygons, fit),
     }
   })
   .sort((a, b) => a.istatCode.localeCompare(b.istatCode))
@@ -107,6 +121,50 @@ const pathTag = (r, includeIstatCode = false) =>
 
 writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, regions.map((r) => pathTag(r)).join('\n')))
 for (const r of regions) writeFileSync(`${out}svg/regions/${r.slug}.svg`, svg(r.viewBox, pathTag(r)))
+
+const provinceResponse = await fetch(provinceSource)
+if (!provinceResponse.ok) throw new Error(`${provinceResponse.status} fetching ${provinceSource}`)
+const archive = mapshaper.internal.unzipSync(Buffer.from(await provinceResponse.arrayBuffer()))
+const provinceLayer = 'ProvCM01012026_g_WGS84'
+const provinceFiles = Object.fromEntries(Object.entries(archive).filter(([name]) => name.startsWith(`${provinceLayer}.`)))
+const provinceOutput = await mapshaper.applyCommands(
+  `-i ${provinceLayer}.shp -proj wgs84 ${simplifyBoundaries(15)} -o out.geojson format=geojson`,
+  provinceFiles,
+)
+const provinceFeatures = project(JSON.parse(provinceOutput['out.geojson']).features)
+if (provinceFeatures.length !== 110 || new Set(provinceFeatures.map((f) => f.properties.COD_PROV)).size !== 110) {
+  throw new Error('Expected 110 unique ISTAT province codes')
+}
+if (provinceFeatures.some((f) => !regions.some((r) => Number(r.istatCode) === f.properties.COD_REG))) {
+  throw new Error('Province has no matching region')
+}
+
+const provinceHeader = '// Generated by scripts/build-maps.mjs. Do not edit.\n// Source: ISTAT ProvCM, 1 January 2026, CC BY 4.0.\n'
+mkdirSync(`${out}src/province-data`, { recursive: true })
+mkdirSync(`${out}svg/provinces`, { recursive: true })
+for (const region of regions) {
+  const members = provinceFeatures.filter((f) => f.properties.COD_REG === Number(region.istatCode))
+  const map = fitMap(members, WIDTH)
+  const provinces = members.map(({ properties: p, polygons }) => {
+    const istatCode = String(p.COD_PROV).padStart(3, '0')
+    return {
+      id: `province-${istatCode}`,
+      istatCode,
+      name: p.DEN_UTS,
+      abbreviation: p.SIGLA,
+      type: p.TIPO_UTS,
+      ...geometry(polygons, map.fit),
+    }
+  }).sort((a, b) => a.istatCode.localeCompare(b.istatCode))
+  const data = { regionCode: region.istatCode, viewBox: map.viewBox, provinces }
+  writeFileSync(`${out}src/province-data/${region.istatCode}.ts`, `${provinceHeader}import type { ProvinceMap } from '../provinces.js'\n\nexport const provinceMap: ProvinceMap = ${JSON.stringify(data, null, 2)}\n`)
+  for (const p of provinces) {
+    writeFileSync(`${out}svg/provinces/${p.istatCode}.svg`, svg(p.viewBox, `<metadata>${provinceAttribution}</metadata>\n${pathTag(p, true)}`))
+  }
+}
+writeFileSync(`${out}src/province-data/index.ts`, `${provinceHeader}export const provinceLoaders = {\n${regions
+  .map((r) => `  '${r.istatCode}': () => import('./${r.istatCode}.js'),\n`).join('')}}\n`)
+console.log(`Wrote ${provinceFeatures.length} provinces in ${regions.length} regional groups`)
 
 const tagged = JSON.parse(input)
 for (const { properties } of tagged.features) {

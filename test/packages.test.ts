@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import * as brandsPkg from '@italia-svg/brands'
 import * as iconsPkg from '@italia-svg/icons'
 import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@italia-svg/maps'
+import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
 import { describe, expect, it } from 'vitest'
 
 const parse = (svg: string) => {
@@ -103,13 +104,51 @@ describe('package separation', () => {
   it.each(['icons', 'maps'])('%s does not depend on brands', (pkg) => {
     const manifest = readFileSync(inPackage(pkg, 'package.json'), 'utf8')
     expect(manifest).not.toContain('@italia-svg/brands')
-    const source = readdirSync(inPackage(pkg, 'src')).map((f) => readFileSync(inPackage(pkg, 'src', f), 'utf8'))
+    const source = readdirSync(inPackage(pkg, 'src'), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => readFileSync(join(entry.parentPath, entry.name), 'utf8'))
     expect(source.join('')).not.toContain('@italia-svg/brands')
   })
 
   it('icons and brands share no asset names', () => {
     const names = new Set(files('icons'))
     expect(files('brands').filter((n) => names.has(n))).toEqual([])
+  })
+})
+
+describe('@italia-svg/maps/provinces', () => {
+  it('covers all 110 ISTAT units in their regions and ships the same geometry as standalone SVGs', async () => {
+    const codes = new Set<string>()
+    for (const region of regions) {
+      const map = await loadProvinces(region.istatCode)
+      expect(map?.regionCode).toBe(region.istatCode)
+      expect(map?.provinces.length).toBeGreaterThan(0)
+      expect(map!.viewBox.split(' ').map(Number).slice(2).every((n) => n > 0)).toBe(true)
+      for (const province of map!.provinces) {
+        expect(province.istatCode).toMatch(/^\d{3}$/)
+        expect(codes.has(province.istatCode)).toBe(false)
+        codes.add(province.istatCode)
+        const svg = parse(provinceSvg(province))
+        const asset = parse(readFileSync(inPackage('maps', 'svg', 'provinces', `${province.istatCode}.svg`), 'utf8'))
+        for (const root of [svg, asset]) {
+          expect(root.getAttribute('viewBox')).toBe(province.viewBox)
+          const path = root.querySelector('path')
+          expect(path?.getAttribute('id')).toBe(`province-${province.istatCode}`)
+          expect(path?.getAttribute('data-istat-code')).toBe(province.istatCode)
+          expect(path?.getAttribute('d')).toBe(province.path)
+          expect(root.querySelector('metadata')?.textContent).toContain('CC BY 4.0')
+        }
+      }
+    }
+    expect(codes.size).toBe(110)
+    expect(readdirSync(inPackage('maps', 'svg', 'provinces')).sort()).toEqual([...codes].sort().map((code) => `${code}.svg`))
+    expect((await loadProvinces('12'))?.provinces).toContainEqual(expect.objectContaining({
+      name: 'Roma', istatCode: '058', type: 'Città metropolitana',
+    }))
+    expect((await loadProvinces('20'))?.provinces.map(({ istatCode }) => istatCode)).toEqual([
+      '112', '113', '114', '115', '116', '117', '118', '119',
+    ])
+    expect(await loadProvinces('99')).toBeUndefined()
   })
 })
 
