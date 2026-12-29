@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
 import type { Asset } from '../lib/assets'
@@ -14,6 +14,8 @@ const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
+// Masks and clip paths must not resolve to the grid card's copy, which is not rendered while offscreen
+const ownIds = (svg: string) => svg.replace(/(\sid="|url\(#|href="#)/g, '$1inspector-')
 const downloadIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
@@ -112,8 +114,9 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
                 <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>
               ))}
             </div>
-            <div className="preview-sizes" data-replay={replay > 0} key={replay}>
-              <Svg svg={drawableSvg(asset, preview)} className="glyph" />
+            <div className={`preview-sizes ${asset.kind}`} data-replay={replay > 0} key={replay}
+              style={{ '--preview-size': `${size}px` } as CSSProperties}>
+              <Svg svg={ownIds(drawableSvg(asset, preview))} className="glyph" crop={asset.kind === 'brand'} />
             </div>
             <div className="ruler" role="group" aria-label="Dimensione anteprima">
               {[...new Set([...ruler, appearance.size])].sort((a, b) => a - b).map((sample) => (

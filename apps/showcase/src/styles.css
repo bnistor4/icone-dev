@@ -176,6 +176,11 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .card .glyph, .inspector-preview .glyph { color: var(--icon-color); }
 .card .glyph > svg { width: var(--preview-size); height: var(--preview-size); }
 .card.icon .glyph > svg { stroke-width: var(--preview-stroke); }
+/* Logos are mostly wide lettering, which reads much smaller than an icon at the same size */
+.card.brand .glyph > svg {
+  width: calc(var(--preview-size) * 2); height: calc(var(--preview-size) * 1.5); max-width: 100%;
+}
+.card.brand { width: 100%; min-height: max(112px, calc(var(--preview-size) * 1.5 + 74px)); }
 [data-theme='graphite'] .official .card .glyph {
   padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: var(--preview-color, #1b1b1c);
 }
@@ -298,6 +303,12 @@ body:has(.inspector[open]) { overflow: hidden; }
 .stage-switch .button[aria-pressed='true'], .ruler .button[aria-pressed='true'] { background: var(--stage-ink); color: var(--stage-bg); }
 .ruler .button { font-family: var(--font-mono); }
 .preview-sizes { flex: 1; display: grid; align-self: stretch; place-items: center; min-height: 108px; }
+/* The inspector has room to spare, so logos scale up much further than in the grid */
+.preview-sizes.brand { grid-template-columns: minmax(0, 1fr); }
+.preview-sizes.brand .glyph { display: flex; justify-content: center; width: 100%; }
+.preview-sizes.brand .glyph > svg {
+  width: calc(var(--preview-size) * 6); height: calc(var(--preview-size) * 4); max-width: 100%;
+}
 .inspector-preview .replay { min-height: 28px; color: var(--ink); }
 .inspector-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow: auto; }
 .inspector-body > * { flex: none; }

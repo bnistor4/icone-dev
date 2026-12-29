@@ -10,7 +10,7 @@ import { crc32 } from 'node:zlib'
 import { createElement, isValidElement, type FC, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
@@ -838,6 +838,87 @@ describe('showcase', () => {
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
+  })
+
+  it('measures logos only once they are on screen, in one batch, and reuses the result', async () => {
+    const watched = new Set<Element>()
+    let notify: (entries: { target: Element; isIntersecting: boolean }[]) => void = () => {}
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: typeof notify) { notify = callback }
+      observe(target: Element) { watched.add(target) }
+      unobserve(target: Element) { watched.delete(target) }
+    })
+    const log: string[] = []
+    const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
+    proto.getBBox = () => { log.push('read'); return { x: 0, y: 8, width: 24, height: 8 } }
+    const setAttribute = Element.prototype.setAttribute
+    vi.spyOn(Element.prototype, 'setAttribute').mockImplementation(function (this: Element, name, value) {
+      if (name === 'viewBox') log.push('write')
+      setAttribute.call(this, name, value)
+    })
+    onTestFinished(() => { delete proto.getBBox })
+    const u = user()
+    render(<App />)
+    const host = (label: string) => screen.getByLabelText(label).querySelector('.glyph')!
+    const viewBox = (root: Element) => root.querySelector('svg')!.getAttribute('viewBox')
+    const show = (...targets: Element[]) => notify(targets.map((target) => ({ target, isIntersecting: true })))
+    expect(log).not.toContain('read')
+
+    const barilla = host('Anteprima Barilla')
+    const campari = host('Anteprima Campari')
+    log.length = 0
+    notify([{ target: barilla, isIntersecting: false }])
+    expect(log).toEqual([])
+    show(barilla, campari)
+    expect(log).toEqual(['read', 'read', 'write', 'write'])
+    expect(viewBox(barilla)).toBe('0 8 24 8')
+    expect(watched.has(barilla)).toBe(false)
+
+    log.length = 0
+    await u.click(screen.getByLabelText('Anteprima Barilla'))
+    const cached = screen.getByRole('dialog', { name: 'Barilla' }).querySelector('.preview-sizes .glyph')!
+    expect(viewBox(cached)).toBe('0 8 24 8')
+    expect(log).not.toContain('read')
+    await u.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Chiudi' }))
+
+    await u.click(screen.getByLabelText('Anteprima Lavazza'))
+    const unseen = screen.getByRole('dialog', { name: 'Lavazza' }).querySelector('.preview-sizes .glyph')!
+    expect(viewBox(unseen)).toBe('0 0 24 24')
+    show(unseen)
+    expect(viewBox(unseen)).toBe('0 8 24 8')
+  })
+
+  it('crops brand previews to the drawing, leaving icons and copied files square', async () => {
+    const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
+    proto.getBBox = () => ({ x: -1, y: 9, width: 26, height: 6 })
+    onTestFinished(() => { delete proto.getBBox })
+    const u = user()
+    render(<App />)
+    const viewBox = (root: Element) => root.querySelector('.glyph > svg')!.getAttribute('viewBox')
+    expect(viewBox(screen.getByLabelText('Anteprima Ferrari'))).toBe('0 9 24 6')
+    expect(viewBox(screen.getByLabelText('Anteprima Moka'))).toBe('0 0 24 24')
+
+    await u.click(screen.getByLabelText('Copia SVG Ferrari'))
+    expect(await navigator.clipboard.readText()).toContain('viewBox="0 0 24 24"')
+
+    await u.click(screen.getByLabelText('Anteprima Ferrari'))
+    const dialog = screen.getByRole('dialog', { name: 'Ferrari' })
+    await u.click(within(dialog).getByRole('button', { name: '48px' }))
+    const stage = dialog.querySelector<HTMLElement>('.preview-sizes')!
+    expect(stage.style.getPropertyValue('--preview-size')).toBe('48px')
+    expect(viewBox(stage)).toBe('0 9 24 6')
+  })
+
+  it('gives the inspector preview its own ids, leaving copied files alone', async () => {
+    history.replaceState(null, '', encodeAssetHash({ kind: 'brand', name: 'telepass' }, defaultAppearance))
+    render(<App />)
+    const dialog = screen.getByRole('dialog', { name: 'Telepass' })
+    const stage = dialog.querySelector('.preview-sizes')!
+    const ids = [...stage.querySelectorAll('[id]')].map(({ id }) => id)
+    expect(ids.length).toBeGreaterThan(0)
+    for (const id of ids) expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1)
+    for (const [, id] of stage.innerHTML.matchAll(/url\(#([^)]+)\)/g)) expect(ids).toContain(id.replace(/&quot;/g, ''))
+    expect(dialog.querySelector('pre')!.textContent).not.toContain('inspector-')
   })
 
   it('credits Wikimedia Commons and displays the file license from brand metadata', async () => {
