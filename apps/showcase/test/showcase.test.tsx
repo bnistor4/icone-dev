@@ -68,6 +68,31 @@ describe('ColorPicker', () => {
     expect(onPreviewColor).not.toHaveBeenCalled()
   })
 
+  it.each(['Enter', 'blur'])('restores the committed color when %s rejects a HEX draft with a valid prefix', async (submission) => {
+    const user = userEvent.setup()
+    const onCommitColor = vi.fn()
+    render(<ColorPicker color="#FF0000" presets={[]} onCommitColor={onCommitColor} onPreviewColor={vi.fn()} />)
+
+    await user.click(trigger())
+    const input = hexField()
+    await user.clear(input)
+    await user.type(input, '#123')
+    expect(trigger().textContent).toBe('#112233')
+    await user.type(input, '4')
+    if (submission === 'Enter') await user.keyboard('{Enter}')
+    else await user.tab()
+
+    expect(input.value).toBe('#1234')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(trigger().textContent).toBe('#FF0000')
+    expect(onCommitColor).not.toHaveBeenCalled()
+    const hue = within(panel()).getByRole('slider', { name: 'Tonalità' })
+    expect(hue.getAttribute('aria-valuenow')).toBe('0')
+    hue.focus()
+    await user.keyboard('{End}')
+    expect(onCommitColor).toHaveBeenLastCalledWith('#FF0000')
+  })
+
   it('dismisses on Escape and outside clicks, returning focus without committing a draft', async () => {
     const user = userEvent.setup()
     const onCommitColor = vi.fn()

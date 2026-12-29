@@ -206,7 +206,10 @@ export function ColorPicker({ color, presets, onPreviewColor, onCommitColor }: P
     if (drag.current || field.value === committed.current) return
     const hex = normalizeHex(field.value)
     if (hex) commit(hex)
-    else field.setAttribute('aria-invalid', 'true')
+    else {
+      paint(toHsv(normalizeHex(committed.current) ?? seed), committed.current, false)
+      field.setAttribute('aria-invalid', 'true')
+    }
   }
 
   const swatch = (hex: string) => (
