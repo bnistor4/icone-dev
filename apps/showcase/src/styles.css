@@ -150,6 +150,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .section-head h2 { font-size: var(--text-base); }
 .section-head code { color: var(--ink-3); font-size: var(--text-xs-plus); }
 .section-head .meta { margin-left: auto; }
+.section-head > .button { margin-inline-start: auto; }
 .catalog-notice { margin: 8px 0; }
 .grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr)); gap: var(--grid-gap);
@@ -163,6 +164,12 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .card:hover, .card:focus-within { z-index: 1; border-color: var(--tile-border-hover); box-shadow: var(--tile-shadow-hover); }
 .card[data-selected='true'] { outline: 1.5px solid var(--accent); box-shadow: 0 0 0 4px var(--select-ring-soft); }
+.card[data-in-zip='true'] { border-color: var(--accent); }
+.button.zip-toggle {
+  width: 32px; min-height: 32px; padding: 0; font-size: var(--text-base); line-height: 1;
+}
+.button.zip-toggle[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.card > .zip-toggle { position: absolute; inset: 4px 4px auto auto; }
 .card .glyph, .inspector-preview .glyph { color: var(--icon-color); }
 [data-theme='graphite'] .official .card .glyph {
   padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: #1b1b1c;
@@ -232,10 +239,13 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .panel .actions { margin-top: 10px; }
 .region-shape svg { max-width: 100%; width: 120px; height: 120px; fill: var(--accent); }
 .region-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 12px; list-style: none; }
+.region-list li { display: flex; }
 .region-list button {
   padding: 5px 7px; font: var(--text-xs-plus) var(--font-mono); background: var(--bg);
   border: 1px solid var(--line); border-radius: var(--radius-control);
 }
+.region-list button:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.region-list .zip-toggle { border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 0; }
 .region-list button.is-selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .map-side > .notice { padding: 0 12px 12px; }
 .map-studio { display: grid; gap: 12px; }
@@ -293,6 +303,19 @@ body:has(.inspector[open]) { overflow: hidden; }
 .code-tag { color: var(--code-tag); }
 .code-keyword { color: var(--code-keyword); font-weight: 600; }
 .inspector-body .notice { margin-top: 12px; }
+.registry-install { display: grid; gap: 8px; margin-top: 12px; }
+.registry-install > code {
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-tile); background: var(--surface);
+  font-size: var(--text-xs); overflow-wrap: anywhere;
+}
+.selection-bar {
+  position: fixed; inset: auto auto max(12px, env(safe-area-inset-bottom)) 50%; translate: -50% 0;
+  z-index: var(--z-header); display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 6px; width: max-content; max-width: calc(100% - 24px); padding: 8px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-panel);
+}
+.showcase:has(> .selection-bar) .site-footer { padding-bottom: 72px; }
+.selection-bar ~ .toast-region { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px); }
 .toast-region { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: var(--z-toast); pointer-events: none; }
 .toast {
   position: relative; display: block; padding: 10px 14px; border-radius: var(--radius-control); background: var(--promo-bg);

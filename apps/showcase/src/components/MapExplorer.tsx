@@ -2,6 +2,7 @@ import { italySvg, regions, regionSvg, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
+import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
@@ -13,6 +14,8 @@ const full = italySvg()
 
 interface Props {
   matching: readonly Region[]
+  selection: ReadonlySet<string>
+  onToggleSelection: (key: string) => void
   painting: boolean
   state: MapState
   onPaintingChange: (painting: boolean) => void
@@ -20,7 +23,7 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ matching, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ matching, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
   const [hovered, setHovered] = useState<Region | null>(null)
   const [color, setColor] = useState(palette[0])
@@ -165,11 +168,15 @@ export function MapExplorer({ matching, painting, state, onPaintingChange, onSta
           <ul className="region-list" aria-label="Regioni italiane">
             {matching.map((region) => {
               const pressed = painting ? Boolean(state.fills[region.id]) : selected?.id === region.id
+              const key = regionKey(region)
+              const inZip = selection.has(key)
               return (
                 <li key={region.id}>
                   <button type="button" className={pressed ? 'is-selected' : ''} aria-pressed={pressed} onClick={() => chooseRegion(region)}>
                     {region.name}
                   </button>
+                  <button className="button zip-toggle" type="button" aria-label={`Seleziona ${region.name} per ZIP`}
+                    aria-pressed={inZip} onClick={() => onToggleSelection(key)}>{inZip ? '✓' : '+'}</button>
                 </li>
               )
             })}

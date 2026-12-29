@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
-import type { Asset } from '../lib/assets'
+import { assetKey, type Asset } from '../lib/assets'
 import { svgToJsx } from '../lib/jsx'
 import type { Effects } from '../lib/settings'
 import { CopyButton } from './CopyButton'
@@ -12,11 +12,13 @@ interface Props {
   effects: Effects
   featured?: readonly Asset[]
   selected?: string
+  selection: ReadonlySet<string>
+  onToggleSelection: (key: string) => void
   onOpen: (asset: Asset) => void
   onFeedback: (message: string) => void
 }
 
-export function AssetGrid({ assets, appearance, effects, featured, selected, onOpen, onFeedback }: Props) {
+export function AssetGrid({ assets, appearance, effects, featured, selected, selection, onToggleSelection, onOpen, onFeedback }: Props) {
   const ref = useRef<HTMLUListElement>(null)
   const positions = useRef(new Map<string, DOMRect>())
   const signature = assets.map((asset) => asset.name).join(' ')
@@ -71,17 +73,22 @@ export function AssetGrid({ assets, appearance, effects, featured, selected, onO
     }}>
       {assets.map((asset, index) => {
         const svg = assetSvg(asset, appearance)
+        const key = assetKey(asset)
+        const inZip = selection.has(key)
         return (
-          <li key={`${asset.kind}-${asset.name}`}
+          <li key={key}
             className={`card ${asset.kind}${featured?.includes(asset) ? ' featured' : ''}`}
             data-asset={asset.name}
             data-selected={selected === asset.name}
+            data-in-zip={inZip}
             style={{ '--tile-index': Math.min(index, 20) } as CSSProperties}>
             <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${asset.title}`}>
               <Svg svg={drawableSvg(asset, appearance)} className="glyph" />
               <span className="title">{asset.title}</span>
               <span className="chip-name" aria-hidden="true">{asset.title}</span>
             </button>
+            <button className="button zip-toggle" type="button" aria-label={`Seleziona ${asset.title} per ZIP`}
+              aria-pressed={inZip} onClick={() => onToggleSelection(key)}>{inZip ? '✓' : '+'}</button>
             <div className="quick-copy">
               <CopyButton label="SVG" text={svg} describe={`Copia SVG ${asset.title}`} onFeedback={onFeedback} />
               <CopyButton label="JSX" text={svgToJsx(svg, asset.component)} describe={`Copia JSX ${asset.title}`} onFeedback={onFeedback} />
