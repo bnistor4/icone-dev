@@ -162,19 +162,18 @@ export function MapExplorer({ matching, painting, state, onPaintingChange, onSta
               <CopyButton label="JSX Italia" text={svgToJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
             </div>
           </section>}
-          {!painting && <ul className="region-list">
-            {matching.map((region) => (
-              <li key={region.id}>
-                <button
-                  type="button"
-                  className={selected?.id === region.id ? 'is-selected' : ''}
-                  onClick={() => chooseRegion(region)}
-                >
-                  {region.name}
-                </button>
-              </li>
-            ))}
-          </ul>}
+          <ul className="region-list" aria-label="Regioni italiane">
+            {matching.map((region) => {
+              const pressed = painting ? Boolean(state.fills[region.id]) : selected?.id === region.id
+              return (
+                <li key={region.id}>
+                  <button type="button" className={pressed ? 'is-selected' : ''} aria-pressed={pressed} onClick={() => chooseRegion(region)}>
+                    {region.name}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
           <p className="notice">Confini: ISTAT via openpolis/geojson-italy, CC BY 4.0.</p>
         </aside>
       </div>
