@@ -92,11 +92,21 @@ describe('@italia-svg/mcp tools', () => {
 
   it('finds and retrieves the ’nduja icon using a straight apostrophe', () => {
     const search = (query: string) => call('search_assets', { query, type: 'icon' })
-    for (const query of ["'nduja", 'nduja']) {
+    for (const query of ["'nduja", '’nduja', 'nduja']) {
       expect(search(query).results[0]).toMatchObject({ name: 'burnia-nduja' })
     }
     expect(search("'nduja toscana")).toEqual({ total: 0, results: [] })
     expect(call('get_svg', { name: "Vasetto di 'nduja" })).toMatchObject({ name: 'burnia-nduja', type: 'icon' })
+  })
+
+  it.each([
+    ['fico india', 'icon', 'fico-dindia'],
+    ['fico d’India', 'icon', 'fico-dindia'],
+    ['giro italia', 'icon', 'casco-ciclismo'],
+    ['giro d’Italia', 'icon', 'casco-ciclismo'],
+    ['A.C. Milan', 'brand', 'ac-milan'],
+  ] as const)('finds %s across punctuation and elision', (query, type, name) => {
+    expect(searchAssets({ query, type }).results.map((asset) => asset.name)).toContain(name)
   })
 
   it('ranks normalized names and aliases and expands thematic synonyms', () => {

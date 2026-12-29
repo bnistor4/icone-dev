@@ -1,7 +1,6 @@
 export const normalize = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '')
     .replace(/\b(?:[a-z]\.\s*)+[a-z]\b\.?/g, (initials) => initials.replace(/[.\s]/g, ''))
-    .replace(/[’']/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
 const groups = [
