@@ -799,6 +799,34 @@ describe('showcase', () => {
     }
   })
 
+  it('uses the latest size, stroke and color for both gallery copy formats', async () => {
+    const u = user()
+    render(<App />)
+    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '32' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Stroke' }), { target: { value: '1.5' } })
+    await u.click(screen.getByRole('button', { name: '#E8382C' }))
+    await u.click(screen.getByLabelText('Copia SVG Pizza'))
+    const svg = await navigator.clipboard.readText()
+    expect(svg).toContain('width="32"')
+    expect(svg).toContain('height="32"')
+    expect(svg).toContain('stroke-width="1.5"')
+    expect(svg).toContain('stroke="#E8382C"')
+    await u.click(screen.getByLabelText('Copia JSX Pizza'))
+    expect(await navigator.clipboard.readText()).toBe(svgToJsx(svg, 'PizzaIcon'))
+  })
+
+  it('keeps matching gallery nodes mounted when changing tabs and filters', () => {
+    render(<App />)
+    const preview = screen.getByLabelText('Anteprima Moka')
+    const grid = preview.closest('.grid')
+    fireEvent.click(screen.getByRole('button', { name: /^Icone / }))
+    expect(screen.getByLabelText('Anteprima Moka')).toBe(preview)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'moka' } })
+    expect(screen.getByLabelText('Anteprima Moka')).toBe(preview)
+    expect(preview.closest('.grid')).toBe(grid)
+    expect(screen.queryByLabelText('Anteprima Pizza')).toBeNull()
+  })
+
   it('copies brands in the official colour unless turned off', async () => {
     const u = user()
     render(<App />)
@@ -878,12 +906,16 @@ describe('showcase', () => {
   it('updates SVG previews and offers all four formats in the inspector modal', async () => {
     const u = user()
     render(<App />)
+    const opener = screen.getByLabelText('Anteprima Moka')
+    const preview = opener.querySelector('svg')
     fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '32' } })
     fireEvent.change(screen.getByRole('slider', { name: 'Stroke' }), { target: { value: '2.5' } })
     await u.click(screen.getByRole('button', { name: '#E8382C' }))
-    const opener = screen.getByLabelText('Anteprima Moka')
-    expect(opener.querySelector('svg')?.getAttribute('width')).toBe('32')
-    expect(opener.querySelector('svg')?.getAttribute('stroke')).toBe('#E8382C')
+    expect(opener.querySelector('svg')).toBe(preview)
+    const style = opener.closest<HTMLElement>('.catalog-content')!.style
+    expect(style.getPropertyValue('--preview-size')).toBe('32px')
+    expect(style.getPropertyValue('--preview-stroke')).toBe('2.5')
+    expect(opener.closest<HTMLElement>('.showcase')!.style.getPropertyValue('--icon-color')).toBe('#E8382C')
     await u.click(opener)
     const dialog = screen.getByRole('dialog', { name: 'Moka' })
     const inspector = within(dialog)

@@ -3,7 +3,7 @@ import { copyText } from '../lib/clipboard'
 
 interface Props {
   label: string
-  text: string
+  text: string | (() => string)
   /** Accessible name, when the visible label is ambiguous */
   describe?: string
   onFeedback?: (message: string) => void
@@ -18,17 +18,17 @@ export function CopyButton({ label, text, describe, onFeedback }: Props) {
     return () => clearTimeout(timer)
   }, [status])
 
-  const copy = () =>
-    copyText(text).then(
-      () => {
-        setStatus('copied')
-        onFeedback?.('Copiato negli appunti')
-      },
-      () => {
-        setStatus('failed')
-        onFeedback?.('Impossibile copiare negli appunti')
-      },
-    )
+  const copy = async () => {
+    try {
+      await copyText(typeof text === 'string' ? text : text())
+    } catch {
+      setStatus('failed')
+      onFeedback?.('Impossibile copiare negli appunti')
+      return
+    }
+    setStatus('copied')
+    onFeedback?.('Copiato negli appunti')
+  }
 
   return (
     <button type="button" className={`button ${status}`} onClick={copy} aria-label={describe}>

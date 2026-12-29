@@ -158,10 +158,12 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .card {
   position: relative; min-width: 0; min-height: 112px; aspect-ratio: 1; display: flex;
+  content-visibility: auto; contain-intrinsic-size: auto 112px;
   border: 1px solid var(--tile-border); border-radius: var(--tile-radius); background: var(--tile-bg);
   box-shadow: var(--tile-shadow);
   transition: translate var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), border-color var(--dur-fast);
 }
+.card:focus-within { content-visibility: visible; }
 .card:hover, .card:focus-within { z-index: 1; border-color: var(--tile-border-hover); box-shadow: var(--tile-shadow-hover); }
 .card[data-selected='true'] { outline: 1.5px solid var(--accent); box-shadow: 0 0 0 4px var(--select-ring-soft); }
 .card[data-in-zip='true'] { border-color: var(--accent); }
@@ -171,8 +173,10 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .button.zip-toggle[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .card > .zip-toggle { position: absolute; inset: 4px 4px auto auto; }
 .card .glyph, .inspector-preview .glyph { color: var(--icon-color); }
+.card .glyph > svg { width: var(--preview-size); height: var(--preview-size); }
+.card.icon .glyph > svg { stroke-width: var(--preview-stroke); }
 [data-theme='graphite'] .official .card .glyph {
-  padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: #1b1b1c;
+  padding: 6px; border-radius: var(--radius-chip); background: #f4f4fa; color: var(--preview-color, #1b1b1c);
 }
 .preview {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-content: center;
