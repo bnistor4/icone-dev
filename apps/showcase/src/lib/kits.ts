@@ -14,6 +14,9 @@ export interface Kit {
 }
 
 const catalog = [...iconAssets, ...brandAssets(true)]
+const mapAttribution = 'Region geometry © ISTAT (https://www.istat.it/), published by openpolis/geojson-italy '
+  + '(https://github.com/openpolis/geojson-italy), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). '
+  + 'Modified: simplified, small islands removed, reprojected to Web Mercator.'
 
 function pick(kind: 'icon' | 'brand', ...names: string[]): KitAsset[] {
   return names.map((name) => {
@@ -64,5 +67,6 @@ export function kitSprite(kit: Kit): string {
     .replace(/^<svg\b([^>]*)>/, (_, attributes: string) =>
       `<symbol id="${id}"${attributes.replace(/ (?:xmlns|width|height|role)="[^"]*"/g, '')}>`)
     .replace(/<\/svg>$/, '</symbol>'))
-  return `<svg xmlns="http://www.w3.org/2000/svg"><defs>${symbols.join('')}</defs></svg>`
+  const attribution = kit.assets.some(({ id }) => id.startsWith('map-')) ? `<!-- ${mapAttribution} -->` : ''
+  return `<svg xmlns="http://www.w3.org/2000/svg">${attribution}<defs>${symbols.join('')}</defs></svg>`
 }

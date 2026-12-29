@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { brandAssets, iconAssets } from '../apps/showcase/src/lib/assets'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
+import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches } from '../apps/showcase/src/lib/search'
 import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
@@ -126,6 +127,24 @@ describe('map sharing', () => {
   })
 })
 
+describe('kit sprites', () => {
+  it('keeps the map geometry attribution inside the Regions sprite only', () => {
+    for (const kit of kits) {
+      const svg = new DOMParser().parseFromString(kitSprite(kit), 'image/svg+xml')
+      expect(svg.querySelector('parsererror')).toBeNull()
+      const attribution = Array.from(svg.documentElement.childNodes).find((node) => node.nodeType === Node.COMMENT_NODE)
+      if (kit.id === 'regioni-italia') {
+        expect(attribution?.textContent).toContain('© ISTAT (https://www.istat.it/)')
+        expect(attribution?.textContent).toContain('https://github.com/openpolis/geojson-italy')
+        expect(attribution?.textContent).toContain('CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)')
+        expect(attribution?.textContent).toContain('Modified: simplified, small islands removed, reprojected to Web Mercator.')
+      } else {
+        expect(attribution).toBeUndefined()
+      }
+    }
+  })
+})
+
 describe('showcase', () => {
   const user = () => userEvent.setup()
   const downloads = () => {
@@ -171,6 +190,8 @@ describe('showcase', () => {
     expect(svg.querySelector('parsererror')).toBeNull()
     expect(svg.querySelectorAll('symbol')).toHaveLength(8)
     expect(svg.querySelector('symbol#brand-satispay')?.hasAttribute('viewBox')).toBe(true)
+    await u.click(section.getByRole('button', { name: 'Copia kit Regioni d’Italia' }))
+    expect(await navigator.clipboard.readText()).toContain('<!-- Region geometry © ISTAT')
     await u.click(section.getByRole('button', { name: 'Scarica SVG kit Regioni d’Italia' }))
     expect(files).toEqual(['regioni-italia.svg'])
     createObjectURL.mockImplementationOnce(() => { throw new Error('Unavailable') })
