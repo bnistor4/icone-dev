@@ -113,6 +113,7 @@ export function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="logo" href="#top" onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
             window.scrollTo(0, 0)
           }}><img src="./favicon.svg" alt="" width="28" height="28" />Italia SVG</a>

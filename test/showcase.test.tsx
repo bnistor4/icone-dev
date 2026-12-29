@@ -129,6 +129,28 @@ describe('showcase', () => {
     }
   })
 
+  it('preserves default logo navigation for modified and non-primary clicks', () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const wasPrevented: boolean[] = []
+    const record = (event: MouseEvent) => {
+      wasPrevented.push(event.defaultPrevented)
+      event.preventDefault()
+    }
+    try {
+      render(<App />)
+      window.addEventListener('click', record)
+      const logo = screen.getByRole('link', { name: 'Italia SVG' })
+      for (const options of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+        fireEvent.click(logo, options)
+      }
+      expect(wasPrevented).toEqual([false, false, false, false, false])
+      expect(scroll).not.toHaveBeenCalled()
+    } finally {
+      window.removeEventListener('click', record)
+      scroll.mockRestore()
+    }
+  })
+
   it('copies SVG and JSX in one click', async () => {
     const u = user()
     render(<App />)
