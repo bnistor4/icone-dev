@@ -1,4 +1,4 @@
-import type { Region } from '@italia-svg/maps'
+import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
 import { useEffect, useState } from 'react'
 import { componentName, svgToJsx } from '../lib/jsx'
@@ -36,7 +36,7 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
           {map ? (hovered ?? selected)?.name ?? `Seleziona una provincia: ${region.name}`
             : failed ? 'Impossibile caricare le province' : 'Caricamento province…'}
         </p>
-        {map && (
+        {map ? (
           <svg className="map" viewBox={map.viewBox} role="group" aria-label={`Province: ${region.name}`}>
             {map.provinces.map((province) => (
               <path key={province.id} d={province.path} role="button" tabIndex={0} aria-label={province.name}
@@ -51,7 +51,7 @@ export function ProvinceExplorer({ region, onFeedback }: Props) {
                 onFocus={() => setHovered(province)} onBlur={() => setHovered(null)} />
             ))}
           </svg>
-        )}
+        ) : <svg className="map" viewBox={viewBox} aria-hidden="true" />}
       </div>
       <aside className="map-side">
         <section className="panel" aria-label="Provincia selezionata">

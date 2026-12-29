@@ -581,6 +581,20 @@ describe('showcase', () => {
     expect(screen.getByRole('group', { name: 'Mappa delle regioni italiane' })).toBeDefined()
   })
 
+  it('keeps the map canvas sized while province geometry loads', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const map = screen.getByRole('group', { name: 'Mappa delle regioni italiane' })
+    const regionViewBox = map.getAttribute('viewBox')
+    fireEvent.click(within(map).getByRole('button', { name: 'Lazio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
+
+    const canvas = screen.getByText('Caricamento province…').parentElement
+    expect(canvas?.querySelector('svg.map[aria-hidden="true"]')?.getAttribute('viewBox')).toBe(regionViewBox)
+    const provinces = await screen.findByRole('group', { name: 'Province: Lazio' })
+    expect(canvas?.querySelector('svg.map')).toBe(provinces)
+  })
+
   it('returns to filtered regions when a search excludes the open province map', async () => {
     const u = user()
     history.replaceState(null, '', '#maps')
