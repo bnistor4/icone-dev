@@ -182,6 +182,7 @@ const topics = [
       code: flagComponent('Bandiera italiana'),
       download: 'Scarica la bandiera italiana (SVG)',
       sections: [['Tricolore e altre icone a bandiera', flags]],
+      installNote: 'Il comando installa icon-flag, un’icona stilizzata monocromatica 24×24 che usa currentColor. Per il tricolore a colori in formato 3:2, scarica invece il file SVG qui sopra.',
       note: `Colori ufficiali (DPCM 14 aprile 2006, art. 31): ${flagPalette(['verde', 'bianco', 'rosso'])}. I valori HEX sono approssimazioni per il web.`,
     },
     en: {
@@ -194,6 +195,7 @@ const topics = [
       code: flagComponent('Italian flag'),
       download: 'Download the Italian flag (SVG)',
       sections: [['Tricolour and related flag icons', flags]],
+      installNote: 'This command installs icon-flag, a monochrome 24×24 outline icon that uses currentColor. For the full-colour 3:2 tricolour, download the SVG above instead.',
       note: `Official colours (Italian decree of 14 April 2006, art. 31): ${flagPalette(['green', 'white', 'red'])}. HEX values are web approximations.`,
     },
   },
@@ -353,7 +355,7 @@ ${topic.map ? `<div class="map">${topic.map}</div>\n<p><a href="../svg/italia.sv
 ${topic.preview ? `<figure class="asset" role="img" aria-label="${escape(page.previewLabel)}">${topic.preview.svg}</figure>\n<p><a href="../${topic.preview.path}" download>${escape(page.download)}</a></p>` : ''}
 ${page.sections.map(([heading, list]) => `<h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul>`).join('\n')}
 ${code ? `<h2>${text.use}</h2>\n${snippet(code)}` : ''}
-${topic.registryItems ? `<h2>${text.install}</h2>\n${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
+${topic.registryItems ? `<h2>${text.install}</h2>\n${page.installNote ? `<p>${escape(page.installNote)}</p>\n` : ''}${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
 <p>${text.unpublished} <a href="${repository}">GitHub</a></p>
 <p class="note">${escape(page.note)}</p>
 <h2>${text.more}</h2>

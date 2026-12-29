@@ -133,6 +133,7 @@ describe('SEO build output', () => {
       expect(html).toContain('href="../svg/icons/flag.svg"')
       expect(html).toContain('Pantone 17-6153 TCX')
       expect(html).toContain('registry/icon-flag.json')
+      expect(html).toMatch(/<p>[^<]*icon-flag[^<]*24×24[^<]*currentColor[^<]*3:2[^<]*<\/p>\s*<pre><code>npx shadcn/)
     }
   })
 
