@@ -1,247 +1,312 @@
 /* ==========================================================================
-   Pixel Blueprint Studio — Design System Tokens
-   Mix: Bloub (bloub.meowsora.com) + Icomo (icomo-ten.vercel.app) + Pixel Palette (@SujinBuilds card 08)
-   Generato: 2026-12-28 (Europe/Rome)
+   Porcelain Workbench — Merged Design System Tokens
+   Base A: Scallop Graphite (aicanvas.me) — Porcelain light palette, Manrope +
+           Geist Mono, pill controls, scalloped banner, filter sliders, inspector
+   Mix  B: Chroma Dock Studio (Nucleo + Streamline + Quiver) — Full-screen
+           edge-to-edge workbench, crisp 12px tile edges, multi-layer shadows,
+           selected ring, vector motion
+   Generated: 2026-12-29 (Europe/Rome)
+   Themes: porcelain (default, light) · graphite (dark)
+   Edge modes: chroma (default, Chroma Blend) · scallop (Scallop Soft)
    ========================================================================== */
 
 :root,
-[data-theme="cream"] {
-  /* ---- Core Palette (da ref-pixel-palette.jpg — valori esatti) ---- */
-  --px-cream: #fff0dc;
-  --px-orange: #ff8f2b;
-  --px-red: #e8382c;
-  --px-blue: #1f4bff;
-  --px-obsidian: #07080f;
+[data-theme="porcelain"] {
+  /* ---- Raw Neutral Scale ("sand" from Scallop Graphite / A) ---- */
+  --sand-50: #f4f4fa;
+  --sand-100: #eeeef3;
+  --sand-200: #dfdfe3;
+  --sand-300: #cacacd;
+  --sand-400: #9b9b9e;
+  --sand-500: #7b7b7d;
+  --sand-600: #575759;
+  --sand-700: #373738;
+  --sand-800: #2d2d2e;
+  --sand-900: #1b1b1c;
+  --sand-950: #0e0e0f;
 
-  /* ---- Semantic Surfaces & Ink (Direzione primaria: Pixel Blueprint Studio) ---- */
-  --color-bg: #fff0dc;
-  --color-surface: #fff7eb;
-  --color-surface-elevated: #ffffff;
-  --color-surface-subtle: #f5e3ca;
-  --color-hover: #fae8cf;
-  --color-ink: #07080f;
-  --color-ink-secondary: #3c3a36;
-  --color-muted: #6c655c;
-  --color-line: rgba(7, 8, 15, 0.16);
-  --color-line-strong: rgba(7, 8, 15, 0.34);
-  --color-dot: rgba(7, 8, 15, 0.18);
+  /* ---- Semantic Surfaces & Ink (Porcelain Light from A, elevated tile from B) ---- */
+  --bg: #f4f4fa;                     /* A: sand-50 page canvas */
+  --surface: #eeeef3;                /* A: sand-100 filter panel, sidebar hover base */
+  --surface-2: #dfdfe3;              /* A: sand-200 active pill, slider fill, copy btn */
+  --surface-3: #cacacd;              /* A: sand-300 hover borders */
+  --surface-inset: #f4f4fa;          /* A: sand-50 search input, code panel */
+  --surface-tile-chroma: #ffffff;    /* B: Nucleo white tile for crisp contrast on #F4F4FA */
+  --surface-tile-scallop: #eeeef3;   /* A: sand-100 flat tile */
+  --surface-sidebar: #f4f4fa;        /* A: seamless Porcelain sidebar */
 
-  /* ---- Accents & States ---- */
-  --color-accent: #1f4bff;
-  --color-accent-hover: #1439d6;
-  --color-accent-soft: rgba(31, 75, 255, 0.11);
-  --color-accent-ink: #fff0dc;
+  --ink: #1b1b1c;                    /* A: sand-900 primary ink */
+  --ink-2: #373738;                  /* A: sand-700 secondary / lead */
+  --ink-3: #575759;                  /* A: sand-600 muted / tile labels */
+  --ink-4: #7b7b7d;                  /* A: sand-500 faint / footer */
 
-  --color-warm: #ff8f2b;
-  --color-warm-soft: rgba(255, 143, 43, 0.16);
-  --color-hot: #e8382c;
-  --color-hot-soft: rgba(232, 56, 44, 0.13);
+  --line: #dfdfe3;                   /* A: sand-200 structural border */
+  --line-strong: #cacacd;            /* A: sand-300 outline buttons */
+  --line-hover: #cacacd;             /* A: sand-300 hover border */
+  --edge-hair: rgba(10, 10, 11, 0.08);   /* B: Quiver hairline edge */
+  --edge-strong: rgba(10, 10, 11, 0.18); /* B: Quiver focus/hover edge */
+  --hover-fill: rgb(223 223 227 / 0.5);  /* A: sand-200/50 */
 
-  --color-success: #137a4b;
-  --color-success-soft: rgba(19, 122, 75, 0.12);
-  --color-warning: #d96b00;
-  --color-danger: #e8382c;
+  /* ---- Brand & Status Colours (from A) ---- */
+  --accent: #1b1b1c;                 /* A: Porcelain primary action */
+  --accent-ink: #f4f4fa;             /* A: ink on accent */
+  --accent-hover: rgb(27 27 28 / 0.85);
+  --focus-ring: rgb(27 27 28 / 0.4);
+  --select-ring-soft: rgba(27, 27, 28, 0.10); /* derived: Porcelain version of B's selected halo */
 
-  /* ---- Typography (open-licence Google Fonts; Space Grotesk = stima per titolo "Pixel") ---- */
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --premium: #0369a1;                /* A: cyan-700 */
+  --premium-soft: rgb(3 105 161 / 0.10);
+  --free: #b45309;                   /* A: light ember */
+  --free-soft: rgb(180 83 9 / 0.10);
+  --free-ring: rgb(180 83 9 / 0.30);
+  --new: #6d28d9;                    /* A: light violet dot */
+  --success: #047857;                /* A: light emerald */
 
-  /* ---- Type Scale ---- */
-  --text-2xs: 0.6875rem; /* 11px — etichette tessere icona (da Icomo) */
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.125rem;   /* 18px */
-  --text-xl: 1.375rem;   /* 22px */
-  --text-2xl: 1.875rem;  /* 30px */
-  --text-3xl: 2.5rem;    /* 40px */
-  --text-hero: clamp(2.25rem, 4.4vw, 3.75rem);
+  /* PNG / 3D Product Line Gradient (from A light 3D style) */
+  --png-from: #1650e0;
+  --png-to: #0a34f0;
+  --png-soft: rgba(22, 80, 224, 0.09); /* derived: subtle tint for PNG badges */
 
-  --leading-tight: 1.04;
-  --leading-snug: 1.25;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
+  /* Code Syntax (from A light) */
+  --code-keyword: #7c3aed;
+  --code-tag: #2563eb;
 
-  --tracking-tight: -0.03em;
-  --tracking-normal: 0em;
-  --tracking-wide: 0.06em;
+  /* Scalloped Promo Banner (from A light) */
+  --promo-bg: #dfdfe3;
+  --promo-ink: #1b1b1c;
 
-  /* ---- Spacing & Layout (base 4px da Bloub + proporzioni Fibonacci da Icomo) ---- */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px — unità pixel base */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
+  --selection-bg: #cacacd;
+  --selection-ink: #1b1b1c;
 
-  --pixel-unit: 8px;
-  --container-max: 1440px;
-  --header-height: 64px;
-  --sidebar-width: 224px;
-  --fib-split: 8fr 13fr;
+  /* Canvas & Cursor Field Helpers */
+  --lamp-ink: rgb(255 255 255 / 0.55); /* A: light lamp glow */
+  --dot-color: rgba(23, 23, 23, 0.11); /* B: dot matrix */
+  --grid-line: rgb(0 0 0 / 0.05);      /* A: 40px micro grid */
+  --checker-a: #ffffff;                /* derived: PNG transparency checkerboard */
+  --checker-b: #e7e7ee;                /* derived: Porcelain-tinted checkerboard cell */
 
-  /* ---- Radii (0px su griglia architettonica da Icomo; micro-radius su controlli da Bloub) ---- */
-  --radius-grid: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-pill: 9999px;
-
-  /* ---- Borders & Shadows ---- */
-  --border-hair: 1px solid var(--color-line);
-  --border-strong: 1px solid var(--color-line-strong);
-  --shadow-panel: 0 8px 24px rgba(7, 8, 15, 0.07), 0 2px 6px rgba(7, 8, 15, 0.04);
-  --shadow-drawer: -12px 0 36px rgba(7, 8, 15, 0.14);
-  --shadow-pixel: 4px 4px 0px var(--color-ink);
-  --shadow-pixel-accent: 4px 4px 0px var(--color-accent);
-
-  /* ---- Motion (da Bloub --ease-ui + da Icomo --ease & --boing + step pixel) ---- */
-  --dur-fast: 140ms;
-  --dur-base: 220ms;
-  --dur-slow: 420ms;
-  --dur-draw: 560ms;
-
-  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-icomo: cubic-bezier(0.2, 0.8, 0.16, 1);
-  --ease-boing: cubic-bezier(0.34, 1.7, 0.5, 1);
-  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-step: steps(4, end);
-
-  /* ---- Z-index ---- */
-  --z-base: 1;
-  --z-sticky: 20;
-  --z-header: 30;
-  --z-fx: 40;
-  --z-drawer: 50;
-  --z-toast: 60;
+  /* ---- Shadows (A panel + B multi-layer tile elevation) ---- */
+  --shadow-panel: 0 1px 2px rgb(14 14 15 / 0.04), 0 8px 24px rgb(14 14 15 / 0.06); /* A */
+  --shadow-tile: 0 1px 0 rgba(10, 10, 11, 0.06), 0 4px 10px -2px rgba(10, 10, 11, 0.04); /* B */
+  --shadow-tile-hover: 0 2px 0 rgba(10, 10, 11, 0.07), 0 10px 22px -6px rgba(10, 10, 11, 0.09); /* B */
+  --shadow-dialog: 0 1px 0 rgba(10, 10, 11, 0.05), 0 24px 48px -12px rgba(10, 10, 11, 0.16), 0 8px 18px -4px rgba(10, 10, 11, 0.08); /* B dock shadow */
+  --shadow-menu: 0 25px 50px -12px rgb(0 0 0 / 0.25); /* A */
+  color-scheme: light;
 }
 
 /* ==========================================================================
-   Alternativa A — Obsidian Pixel Lab (Dark mode ispirato a Bloub .dark + #07080F)
+   Secondary Theme: Graphite Dark (exact dark tokens from Scallop Graphite / A)
    ========================================================================== */
-[data-theme="obsidian"] {
-  --color-bg: #07080f;
-  --color-surface: #0e101c;
-  --color-surface-elevated: #141726;
-  --color-surface-subtle: #111320;
-  --color-hover: #1a1e33;
-  --color-ink: #fff0dc;
-  --color-ink-secondary: #d4c8b8;
-  --color-muted: #938c84;
-  --color-line: rgba(255, 240, 220, 0.14);
-  --color-line-strong: rgba(255, 240, 220, 0.32);
-  --color-dot: rgba(255, 240, 220, 0.16);
+[data-theme="graphite"] {
+  --bg: #0e0e0f;
+  --surface: #1b1b1c;
+  --surface-2: #2d2d2e;
+  --surface-3: #373738;
+  --surface-inset: #0e0e0f;
+  --surface-tile-chroma: #1b1b1c;
+  --surface-tile-scallop: #1b1b1c;
+  --surface-sidebar: #0e0e0f;
 
-  --color-accent: #ff8f2b;
-  --color-accent-hover: #ffa24d;
-  --color-accent-soft: rgba(255, 143, 43, 0.16);
-  --color-accent-ink: #07080f;
+  --ink: #f4f4fa;
+  --ink-2: #cacacd;
+  --ink-3: #9b9b9e;
+  --ink-4: #7b7b7d;
 
-  --color-warm: #1f4bff;
-  --color-warm-soft: rgba(31, 75, 255, 0.22);
-  --color-hot: #e8382c;
-  --color-hot-soft: rgba(232, 56, 44, 0.2);
+  --line: #2d2d2e;
+  --line-strong: #373738;
+  --line-hover: #373738;
+  --edge-hair: rgba(255, 255, 255, 0.09);  /* B dark */
+  --edge-strong: rgba(255, 255, 255, 0.22); /* B dark */
+  --hover-fill: rgb(45 45 46 / 0.6);
 
-  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-drawer: -16px 0 44px rgba(0, 0, 0, 0.6);
-  --shadow-pixel: 4px 4px 0px #ff8f2b;
-  --shadow-pixel-accent: 4px 4px 0px #1f4bff;
+  --accent: #f4f4fa;
+  --accent-ink: #0e0e0f;
+  --accent-hover: rgb(244 244 250 / 0.85);
+  --focus-ring: rgb(244 244 250 / 0.4);
+  --select-ring-soft: rgba(244, 244, 250, 0.14); /* derived */
+
+  --premium: #7dd3fc;
+  --premium-soft: rgb(125 211 252 / 0.15);
+  --free: #ffb574;
+  --free-soft: rgb(255 181 116 / 0.10);
+  --free-ring: rgb(255 181 116 / 0.30);
+  --new: #b79cff;
+  --success: #34d399;
+
+  --png-from: #8fe6ff;
+  --png-to: #5b93ff;
+  --png-soft: rgba(143, 230, 255, 0.12);
+
+  --code-keyword: #c4a7ff;
+  --code-tag: #7dd3fc;
+
+  --promo-bg: #f4f4fa;
+  --promo-ink: #1b1b1c;
+
+  --selection-bg: #373738;
+  --selection-ink: #f4f4fa;
+
+  --lamp-ink: rgb(244 244 250 / 0.08);
+  --dot-color: rgba(255, 255, 255, 0.09);
+  --grid-line: rgb(255 255 255 / 0.045);
+  --checker-a: #1b1b1c;
+  --checker-b: #262629;
+
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-tile: 0 1px 0 rgba(0, 0, 0, 0.45), 0 6px 14px -4px rgba(0, 0, 0, 0.4);
+  --shadow-tile-hover: 0 2px 0 rgba(0, 0, 0, 0.55), 0 14px 28px -8px rgba(0, 0, 0, 0.6);
+  --shadow-dialog: 0 2px 8px rgba(0, 0, 0, 0.45), 0 24px 56px -10px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
 }
 
 /* ==========================================================================
-   Alternativa B — Swiss Warm Stone (Icomo-forward minimalista + accenti Pixel)
+   Edge Style Toggle: Chroma Blend (default) vs Scallop Soft
    ========================================================================== */
-[data-theme="stone"] {
-  --color-bg: #ede7df;
-  --color-surface: #f7f3ed;
-  --color-surface-elevated: #ffffff;
-  --color-surface-subtle: #e2dad0;
-  --color-hover: #ffffff;
-  --color-ink: #07080f;
-  --color-ink-secondary: #383633;
-  --color-muted: #66615b;
-  --color-line: rgba(7, 8, 15, 0.18);
-  --color-line-strong: rgba(7, 8, 15, 0.36);
-  --color-dot: rgba(7, 8, 15, 0.15);
+:root,
+[data-edges="chroma"] {
+  --tile-bg: var(--surface-tile-chroma);
+  --tile-radius: 0.75rem;                 /* 12px — B */
+  --tile-border: var(--edge-hair);        /* B hairline */
+  --tile-border-hover: var(--edge-strong);/* B focus edge */
+  --tile-shadow: var(--shadow-tile);      /* B soft elevation */
+  --tile-shadow-hover: var(--shadow-tile-hover);
+  --panel-radius: 1.125rem;               /* 18px — B panel radius */
+  --panel-border: var(--edge-hair);
+}
 
-  --color-accent: #1f4bff;
-  --color-accent-hover: #173ad1;
-  --color-accent-soft: rgba(31, 75, 255, 0.1);
-  --color-accent-ink: #ffffff;
-
-  --shadow-pixel: 3px 3px 0px rgba(7, 8, 15, 0.85);
+[data-edges="scallop"] {
+  --tile-bg: var(--surface-tile-scallop);
+  --tile-radius: 1.5rem;                  /* 24px — A */
+  --tile-border: transparent;             /* A transparent until hover */
+  --tile-border-hover: var(--line-hover); /* A sand-300 / sand-700 */
+  --tile-shadow: none;
+  --tile-shadow-hover: none;
+  --panel-radius: 1.5rem;                 /* 24px — A */
+  --panel-border: var(--line);
 }
 
 /* ==========================================================================
-   Keyframes condivisi (Motion-Rich)
+   Typography, Spacing, Layout, Radii, Motion & Z-Index
    ========================================================================== */
-@keyframes px-draw-stroke {
-  0% { stroke-dashoffset: 100; opacity: 0.35; }
+:root {
+  /* Fonts (from A: Manrope + Geist Mono) */
+  --font-sans: "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-2xs: 0.625rem;    /* 10px */
+  --text-xs-plus: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --tracking-tight: -0.025em;
+  --tracking-wider: 0.05em;
+
+  /* Spacing (0.25rem base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-tag: 0.25rem;      /* 4px */
+  --radius-chip: 0.375rem;    /* 6px */
+  --radius-tile: 0.75rem;     /* 12px (B) */
+  --radius-card: 1rem;        /* 16px (A) */
+  --radius-panel: 1.125rem;   /* 18px (B) */
+  --radius-section: 1.5rem;   /* 24px (A) */
+  --radius-control: 9999px;   /* pill (A) */
+
+  /* Layout (Full-screen edge-to-edge workbench from B + 256px sidebar from A) */
+  --sidebar-w: 16rem;         /* 256px (A) */
+  --header-h: 3.5rem;         /* 56px (A & B) */
+  --grid-gap: 0.75rem;        /* 12px (A & B) */
+  --tile-min: 142px;          /* derived: fluid wide grid min tile width */
+  --scallop: radial-gradient(circle 6px at 50% 100%, transparent 5.5px, #000 6px) 0 0 / 20px 100% round;
+
+  /* Breakpoints: sm 640px | md 768px | lg 1024px | xl 1280px | 2xl 1440px | 3xl 1920px */
+
+  /* Motion (A + B combined) */
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-hero: 350ms;
+  --dur-reveal: 400ms;
+  --dur-draw: 650ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-style-pill: linear(0, 0.18, 0.52, 0.82, 0.98, 1.04, 1.04, 1.02, 1); /* A estimated 500/40 */
+
+  /* Z-index */
+  --z-tile-actions: 20;
+  --z-sticky-filter: 30;
+  --z-header: 40;
+  --z-modal: 60;
+  --z-fx: 80;
+  --z-toast: 90;
+}
+
+/* ==========================================================================
+   Keyframes (A + B)
+   ========================================================================== */
+@keyframes aicHeroRise {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cdLineDraw {
+  0% { stroke-dashoffset: 90; opacity: 0.35; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
-@keyframes px-boing-hop {
-  0% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(-5px) scale(1.1); }
-  65% { transform: translateY(1px) scale(0.96); }
-  100% { transform: translateY(0) scale(1); }
+@keyframes cdWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-7deg) scale(1.08); }
+  55% { transform: rotate(6deg) scale(1.08); }
+  80% { transform: rotate(-2deg) scale(1.02); }
 }
 
-@keyframes px-pixel-pop {
-  0% { opacity: 0; transform: scale(0.84); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes cdPopIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-@keyframes px-shutter-in {
-  0% { clip-path: inset(0 100% 0 0); opacity: 0.4; }
-  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+@keyframes cdBlurReveal {
+  0% { opacity: 0; filter: blur(5px); transform: translateY(5px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
 }
 
-@keyframes px-stamp {
-  0% { transform: scale(1.14); }
-  55% { transform: scale(0.95); }
-  100% { transform: scale(1); }
+@keyframes cdModalSpring {
+  0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes px-particle-burst {
+@keyframes cdModalBlur {
+  0% { opacity: 0; filter: blur(8px); transform: translateY(10px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes cdConfetti {
   0% { transform: translate(0, 0) scale(1); opacity: 1; }
-  100% { transform: translate(var(--dx, 16px), var(--dy, -16px)) scale(0.4); opacity: 0; }
+  100% { transform: translate(var(--tx, 16px), var(--ty, -20px)) scale(0.25); opacity: 0; }
 }
 
-@keyframes px-marquee-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
 }
 
-@keyframes px-marquee-reverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-@keyframes px-band-breathe {
-  0%, 100% { opacity: 0.88; }
-  50% { opacity: 1; }
-}
-
-/* Breakpoints di riferimento:
-   sm: 640px | md: 768px | lg: 1024px | xl: 1280px | 2xl: 1440px */
-
-/* ==========================================================================
-   Reduced Motion — 0 animazioni attive garantite
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation: none !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    transition: none !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
