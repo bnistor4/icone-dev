@@ -20,7 +20,7 @@ import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
 import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches } from '../apps/showcase/src/lib/search'
-import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
+import { assetVertical, assetVerticals, verticals } from '../apps/showcase/src/lib/verticals'
 import { buildZip } from '../apps/showcase/src/lib/zip'
 
 const flags = vi.hoisted(() => ({ effectsButton: true }))
@@ -290,7 +290,7 @@ describe('search', () => {
 describe('verticals', () => {
   it('assigns every current icon and brand to a valid use case', () => {
     const assets = [...iconAssets, ...brandAssets(true)]
-    expect(new Set(assets.map(assetVertical))).toEqual(new Set(verticals))
+    expect(new Set(assets.flatMap(assetVerticals))).toEqual(new Set(verticals))
     for (const [name, vertical] of [
       ['iban', 'Finanza'], ['spid', 'Pagamenti & PA'], ['football', 'Sport'],
       ['violino', 'Media & Cultura'], ['farmacia', 'Sanità'],
@@ -301,6 +301,17 @@ describe('verticals', () => {
     ]) {
       expect(assetVertical(assets.find((asset) => asset.name === name)!)).toBe(vertical)
     }
+  })
+
+  it('lists Italian startup brands under their sector and under Startup italiane', () => {
+    const assets = [...iconAssets, ...brandAssets(true)]
+    const verticalsOf = (name: string) => assetVerticals(assets.find((asset) => asset.name === name)!)
+    expect(verticalsOf('moneyfarm')).toEqual(['Finanza', 'Startup italiane'])
+    expect(verticalsOf('exein')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
+    for (const name of ['notion', 'vercel', 'scalestack', 'netsec', 'enel', 'moka']) {
+      expect(verticalsOf(name)).not.toContain('Startup italiane')
+    }
+    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(86)
   })
 })
 
@@ -533,6 +544,27 @@ describe('showcase', () => {
     } finally {
       css.remove()
     }
+  })
+
+  it('filters Italian startups without removing them from their sector', async () => {
+    const u = user()
+    render(<App />)
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    await u.click(categories.getByRole('button', { name: 'Startup italiane 86' }))
+    expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
+    await u.click(categories.getByRole('button', { name: /^Finanza / }))
+    expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
+  })
+
+  it('finds Italian startups by the category name', async () => {
+    const u = user()
+    render(<App />)
+    await u.type(screen.getByLabelText('Cerca'), 'Startup italiane')
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    expect(categories.getByRole('button', { name: 'Startup italiane 86' })).toBeDefined()
+    expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
+    expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
   })
 
   it('uses both the asset type and vertical while updating search counts', async () => {
