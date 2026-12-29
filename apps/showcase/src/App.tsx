@@ -372,7 +372,7 @@ export function App() {
                 onClick={() => { syncCatalogColor(defaultAppearance.color); setAppearance(defaultAppearance) }}>↺</button>
             </div>}
           </section>
-          <div className="catalog-content" id="results" data-tab={tab} style={{
+          <div className="catalog-content" id="results" data-tab={tab} tabIndex={-1} style={{
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>

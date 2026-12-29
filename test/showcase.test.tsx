@@ -1139,6 +1139,7 @@ describe('showcase', () => {
     render(<App />)
     await user().click(within(screen.getByRole('complementary', { name: 'Categorie' })).getByRole('button', { name: /^Sport / }))
     expect(scroll.mock.contexts).toEqual([document.getElementById('results')])
+    expect(document.activeElement).toBe(document.getElementById('results'))
   })
 
   it('starts on the six defaults without reading old effects', async () => {
