@@ -14,6 +14,11 @@ const formats = ['SVG', 'React JSX', 'Vue', 'CSS URI'] as const
 type Format = (typeof formats)[number]
 const stages = [['light', 'Chiaro'], ['dark', 'Scuro'], ['checker', 'Scacchiera']] as const
 const ruler = [16, 24, 32, 48]
+const downloadIcon = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />
+  </svg>
+)
 
 export function Inspector({ asset, appearance, official, toast, onFeedback, onClose }: {
   asset: Asset
@@ -111,7 +116,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               <Svg svg={drawableSvg(asset, preview)} className="glyph" />
             </div>
             <div className="ruler" role="group" aria-label="Dimensione anteprima">
-              {ruler.map((sample) => (
+              {[...new Set([...ruler, appearance.size])].sort((a, b) => a - b).map((sample) => (
                 <button className="button" key={sample} type="button" aria-pressed={size === sample}
                   onClick={() => setSampleSize({ from: appearance, size: sample })}>{sample}px</button>
               ))}
@@ -138,21 +143,26 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
                 <span>{lines.length} {lines.length === 1 ? 'riga' : 'righe'} · {bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`}</span>
               </div>
             </section>
-            <div className="snippet">
-              <h3 className="eyebrow">Import npm</h3>
-              <CopyButton label="Copia" describe="Copia import" text={asset.importLine} onFeedback={onFeedback} />
-              <code><Code line={asset.importLine} /></code>
+            <div className="snippets">
+              <div className="snippet">
+                <h3 className="eyebrow">Import npm</h3>
+                <code tabIndex={0}><Code line={asset.importLine} /></code>
+                <CopyButton label="Copia" describe="Copia import" text={asset.importLine} onFeedback={onFeedback} />
+              </div>
+              <div className="snippet">
+                <h3 className="eyebrow">Registry shadcn</h3>
+                <code tabIndex={0}>{command}</code>
+                <CopyButton label="Copia" describe="Copia comando shadcn" text={command} onFeedback={onFeedback} />
+              </div>
             </div>
-            <div className="snippet">
-              <h3 className="eyebrow">Registry shadcn</h3>
-              <CopyButton label="Copia" describe="Copia comando shadcn" text={command} onFeedback={onFeedback} />
-              <code>{command}</code>
-            </div>
-            <div className="actions">
-              <a className="button" href={uri} download={`${asset.name}.svg`} onClick={() => onFeedback('Download SVG avviato')}>
-                Scarica .svg
+            <div className="export-actions">
+              <a className="button download" href={uri} download={`${asset.name}.svg`} aria-label="Scarica .svg"
+                onClick={() => onFeedback('Download SVG avviato')}>
+                {downloadIcon}<span>Scarica .svg<small>Vettoriale</small></span>
               </a>
-              <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica .png</button>
+              <button className="button download" type="button" aria-label="Scarica .png" disabled={exportingPng} onClick={downloadPng}>
+                {downloadIcon}<span>Scarica .png<small>{size} × {size} px</small></span>
+              </button>
               <CopyButton label="Copia link" text={shareUrl} onFeedback={onFeedback} />
               <CopyButton label="Copia prompt AI" describe="Copia prompt per agenti AI" text={prompt} onFeedback={onFeedback} />
             </div>

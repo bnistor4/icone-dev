@@ -940,6 +940,17 @@ describe('showcase', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it('opens the inspector at the globally selected size, even off the ruler', async () => {
+    const u = user()
+    render(<App />)
+    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '40' } })
+    await u.click(screen.getByLabelText('Anteprima Moka'))
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    expect(within(dialog).getByRole('button', { name: '40px', pressed: true })).toBeDefined()
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('40')
+    expect(within(dialog).getByRole('button', { name: 'Scarica .png' }).textContent).toContain('40 × 40 px')
+  })
+
   it('shows indented code and copies exactly what the inspector renders', async () => {
     const u = user()
     render(<App />)

@@ -248,7 +248,7 @@
 
   /* Dialog: one fixed size, whatever the content */
   --dialog-w: 60rem;           /* 960px */
-  --dialog-h: 42rem;           /* 672px */
+  --dialog-h: 35rem;           /* 560px */
 
   /* Z-index */
   --z-tile-actions: 20;
