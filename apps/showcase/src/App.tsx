@@ -1,5 +1,5 @@
 import { regions } from '@italia-svg/maps'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
 import { EffectsPanel } from './components/EffectsPanel'
 import { Hero, heroAssets } from './components/Hero'
@@ -22,6 +22,7 @@ const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const repository = 'https://github.com/bnistor4/italia-svg'
 const officialBrands = brandAssets(true)
 const monochromeBrands = brandAssets(false)
+const mobileSidebarQuery = '(max-width: 767px)'
 
 export function App() {
   const [query, setQuery] = useState('')
@@ -33,7 +34,7 @@ export function App() {
   const [painting, setPainting] = useState(initialMap !== null)
   const [theme, setTheme] = useState(readTheme)
   const [edges, setEdges] = useState<'chroma' | 'scallop'>('chroma')
-  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.('(max-width: 767px)').matches)
+  const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileSidebarQuery).matches)
   const [effects, setEffects] = useState(readEffects)
   const [appearance, setAppearance] = useState(defaultAppearance)
   const [brandColor, setBrandColor] = useState(true)
@@ -43,6 +44,11 @@ export function App() {
   const catalogControls = useRef<HTMLElement>(null)
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
+
+  const focusSearch = useCallback(() => {
+    if (window.matchMedia?.(mobileSidebarQuery).matches) setSidebarOpen(false)
+    search.current?.focus()
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -70,7 +76,7 @@ export function App() {
       if (!command && (event.ctrlKey || event.metaKey
         || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')))) return
       event.preventDefault()
-      search.current?.focus()
+      focusSearch()
     }
     const onHash = () => {
       const next = readTab()
@@ -92,7 +98,7 @@ export function App() {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('hashchange', onHash)
     }
-  }, [])
+  }, [focusSearch])
 
   const select = (next: Tab) => {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
@@ -170,7 +176,7 @@ export function App() {
             <a href={repository} target="_blank" rel="noreferrer">GitHub ↗</a>
           </nav>
           <div className="header-actions">
-            <button className="button search-trigger" type="button" aria-label="Apri ricerca" onClick={() => search.current?.focus()}>
+            <button className="button search-trigger" type="button" aria-label="Apri ricerca" onClick={focusSearch}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
               </svg>

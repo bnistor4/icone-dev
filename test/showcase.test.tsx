@@ -303,6 +303,25 @@ describe('showcase', () => {
     expect(document.activeElement).toBe(screen.getByLabelText('Cerca'))
     await u.click(screen.getByRole('button', { name: 'Apri ricerca' }))
     expect(document.activeElement).toBe(screen.getByLabelText('Cerca'))
+    expect(screen.getByRole('complementary', { name: 'Categorie' })).toBeDefined()
+  })
+
+  it('closes the mobile category drawer when opening search from the header or keyboard', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 767px)' }))
+    const u = user()
+    render(<App />)
+    const toggle = screen.getByRole('button', { name: 'Mostra o nascondi categorie' })
+    const search = screen.getByLabelText('Cerca')
+    await u.click(toggle)
+    expect(screen.getByRole('complementary', { name: 'Categorie' })).toBeDefined()
+    await u.click(screen.getByRole('button', { name: 'Apri ricerca' }))
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(search)
+    await u.click(toggle)
+    expect(screen.getByRole('complementary', { name: 'Categorie' })).toBeDefined()
+    await u.keyboard('/')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(search)
   })
 
   it('switches tile edges live and collapses or reopens the categories', async () => {
