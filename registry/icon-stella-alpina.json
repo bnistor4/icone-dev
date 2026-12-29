@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/stella-alpina-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function StellaAlpinaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12.00 1.50L14.26 7.31L20.21 5.45L17.07 10.84L22.24 14.34L16.07 15.24L16.56 21.46L12.00 17.20L7.44 21.46L7.93 15.24L1.76 14.34L6.93 10.84L3.79 5.45L9.74 7.31L12.00 1.50z\"/>\n      <circle cx=\"12\" cy=\"12\" r=\"1.5\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function StellaAlpinaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 2.5l2 5.2 5.3-1.7-2.8 4.9 4.6 3.1-5.5.8.4 5.6-4-3.8-4 3.8.4-5.6L2.9 14l4.6-3.1L4.7 6 10 7.7z\"/>\n      <circle cx=\"12\" cy=\"12\" r=\"1.5\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",
