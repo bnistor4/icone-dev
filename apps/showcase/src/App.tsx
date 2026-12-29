@@ -19,7 +19,7 @@ import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { rankSearch } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
-import { assetVertical, mapVertical, type Vertical } from './lib/verticals'
+import { assetVerticals, extraVerticals, mapVertical, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
@@ -253,9 +253,10 @@ export function App() {
   const collectionIcons = useMemo(() => collection ? iconAssets.filter((asset) => collection.has(assetKey(asset))) : iconAssets, [collection])
   const collectionBrands = useMemo(() => collection ? brands.filter((asset) => collection.has(assetKey(asset))) : brands, [brands, collection])
   const { matchedIcons, matchedBrands, foundRegions } = useMemo(() => {
+    const describe = (asset: Asset) => ({ ...asset, tags: [...asset.tags, ...extraVerticals(asset)] })
     return {
-      matchedIcons: rankSearch(query, collectionIcons, (asset) => asset),
-      matchedBrands: rankSearch(query, collectionBrands, (asset) => asset),
+      matchedIcons: rankSearch(query, collectionIcons, describe),
+      matchedBrands: rankSearch(query, collectionBrands, describe),
       foundRegions: rankSearch(query, collection ? regions.filter((region) => collection.has(`map:${region.slug}`)) : regions, (region) => ({
         name: region.slug,
         title: region.name,
@@ -269,16 +270,15 @@ export function App() {
     const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
       : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
-    const verticalCounts = new Map<Vertical, number>(scopedAssets.map((asset) => [assetVertical(asset), 0]))
+    const verticalCounts = new Map<Vertical, number>(scopedAssets.flatMap(assetVerticals).map((name) => [name, 0]))
     if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, foundRegions.length)
-    for (const asset of scopedMatches) {
-      const group = assetVertical(asset)
+    for (const group of scopedMatches.flatMap(assetVerticals)) {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
     return { scopedMatches, verticalCounts }
   }, [collectionBrands, collectionIcons, foundRegions, matchedBrands, matchedIcons, tab])
   const { iconsShown, brandsShown } = useMemo(() => {
-    const inVertical = (asset: Asset) => !vertical || assetVertical(asset) === vertical
+    const inVertical = (asset: Asset) => !vertical || assetVerticals(asset).includes(vertical)
     return {
       iconsShown: (query.trim() ? matchedIcons
         : [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]).filter(inVertical),

@@ -2,7 +2,7 @@ import type { Asset } from './assets'
 
 export const verticals = [
   'Pagamenti & PA', 'Trasporti', 'Food & DOP', 'Sport', 'Territorio',
-  'Media & Cultura', 'Sanità', 'Finanza', 'Marchi & Lifestyle',
+  'Media & Cultura', 'Sanità', 'Finanza', 'Startup italiane', 'Marchi & Lifestyle',
 ] as const
 export type Vertical = (typeof verticals)[number]
 
@@ -79,6 +79,13 @@ const brandOverrides: Readonly<Record<string, Vertical>> = {
 }
 
 export const mapVertical: Vertical = 'Territorio'
+
+/** Categories an asset belongs to besides its sector */
+export function extraVerticals({ kind, tags }: Asset): Vertical[] {
+  return kind === 'brand' && tags.includes('startup italiana') ? ['Startup italiane'] : []
+}
+
+export const assetVerticals = (asset: Asset): Vertical[] => [assetVertical(asset), ...extraVerticals(asset)]
 
 export function assetVertical({ kind, name, category }: Asset): Vertical {
   if (kind === 'icon') {
