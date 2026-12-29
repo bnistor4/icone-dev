@@ -175,4 +175,18 @@ describe('scripts/generate-catalog.mjs', () => {
     expect(item).toMatchObject({ type: 'registry:component', meta: { license: 'CC-BY-4.0' } })
     expect(item.files[0].content).toMatch(/^import type .*\n\n\/\/ CC-BY-4\.0\. .*ISTAT.*\nexport function ToscanaRegion/)
   })
+
+  it('distinguishes official brand assets from freely sourced logos', () => {
+    const official = json('registry', 'brand-scalapay.json').meta
+    expect(official.license).toBe('Official brand asset')
+    expect(official.attribution).toContain('Included solely for nominative identification.')
+
+    const simpleIcons = json('registry', 'brand-spreaker.json').meta
+    expect(simpleIcons.license).toBe('CC0-1.0')
+    expect(simpleIcons.attribution).not.toContain('Included solely for nominative identification.')
+
+    const commons = json('registry', 'brand-depop.json').meta
+    expect(commons.license).toBe('Public domain')
+    expect(commons.attribution).toContain('https://commons.wikimedia.org/wiki/File:Depop_logo.svg')
+  })
 })

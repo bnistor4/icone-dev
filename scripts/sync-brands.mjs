@@ -1,5 +1,5 @@
 // Copies the Italian brands listed below from simple-icons (CC0) into packages/brands.
-// Entries of meta.json that carry a `license` come from elsewhere and are kept as they are.
+// Entries with a `license` (Commons SVGs or official brand assets) are kept as they are.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
@@ -13,8 +13,10 @@ const italianBrands = {
   fila: { category: 'Moda', tags: ['sport', 'biella'] },
   fineco: { category: 'Finanza', tags: ['banca', 'bank'] },
   iveco: { category: 'Motori', tags: ['camion', 'torino'] },
+  kong: { category: 'Tech', tags: ['api', 'software', 'milano'] },
   lamborghini: { category: 'Motori', tags: ['auto', 'sant agata bolognese'] },
   maserati: { category: 'Motori', tags: ['auto', 'modena'] },
+  spreaker: { category: 'Media', tags: ['podcast', 'audio', 'bologna'] },
   vespa: { category: 'Motori', tags: ['scooter', 'piaggio', 'pontedera'] },
 }
 

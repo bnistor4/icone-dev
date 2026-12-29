@@ -4436,6 +4436,22 @@
       ]
     },
     {
+      "name": "brand-aindo",
+      "type": "registry:component",
+      "title": "Aindo",
+      "description": "Aindo (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/aindo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-air-dolomiti",
       "type": "registry:component",
       "title": "Air Dolomiti",
@@ -5060,6 +5076,22 @@
       ]
     },
     {
+      "name": "brand-boolean",
+      "type": "registry:component",
+      "title": "Boolean",
+      "description": "Boolean (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/boolean-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-borsa-italiana",
       "type": "registry:component",
       "title": "Borsa Italiana",
@@ -5183,6 +5215,38 @@
       "files": [
         {
           "path": "registry/italia-svg/brt-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-brumbrum",
+      "type": "registry:component",
+      "title": "brumbrum",
+      "description": "brumbrum (Motori): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Motori"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brumbrum-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-buddyfit",
+      "type": "registry:component",
+      "title": "Buddyfit",
+      "description": "Buddyfit (Sport): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Sport"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/buddyfit-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5316,6 +5380,22 @@
       ]
     },
     {
+      "name": "brand-casavo",
+      "type": "registry:component",
+      "title": "Casavo",
+      "description": "Casavo (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/casavo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-cassa-depositi-prestiti",
       "type": "registry:component",
       "title": "Cassa Depositi e Prestiti",
@@ -5343,6 +5423,22 @@
       "files": [
         {
           "path": "registry/italia-svg/catania-fc-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-checksig",
+      "type": "registry:component",
+      "title": "CheckSig",
+      "description": "CheckSig (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/checksig-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5492,6 +5588,22 @@
       ]
     },
     {
+      "name": "brand-contents-com",
+      "type": "registry:component",
+      "title": "Contents.com",
+      "description": "Contents.com (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/contents-com-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-coop",
       "type": "registry:component",
       "title": "Coop",
@@ -5540,6 +5652,22 @@
       ]
     },
     {
+      "name": "brand-cortilia",
+      "type": "registry:component",
+      "title": "Cortilia",
+      "description": "Cortilia (Alimentari): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cortilia-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-costa-crociere",
       "type": "registry:component",
       "title": "Costa Crociere",
@@ -5572,6 +5700,22 @@
       ]
     },
     {
+      "name": "brand-coverzen",
+      "type": "registry:component",
+      "title": "Coverzen",
+      "description": "Coverzen (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/coverzen-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-credem",
       "type": "registry:component",
       "title": "Credem",
@@ -5599,6 +5743,38 @@
       "files": [
         {
           "path": "registry/italia-svg/cressi-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-d-heart",
+      "type": "registry:component",
+      "title": "D-Heart",
+      "description": "D-Heart (Sanità): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/d-heart-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-d-orbit",
+      "type": "registry:component",
+      "title": "D-Orbit",
+      "description": "D-Orbit (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/d-orbit-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5700,6 +5876,22 @@
       ]
     },
     {
+      "name": "brand-depop",
+      "type": "registry:component",
+      "title": "Depop",
+      "description": "Depop (Moda): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Moda"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/depop-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-despar",
       "type": "registry:component",
       "title": "Despar",
@@ -5759,6 +5951,22 @@
       "files": [
         {
           "path": "registry/italia-svg/dolomiti-bus-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-domyn",
+      "type": "registry:component",
+      "title": "Domyn",
+      "description": "Domyn (Tech): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/domyn-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5908,6 +6116,22 @@
       ]
     },
     {
+      "name": "brand-energy-dome",
+      "type": "registry:component",
+      "title": "Energy Dome",
+      "description": "Energy Dome (Energia): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/energy-dome-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-erg",
       "type": "registry:component",
       "title": "ERG",
@@ -5972,6 +6196,22 @@
       ]
     },
     {
+      "name": "brand-facile-it",
+      "type": "registry:component",
+      "title": "Facile.it",
+      "description": "Facile.it (Finanza): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/facile-it-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-faema",
       "type": "registry:component",
       "title": "Faema",
@@ -6031,6 +6271,22 @@
       "files": [
         {
           "path": "registry/italia-svg/fastweb-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-fatture-in-cloud",
+      "type": "registry:component",
+      "title": "Fatture in Cloud",
+      "description": "Fatture in Cloud (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fatture-in-cloud-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6287,6 +6543,22 @@
       "files": [
         {
           "path": "registry/italia-svg/fip-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-fiscozen",
+      "type": "registry:component",
+      "title": "Fiscozen",
+      "description": "Fiscozen (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fiscozen-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6644,6 +6916,22 @@
       ]
     },
     {
+      "name": "brand-hype",
+      "type": "registry:component",
+      "title": "HYPE",
+      "description": "HYPE (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/hype-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-ied",
       "type": "registry:component",
       "title": "IED",
@@ -6815,6 +7103,22 @@
       "files": [
         {
           "path": "registry/italia-svg/inail-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-indigo-ai",
+      "type": "registry:component",
+      "title": "indigo.ai",
+      "description": "indigo.ai (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/indigo-ai-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7044,6 +7348,38 @@
       ]
     },
     {
+      "name": "brand-jet-hr",
+      "type": "registry:component",
+      "title": "Jet HR",
+      "description": "Jet HR (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/jet-hr-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-joivy",
+      "type": "registry:component",
+      "title": "Joivy",
+      "description": "Joivy (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/joivy-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-juventus",
       "type": "registry:component",
       "title": "Juventus",
@@ -7119,6 +7455,22 @@
       "files": [
         {
           "path": "registry/italia-svg/kimbo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-kong",
+      "type": "registry:component",
+      "title": "Kong",
+      "description": "Kong (Tech): SVG React component. CC0-1.0.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/kong-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7236,6 +7588,22 @@
       ]
     },
     {
+      "name": "brand-leaf-space",
+      "type": "registry:component",
+      "title": "Leaf Space",
+      "description": "Leaf Space (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/leaf-space-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-legea",
       "type": "registry:component",
       "title": "Legea",
@@ -7279,6 +7647,22 @@
       "files": [
         {
           "path": "registry/italia-svg/levissima-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-lexroom",
+      "type": "registry:component",
+      "title": "Lexroom",
+      "description": "Lexroom (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lexroom-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7439,6 +7823,22 @@
       "files": [
         {
           "path": "registry/italia-svg/madonna-di-campiglio-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-mamacrowd",
+      "type": "registry:component",
+      "title": "Mamacrowd",
+      "description": "Mamacrowd (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mamacrowd-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7620,6 +8020,22 @@
       ]
     },
     {
+      "name": "brand-miscusi",
+      "type": "registry:component",
+      "title": "Miscusi",
+      "description": "Miscusi (Alimentari): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/miscusi-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-missoni",
       "type": "registry:component",
       "title": "Missoni",
@@ -7684,6 +8100,22 @@
       ]
     },
     {
+      "name": "brand-moneyfarm",
+      "type": "registry:component",
+      "title": "Moneyfarm",
+      "description": "Moneyfarm (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/moneyfarm-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-monza-calcio",
       "type": "registry:component",
       "title": "AC Monza",
@@ -7743,6 +8175,22 @@
       "files": [
         {
           "path": "registry/italia-svg/moschino-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-musement",
+      "type": "registry:component",
+      "title": "TUI Musement",
+      "description": "TUI Musement (Turismo): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Turismo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/musement-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -8292,6 +8740,38 @@
       ]
     },
     {
+      "name": "brand-prontopro",
+      "type": "registry:component",
+      "title": "ProntoPro",
+      "description": "ProntoPro (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/prontopro-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-qomodo",
+      "type": "registry:component",
+      "title": "Qomodo",
+      "description": "Qomodo (Pagamenti): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Pagamenti"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/qomodo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-radio-deejay",
       "type": "registry:component",
       "title": "Radio Deejay",
@@ -8724,6 +9204,22 @@
       ]
     },
     {
+      "name": "brand-scalapay",
+      "type": "registry:component",
+      "title": "Scalapay",
+      "description": "Scalapay (Pagamenti): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Pagamenti"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/scalapay-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-scuola-normale",
       "type": "registry:component",
       "title": "Scuola Normale Superiore",
@@ -8772,6 +9268,22 @@
       ]
     },
     {
+      "name": "brand-serenis",
+      "type": "registry:component",
+      "title": "Serenis",
+      "description": "Serenis (Sanità): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/serenis-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-sergio-rossi",
       "type": "registry:component",
       "title": "Sergio Rossi",
@@ -8815,6 +9327,22 @@
       "files": [
         {
           "path": "registry/italia-svg/siae-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-sibill",
+      "type": "registry:component",
+      "title": "Sibill",
+      "description": "Sibill (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sibill-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -8879,6 +9407,22 @@
       "files": [
         {
           "path": "registry/italia-svg/sita-sud-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-sivola",
+      "type": "registry:component",
+      "title": "SiVola",
+      "description": "SiVola (Turismo): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Turismo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sivola-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -8996,6 +9540,38 @@
       ]
     },
     {
+      "name": "brand-spreaker",
+      "type": "registry:component",
+      "title": "Spreaker",
+      "description": "Spreaker (Media): SVG React component. CC0-1.0.",
+      "categories": [
+        "brand",
+        "Media"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/spreaker-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-start2impact",
+      "type": "registry:component",
+      "title": "start2impact",
+      "description": "start2impact (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/start2impact-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-stmicroelectronics",
       "type": "registry:component",
       "title": "STMicroelectronics",
@@ -9044,6 +9620,22 @@
       ]
     },
     {
+      "name": "brand-subbyx",
+      "type": "registry:component",
+      "title": "Subbyx",
+      "description": "Subbyx (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/subbyx-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-superga",
       "type": "registry:component",
       "title": "Superga",
@@ -9055,6 +9647,54 @@
       "files": [
         {
           "path": "registry/italia-svg/superga-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-switcho",
+      "type": "registry:component",
+      "title": "Switcho",
+      "description": "Switcho (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/switcho-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-talent-garden",
+      "type": "registry:component",
+      "title": "Talent Garden",
+      "description": "Talent Garden (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/talent-garden-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-tannico",
+      "type": "registry:component",
+      "title": "Tannico",
+      "description": "Tannico (Alimentari): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/tannico-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9151,6 +9791,22 @@
       "files": [
         {
           "path": "registry/italia-svg/terna-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-three-bee",
+      "type": "registry:component",
+      "title": "3Bee",
+      "description": "3Bee (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/three-bee-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9348,6 +10004,22 @@
       ]
     },
     {
+      "name": "brand-treedom",
+      "type": "registry:component",
+      "title": "Treedom",
+      "description": "Treedom (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/treedom-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-trenord",
       "type": "registry:component",
       "title": "Trenord",
@@ -9423,6 +10095,22 @@
       "files": [
         {
           "path": "registry/italia-svg/trussardi-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-tundr",
+      "type": "registry:component",
+      "title": "Tundr",
+      "description": "Tundr (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/tundr-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9620,6 +10308,22 @@
       ]
     },
     {
+      "name": "brand-unobravo",
+      "type": "registry:component",
+      "title": "Unobravo",
+      "description": "Unobravo (Sanità): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/unobravo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-valentino",
       "type": "registry:component",
       "title": "Valentino",
@@ -9663,6 +10367,38 @@
       "files": [
         {
           "path": "registry/italia-svg/vanvitelli-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-vedrai",
+      "type": "registry:component",
+      "title": "Vedrai",
+      "description": "Vedrai (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vedrai-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-velasca",
+      "type": "registry:component",
+      "title": "Velasca",
+      "description": "Velasca (Moda): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Moda"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/velasca-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9828,6 +10564,54 @@
       ]
     },
     {
+      "name": "brand-walliance",
+      "type": "registry:component",
+      "title": "Walliance",
+      "description": "Walliance (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/walliance-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-weroad",
+      "type": "registry:component",
+      "title": "WeRoad",
+      "description": "WeRoad (Turismo): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Turismo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/weroad-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-weschool",
+      "type": "registry:component",
+      "title": "WeSchool",
+      "description": "WeSchool (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/weschool-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-wilier",
       "type": "registry:component",
       "title": "Wilier Triestina",
@@ -9860,6 +10644,22 @@
       ]
     },
     {
+      "name": "brand-xfarm",
+      "type": "registry:component",
+      "title": "xFarm",
+      "description": "xFarm (Tech): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/xfarm-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-yamamay",
       "type": "registry:component",
       "title": "Yamamay",
@@ -9871,6 +10671,22 @@
       "files": [
         {
           "path": "registry/italia-svg/yamamay-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-young-platform",
+      "type": "registry:component",
+      "title": "Young Platform",
+      "description": "Young Platform (Finanza): SVG React component. Official brand asset.",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/young-platform-logo.tsx",
           "type": "registry:component"
         }
       ]

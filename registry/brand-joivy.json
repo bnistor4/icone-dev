@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-joivy",
+  "type": "registry:component",
+  "title": "Joivy",
+  "description": "Joivy (Tech): SVG React component. Official brand asset.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/joivy-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Joivy logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.joivy.com/next_assets/logo.svg\nexport function JoivyLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Joivy</title>\n      <g transform=\"matrix(0.11557789 0 0 0.11557789 0.5 8.64824121)\">\n      <g clipPath=\"url(#joivy-1)\">\n      <path d=\"M16.146 39.833c5.138 0 6.907-2.878 6.907-7.335V15.233h12.805v18.28c0 9.818-6.908 16.39-19.712 16.39C8.368 49.904 3.51 47.45 0 43.388l9.407-6.94c1.348 2.116 3.341 3.386 6.739 3.386ZM40.378 31.962c0-11.51 9.07-17.913 23.026-17.913 13.955 0 22.969 6.403 22.969 17.913 0 11.51-9.014 17.97-22.97 17.97-13.955 0-23.025-6.46-23.025-17.97Zm33.078 0c0-4.993-3.79-7.983-10.052-7.983-6.318 0-10.053 2.99-10.053 7.983 0 5.05 3.735 8.04 10.053 8.04 6.261-.028 10.052-3.019 10.052-8.04ZM120.405 15.233l9.463 21.497 9.407-21.496h13.45l-16.286 33.485h-13.394L106.73 15.233h13.675ZM104.709 5.924c0-3.695-2.808-5.924-7.441-5.924-4.69 0-7.441 2.2-7.441 5.924 0 3.752 2.751 5.952 7.44 5.952 4.634 0 7.442-2.228 7.442-5.952ZM90.865 15.318v33.4h12.749v-33.4c-1.797.649-3.931 1.016-6.374 1.016-2.443 0-4.577-.367-6.374-1.016ZM185.269 15.233l-8.424 20.65-8.255-20.65h-14.208l13.309 28.775h5.841c-.786 1.749-1.741 2.962-2.892 3.639-1.18.677-2.556 1.015-4.156 1.015-1.91 0-3.679-.253-5.307-.79-1.629-.535-3.37-1.41-5.251-2.595v8.83c1.881 1.354 3.791 2.341 5.728 2.962 1.938.62 4.184.931 6.739.931a18.7 18.7 0 0 0 5.813-.93c1.909-.622 3.706-1.694 5.391-3.189 1.685-1.523 3.089-3.526 4.268-6.065l15.107-32.583h-13.703Z\"/>\n      </g>\n      <defs>\n      <clipPath id=\"joivy-1\">\n      <path d=\"M0 58h199V0H0z\"/>\n      </clipPath>\n      </defs>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Official brand asset. Joivy logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.joivy.com/next_assets/logo.svg",
+  "meta": {
+    "license": "Official brand asset",
+    "attribution": "Joivy logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.joivy.com/next_assets/logo.svg"
+  }
+}

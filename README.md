@@ -36,7 +36,7 @@ npm run build    # sito statico in apps/showcase/dist
 ### Contribuire
 
 - **Icona:** aggiungi `packages/icons/svg/<nome>.svg` (24×24, `stroke="currentColor"`, disegno originale) e la voce in `packages/icons/meta.json`.
-- **Brand:** se è in [Simple Icons](https://simpleicons.org), aggiungilo a `scripts/sync-brands.mjs` ed esegui `npm run sync:brands`. Altrimenti usa un SVG di Wikimedia Commons in pubblico dominio o CC0: monocromatico, 24×24, in `packages/brands/svg/<nome>.svg`, con `source` e `license` in `meta.json` e il titolare in `NOTICE.md`. Non ridisegnare loghi a mano.
+- **Brand:** se è in [Simple Icons](https://simpleicons.org), aggiungilo a `scripts/sync-brands.mjs` ed esegui `npm run sync:brands`. Altrimenti usa un SVG di Wikimedia Commons in pubblico dominio o CC0, oppure un SVG ufficiale dal sito o dal kit stampa del titolare. Salvalo monocromatico, 24×24, in `packages/brands/svg/<nome>.svg`, con l'URL della fonte e `license` in `meta.json` e il titolare in `NOTICE.md`. Per gli asset ufficiali usa `Official brand asset`: sono marchi protetti, inclusi solo per identificare il titolare, non concessi in licenza MIT, CC0 o pubblico dominio. Non ridisegnare loghi né vettorializzare immagini raster.
 - **Mappe:** `npm run sync:maps` rigenera i dati da ISTAT/openpolis (richiede rete).
 
 ---
@@ -70,7 +70,7 @@ npm run build    # static site in apps/showcase/dist
 ### Contributing
 
 - **Icon:** add `packages/icons/svg/<name>.svg` (24×24, `stroke="currentColor"`, your own drawing) and its entry in `packages/icons/meta.json`.
-- **Brand:** if it is on [Simple Icons](https://simpleicons.org), add it to `scripts/sync-brands.mjs` and run `npm run sync:brands`. Otherwise use a public domain or CC0 SVG from Wikimedia Commons: single colour, 24×24, in `packages/brands/svg/<name>.svg`, with `source` and `license` in `meta.json` and the owner in `NOTICE.md`. Do not redraw logos by hand.
+- **Brand:** if it is on [Simple Icons](https://simpleicons.org), add it to `scripts/sync-brands.mjs` and run `npm run sync:brands`. Otherwise use a public domain or CC0 SVG from Wikimedia Commons, or an official SVG from the owner's site or press kit. Save it in single colour at 24×24 in `packages/brands/svg/<name>.svg`, with the source URL and `license` in `meta.json` and the owner in `NOTICE.md`. Use `Official brand asset` for official assets: these are protected trademarks included only to identify the owner, not licensed under MIT or CC0 or dedicated to the public domain. Do not redraw logos or trace raster images.
 - **Maps:** `npm run sync:maps` regenerates the data from ISTAT/openpolis (needs network).
 
 ## Publishing to npm (maintainers)
