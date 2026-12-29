@@ -217,6 +217,7 @@ describe('verticals', () => {
       ['dare-precedenza', 'Trasporti'], ['taralli', 'Food & DOP'],
       ['calza-befana', 'Media & Cultura'], ['pioggia', 'Territorio'],
       ['pagamento-contactless', 'Pagamenti & PA'],
+      ['capsula', 'Sanità'], ['municipio', 'Pagamenti & PA'], ['autobus-urbano', 'Trasporti'],
     ]) {
       expect(assetVertical(assets.find((asset) => asset.name === name)!)).toBe(vertical)
     }
@@ -1019,6 +1020,38 @@ describe('showcase', () => {
     await u.keyboard('{Escape}')
     expect(screen.queryByRole('dialog', { name: 'Moka' })).toBeNull()
     expect(document.activeElement).toBe(opener)
+  })
+
+  it('opens the inspector at the globally selected size, even off the ruler', async () => {
+    const u = user()
+    render(<App />)
+    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '40' } })
+    await u.click(screen.getByLabelText('Anteprima Moka'))
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    expect(within(dialog).getByRole('button', { name: '40px', pressed: true })).toBeDefined()
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('40')
+    expect(within(dialog).getByRole('button', { name: 'Scarica .png' }).textContent).toContain('40 × 40 px')
+  })
+
+  it('shows indented code and copies exactly what the inspector renders', async () => {
+    const u = user()
+    render(<App />)
+    Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
+    await u.click(screen.getByLabelText('Anteprima Moka'))
+    const inspector = within(screen.getByRole('dialog', { name: 'Moka' }))
+    for (const format of ['SVG', 'React JSX', 'Vue', 'CSS URI']) {
+      await u.click(inspector.getByRole('button', { name: format }))
+      const code = inspector.getByLabelText(`Codice ${format}`)
+      await u.click(inspector.getByRole('button', { name: `Copia ${format}` }))
+      const copied = await navigator.clipboard.readText()
+      expect(code.textContent).toBe(`${copied.replace(/\n$/, '')}\n`)
+      expect(code.querySelectorAll('.code-line')).toHaveLength(copied.replace(/\n$/, '').split('\n').length)
+    }
+    await u.click(inspector.getByRole('button', { name: 'SVG' }))
+    expect(inspector.getByLabelText('Codice SVG').textContent).toMatch(/^<svg[^\n]*>\n  <path [^\n]*\/>\n<\/svg>\n$/)
+    expect(inspector.getByText('moka.svg')).toBeDefined()
+    await u.click(inspector.getByRole('button', { name: 'Copia import' }))
+    expect(await navigator.clipboard.readText()).toBe(iconAssets.find((i) => i.name === 'moka')!.importLine)
   })
 
   it('starts on the six Porcelain defaults without reading old effects', async () => {
