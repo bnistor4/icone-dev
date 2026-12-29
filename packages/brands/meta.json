@@ -46,6 +46,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Acqua_Panna_logo.svg",
     "license": "Public domain"
   },
+  "active-label": {
+    "title": "Active Label",
+    "category": "Tech",
+    "tags": [
+      "etichette intelligenti",
+      "deeptech",
+      "activelabel.it"
+    ],
+    "hex": "#111827",
+    "source": "https://www.activelabel.it/wp-content/uploads/2024/08/logo-active-label-negativo-footer.svg",
+    "license": "Official brand asset"
+  },
   "actv": {
     "title": "ACTV",
     "category": "Trasporti",
@@ -80,6 +92,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Aeroporti_di_Roma_Logo.svg",
     "license": "Public domain"
   },
+  "affirm": {
+    "title": "Affirm",
+    "category": "Pagamenti",
+    "tags": [
+      "pagamenti a rate",
+      "fintech",
+      "affirm.com"
+    ],
+    "hex": "#101820",
+    "source": "https://commons.wikimedia.org/wiki/File:Affirm_2023_logo.svg",
+    "license": "Public domain"
+  },
   "agi": {
     "title": "AGI",
     "category": "Media",
@@ -103,6 +127,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Agip_wordmark.svg",
     "license": "Public domain"
   },
+  "agora-labs": {
+    "title": "Agora Labs",
+    "category": "Tech",
+    "tags": [
+      "privacy dei dati sanitari",
+      "cybersecurity",
+      "agoralabs.eu"
+    ],
+    "hex": "#EF4056",
+    "source": "https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg",
+    "license": "Official brand asset"
+  },
   "agv": {
     "title": "AGV",
     "category": "Sport",
@@ -113,6 +149,18 @@
     "hex": "#141111",
     "source": "https://commons.wikimedia.org/wiki/File:Agv_motorsports_logo.svg",
     "license": "Public domain"
+  },
+  "ahrefs": {
+    "title": "Ahrefs",
+    "category": "Tech",
+    "tags": [
+      "seo",
+      "marketing",
+      "ahrefs.com"
+    ],
+    "hex": "#3A52FD",
+    "source": "https://ahrefs.com/assets/esbuild/ahrefs-logo-blue-big-A7FHW2DZ.svg",
+    "license": "Official brand asset"
   },
   "aindo": {
     "title": "Aindo",
@@ -172,6 +220,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_Ambrosiana_-_logo_(Italy).svg",
     "license": "Public domain"
   },
+  "amca": {
+    "title": "AMCA",
+    "category": "Tech",
+    "tags": [
+      "componenti aerospaziali e difesa",
+      "deeptech",
+      "amca.com"
+    ],
+    "hex": "#9A2829",
+    "source": "https://www.amca.com/news",
+    "license": "Official brand asset"
+  },
   "amplifon": {
     "title": "Amplifon",
     "category": "Design",
@@ -205,6 +265,18 @@
     "hex": "#292767",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_ANM_Napoli.svg",
     "license": "Public domain"
+  },
+  "anote-music": {
+    "title": "ANote Music",
+    "category": "Finanza",
+    "tags": [
+      "investimento in royalties musicali",
+      "fintech",
+      "anotemusic.com"
+    ],
+    "hex": "#6A3EEE",
+    "source": "https://cdn.prod.website-files.com/67976b92426eb626d10a7b37/6af32c45f61a9133fe89848b_Logo-rectangle.svg",
+    "license": "Official brand asset"
   },
   "ansa": {
     "title": "ANSA",
@@ -345,6 +417,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:ATM_Milano_-_logo_(Italy,_1972).svg",
     "license": "Public domain"
   },
+  "autobench": {
+    "title": "Autobench",
+    "category": "Tech",
+    "tags": [
+      "benchmark e router llm",
+      "software",
+      "autobench.org"
+    ],
+    "hex": "#000000",
+    "source": "https://autobench.org/_next/static/media/logo.09ca808f.svg",
+    "license": "Official brand asset"
+  },
   "autobianchi": {
     "title": "Autobianchi",
     "category": "Motori",
@@ -379,6 +463,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg",
     "license": "Public domain"
   },
+  "avec": {
+    "title": "Avec",
+    "category": "Tech",
+    "tags": [
+      "ai per la posta elettronica",
+      "software",
+      "avec.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://www.avec.ai/",
+    "license": "Official brand asset"
+  },
   "averna": {
     "title": "Amaro Averna",
     "category": "Alimentari",
@@ -400,6 +496,18 @@
     "hex": "#03559E",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Avvenire.svg",
     "license": "Public domain"
+  },
+  "babelscape": {
+    "title": "Babelscape",
+    "category": "Tech",
+    "tags": [
+      "ai per il linguaggio",
+      "software",
+      "babelscape.com"
+    ],
+    "hex": "#111827",
+    "source": "https://babelscape.com/assets/babelscape-logo-white.svg",
+    "license": "Official brand asset"
   },
   "banca-di-asti": {
     "title": "Banca di Asti",
@@ -483,6 +591,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Barilla_logo.svg",
     "license": "Public domain"
   },
+  "beehiiv": {
+    "title": "beehiiv",
+    "category": "Media",
+    "tags": [
+      "piattaforma newsletter",
+      "marketing",
+      "beehiiv.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.beehiiv.com/media-companies",
+    "license": "Official brand asset"
+  },
   "bending-spoons": {
     "title": "Bending Spoons",
     "category": "Tech",
@@ -540,6 +660,18 @@
     "hex": "#D21C2D",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Biennale.svg",
     "license": "Public domain"
+  },
+  "billding": {
+    "title": "Billding",
+    "category": "Finanza",
+    "tags": [
+      "costi delle utenze",
+      "fintech",
+      "billding.it"
+    ],
+    "hex": "#704DE5",
+    "source": "https://billding.it/logo_black_violet.svg",
+    "license": "Official brand asset"
   },
   "bnl": {
     "title": "BNL",
@@ -826,6 +958,29 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_CATANIA_FC.svg",
     "license": "Public domain"
   },
+  "chartmogul": {
+    "title": "ChartMogul",
+    "category": "Tech",
+    "tags": [
+      "analytics",
+      "saas",
+      "abbonamenti"
+    ],
+    "hex": "#13324B",
+    "source": "https://chartmogul.com/company/"
+  },
+  "chatprd": {
+    "title": "ChatPRD",
+    "category": "Tech",
+    "tags": [
+      "ai per product manager",
+      "software",
+      "chatprd.ai"
+    ],
+    "hex": "#000000",
+    "source": "https://www.chatprd.ai/_next/static/media/logo-text-black.ffe53f75.svg",
+    "license": "Official brand asset"
+  },
   "checksig": {
     "title": "CheckSig",
     "category": "Finanza",
@@ -883,6 +1038,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cinelli_logo.svg",
     "license": "Public domain"
   },
+  "circeus": {
+    "title": "Circeus",
+    "category": "Tech",
+    "tags": [
+      "acquisizione e trasformazione software con ai",
+      "software",
+      "circeus.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.circeus.com/cdn/shop/files/Logo_Container.svg?v=1781593927&width=1000",
+    "license": "Official brand asset"
+  },
   "circumvesuviana": {
     "title": "Circumvesuviana",
     "category": "Trasporti",
@@ -905,6 +1072,18 @@
     "hex": "#002856",
     "source": "https://commons.wikimedia.org/wiki/File:Cirio_1856_Logo.svg",
     "license": "Public domain"
+  },
+  "clay": {
+    "title": "Clay",
+    "category": "Tech",
+    "tags": [
+      "dati e vendite b2b",
+      "marketing",
+      "clay.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.clay.com/press",
+    "license": "Official brand asset"
   },
   "colavita": {
     "title": "Colavita",
@@ -939,6 +1118,30 @@
     "hex": "#10416A",
     "source": "https://commons.wikimedia.org/wiki/File:Calcio_Como_-_logo_(Italy,_2019-).svg",
     "license": "Public domain"
+  },
+  "complaion": {
+    "title": "Complaion",
+    "category": "Tech",
+    "tags": [
+      "compliance e certificazioni",
+      "fintech",
+      "complaion.com"
+    ],
+    "hex": "#092D0B",
+    "source": "https://www.complaion.com/company/press",
+    "license": "Official brand asset"
+  },
+  "computis": {
+    "title": "Computis",
+    "category": "Tech",
+    "tags": [
+      "ai per la contabilità",
+      "fintech",
+      "computis.it"
+    ],
+    "hex": "#111827",
+    "source": "https://www.computis.it/",
+    "license": "Official brand asset"
   },
   "contents-com": {
     "title": "Contents.com",
@@ -999,6 +1202,18 @@
     "source": "https://www.cortilia.it/",
     "license": "Official brand asset"
   },
+  "cosmico": {
+    "title": "Cosmico",
+    "category": "Tech",
+    "tags": [
+      "piattaforma per talenti digitali",
+      "marketing",
+      "wearecosmico.com"
+    ],
+    "hex": "#111827",
+    "source": "https://wearecosmico.com/logo-lockup.svg",
+    "license": "Official brand asset"
+  },
   "costa-crociere": {
     "title": "Costa Crociere",
     "category": "Turismo",
@@ -1056,6 +1271,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cressi_Logo_2010.svg",
     "license": "Public domain"
   },
+  "cursor": {
+    "title": "Cursor",
+    "category": "Tech",
+    "tags": [
+      "editor",
+      "codice",
+      "ai"
+    ],
+    "hex": "#000000",
+    "source": "https://cursor.com/brand"
+  },
   "d-heart": {
     "title": "D-Heart",
     "category": "Sanità",
@@ -1103,6 +1329,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Datalogic_Logo.svg",
     "license": "Public domain"
   },
+  "datapizza": {
+    "title": "Datapizza",
+    "category": "Tech",
+    "tags": [
+      "ai per le aziende",
+      "software",
+      "datapizza.tech"
+    ],
+    "hex": "#D7342B",
+    "source": "https://datapizza.tech/images/datapizzaLogo.svg?dpl=dpl_3GJRLfreVeoMpP9ydNrHkeJHc2P4",
+    "license": "Official brand asset"
+  },
   "de-nora": {
     "title": "De Nora",
     "category": "Energia",
@@ -1138,6 +1376,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Dedalus.svg",
     "license": "Public domain"
   },
+  "deel": {
+    "title": "Deel",
+    "category": "Tech",
+    "tags": [
+      "paghe e assunzioni internazionali",
+      "marketing",
+      "deel.com"
+    ],
+    "hex": "#1B1B1B",
+    "source": "https://www.deel.com/_next/image/?url=https%3A%2F%2Fwebsite-media.deel.com%2Flogo_revamp_164ddaed0c.svg&w=3840&q=75",
+    "license": "Official brand asset"
+  },
   "delonghi": {
     "title": "De'Longhi",
     "category": "Design",
@@ -1147,6 +1397,18 @@
     ],
     "hex": "#072240",
     "source": "https://www.delonghi.com"
+  },
+  "deploiable": {
+    "title": "Deploiable",
+    "category": "Tech",
+    "tags": [
+      "laboratorio di prodotti ai",
+      "software",
+      "deploiable.com"
+    ],
+    "hex": "#111827",
+    "source": "https://deploiable.com/brand/logo-mist.svg",
+    "license": "Official brand asset"
   },
   "depop": {
     "title": "Depop",
@@ -1168,6 +1430,18 @@
     "hex": "#E30613",
     "source": "https://commons.wikimedia.org/wiki/File:DESPAR-Logo.svg",
     "license": "Public domain"
+  },
+  "devin": {
+    "title": "Devin",
+    "category": "Tech",
+    "tags": [
+      "agente ai per programmare",
+      "software",
+      "devin.ai"
+    ],
+    "hex": "#0D0D09",
+    "source": "https://devin.ai/assets/brand/logos/devin/Devin_Primary_Logo.svg",
+    "license": "Official brand asset"
   },
   "diadora": {
     "title": "Diadora",
@@ -1191,6 +1465,18 @@
     "hex": "#06255B",
     "source": "https://commons.wikimedia.org/wiki/File:Diasorin_-_logo_(Italy,_2023).svg",
     "license": "Public domain"
+  },
+  "doctronic": {
+    "title": "Doctronic",
+    "category": "Sanità",
+    "tags": [
+      "ai per la salute",
+      "salute",
+      "doctronic.ai"
+    ],
+    "hex": "#4FC5DF",
+    "source": "https://www.doctronic.ai/logos/wordmark.svg",
+    "license": "Official brand asset"
   },
   "dolomiti-bus": {
     "title": "Dolomiti Bus",
@@ -1371,6 +1657,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:Eurospin_New_Logo.svg",
     "license": "Public domain"
   },
+  "exa": {
+    "title": "Exa",
+    "category": "Tech",
+    "tags": [
+      "ricerca web per ai",
+      "software",
+      "exa.ai"
+    ],
+    "hex": "#1018EB",
+    "source": "https://exa.ai/brand",
+    "license": "Official brand asset"
+  },
+  "exein": {
+    "title": "Exein",
+    "category": "Tech",
+    "tags": [
+      "cybersecurity per dispositivi",
+      "cybersecurity",
+      "exein.io"
+    ],
+    "hex": "#111827",
+    "source": "https://www.exein.io/",
+    "license": "Official brand asset"
+  },
   "facile-it": {
     "title": "Facile.it",
     "category": "Finanza",
@@ -1395,6 +1705,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Faema-logo.svg",
     "license": "Public domain"
   },
+  "faire": {
+    "title": "Faire",
+    "category": "GDO",
+    "tags": [
+      "marketplace all’ingrosso",
+      "marketing",
+      "faire.com"
+    ],
+    "hex": "#000000",
+    "source": "https://cdn.faire.com/static/logo.svg",
+    "license": "Official brand asset"
+  },
   "famila": {
     "title": "Famila",
     "category": "GDO",
@@ -1404,6 +1726,18 @@
     ],
     "hex": "#E55204",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Famila.svg",
+    "license": "Public domain"
+  },
+  "fantacalcio": {
+    "title": "Fantacalcio",
+    "category": "Sport",
+    "tags": [
+      "fantacalcio online",
+      "servizi",
+      "fantacalcio.it"
+    ],
+    "hex": "#2E6BE6",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Fantacalcio.svg",
     "license": "Public domain"
   },
   "fantic": {
@@ -1686,6 +2020,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Galup_logo.svg",
     "license": "Public domain"
   },
+  "gamma": {
+    "title": "Gamma",
+    "category": "Design",
+    "tags": [
+      "presentazioni e design con ai",
+      "marketing",
+      "gamma.app"
+    ],
+    "hex": "#111827",
+    "source": "https://static.gamma.app/images/ui/footer-logo-gradient-565fc8e9.svg",
+    "license": "Official brand asset"
+  },
   "garr": {
     "title": "GARR",
     "category": "Tech",
@@ -1739,6 +2085,18 @@
     "hex": "#DB003D",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Genertel.svg",
     "license": "Public domain"
+  },
+  "genesis-computing": {
+    "title": "Genesis Computing",
+    "category": "Tech",
+    "tags": [
+      "agenti ai per dati aziendali",
+      "servizi",
+      "genesiscomputing.com"
+    ],
+    "hex": "#FF6E06",
+    "source": "https://www.genesiscomputing.com/",
+    "license": "Official brand asset"
   },
   "geox": {
     "title": "Geox",
@@ -1806,6 +2164,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Golden_Goose_logo.svg",
     "license": "Public domain"
   },
+  "gracex": {
+    "title": "GraceX",
+    "category": "Tech",
+    "tags": [
+      "ai privacy-first",
+      "software",
+      "gracex.ai"
+    ],
+    "hex": "#2C45F5",
+    "source": "https://gracex.ai/assets/img/gracex-logo-on-light.svg",
+    "license": "Official brand asset"
+  },
   "grana-padano": {
     "title": "Grana Padano",
     "category": "Alimentari",
@@ -1827,6 +2197,18 @@
     "hex": "#5CBCAD",
     "source": "https://commons.wikimedia.org/wiki/File:Granarolo_corporate_POS2.svg",
     "license": "Public domain"
+  },
+  "granola": {
+    "title": "Granola",
+    "category": "Tech",
+    "tags": [
+      "note delle riunioni con ai",
+      "marketing",
+      "granola.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://www.granola.ai/",
+    "license": "Official brand asset"
   },
   "grom": {
     "title": "Grom",
@@ -1862,6 +2244,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gucci_Logo.svg",
     "license": "Public domain"
   },
+  "gumloop": {
+    "title": "Gumloop",
+    "category": "Tech",
+    "tags": [
+      "automazione con ai",
+      "software",
+      "gumloop.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.gumloop.com/brand/Wordmark.svg",
+    "license": "Official brand asset"
+  },
   "hera": {
     "title": "Hera",
     "category": "Energia",
@@ -1873,6 +2267,54 @@
     "source": "https://commons.wikimedia.org/wiki/File:Hera_(Unternehmen)_logo.svg",
     "license": "Public domain"
   },
+  "hercle": {
+    "title": "Hercle",
+    "category": "Pagamenti",
+    "tags": [
+      "stablecoin e pagamenti",
+      "fintech",
+      "hercle.com"
+    ],
+    "hex": "#111827",
+    "source": "https://hercle.com/",
+    "license": "Official brand asset"
+  },
+  "hlpy": {
+    "title": "hlpy",
+    "category": "Motori",
+    "tags": [
+      "assistenza stradale digitale",
+      "servizi",
+      "hlpy.co"
+    ],
+    "hex": "#111827",
+    "source": "https://hlpy.co/en/press",
+    "license": "Official brand asset"
+  },
+  "hoopsalytics": {
+    "title": "Hoopsalytics",
+    "category": "Sport",
+    "tags": [
+      "analisi per il basket",
+      "servizi",
+      "hoopsalytics.com"
+    ],
+    "hex": "#F37020",
+    "source": "https://hoopsalytics.com/img/logo.svg",
+    "license": "Official brand asset"
+  },
+  "huggingface": {
+    "title": "Hugging Face",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "machine learning",
+      "open source"
+    ],
+    "hex": "#FFD21E",
+    "source": "https://huggingface.co/brand",
+    "guidelines": "https://huggingface.co/brand"
+  },
   "hype": {
     "title": "HYPE",
     "category": "Finanza",
@@ -1883,6 +2325,18 @@
     ],
     "hex": "#163CFF",
     "source": "https://www.hype.it/favicon.svg",
+    "license": "Official brand asset"
+  },
+  "iceye": {
+    "title": "ICEYE",
+    "category": "Tech",
+    "tags": [
+      "satelliti radar",
+      "deeptech",
+      "iceye.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.iceye.com/newsroom/media-assets",
     "license": "Official brand asset"
   },
   "ied": {
@@ -2009,6 +2463,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:INAIL_-_logo_(Italy,_2024).svg",
     "license": "Public domain"
   },
+  "incident-io": {
+    "title": "incident.io",
+    "category": "Tech",
+    "tags": [
+      "gestione incidenti it",
+      "software",
+      "incident.io"
+    ],
+    "hex": "#111827",
+    "source": "https://incident.io/",
+    "license": "Official brand asset"
+  },
   "indigo-ai": {
     "title": "indigo.ai",
     "category": "Tech",
@@ -2031,6 +2497,18 @@
     "hex": "#162D4D",
     "source": "https://commons.wikimedia.org/wiki/File:INFN_logo_2017.svg",
     "license": "Public domain"
+  },
+  "innovaccer": {
+    "title": "Innovaccer",
+    "category": "Sanità",
+    "tags": [
+      "dati sanitari",
+      "salute",
+      "innovaccer.ai"
+    ],
+    "hex": "#000A1B",
+    "source": "https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+    "license": "Official brand asset"
   },
   "inps": {
     "title": "INPS",
@@ -2338,6 +2816,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lancia_Logo_2023.svg",
     "license": "Public domain"
   },
+  "latentworlds": {
+    "title": "LatentWorlds",
+    "category": "Tech",
+    "tags": [
+      "dati per robotica e autonomia",
+      "deeptech",
+      "latentworlds.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://latentworlds.ai/contact/?topic=press",
+    "license": "Official brand asset"
+  },
   "lavazza": {
     "title": "Lavazza",
     "category": "Alimentari",
@@ -2384,6 +2874,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Leonardo.svg",
     "license": "Public domain"
   },
+  "levanto-labs": {
+    "title": "Levanto Labs",
+    "category": "Tech",
+    "tags": [
+      "modelli ai decisionali",
+      "software",
+      "levanto.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://levanto.ai/",
+    "license": "Official brand asset"
+  },
   "levissima": {
     "title": "Levissima",
     "category": "Alimentari",
@@ -2417,6 +2919,17 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:LIN_airport_logo.svg",
     "license": "Public domain"
+  },
+  "linear": {
+    "title": "Linear",
+    "category": "Tech",
+    "tags": [
+      "project management",
+      "issue tracking",
+      "software"
+    ],
+    "hex": "#5E6AD2",
+    "source": "https://linear.app"
   },
   "liu-jo": {
     "title": "Liu Jo",
@@ -2461,6 +2974,18 @@
     "hex": "#173A86",
     "source": "https://commons.wikimedia.org/wiki/File:Lottomatica_Logo.svg",
     "license": "Public domain"
+  },
+  "lovable": {
+    "title": "Lovable",
+    "category": "Tech",
+    "tags": [
+      "creazione di app con ai",
+      "software",
+      "lovable.dev"
+    ],
+    "hex": "#4B73FF",
+    "source": "https://lovable.dev/img/logo/logoblack.svg",
+    "license": "Official brand asset"
   },
   "luisa-spagnoli": {
     "title": "Luisa Spagnoli",
@@ -2517,6 +3042,42 @@
     "hex": "#AB9B64",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Madonna_di_Campiglio.svg",
     "license": "Public domain"
+  },
+  "magic-vision": {
+    "title": "Magic Vision",
+    "category": "Sanità",
+    "tags": [
+      "ai per assistenza agli anziani",
+      "salute",
+      "magicvision.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://magicvision.ai/brand/logo-white.svg",
+    "license": "Official brand asset"
+  },
+  "mailerlite": {
+    "title": "MailerLite",
+    "category": "Tech",
+    "tags": [
+      "email marketing",
+      "marketing",
+      "mailerlite.com"
+    ],
+    "hex": "#09C269",
+    "source": "https://commons.wikimedia.org/wiki/File:MailerLite_Logo.svg",
+    "license": "Public domain"
+  },
+  "mama-health": {
+    "title": "mama health",
+    "category": "Sanità",
+    "tags": [
+      "salute digitale",
+      "salute",
+      "mamahealth.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.mamahealth.com/",
+    "license": "Official brand asset"
   },
   "mamacrowd": {
     "title": "Mamacrowd",
@@ -2617,6 +3178,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mercitalia_Rail.svg",
     "license": "Public domain"
   },
+  "metaview": {
+    "title": "Metaview",
+    "category": "Tech",
+    "tags": [
+      "ai per il recruiting",
+      "marketing",
+      "metaview.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://www.metaview.ai/",
+    "license": "Official brand asset"
+  },
+  "metriks-ai": {
+    "title": "Metriks AI",
+    "category": "Tech",
+    "tags": [
+      "dati e ai per le aziende",
+      "software",
+      "metriks.ai"
+    ],
+    "hex": "#554CF1",
+    "source": "https://www.metriks.ai/wp-content/uploads/2026/08/logo-metriks-nero-no-payoff.svg",
+    "license": "Official brand asset"
+  },
   "mila": {
     "title": "Mila",
     "category": "Alimentari",
@@ -2672,6 +3257,17 @@
     "hex": "#272425",
     "source": "https://commons.wikimedia.org/wiki/File:Missoni_logo.svg",
     "license": "Public domain"
+  },
+  "mistralai": {
+    "title": "Mistral AI",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "modelli linguistici",
+      "software"
+    ],
+    "hex": "#FA520F",
+    "source": "https://chat.mistral.ai"
   },
   "moleskine": {
     "title": "Moleskine",
@@ -2753,6 +3349,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:MooneyGo_-_logo_(Italy,_2020).svg",
     "license": "Public domain"
   },
+  "mosaic-intelligence-labs": {
+    "title": "Mosaic Intelligence Labs",
+    "category": "Sanità",
+    "tags": [
+      "robotica chirurgica",
+      "salute",
+      "mosaicintelligence.xyz"
+    ],
+    "hex": "#111827",
+    "source": "https://mosaicintelligence.xyz/",
+    "license": "Official brand asset"
+  },
+  "mosaico": {
+    "title": "Mosaico",
+    "category": "Tech",
+    "tags": [
+      "dati open source per robotica",
+      "deeptech",
+      "mosaico.dev"
+    ],
+    "hex": "#111827",
+    "source": "https://mosaico.dev/logo_crop.svg",
+    "license": "Official brand asset"
+  },
   "moschino": {
     "title": "Moschino",
     "category": "Moda",
@@ -2763,6 +3383,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Moschino_logo.svg",
     "license": "Public domain"
+  },
+  "motork": {
+    "title": "MotorK",
+    "category": "Motori",
+    "tags": [
+      "ai per il settore automotive",
+      "marketing",
+      "motork.ai"
+    ],
+    "hex": "#F90032",
+    "source": "https://framerusercontent.com/images/dt2qoBLvKQ2bzlVvH2GBzLvDoI.svg?width=308&height=88",
+    "license": "Official brand asset"
   },
   "musement": {
     "title": "TUI Musement",
@@ -2880,6 +3512,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Italy_National_Football_Team_-_2023.svg",
     "license": "Public domain"
   },
+  "netsec": {
+    "title": "Netsec",
+    "category": "Tech",
+    "tags": [
+      "cybersecurity",
+      "netsec.it"
+    ],
+    "hex": "#2F6FEB",
+    "source": "https://www.netsec.it/",
+    "license": "Official brand asset"
+  },
   "nexi": {
     "title": "Nexi",
     "category": "Pagamenti",
@@ -2914,6 +3557,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg",
     "license": "Public domain"
   },
+  "notion": {
+    "title": "Notion",
+    "category": "Tech",
+    "tags": [
+      "produttività",
+      "note",
+      "collaborazione"
+    ],
+    "hex": "#000000",
+    "source": "https://www.notion.so"
+  },
   "nove": {
     "title": "Nove",
     "category": "Media",
@@ -2923,6 +3577,18 @@
     "hex": "#28C8B4",
     "source": "https://commons.wikimedia.org/wiki/File:Nove_-_Logo_2017.svg",
     "license": "Public domain"
+  },
+  "now-vision": {
+    "title": "Now Vision",
+    "category": "Tech",
+    "tags": [
+      "ai per l’edilizia",
+      "deeptech",
+      "nowvision.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://nowvision.ai/",
+    "license": "Official brand asset"
   },
   "nutella": {
     "title": "Nutella",
@@ -2934,6 +3600,18 @@
     "hex": "#E2001A",
     "source": "https://commons.wikimedia.org/wiki/File:Nutella_logo.svg",
     "license": "Public domain"
+  },
+  "obsidian": {
+    "title": "Obsidian",
+    "category": "Tech",
+    "tags": [
+      "produttività",
+      "note",
+      "markdown"
+    ],
+    "hex": "#7C3AED",
+    "source": "https://obsidian.md",
+    "guidelines": "https://obsidian.md/brand"
   },
   "olidata": {
     "title": "Olidata",
@@ -2956,6 +3634,18 @@
     "hex": "#005385",
     "source": "https://commons.wikimedia.org/wiki/File:Olivetti_logo_(1971-2009).svg",
     "license": "Public domain"
+  },
+  "oversonic-robotics": {
+    "title": "Oversonic Robotics",
+    "category": "Tech",
+    "tags": [
+      "robot umanoidi",
+      "deeptech",
+      "oversonicrobotics.com"
+    ],
+    "hex": "#0ABBB5",
+    "source": "https://www.oversonicrobotics.com/images/logo-oversonic.svg",
+    "license": "Official brand asset"
   },
   "ovs": {
     "title": "OVS",
@@ -3001,6 +3691,41 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Parmigiano_reggiano.svg",
     "license": "Public domain"
   },
+  "passionfroot": {
+    "title": "Passionfroot",
+    "category": "Media",
+    "tags": [
+      "marketing con creator",
+      "marketing",
+      "passionfroot.me"
+    ],
+    "hex": "#111827",
+    "source": "https://www.passionfroot.me/",
+    "license": "Official brand asset"
+  },
+  "pelomatto": {
+    "title": "Pelomatto",
+    "category": "Tech",
+    "tags": [
+      "toelettatura per animali",
+      "servizi",
+      "pelomatto.it"
+    ],
+    "hex": "#111827",
+    "source": "https://pelomatto.it/brand/pelomatto-logo-horizontal-black.svg",
+    "license": "Official brand asset"
+  },
+  "perplexity": {
+    "title": "Perplexity",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "ricerca",
+      "motore di ricerca"
+    ],
+    "hex": "#1FB8CD",
+    "source": "https://www.perplexity.ai"
+  },
   "perugina": {
     "title": "Perugina",
     "category": "Alimentari",
@@ -3011,6 +3736,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Perugina.svg",
     "license": "Public domain"
+  },
+  "phononic-vibes": {
+    "title": "Phononic Vibes",
+    "category": "Tech",
+    "tags": [
+      "controllo del rumore",
+      "deeptech",
+      "phononic-vibes.com"
+    ],
+    "hex": "#B9CFD0",
+    "source": "https://phononic-vibes.com/",
+    "license": "Official brand asset"
   },
   "piaggio": {
     "title": "Piaggio",
@@ -3078,6 +3815,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg",
     "license": "Public domain"
+  },
+  "planky": {
+    "title": "Planky",
+    "category": "Finanza",
+    "tags": [
+      "dati finanziari",
+      "fintech",
+      "planky.com"
+    ],
+    "hex": "#161C26",
+    "source": "https://planky.com/_next/static/media/logo_bkn.dce1c900.svg",
+    "license": "Official brand asset"
   },
   "plenitude-be-charge": {
     "title": "Be Charge",
@@ -3159,6 +3908,18 @@
     "hex": "#005953",
     "source": "https://commons.wikimedia.org/wiki/File:Prestitionline-logo.svg",
     "license": "Public domain"
+  },
+  "profound": {
+    "title": "Profound",
+    "category": "Tech",
+    "tags": [
+      "visibilità dei brand nelle ai",
+      "marketing",
+      "tryprofound.com"
+    ],
+    "hex": "#111827",
+    "source": "https://www.tryprofound.com/site-logos.svg",
+    "license": "Official brand asset"
   },
   "prontopro": {
     "title": "ProntoPro",
@@ -3289,6 +4050,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rai_5_-_Logo_2017.svg",
     "license": "Public domain"
   },
+  "ramp": {
+    "title": "Ramp",
+    "category": "Finanza",
+    "tags": [
+      "gestione spese aziendali",
+      "fintech",
+      "ramp.com"
+    ],
+    "hex": "#111827",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramp_Business_Corporation_Logo.svg",
+    "license": "Public domain"
+  },
   "rcs": {
     "title": "RCS MediaGroup",
     "category": "Media",
@@ -3322,6 +4095,17 @@
     "hex": "#FF0000",
     "source": "https://commons.wikimedia.org/wiki/File:Registro_.it_logo.svg",
     "license": "Public domain"
+  },
+  "replit": {
+    "title": "Replit",
+    "category": "Tech",
+    "tags": [
+      "ide",
+      "codice",
+      "ai"
+    ],
+    "hex": "#F26207",
+    "source": "https://repl.it"
   },
   "reply": {
     "title": "Reply",
@@ -3379,6 +4163,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Roberto-Cavalli-Logo.svg",
     "license": "Public domain"
   },
+  "rogo": {
+    "title": "Rogo",
+    "category": "Finanza",
+    "tags": [
+      "ai per la finanza",
+      "fintech",
+      "rogo.com"
+    ],
+    "hex": "#111827",
+    "source": "https://rogo.com/press",
+    "license": "Official brand asset"
+  },
   "roma-tre": {
     "title": "Università Roma Tre",
     "category": "Università",
@@ -3389,6 +4185,18 @@
     "hex": "#002A61",
     "source": "https://commons.wikimedia.org/wiki/File:Roma_Tre_University_logo.svg",
     "license": "Public domain"
+  },
+  "rougetx": {
+    "title": "RougeTx",
+    "category": "Sanità",
+    "tags": [
+      "biotech",
+      "salute",
+      "rougetx.com"
+    ],
+    "hex": "#842027",
+    "source": "https://rougetx.com/wp-content/uploads/2026/09/rougetx_logo_colour_RGB.svg",
+    "license": "Official brand asset"
   },
   "rtl1025": {
     "title": "RTL 102.5",
@@ -3478,6 +4286,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_di_Satispay.svg",
     "license": "Public domain"
   },
+  "scalable-capital": {
+    "title": "Scalable Capital",
+    "category": "Finanza",
+    "tags": [
+      "investimenti e conti finanziari",
+      "fintech",
+      "scalable.capital"
+    ],
+    "hex": "#111827",
+    "source": "https://de.scalable.capital/",
+    "license": "Official brand asset"
+  },
   "scalapay": {
     "title": "Scalapay",
     "category": "Pagamenti",
@@ -3487,6 +4307,42 @@
     ],
     "hex": "#111111",
     "source": "https://cdn.prod.website-files.com/614b9948e0cc06785c60efe7/629dcbf22bc48009ef78b672_Logo_Scalapay.svg",
+    "license": "Official brand asset"
+  },
+  "scalestack": {
+    "title": "Scalestack",
+    "category": "Tech",
+    "tags": [
+      "governance ai",
+      "software",
+      "scalestack.ai"
+    ],
+    "hex": "#111827",
+    "source": "https://scalestack.ai/",
+    "license": "Official brand asset"
+  },
+  "scaleway": {
+    "title": "Scaleway",
+    "category": "Tech",
+    "tags": [
+      "cloud",
+      "hosting",
+      "infrastruttura"
+    ],
+    "hex": "#4F0599",
+    "source": "https://ultraviolet.scaleway.com",
+    "guidelines": "https://ultraviolet.scaleway.com"
+  },
+  "scialytics": {
+    "title": "Scialytics",
+    "category": "Sanità",
+    "tags": [
+      "chirurgia digitale",
+      "salute",
+      "scialytics.io"
+    ],
+    "hex": "#111827",
+    "source": "https://cdn.prod.website-files.com/67717ba3221b882c4a246138/6772cbc41b68d70823ca8b47_ScialyticsLogo-14.svg",
     "license": "Official brand asset"
   },
   "scuola-normale": {
@@ -3523,6 +4379,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Segafredo_Zanetti_logo.svg",
     "license": "Public domain"
   },
+  "sensor-tower": {
+    "title": "Sensor Tower",
+    "category": "Tech",
+    "tags": [
+      "analisi delle app",
+      "marketing",
+      "sensortower.com"
+    ],
+    "hex": "#111827",
+    "source": "https://images.ctfassets.net/vfkpgemp7ek3/7Jx3SQGFT1CWvrXnbgypA/c8b5b934530d88d3257f6a989099dd6d/ST_Logo_Black__2_.svg",
+    "license": "Official brand asset"
+  },
   "serenis": {
     "title": "Serenis",
     "category": "Sanità",
@@ -3557,6 +4425,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Serie_D_logo_(2017).svg",
     "license": "Public domain"
   },
+  "serval": {
+    "title": "Serval",
+    "category": "Tech",
+    "tags": [
+      "automazione it con ai",
+      "software",
+      "serval.com"
+    ],
+    "hex": "#101010",
+    "source": "https://cdn.sanity.io/images/0dz925b3/production/77c16d798abfcc47ddc880117891c6d5b4353e60-365x108.svg",
+    "license": "Official brand asset"
+  },
   "siae": {
     "title": "SIAE",
     "category": "PA",
@@ -3577,6 +4457,29 @@
     ],
     "hex": "#15282F",
     "source": "https://sibill.com/wp-content/uploads/2022/12/logo-sibill.svg",
+    "license": "Official brand asset"
+  },
+  "similarweb": {
+    "title": "Similarweb",
+    "category": "Tech",
+    "tags": [
+      "analytics",
+      "marketing",
+      "traffico web"
+    ],
+    "hex": "#092540",
+    "source": "https://www.similarweb.com"
+  },
+  "simpl": {
+    "title": "SimpL",
+    "category": "Tech",
+    "tags": [
+      "ai per vendite b2b",
+      "marketing",
+      "simplsales.ai"
+    ],
+    "hex": "#121212",
+    "source": "https://www.simplsales.ai/images/logo-light.svg",
     "license": "Official brand asset"
   },
   "siremar": {
@@ -3712,6 +4615,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sistema_Pubblico_di_Identit%C3%A0_Digitale_(SPID)_logo.svg",
     "license": "CC0"
   },
+  "spiko": {
+    "title": "Spiko",
+    "category": "Finanza",
+    "tags": [
+      "fondi tokenizzati",
+      "fintech",
+      "spiko.io"
+    ],
+    "hex": "#111827",
+    "source": "https://www.spiko.io/media/logo-spiko-white.svg",
+    "license": "Official brand asset"
+  },
   "spreaker": {
     "title": "Spreaker",
     "category": "Media",
@@ -3722,6 +4637,18 @@
     ],
     "hex": "#F5C300",
     "source": "https://www.spreaker.com"
+  },
+  "stacker": {
+    "title": "Stacker",
+    "category": "Media",
+    "tags": [
+      "distribuzione di contenuti",
+      "marketing",
+      "stacker.com"
+    ],
+    "hex": "#141739",
+    "source": "https://stacker.com/hubfs/Stacker%202026/stacker%20icon%20+%20word.svg",
+    "license": "Official brand asset"
   },
   "start2impact": {
     "title": "start2impact",
@@ -3780,6 +4707,17 @@
     "source": "https://static.subbyx.com/website/imgs/logo/subbyx_logo.svg",
     "license": "Official brand asset"
   },
+  "suno": {
+    "title": "Suno",
+    "category": "Media",
+    "tags": [
+      "musica",
+      "audio",
+      "ai"
+    ],
+    "hex": "#000000",
+    "source": "https://suno.com"
+  },
   "superga": {
     "title": "Superga",
     "category": "Moda",
@@ -3813,6 +4751,18 @@
     ],
     "hex": "#FF5100",
     "source": "https://talentgarden.com/hubfs/build_assets/tag-website-project/147/js_client_assets/assets/logo_full_black-BUSzdeQA.svg",
+    "license": "Official brand asset"
+  },
+  "tally": {
+    "title": "Tally",
+    "category": "Tech",
+    "tags": [
+      "moduli online",
+      "software",
+      "tally.so"
+    ],
+    "hex": "#111827",
+    "source": "https://tally.so/help/press-kit",
     "license": "Official brand asset"
   },
   "tannico": {
@@ -3872,6 +4822,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:Telespazio.svg",
     "license": "Public domain"
   },
+  "temple": {
+    "title": "Temple",
+    "category": "Sport",
+    "tags": [
+      "dispositivi indossabili",
+      "servizi",
+      "temple.com"
+    ],
+    "hex": "#111827",
+    "source": "https://temple.com/assets/icons/landing/temple-mark.svg",
+    "license": "Official brand asset"
+  },
+  "tender": {
+    "title": "Tender",
+    "category": "Corrieri",
+    "tags": [
+      "logistica",
+      "servizi",
+      "tndr.it"
+    ],
+    "hex": "#FD00FD",
+    "source": "https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg",
+    "license": "Official brand asset"
+  },
   "tep-parma": {
     "title": "TEP Parma",
     "category": "Trasporti",
@@ -3893,6 +4867,30 @@
     "hex": "#295FB9",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Terna.svg",
     "license": "Public domain"
+  },
+  "testbusters": {
+    "title": "Testbusters",
+    "category": "Tech",
+    "tags": [
+      "preparazione ai test universitari",
+      "servizi",
+      "testbusters.it"
+    ],
+    "hex": "#FF2800",
+    "source": "https://www.testbusters.it/logos/tb_logo.svg",
+    "license": "Official brand asset"
+  },
+  "textyess": {
+    "title": "TextYess",
+    "category": "Tech",
+    "tags": [
+      "crm ai per e-commerce",
+      "marketing",
+      "textyess.com"
+    ],
+    "hex": "#503ADC",
+    "source": "https://www.textyess.com/",
+    "license": "Official brand asset"
   },
   "three-bee": {
     "title": "3Bee",
@@ -4097,6 +5095,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Treviso_Airport_logo.svg",
     "license": "Public domain"
   },
+  "truelayer": {
+    "title": "TrueLayer",
+    "category": "Pagamenti",
+    "tags": [
+      "pagamenti e open banking",
+      "fintech",
+      "truelayer.com"
+    ],
+    "hex": "#111827",
+    "source": "https://truelayer.com/",
+    "license": "Official brand asset"
+  },
   "trussardi": {
     "title": "Trussardi",
     "category": "Moda",
@@ -4142,6 +5152,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:TV8_logo.svg",
     "license": "Public domain"
   },
+  "uau": {
+    "title": "UATTZY",
+    "category": "Energia",
+    "tags": [
+      "ricarica auto elettriche",
+      "deeptech",
+      "uattzy.com"
+    ],
+    "hex": "#3300CC",
+    "source": "https://www.uattzy.com/press-e-media-kit/",
+    "license": "Official brand asset"
+  },
   "udinese": {
     "title": "Udinese Calcio",
     "category": "Sport",
@@ -4163,6 +5185,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Uffizi_Galleres_logo.svg",
     "license": "Public domain"
+  },
+  "underdogs-group": {
+    "title": "Underdogs Group",
+    "category": "Tech",
+    "tags": [
+      "martech",
+      "marketing",
+      "underdogsgroup.it"
+    ],
+    "hex": "#111827",
+    "source": "https://cdn.prod.website-files.com/6a9eb4a3da68cf89005e423b/6afebd6b4612e299b5a2a3fc_Logo_underdogs_group_white.svg",
+    "license": "Official brand asset"
   },
   "unibz": {
     "title": "Libera Università di Bolzano",
@@ -4324,6 +5358,18 @@
     "source": "https://www.velasca.com/",
     "license": "Official brand asset"
   },
+  "veliu": {
+    "title": "Veliu",
+    "category": "Tech",
+    "tags": [
+      "commercio tramite agenti ai",
+      "marketing",
+      "veliu.com"
+    ],
+    "hex": "#111827",
+    "source": "https://veliu.com/nuovo-sito/logotype.svg",
+    "license": "Official brand asset"
+  },
   "venchi": {
     "title": "Venchi",
     "category": "Alimentari",
@@ -4345,6 +5391,18 @@
     "hex": "#009DDF",
     "source": "https://commons.wikimedia.org/wiki/File:Venice_Airport_logo.svg",
     "license": "Public domain"
+  },
+  "vercel": {
+    "title": "Vercel",
+    "category": "Tech",
+    "tags": [
+      "cloud",
+      "hosting",
+      "sviluppo web"
+    ],
+    "hex": "#000000",
+    "source": "https://vercel.com/geist/brands",
+    "guidelines": "https://vercel.com/geist/brands"
   },
   "verona-airport": {
     "title": "Aeroporto di Verona",
@@ -4434,6 +5492,18 @@
     "hex": "#E1001E",
     "source": "https://commons.wikimedia.org/wiki/File:Volley_Lube_logo(2018).svg",
     "license": "Public domain"
+  },
+  "vouched": {
+    "title": "Vouched",
+    "category": "Tech",
+    "tags": [
+      "verifica identità di persone e agenti ai",
+      "cybersecurity",
+      "vouched.id"
+    ],
+    "hex": "#111827",
+    "source": "https://www.vouched.id/hubfs/raw_assets/public/vouched-2026/images/vouched-lockup-white.svg",
+    "license": "Official brand asset"
   },
   "walliance": {
     "title": "Walliance",
@@ -4526,6 +5596,30 @@
     ],
     "hex": "#00D372",
     "source": "https://youngplatform.com/_next/static/media/extended-yp-logo.9d271497.svg",
+    "license": "Official brand asset"
+  },
+  "zapier": {
+    "title": "Zapier",
+    "category": "Tech",
+    "tags": [
+      "automazione",
+      "integrazioni",
+      "workflow"
+    ],
+    "hex": "#FF4F00",
+    "source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+    "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design"
+  },
+  "znext": {
+    "title": "ZNEXT",
+    "category": "Tech",
+    "tags": [
+      "creazione e acquisizione di aziende tech",
+      "software",
+      "znext.io"
+    ],
+    "hex": "#CB403F",
+    "source": "https://cdn.prod.website-files.com/68407c12d3198ac4d66b0200/684e8c5e3ba68b4bb196460a_Logo.svg",
     "license": "Official brand asset"
   }
 }

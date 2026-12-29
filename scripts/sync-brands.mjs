@@ -6,18 +6,32 @@ import * as simpleIcons from 'simple-icons'
 
 const italianBrands = {
   arduino: { category: 'Tech', tags: ['elettronica', 'hardware', 'ivrea'] },
+  chartmogul: { category: 'Tech', tags: ['analytics', 'saas', 'abbonamenti'] },
+  cursor: { category: 'Tech', tags: ['editor', 'codice', 'ai'] },
   delonghi: { category: 'Design', tags: ['elettrodomestici', 'treviso'] },
   ducati: { category: 'Motori', tags: ['moto', 'bologna'] },
   ferrari: { category: 'Motori', tags: ['auto', 'maranello'] },
   fiat: { category: 'Motori', tags: ['auto', 'torino'] },
   fila: { category: 'Moda', tags: ['sport', 'biella'] },
   fineco: { category: 'Finanza', tags: ['banca', 'bank'] },
+  huggingface: { category: 'Tech', tags: ['ai', 'machine learning', 'open source'] },
   iveco: { category: 'Motori', tags: ['camion', 'torino'] },
   kong: { category: 'Tech', tags: ['api', 'software', 'milano'] },
   lamborghini: { category: 'Motori', tags: ['auto', 'sant agata bolognese'] },
+  linear: { category: 'Tech', tags: ['project management', 'issue tracking', 'software'] },
   maserati: { category: 'Motori', tags: ['auto', 'modena'] },
+  mistralai: { category: 'Tech', tags: ['ai', 'modelli linguistici', 'software'] },
+  notion: { category: 'Tech', tags: ['produttività', 'note', 'collaborazione'] },
+  obsidian: { category: 'Tech', tags: ['produttività', 'note', 'markdown'] },
+  perplexity: { category: 'Tech', tags: ['ai', 'ricerca', 'motore di ricerca'] },
+  replit: { category: 'Tech', tags: ['ide', 'codice', 'ai'] },
+  scaleway: { category: 'Tech', tags: ['cloud', 'hosting', 'infrastruttura'] },
+  similarweb: { category: 'Tech', tags: ['analytics', 'marketing', 'traffico web'] },
   spreaker: { category: 'Media', tags: ['podcast', 'audio', 'bologna'] },
+  suno: { category: 'Media', tags: ['musica', 'audio', 'ai'] },
+  vercel: { category: 'Tech', tags: ['cloud', 'hosting', 'sviluppo web'] },
   vespa: { category: 'Motori', tags: ['scooter', 'piaggio', 'pontedera'] },
+  zapier: { category: 'Tech', tags: ['automazione', 'integrazioni', 'workflow'] },
 }
 
 const out = fileURLToPath(new URL('../packages/brands/', import.meta.url))

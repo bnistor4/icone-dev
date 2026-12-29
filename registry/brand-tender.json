@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-tender",
+  "type": "registry:component",
+  "title": "Tender",
+  "description": "Tender (Corrieri): SVG React component. Official brand asset.",
+  "categories": [
+    "brand",
+    "Corrieri"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/tender-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Tender logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg\nexport function TenderLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Tender</title>\n      <g transform=\"matrix(0.04282838 0 0 0.04282838 0.5149908201 10.2454738429)\">\n      <g>\n      <g>\n      <path d=\"M123.5,23.5h-18c-1.1,0-2-0.9-2-2v-9.8h52.4c1.1,0,2,0.9,2,2v9.8H138v50.6h-12.5c-1.1,0-2-0.9-2-2V23.5z\"/>\n      <path d=\"M224,64.5v9.6h-46.3c-1.1,0-2-0.9-2-2V11.7h45.2c1.1,0,2,0.9,2,2v9.6H190v11.5c0,1.1,0.9,2,2,2h25   c1.1,0,2,0.9,2,2v9.2h-29v12.5c0,1.1,0.9,2,2,2h30C223.1,62.5,224,63.4,224,64.5z\"/>\n      <path d=\"M302.7,13.7v60.4h-11.9l-31.1-37.9v37.9h-12.3c-1.1,0-2-0.9-2-2V11.7h11c0.6,0,1.2,0.3,1.5,0.7l30.4,37.2   V11.7h12.3C301.8,11.7,302.7,12.6,302.7,13.7z\"/>\n      <path d=\"M327.5,11.7h28.4c20.4,0,34.4,12.3,34.4,31.2s-14,31.2-34.4,31.2h-26.4c-1.1,0-2-0.9-2-2V11.7z M355.2,62.2   c12.4,0,20.5-7.4,20.5-19.3s-8.1-19.3-20.5-19.3H342v36.7c0,1.1,0.9,2,2,2L355.2,62.2z\"/>\n      <path d=\"M459.5,64.5v9.6h-46.3c-1.1,0-2-0.9-2-2V11.7h45.2c1.1,0,2,0.9,2,2v9.6h-32.8v11.5c0,1.1,0.9,2,2,2h25   c1.1,0,2,0.9,2,2v9.2h-29v12.4c0,1.1,0.9,2,2,2h30C458.6,62.6,459.5,63.4,459.5,64.5z\"/>\n      <path d=\"M522.6,74.1c-1.2,0-2.2-0.6-2.9-1.5l-11-15.9h-13.3v17.4H483c-1.1,0-2-0.9-2-2V11.7h27   c16.7,0,27.1,8.7,27.1,22.6c0,9.4-4.7,16.2-12.8,19.7l14,20.1H522.6z M507.2,23.5h-11.8v19.8c0,1.1,0.9,2,2,2h9.8   c8.8,0,13.3-4.1,13.3-10.9S516,23.5,507.2,23.5z\"/>\n      <path d=\"M47.6,71.7c-27.9,27.8,2.9-20.3-7.9-31.1s-59,19.9-31.1-7.9S78.5,1.7,78.5,1.7S75.4,43.8,47.6,71.7z\"/>\n      <path d=\"M33.6,58.9c-2.6,2.6-12.9,5.7-17.6,7c-0.7,0.2-1.5-0.2-1.7-1c-0.1-0.2-0.1-0.5,0-0.7c1.3-4.7,4.4-15,7-17.6   c3.5-3.3,9-3.1,12.3,0.4C36.8,50.4,36.8,55.6,33.6,58.9z\"/>\n      </g>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Official brand asset. Tender logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg",
+  "meta": {
+    "license": "Official brand asset",
+    "attribution": "Tender logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg"
+  }
+}

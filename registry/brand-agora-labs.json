@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-agora-labs",
+  "type": "registry:component",
+  "title": "Agora Labs",
+  "description": "Agora Labs (Tech): SVG React component. Official brand asset.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/agora-labs-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Agora Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg\nexport function AgoraLabsLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Agora Labs</title>\n      <g transform=\"matrix(0.0590511272 0 0 0.0590511272 0.5216425092 7.3795443907)\">\n      <g>\n      <path d=\"M131.16 19.49v3.54h.01A33.2 33.2 0 0 0 115.26 19c-15.15 0-27.94 10.08-32.04 23.9-.9 3.02-1.39 6.22-1.39 9.53 0 18.46 14.97 33.43 33.43 33.43 5.75 0 11.17-1.45 15.9-4.02-.06 9.66-5.84 15.95-14.56 15.95-6.02 0-10.62-2.96-13.03-7.89H85.06c3.07 15.55 14.9 25.41 31.54 25.41 18.67 0 31.28-12.54 32.05-31.74h.04V19.49h-17.52zm-15.9 51.12c-10.04 0-18.18-8.14-18.18-18.18 0-2.84.65-5.52 1.81-7.92 2.94-6.07 9.16-10.26 16.37-10.26s13.42 4.19 16.37 10.26c1.16 2.39 1.81 5.08 1.81 7.92 0 10.04-8.14 18.18-18.18 18.18\"/>\n      <path d=\"M206.29 0h20.78v20.78h-20.78zm-44.58 44.66h20.78v20.78h-20.78zm23.763-35.193 14.694 14.694-14.694 14.694-14.694-14.694zm62.727-.003 14.694 14.694L248.2 38.85l-14.694-14.693zm-62.725 61.771L200.17 85.93l-14.694 14.694-14.693-14.694z\"/>\n      <path d=\"M314.88 36.25c-14.24 0-21.91 6.24-21.91 18.07v30.89h-17.52V19.49h17.52v9.64c4.49-6.46 12.71-10.41 21.91-10.41v17.52zM53.18 21.93v3.55a33.27 33.27 0 0 0-19.75-6.47c-15.15 0-27.94 10.08-32.04 23.9C.49 45.93 0 49.13 0 52.44 0 70.9 14.97 85.87 33.43 85.87a33.2 33.2 0 0 0 19.75-6.47v3.54h15.63V21.93zM33.43 70.61c-10.04 0-18.18-8.14-18.18-18.18 0-2.84.65-5.52 1.81-7.92 2.94-6.07 9.17-10.26 16.37-10.26s13.42 4.19 16.37 10.26c1.16 2.39 1.81 5.08 1.81 7.92 0 10.04-8.14 18.18-18.18 18.18m339.7-48.68v3.55a33.27 33.27 0 0 0-19.75-6.47c-15.15 0-27.94 10.08-32.04 23.9-.9 3.02-1.39 6.22-1.39 9.53 0 18.46 14.97 33.43 33.43 33.43a33.2 33.2 0 0 0 19.75-6.47v3.54h15.63V21.93zm-19.75 48.68c-10.04 0-18.18-8.14-18.18-18.18 0-2.84.65-5.52 1.81-7.92 2.94-6.07 9.17-10.26 16.37-10.26s13.42 4.19 16.37 10.26c1.16 2.39 1.81 5.08 1.81 7.92 0 10.04-8.14 18.18-18.18 18.18m-105.178.632 14.693 14.694-14.693 14.693-14.694-14.693zm27.218 84.918v-46.52h6.84v46.52zm38.14-5.36c-1.42 3.34-5.86 5.69-10.45 5.69-9.47 0-15.65-6.68-15.65-16.8s6.13-16.75 15.65-16.75c4.54 0 9.03 2.35 10.45 5.75v-5.36h6.84v32.84h-6.84v-5.36zm-9.58-1.15c5.69 0 9.63-3.99 9.58-9.91 0-5.86-4.05-9.96-9.63-9.96s-9.63 3.94-9.63 9.91 3.94 9.96 9.69 9.96zm22.99 6.51v-46.52h6.84v19.05c1.42-3.39 5.86-5.75 10.4-5.75 9.52 0 15.65 6.68 15.65 16.75s-6.13 16.8-15.65 16.8c-4.54 0-9.03-2.35-10.4-5.69v5.36zm16.42-26.38c-5.58 0-9.58 4.11-9.58 9.96-.05 5.91 3.89 9.91 9.58 9.91s9.63-3.94 9.63-9.96-3.89-9.91-9.63-9.91m26.93 15.65c.11 2.9 2.9 5.2 6.29 5.25 3.12 0 5.2-1.37 5.2-3.67 0-2.74-2.41-3.88-6.79-5.09-4.93-1.42-10.18-3.12-10.18-9.58 0-5.91 5.09-9.41 11.66-9.41s11.11 4.05 11.49 10.18h-6.13c-.27-2.46-2.52-4.38-5.42-4.38-2.68 0-4.76 1.42-4.76 3.56-.05 2.74 3.34 3.56 5.75 4.16 4.93 1.26 11.22 2.79 11.22 10.51 0 5.53-5.2 9.52-12.26 9.52-6.18 0-12.48-4.1-12.59-11.05h6.51z\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Official brand asset. Agora Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg",
+  "meta": {
+    "license": "Official brand asset",
+    "attribution": "Agora Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg"
+  }
+}

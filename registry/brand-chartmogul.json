@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-chartmogul",
+  "type": "registry:component",
+  "title": "ChartMogul",
+  "description": "ChartMogul (Tech): SVG React component. CC0-1.0.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/chartmogul-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC0-1.0. ChartMogul logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chartmogul.com/company/\nexport function ChartmogulLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>ChartMogul</title>\n      <path d=\"M10.621 19.89V8.75L2.867 19.89H0V4.11h2.758v11.112l7.754-11.113h2.867v11.14L21.16 4.11H24v15.782h-2.73V8.75l-7.755 11.14Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC0-1.0. ChartMogul logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chartmogul.com/company/",
+  "meta": {
+    "license": "CC0-1.0",
+    "attribution": "ChartMogul logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chartmogul.com/company/"
+  }
+}

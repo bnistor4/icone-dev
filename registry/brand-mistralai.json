@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-mistralai",
+  "type": "registry:component",
+  "title": "Mistral AI",
+  "description": "Mistral AI (Tech): SVG React component. CC0-1.0.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/mistralai-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC0-1.0. Mistral AI logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chat.mistral.ai\nexport function MistralaiLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Mistral AI</title>\n      <path d=\"M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC0-1.0. Mistral AI logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chat.mistral.ai",
+  "meta": {
+    "license": "CC0-1.0",
+    "attribution": "Mistral AI logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chat.mistral.ai"
+  }
+}

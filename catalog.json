@@ -6,7 +6,7 @@
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
     "icons": 267,
-    "brands": 401,
+    "brands": 493,
     "regions": 20
   },
   "categories": [
@@ -113,17 +113,22 @@
     {
       "type": "brand",
       "category": "Energia",
-      "count": 14
+      "count": 15
     },
     {
       "type": "brand",
       "category": "Sport",
-      "count": 43
+      "count": 46
     },
     {
       "type": "brand",
       "category": "Alimentari",
       "count": 40
+    },
+    {
+      "type": "brand",
+      "category": "Tech",
+      "count": 104
     },
     {
       "type": "brand",
@@ -133,12 +138,12 @@
     {
       "type": "brand",
       "category": "Media",
-      "count": 39
+      "count": 43
     },
     {
       "type": "brand",
-      "category": "Tech",
-      "count": 42
+      "category": "Pagamenti",
+      "count": 13
     },
     {
       "type": "brand",
@@ -148,17 +153,22 @@
     {
       "type": "brand",
       "category": "Design",
-      "count": 9
-    },
-    {
-      "type": "brand",
-      "category": "Sanità",
       "count": 10
     },
     {
       "type": "brand",
+      "category": "Sanità",
+      "count": 17
+    },
+    {
+      "type": "brand",
+      "category": "Finanza",
+      "count": 42
+    },
+    {
+      "type": "brand",
       "category": "Motori",
-      "count": 19
+      "count": 21
     },
     {
       "type": "brand",
@@ -173,17 +183,7 @@
     {
       "type": "brand",
       "category": "GDO",
-      "count": 10
-    },
-    {
-      "type": "brand",
-      "category": "Finanza",
-      "count": 35
-    },
-    {
-      "type": "brand",
-      "category": "Pagamenti",
-      "count": 10
+      "count": 11
     },
     {
       "type": "brand",
@@ -193,7 +193,7 @@
     {
       "type": "brand",
       "category": "Corrieri",
-      "count": 5
+      "count": 6
     },
     {
       "type": "brand",
@@ -5022,6 +5022,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-acqua-panna.json"
     },
     {
+      "name": "active-label",
+      "title": "Active Label",
+      "category": "Tech",
+      "tags": [
+        "etichette intelligenti",
+        "deeptech",
+        "activelabel.it"
+      ],
+      "hex": "#111827",
+      "source": "https://www.activelabel.it/wp-content/uploads/2024/08/logo-active-label-negativo-footer.svg",
+      "license": "Official brand asset",
+      "attribution": "Active Label logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.activelabel.it/wp-content/uploads/2024/08/logo-active-label-negativo-footer.svg",
+      "svgPath": "packages/brands/svg/active-label.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/active-label.svg",
+      "registryName": "brand-active-label",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-active-label.json"
+    },
+    {
       "name": "actv",
       "title": "ACTV",
       "category": "Trasporti",
@@ -5074,6 +5092,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-aeroporti-di-roma.json"
     },
     {
+      "name": "affirm",
+      "title": "Affirm",
+      "category": "Pagamenti",
+      "tags": [
+        "pagamenti a rate",
+        "fintech",
+        "affirm.com"
+      ],
+      "hex": "#101820",
+      "source": "https://commons.wikimedia.org/wiki/File:Affirm_2023_logo.svg",
+      "license": "Public domain",
+      "attribution": "Affirm logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Affirm_2023_logo.svg",
+      "svgPath": "packages/brands/svg/affirm.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/affirm.svg",
+      "registryName": "brand-affirm",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-affirm.json"
+    },
+    {
       "name": "agi",
       "title": "AGI",
       "category": "Media",
@@ -5109,6 +5145,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-agip.json"
     },
     {
+      "name": "agora-labs",
+      "title": "Agora Labs",
+      "category": "Tech",
+      "tags": [
+        "privacy dei dati sanitari",
+        "cybersecurity",
+        "agoralabs.eu"
+      ],
+      "hex": "#EF4056",
+      "source": "https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg",
+      "license": "Official brand asset",
+      "attribution": "Agora Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://framerusercontent.com/images/g2PcrEU2SpGX0nmEHYENdE2Bw.svg",
+      "svgPath": "packages/brands/svg/agora-labs.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/agora-labs.svg",
+      "registryName": "brand-agora-labs",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-agora-labs.json"
+    },
+    {
       "name": "agv",
       "title": "AGV",
       "category": "Sport",
@@ -5124,6 +5178,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/agv.svg",
       "registryName": "brand-agv",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-agv.json"
+    },
+    {
+      "name": "ahrefs",
+      "title": "Ahrefs",
+      "category": "Tech",
+      "tags": [
+        "seo",
+        "marketing",
+        "ahrefs.com"
+      ],
+      "hex": "#3A52FD",
+      "source": "https://ahrefs.com/assets/esbuild/ahrefs-logo-blue-big-A7FHW2DZ.svg",
+      "license": "Official brand asset",
+      "attribution": "Ahrefs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://ahrefs.com/assets/esbuild/ahrefs-logo-blue-big-A7FHW2DZ.svg",
+      "svgPath": "packages/brands/svg/ahrefs.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/ahrefs.svg",
+      "registryName": "brand-ahrefs",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-ahrefs.json"
     },
     {
       "name": "aindo",
@@ -5214,6 +5286,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-ambrosiana.json"
     },
     {
+      "name": "amca",
+      "title": "AMCA",
+      "category": "Tech",
+      "tags": [
+        "componenti aerospaziali e difesa",
+        "deeptech",
+        "amca.com"
+      ],
+      "hex": "#9A2829",
+      "source": "https://www.amca.com/news",
+      "license": "Official brand asset",
+      "attribution": "AMCA logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.amca.com/news",
+      "svgPath": "packages/brands/svg/amca.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/amca.svg",
+      "registryName": "brand-amca",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-amca.json"
+    },
+    {
       "name": "amplifon",
       "title": "Amplifon",
       "category": "Design",
@@ -5264,6 +5354,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/anm-napoli.svg",
       "registryName": "brand-anm-napoli",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-anm-napoli.json"
+    },
+    {
+      "name": "anote-music",
+      "title": "ANote Music",
+      "category": "Finanza",
+      "tags": [
+        "investimento in royalties musicali",
+        "fintech",
+        "anotemusic.com"
+      ],
+      "hex": "#6A3EEE",
+      "source": "https://cdn.prod.website-files.com/67976b92426eb626d10a7b37/6af32c45f61a9133fe89848b_Logo-rectangle.svg",
+      "license": "Official brand asset",
+      "attribution": "ANote Music logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/67976b92426eb626d10a7b37/6af32c45f61a9133fe89848b_Logo-rectangle.svg",
+      "svgPath": "packages/brands/svg/anote-music.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/anote-music.svg",
+      "registryName": "brand-anote-music",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-anote-music.json"
     },
     {
       "name": "ansa",
@@ -5478,6 +5586,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-atm-milano.json"
     },
     {
+      "name": "autobench",
+      "title": "Autobench",
+      "category": "Tech",
+      "tags": [
+        "benchmark e router llm",
+        "software",
+        "autobench.org"
+      ],
+      "hex": "#000000",
+      "source": "https://autobench.org/_next/static/media/logo.09ca808f.svg",
+      "license": "Official brand asset",
+      "attribution": "Autobench logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://autobench.org/_next/static/media/logo.09ca808f.svg",
+      "svgPath": "packages/brands/svg/autobench.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/autobench.svg",
+      "registryName": "brand-autobench",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-autobench.json"
+    },
+    {
       "name": "autobianchi",
       "title": "Autobianchi",
       "category": "Motori",
@@ -5530,6 +5656,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-autostrade-per-l-italia.json"
     },
     {
+      "name": "avec",
+      "title": "Avec",
+      "category": "Tech",
+      "tags": [
+        "ai per la posta elettronica",
+        "software",
+        "avec.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://www.avec.ai/",
+      "license": "Official brand asset",
+      "attribution": "Avec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.avec.ai/",
+      "svgPath": "packages/brands/svg/avec.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/avec.svg",
+      "registryName": "brand-avec",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-avec.json"
+    },
+    {
       "name": "averna",
       "title": "Amaro Averna",
       "category": "Alimentari",
@@ -5562,6 +5706,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/avvenire.svg",
       "registryName": "brand-avvenire",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-avvenire.json"
+    },
+    {
+      "name": "babelscape",
+      "title": "Babelscape",
+      "category": "Tech",
+      "tags": [
+        "ai per il linguaggio",
+        "software",
+        "babelscape.com"
+      ],
+      "hex": "#111827",
+      "source": "https://babelscape.com/assets/babelscape-logo-white.svg",
+      "license": "Official brand asset",
+      "attribution": "Babelscape logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://babelscape.com/assets/babelscape-logo-white.svg",
+      "svgPath": "packages/brands/svg/babelscape.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/babelscape.svg",
+      "registryName": "brand-babelscape",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-babelscape.json"
     },
     {
       "name": "banca-di-asti",
@@ -5688,6 +5850,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-barilla.json"
     },
     {
+      "name": "beehiiv",
+      "title": "beehiiv",
+      "category": "Media",
+      "tags": [
+        "piattaforma newsletter",
+        "marketing",
+        "beehiiv.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.beehiiv.com/media-companies",
+      "license": "Official brand asset",
+      "attribution": "beehiiv logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.beehiiv.com/media-companies",
+      "svgPath": "packages/brands/svg/beehiiv.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/beehiiv.svg",
+      "registryName": "brand-beehiiv",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-beehiiv.json"
+    },
+    {
       "name": "bending-spoons",
       "title": "Bending Spoons",
       "category": "Tech",
@@ -5774,6 +5954,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/biennale-venezia.svg",
       "registryName": "brand-biennale-venezia",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-biennale-venezia.json"
+    },
+    {
+      "name": "billding",
+      "title": "Billding",
+      "category": "Finanza",
+      "tags": [
+        "costi delle utenze",
+        "fintech",
+        "billding.it"
+      ],
+      "hex": "#704DE5",
+      "source": "https://billding.it/logo_black_violet.svg",
+      "license": "Official brand asset",
+      "attribution": "Billding logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://billding.it/logo_black_violet.svg",
+      "svgPath": "packages/brands/svg/billding.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/billding.svg",
+      "registryName": "brand-billding",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-billding.json"
     },
     {
       "name": "bnl",
@@ -6211,6 +6409,42 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-catania-fc.json"
     },
     {
+      "name": "chartmogul",
+      "title": "ChartMogul",
+      "category": "Tech",
+      "tags": [
+        "analytics",
+        "saas",
+        "abbonamenti"
+      ],
+      "hex": "#13324B",
+      "source": "https://chartmogul.com/company/",
+      "license": "CC0-1.0",
+      "attribution": "ChartMogul logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chartmogul.com/company/",
+      "svgPath": "packages/brands/svg/chartmogul.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/chartmogul.svg",
+      "registryName": "brand-chartmogul",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-chartmogul.json"
+    },
+    {
+      "name": "chatprd",
+      "title": "ChatPRD",
+      "category": "Tech",
+      "tags": [
+        "ai per product manager",
+        "software",
+        "chatprd.ai"
+      ],
+      "hex": "#000000",
+      "source": "https://www.chatprd.ai/_next/static/media/logo-text-black.ffe53f75.svg",
+      "license": "Official brand asset",
+      "attribution": "ChatPRD logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.chatprd.ai/_next/static/media/logo-text-black.ffe53f75.svg",
+      "svgPath": "packages/brands/svg/chatprd.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/chatprd.svg",
+      "registryName": "brand-chatprd",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-chatprd.json"
+    },
+    {
       "name": "checksig",
       "title": "CheckSig",
       "category": "Finanza",
@@ -6298,6 +6532,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cinelli.json"
     },
     {
+      "name": "circeus",
+      "title": "Circeus",
+      "category": "Tech",
+      "tags": [
+        "acquisizione e trasformazione software con ai",
+        "software",
+        "circeus.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.circeus.com/cdn/shop/files/Logo_Container.svg?v=1781593927&width=1000",
+      "license": "Official brand asset",
+      "attribution": "Circeus logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.circeus.com/cdn/shop/files/Logo_Container.svg?v=1781593927&width=1000",
+      "svgPath": "packages/brands/svg/circeus.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/circeus.svg",
+      "registryName": "brand-circeus",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-circeus.json"
+    },
+    {
       "name": "circumvesuviana",
       "title": "Circumvesuviana",
       "category": "Trasporti",
@@ -6331,6 +6583,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/cirio.svg",
       "registryName": "brand-cirio",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cirio.json"
+    },
+    {
+      "name": "clay",
+      "title": "Clay",
+      "category": "Tech",
+      "tags": [
+        "dati e vendite b2b",
+        "marketing",
+        "clay.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.clay.com/press",
+      "license": "Official brand asset",
+      "attribution": "Clay logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.clay.com/press",
+      "svgPath": "packages/brands/svg/clay.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/clay.svg",
+      "registryName": "brand-clay",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-clay.json"
     },
     {
       "name": "colavita",
@@ -6383,6 +6653,42 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/como.svg",
       "registryName": "brand-como",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-como.json"
+    },
+    {
+      "name": "complaion",
+      "title": "Complaion",
+      "category": "Tech",
+      "tags": [
+        "compliance e certificazioni",
+        "fintech",
+        "complaion.com"
+      ],
+      "hex": "#092D0B",
+      "source": "https://www.complaion.com/company/press",
+      "license": "Official brand asset",
+      "attribution": "Complaion logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.complaion.com/company/press",
+      "svgPath": "packages/brands/svg/complaion.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/complaion.svg",
+      "registryName": "brand-complaion",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-complaion.json"
+    },
+    {
+      "name": "computis",
+      "title": "Computis",
+      "category": "Tech",
+      "tags": [
+        "ai per la contabilità",
+        "fintech",
+        "computis.it"
+      ],
+      "hex": "#111827",
+      "source": "https://www.computis.it/",
+      "license": "Official brand asset",
+      "attribution": "Computis logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.computis.it/",
+      "svgPath": "packages/brands/svg/computis.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/computis.svg",
+      "registryName": "brand-computis",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-computis.json"
     },
     {
       "name": "contents-com",
@@ -6474,6 +6780,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cortilia.json"
     },
     {
+      "name": "cosmico",
+      "title": "Cosmico",
+      "category": "Tech",
+      "tags": [
+        "piattaforma per talenti digitali",
+        "marketing",
+        "wearecosmico.com"
+      ],
+      "hex": "#111827",
+      "source": "https://wearecosmico.com/logo-lockup.svg",
+      "license": "Official brand asset",
+      "attribution": "Cosmico logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://wearecosmico.com/logo-lockup.svg",
+      "svgPath": "packages/brands/svg/cosmico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/cosmico.svg",
+      "registryName": "brand-cosmico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cosmico.json"
+    },
+    {
       "name": "costa-crociere",
       "title": "Costa Crociere",
       "category": "Turismo",
@@ -6561,6 +6885,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cressi.json"
     },
     {
+      "name": "cursor",
+      "title": "Cursor",
+      "category": "Tech",
+      "tags": [
+        "editor",
+        "codice",
+        "ai"
+      ],
+      "hex": "#000000",
+      "source": "https://cursor.com/brand",
+      "license": "CC0-1.0",
+      "attribution": "Cursor logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://cursor.com/brand",
+      "svgPath": "packages/brands/svg/cursor.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/cursor.svg",
+      "registryName": "brand-cursor",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-cursor.json"
+    },
+    {
       "name": "d-heart",
       "title": "D-Heart",
       "category": "Sanità",
@@ -6632,6 +6974,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-datalogic.json"
     },
     {
+      "name": "datapizza",
+      "title": "Datapizza",
+      "category": "Tech",
+      "tags": [
+        "ai per le aziende",
+        "software",
+        "datapizza.tech"
+      ],
+      "hex": "#D7342B",
+      "source": "https://datapizza.tech/images/datapizzaLogo.svg?dpl=dpl_3GJRLfreVeoMpP9ydNrHkeJHc2P4",
+      "license": "Official brand asset",
+      "attribution": "Datapizza logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://datapizza.tech/images/datapizzaLogo.svg?dpl=dpl_3GJRLfreVeoMpP9ydNrHkeJHc2P4",
+      "svgPath": "packages/brands/svg/datapizza.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/datapizza.svg",
+      "registryName": "brand-datapizza",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-datapizza.json"
+    },
+    {
       "name": "de-nora",
       "title": "De Nora",
       "category": "Energia",
@@ -6685,6 +7045,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-dedalus.json"
     },
     {
+      "name": "deel",
+      "title": "Deel",
+      "category": "Tech",
+      "tags": [
+        "paghe e assunzioni internazionali",
+        "marketing",
+        "deel.com"
+      ],
+      "hex": "#1B1B1B",
+      "source": "https://www.deel.com/_next/image/?url=https%3A%2F%2Fwebsite-media.deel.com%2Flogo_revamp_164ddaed0c.svg&w=3840&q=75",
+      "license": "Official brand asset",
+      "attribution": "Deel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.deel.com/_next/image/?url=https%3A%2F%2Fwebsite-media.deel.com%2Flogo_revamp_164ddaed0c.svg&w=3840&q=75",
+      "svgPath": "packages/brands/svg/deel.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/deel.svg",
+      "registryName": "brand-deel",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-deel.json"
+    },
+    {
       "name": "delonghi",
       "title": "De'Longhi",
       "category": "Design",
@@ -6700,6 +7078,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/delonghi.svg",
       "registryName": "brand-delonghi",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-delonghi.json"
+    },
+    {
+      "name": "deploiable",
+      "title": "Deploiable",
+      "category": "Tech",
+      "tags": [
+        "laboratorio di prodotti ai",
+        "software",
+        "deploiable.com"
+      ],
+      "hex": "#111827",
+      "source": "https://deploiable.com/brand/logo-mist.svg",
+      "license": "Official brand asset",
+      "attribution": "Deploiable logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://deploiable.com/brand/logo-mist.svg",
+      "svgPath": "packages/brands/svg/deploiable.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/deploiable.svg",
+      "registryName": "brand-deploiable",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-deploiable.json"
     },
     {
       "name": "depop",
@@ -6735,6 +7131,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-despar.json"
     },
     {
+      "name": "devin",
+      "title": "Devin",
+      "category": "Tech",
+      "tags": [
+        "agente ai per programmare",
+        "software",
+        "devin.ai"
+      ],
+      "hex": "#0D0D09",
+      "source": "https://devin.ai/assets/brand/logos/devin/Devin_Primary_Logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Devin logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://devin.ai/assets/brand/logos/devin/Devin_Primary_Logo.svg",
+      "svgPath": "packages/brands/svg/devin.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/devin.svg",
+      "registryName": "brand-devin",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-devin.json"
+    },
+    {
       "name": "diadora",
       "title": "Diadora",
       "category": "Moda",
@@ -6768,6 +7182,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/diasorin.svg",
       "registryName": "brand-diasorin",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-diasorin.json"
+    },
+    {
+      "name": "doctronic",
+      "title": "Doctronic",
+      "category": "Sanità",
+      "tags": [
+        "ai per la salute",
+        "salute",
+        "doctronic.ai"
+      ],
+      "hex": "#4FC5DF",
+      "source": "https://www.doctronic.ai/logos/wordmark.svg",
+      "license": "Official brand asset",
+      "attribution": "Doctronic logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.doctronic.ai/logos/wordmark.svg",
+      "svgPath": "packages/brands/svg/doctronic.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/doctronic.svg",
+      "registryName": "brand-doctronic",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-doctronic.json"
     },
     {
       "name": "dolomiti-bus",
@@ -7046,6 +7478,42 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-eurospin.json"
     },
     {
+      "name": "exa",
+      "title": "Exa",
+      "category": "Tech",
+      "tags": [
+        "ricerca web per ai",
+        "software",
+        "exa.ai"
+      ],
+      "hex": "#1018EB",
+      "source": "https://exa.ai/brand",
+      "license": "Official brand asset",
+      "attribution": "Exa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://exa.ai/brand",
+      "svgPath": "packages/brands/svg/exa.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/exa.svg",
+      "registryName": "brand-exa",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-exa.json"
+    },
+    {
+      "name": "exein",
+      "title": "Exein",
+      "category": "Tech",
+      "tags": [
+        "cybersecurity per dispositivi",
+        "cybersecurity",
+        "exein.io"
+      ],
+      "hex": "#111827",
+      "source": "https://www.exein.io/",
+      "license": "Official brand asset",
+      "attribution": "Exein logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.exein.io/",
+      "svgPath": "packages/brands/svg/exein.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/exein.svg",
+      "registryName": "brand-exein",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-exein.json"
+    },
+    {
       "name": "facile-it",
       "title": "Facile.it",
       "category": "Finanza",
@@ -7082,6 +7550,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-faema.json"
     },
     {
+      "name": "faire",
+      "title": "Faire",
+      "category": "GDO",
+      "tags": [
+        "marketplace all’ingrosso",
+        "marketing",
+        "faire.com"
+      ],
+      "hex": "#000000",
+      "source": "https://cdn.faire.com/static/logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Faire logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.faire.com/static/logo.svg",
+      "svgPath": "packages/brands/svg/faire.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/faire.svg",
+      "registryName": "brand-faire",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-faire.json"
+    },
+    {
       "name": "famila",
       "title": "Famila",
       "category": "GDO",
@@ -7097,6 +7583,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/famila.svg",
       "registryName": "brand-famila",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-famila.json"
+    },
+    {
+      "name": "fantacalcio",
+      "title": "Fantacalcio",
+      "category": "Sport",
+      "tags": [
+        "fantacalcio online",
+        "servizi",
+        "fantacalcio.it"
+      ],
+      "hex": "#2E6BE6",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Fantacalcio.svg",
+      "license": "Public domain",
+      "attribution": "Fantacalcio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_of_Fantacalcio.svg",
+      "svgPath": "packages/brands/svg/fantacalcio.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/fantacalcio.svg",
+      "registryName": "brand-fantacalcio",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-fantacalcio.json"
     },
     {
       "name": "fantic",
@@ -7533,6 +8037,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-galup.json"
     },
     {
+      "name": "gamma",
+      "title": "Gamma",
+      "category": "Design",
+      "tags": [
+        "presentazioni e design con ai",
+        "marketing",
+        "gamma.app"
+      ],
+      "hex": "#111827",
+      "source": "https://static.gamma.app/images/ui/footer-logo-gradient-565fc8e9.svg",
+      "license": "Official brand asset",
+      "attribution": "Gamma logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://static.gamma.app/images/ui/footer-logo-gradient-565fc8e9.svg",
+      "svgPath": "packages/brands/svg/gamma.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/gamma.svg",
+      "registryName": "brand-gamma",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-gamma.json"
+    },
+    {
       "name": "garr",
       "title": "GARR",
       "category": "Tech",
@@ -7615,6 +8137,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/genertel.svg",
       "registryName": "brand-genertel",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-genertel.json"
+    },
+    {
+      "name": "genesis-computing",
+      "title": "Genesis Computing",
+      "category": "Tech",
+      "tags": [
+        "agenti ai per dati aziendali",
+        "servizi",
+        "genesiscomputing.com"
+      ],
+      "hex": "#FF6E06",
+      "source": "https://www.genesiscomputing.com/",
+      "license": "Official brand asset",
+      "attribution": "Genesis Computing logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.genesiscomputing.com/",
+      "svgPath": "packages/brands/svg/genesis-computing.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/genesis-computing.svg",
+      "registryName": "brand-genesis-computing",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-genesis-computing.json"
     },
     {
       "name": "geox",
@@ -7719,6 +8259,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-golden-goose.json"
     },
     {
+      "name": "gracex",
+      "title": "GraceX",
+      "category": "Tech",
+      "tags": [
+        "ai privacy-first",
+        "software",
+        "gracex.ai"
+      ],
+      "hex": "#2C45F5",
+      "source": "https://gracex.ai/assets/img/gracex-logo-on-light.svg",
+      "license": "Official brand asset",
+      "attribution": "GraceX logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://gracex.ai/assets/img/gracex-logo-on-light.svg",
+      "svgPath": "packages/brands/svg/gracex.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/gracex.svg",
+      "registryName": "brand-gracex",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-gracex.json"
+    },
+    {
       "name": "grana-padano",
       "title": "Grana Padano",
       "category": "Alimentari",
@@ -7751,6 +8309,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/granarolo.svg",
       "registryName": "brand-granarolo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-granarolo.json"
+    },
+    {
+      "name": "granola",
+      "title": "Granola",
+      "category": "Tech",
+      "tags": [
+        "note delle riunioni con ai",
+        "marketing",
+        "granola.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://www.granola.ai/",
+      "license": "Official brand asset",
+      "attribution": "Granola logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.granola.ai/",
+      "svgPath": "packages/brands/svg/granola.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/granola.svg",
+      "registryName": "brand-granola",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-granola.json"
     },
     {
       "name": "grom",
@@ -7805,6 +8381,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-gucci.json"
     },
     {
+      "name": "gumloop",
+      "title": "Gumloop",
+      "category": "Tech",
+      "tags": [
+        "automazione con ai",
+        "software",
+        "gumloop.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.gumloop.com/brand/Wordmark.svg",
+      "license": "Official brand asset",
+      "attribution": "Gumloop logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.gumloop.com/brand/Wordmark.svg",
+      "svgPath": "packages/brands/svg/gumloop.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/gumloop.svg",
+      "registryName": "brand-gumloop",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-gumloop.json"
+    },
+    {
       "name": "hera",
       "title": "Hera",
       "category": "Energia",
@@ -7820,6 +8414,79 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/hera.svg",
       "registryName": "brand-hera",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-hera.json"
+    },
+    {
+      "name": "hercle",
+      "title": "Hercle",
+      "category": "Pagamenti",
+      "tags": [
+        "stablecoin e pagamenti",
+        "fintech",
+        "hercle.com"
+      ],
+      "hex": "#111827",
+      "source": "https://hercle.com/",
+      "license": "Official brand asset",
+      "attribution": "Hercle logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://hercle.com/",
+      "svgPath": "packages/brands/svg/hercle.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/hercle.svg",
+      "registryName": "brand-hercle",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-hercle.json"
+    },
+    {
+      "name": "hlpy",
+      "title": "hlpy",
+      "category": "Motori",
+      "tags": [
+        "assistenza stradale digitale",
+        "servizi",
+        "hlpy.co"
+      ],
+      "hex": "#111827",
+      "source": "https://hlpy.co/en/press",
+      "license": "Official brand asset",
+      "attribution": "hlpy logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://hlpy.co/en/press",
+      "svgPath": "packages/brands/svg/hlpy.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/hlpy.svg",
+      "registryName": "brand-hlpy",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-hlpy.json"
+    },
+    {
+      "name": "hoopsalytics",
+      "title": "Hoopsalytics",
+      "category": "Sport",
+      "tags": [
+        "analisi per il basket",
+        "servizi",
+        "hoopsalytics.com"
+      ],
+      "hex": "#F37020",
+      "source": "https://hoopsalytics.com/img/logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Hoopsalytics logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://hoopsalytics.com/img/logo.svg",
+      "svgPath": "packages/brands/svg/hoopsalytics.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/hoopsalytics.svg",
+      "registryName": "brand-hoopsalytics",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-hoopsalytics.json"
+    },
+    {
+      "name": "huggingface",
+      "title": "Hugging Face",
+      "category": "Tech",
+      "tags": [
+        "ai",
+        "machine learning",
+        "open source"
+      ],
+      "hex": "#FFD21E",
+      "source": "https://huggingface.co/brand",
+      "guidelines": "https://huggingface.co/brand",
+      "license": "CC0-1.0",
+      "attribution": "Hugging Face logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://huggingface.co/brand",
+      "svgPath": "packages/brands/svg/huggingface.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/huggingface.svg",
+      "registryName": "brand-huggingface",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-huggingface.json"
     },
     {
       "name": "hype",
@@ -7838,6 +8505,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/hype.svg",
       "registryName": "brand-hype",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-hype.json"
+    },
+    {
+      "name": "iceye",
+      "title": "ICEYE",
+      "category": "Tech",
+      "tags": [
+        "satelliti radar",
+        "deeptech",
+        "iceye.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.iceye.com/newsroom/media-assets",
+      "license": "Official brand asset",
+      "attribution": "ICEYE logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.iceye.com/newsroom/media-assets",
+      "svgPath": "packages/brands/svg/iceye.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/iceye.svg",
+      "registryName": "brand-iceye",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-iceye.json"
     },
     {
       "name": "ied",
@@ -8030,6 +8715,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-inail.json"
     },
     {
+      "name": "incident-io",
+      "title": "incident.io",
+      "category": "Tech",
+      "tags": [
+        "gestione incidenti it",
+        "software",
+        "incident.io"
+      ],
+      "hex": "#111827",
+      "source": "https://incident.io/",
+      "license": "Official brand asset",
+      "attribution": "incident.io logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://incident.io/",
+      "svgPath": "packages/brands/svg/incident-io.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/incident-io.svg",
+      "registryName": "brand-incident-io",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-incident-io.json"
+    },
+    {
       "name": "indigo-ai",
       "title": "indigo.ai",
       "category": "Tech",
@@ -8063,6 +8766,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/infn.svg",
       "registryName": "brand-infn",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-infn.json"
+    },
+    {
+      "name": "innovaccer",
+      "title": "Innovaccer",
+      "category": "Sanità",
+      "tags": [
+        "dati sanitari",
+        "salute",
+        "innovaccer.ai"
+      ],
+      "hex": "#000A1B",
+      "source": "https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+      "svgPath": "packages/brands/svg/innovaccer.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/innovaccer.svg",
+      "registryName": "brand-innovaccer",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-innovaccer.json"
     },
     {
       "name": "inps",
@@ -8536,6 +9257,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-lancia.json"
     },
     {
+      "name": "latentworlds",
+      "title": "LatentWorlds",
+      "category": "Tech",
+      "tags": [
+        "dati per robotica e autonomia",
+        "deeptech",
+        "latentworlds.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://latentworlds.ai/contact/?topic=press",
+      "license": "Official brand asset",
+      "attribution": "LatentWorlds logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://latentworlds.ai/contact/?topic=press",
+      "svgPath": "packages/brands/svg/latentworlds.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/latentworlds.svg",
+      "registryName": "brand-latentworlds",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-latentworlds.json"
+    },
+    {
       "name": "lavazza",
       "title": "Lavazza",
       "category": "Alimentari",
@@ -8606,6 +9345,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-leonardo.json"
     },
     {
+      "name": "levanto-labs",
+      "title": "Levanto Labs",
+      "category": "Tech",
+      "tags": [
+        "modelli ai decisionali",
+        "software",
+        "levanto.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://levanto.ai/",
+      "license": "Official brand asset",
+      "attribution": "Levanto Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://levanto.ai/",
+      "svgPath": "packages/brands/svg/levanto-labs.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/levanto-labs.svg",
+      "registryName": "brand-levanto-labs",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-levanto-labs.json"
+    },
+    {
       "name": "levissima",
       "title": "Levissima",
       "category": "Alimentari",
@@ -8656,6 +9413,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/linate-airport.svg",
       "registryName": "brand-linate-airport",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-linate-airport.json"
+    },
+    {
+      "name": "linear",
+      "title": "Linear",
+      "category": "Tech",
+      "tags": [
+        "project management",
+        "issue tracking",
+        "software"
+      ],
+      "hex": "#5E6AD2",
+      "source": "https://linear.app",
+      "license": "CC0-1.0",
+      "attribution": "Linear logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://linear.app",
+      "svgPath": "packages/brands/svg/linear.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/linear.svg",
+      "registryName": "brand-linear",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-linear.json"
     },
     {
       "name": "liu-jo",
@@ -8724,6 +9499,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/lottomatica.svg",
       "registryName": "brand-lottomatica",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-lottomatica.json"
+    },
+    {
+      "name": "lovable",
+      "title": "Lovable",
+      "category": "Tech",
+      "tags": [
+        "creazione di app con ai",
+        "software",
+        "lovable.dev"
+      ],
+      "hex": "#4B73FF",
+      "source": "https://lovable.dev/img/logo/logoblack.svg",
+      "license": "Official brand asset",
+      "attribution": "Lovable logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://lovable.dev/img/logo/logoblack.svg",
+      "svgPath": "packages/brands/svg/lovable.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/lovable.svg",
+      "registryName": "brand-lovable",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-lovable.json"
     },
     {
       "name": "luisa-spagnoli",
@@ -8810,6 +9603,60 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/madonna-di-campiglio.svg",
       "registryName": "brand-madonna-di-campiglio",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-madonna-di-campiglio.json"
+    },
+    {
+      "name": "magic-vision",
+      "title": "Magic Vision",
+      "category": "Sanità",
+      "tags": [
+        "ai per assistenza agli anziani",
+        "salute",
+        "magicvision.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://magicvision.ai/brand/logo-white.svg",
+      "license": "Official brand asset",
+      "attribution": "Magic Vision logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://magicvision.ai/brand/logo-white.svg",
+      "svgPath": "packages/brands/svg/magic-vision.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/magic-vision.svg",
+      "registryName": "brand-magic-vision",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-magic-vision.json"
+    },
+    {
+      "name": "mailerlite",
+      "title": "MailerLite",
+      "category": "Tech",
+      "tags": [
+        "email marketing",
+        "marketing",
+        "mailerlite.com"
+      ],
+      "hex": "#09C269",
+      "source": "https://commons.wikimedia.org/wiki/File:MailerLite_Logo.svg",
+      "license": "Public domain",
+      "attribution": "MailerLite logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:MailerLite_Logo.svg",
+      "svgPath": "packages/brands/svg/mailerlite.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mailerlite.svg",
+      "registryName": "brand-mailerlite",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mailerlite.json"
+    },
+    {
+      "name": "mama-health",
+      "title": "mama health",
+      "category": "Sanità",
+      "tags": [
+        "salute digitale",
+        "salute",
+        "mamahealth.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.mamahealth.com/",
+      "license": "Official brand asset",
+      "attribution": "mama health logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mamahealth.com/",
+      "svgPath": "packages/brands/svg/mama-health.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mama-health.svg",
+      "registryName": "brand-mama-health",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mama-health.json"
     },
     {
       "name": "mamacrowd",
@@ -8966,6 +9813,42 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mercitalia-rail.json"
     },
     {
+      "name": "metaview",
+      "title": "Metaview",
+      "category": "Tech",
+      "tags": [
+        "ai per il recruiting",
+        "marketing",
+        "metaview.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://www.metaview.ai/",
+      "license": "Official brand asset",
+      "attribution": "Metaview logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.metaview.ai/",
+      "svgPath": "packages/brands/svg/metaview.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/metaview.svg",
+      "registryName": "brand-metaview",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-metaview.json"
+    },
+    {
+      "name": "metriks-ai",
+      "title": "Metriks AI",
+      "category": "Tech",
+      "tags": [
+        "dati e ai per le aziende",
+        "software",
+        "metriks.ai"
+      ],
+      "hex": "#554CF1",
+      "source": "https://www.metriks.ai/wp-content/uploads/2026/08/logo-metriks-nero-no-payoff.svg",
+      "license": "Official brand asset",
+      "attribution": "Metriks AI logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.metriks.ai/wp-content/uploads/2026/08/logo-metriks-nero-no-payoff.svg",
+      "svgPath": "packages/brands/svg/metriks-ai.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/metriks-ai.svg",
+      "registryName": "brand-metriks-ai",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-metriks-ai.json"
+    },
+    {
       "name": "mila",
       "title": "Mila",
       "category": "Alimentari",
@@ -9050,6 +9933,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/missoni.svg",
       "registryName": "brand-missoni",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-missoni.json"
+    },
+    {
+      "name": "mistralai",
+      "title": "Mistral AI",
+      "category": "Tech",
+      "tags": [
+        "ai",
+        "modelli linguistici",
+        "software"
+      ],
+      "hex": "#FA520F",
+      "source": "https://chat.mistral.ai",
+      "license": "CC0-1.0",
+      "attribution": "Mistral AI logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://chat.mistral.ai",
+      "svgPath": "packages/brands/svg/mistralai.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mistralai.svg",
+      "registryName": "brand-mistralai",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mistralai.json"
     },
     {
       "name": "moleskine",
@@ -9174,6 +10075,42 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mooneygo.json"
     },
     {
+      "name": "mosaic-intelligence-labs",
+      "title": "Mosaic Intelligence Labs",
+      "category": "Sanità",
+      "tags": [
+        "robotica chirurgica",
+        "salute",
+        "mosaicintelligence.xyz"
+      ],
+      "hex": "#111827",
+      "source": "https://mosaicintelligence.xyz/",
+      "license": "Official brand asset",
+      "attribution": "Mosaic Intelligence Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mosaicintelligence.xyz/",
+      "svgPath": "packages/brands/svg/mosaic-intelligence-labs.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mosaic-intelligence-labs.svg",
+      "registryName": "brand-mosaic-intelligence-labs",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mosaic-intelligence-labs.json"
+    },
+    {
+      "name": "mosaico",
+      "title": "Mosaico",
+      "category": "Tech",
+      "tags": [
+        "dati open source per robotica",
+        "deeptech",
+        "mosaico.dev"
+      ],
+      "hex": "#111827",
+      "source": "https://mosaico.dev/logo_crop.svg",
+      "license": "Official brand asset",
+      "attribution": "Mosaico logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mosaico.dev/logo_crop.svg",
+      "svgPath": "packages/brands/svg/mosaico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mosaico.svg",
+      "registryName": "brand-mosaico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mosaico.json"
+    },
+    {
       "name": "moschino",
       "title": "Moschino",
       "category": "Moda",
@@ -9189,6 +10126,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/moschino.svg",
       "registryName": "brand-moschino",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-moschino.json"
+    },
+    {
+      "name": "motork",
+      "title": "MotorK",
+      "category": "Motori",
+      "tags": [
+        "ai per il settore automotive",
+        "marketing",
+        "motork.ai"
+      ],
+      "hex": "#F90032",
+      "source": "https://framerusercontent.com/images/dt2qoBLvKQ2bzlVvH2GBzLvDoI.svg?width=308&height=88",
+      "license": "Official brand asset",
+      "attribution": "MotorK logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://framerusercontent.com/images/dt2qoBLvKQ2bzlVvH2GBzLvDoI.svg?width=308&height=88",
+      "svgPath": "packages/brands/svg/motork.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/motork.svg",
+      "registryName": "brand-motork",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-motork.json"
     },
     {
       "name": "musement",
@@ -9367,6 +10322,23 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-nazionale-italiana.json"
     },
     {
+      "name": "netsec",
+      "title": "Netsec",
+      "category": "Tech",
+      "tags": [
+        "cybersecurity",
+        "netsec.it"
+      ],
+      "hex": "#2F6FEB",
+      "source": "https://www.netsec.it/",
+      "license": "Official brand asset",
+      "attribution": "Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/",
+      "svgPath": "packages/brands/svg/netsec.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/netsec.svg",
+      "registryName": "brand-netsec",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-netsec.json"
+    },
+    {
       "name": "nexi",
       "title": "Nexi",
       "category": "Pagamenti",
@@ -9419,6 +10391,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-nordica.json"
     },
     {
+      "name": "notion",
+      "title": "Notion",
+      "category": "Tech",
+      "tags": [
+        "produttività",
+        "note",
+        "collaborazione"
+      ],
+      "hex": "#000000",
+      "source": "https://www.notion.so",
+      "license": "CC0-1.0",
+      "attribution": "Notion logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.notion.so",
+      "svgPath": "packages/brands/svg/notion.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/notion.svg",
+      "registryName": "brand-notion",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-notion.json"
+    },
+    {
       "name": "nove",
       "title": "Nove",
       "category": "Media",
@@ -9433,6 +10423,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/nove.svg",
       "registryName": "brand-nove",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-nove.json"
+    },
+    {
+      "name": "now-vision",
+      "title": "Now Vision",
+      "category": "Tech",
+      "tags": [
+        "ai per l’edilizia",
+        "deeptech",
+        "nowvision.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://nowvision.ai/",
+      "license": "Official brand asset",
+      "attribution": "Now Vision logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://nowvision.ai/",
+      "svgPath": "packages/brands/svg/now-vision.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/now-vision.svg",
+      "registryName": "brand-now-vision",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-now-vision.json"
     },
     {
       "name": "nutella",
@@ -9450,6 +10458,25 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/nutella.svg",
       "registryName": "brand-nutella",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-nutella.json"
+    },
+    {
+      "name": "obsidian",
+      "title": "Obsidian",
+      "category": "Tech",
+      "tags": [
+        "produttività",
+        "note",
+        "markdown"
+      ],
+      "hex": "#7C3AED",
+      "source": "https://obsidian.md",
+      "guidelines": "https://obsidian.md/brand",
+      "license": "CC0-1.0",
+      "attribution": "Obsidian logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://obsidian.md",
+      "svgPath": "packages/brands/svg/obsidian.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/obsidian.svg",
+      "registryName": "brand-obsidian",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-obsidian.json"
     },
     {
       "name": "olidata",
@@ -9484,6 +10511,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/olivetti.svg",
       "registryName": "brand-olivetti",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-olivetti.json"
+    },
+    {
+      "name": "oversonic-robotics",
+      "title": "Oversonic Robotics",
+      "category": "Tech",
+      "tags": [
+        "robot umanoidi",
+        "deeptech",
+        "oversonicrobotics.com"
+      ],
+      "hex": "#0ABBB5",
+      "source": "https://www.oversonicrobotics.com/images/logo-oversonic.svg",
+      "license": "Official brand asset",
+      "attribution": "Oversonic Robotics logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.oversonicrobotics.com/images/logo-oversonic.svg",
+      "svgPath": "packages/brands/svg/oversonic-robotics.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/oversonic-robotics.svg",
+      "registryName": "brand-oversonic-robotics",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-oversonic-robotics.json"
     },
     {
       "name": "ovs",
@@ -9554,6 +10599,60 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-parmigiano-reggiano.json"
     },
     {
+      "name": "passionfroot",
+      "title": "Passionfroot",
+      "category": "Media",
+      "tags": [
+        "marketing con creator",
+        "marketing",
+        "passionfroot.me"
+      ],
+      "hex": "#111827",
+      "source": "https://www.passionfroot.me/",
+      "license": "Official brand asset",
+      "attribution": "Passionfroot logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.passionfroot.me/",
+      "svgPath": "packages/brands/svg/passionfroot.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/passionfroot.svg",
+      "registryName": "brand-passionfroot",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-passionfroot.json"
+    },
+    {
+      "name": "pelomatto",
+      "title": "Pelomatto",
+      "category": "Tech",
+      "tags": [
+        "toelettatura per animali",
+        "servizi",
+        "pelomatto.it"
+      ],
+      "hex": "#111827",
+      "source": "https://pelomatto.it/brand/pelomatto-logo-horizontal-black.svg",
+      "license": "Official brand asset",
+      "attribution": "Pelomatto logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://pelomatto.it/brand/pelomatto-logo-horizontal-black.svg",
+      "svgPath": "packages/brands/svg/pelomatto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/pelomatto.svg",
+      "registryName": "brand-pelomatto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-pelomatto.json"
+    },
+    {
+      "name": "perplexity",
+      "title": "Perplexity",
+      "category": "Tech",
+      "tags": [
+        "ai",
+        "ricerca",
+        "motore di ricerca"
+      ],
+      "hex": "#1FB8CD",
+      "source": "https://www.perplexity.ai",
+      "license": "CC0-1.0",
+      "attribution": "Perplexity logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.perplexity.ai",
+      "svgPath": "packages/brands/svg/perplexity.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/perplexity.svg",
+      "registryName": "brand-perplexity",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-perplexity.json"
+    },
+    {
       "name": "perugina",
       "title": "Perugina",
       "category": "Alimentari",
@@ -9569,6 +10668,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/perugina.svg",
       "registryName": "brand-perugina",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-perugina.json"
+    },
+    {
+      "name": "phononic-vibes",
+      "title": "Phononic Vibes",
+      "category": "Tech",
+      "tags": [
+        "controllo del rumore",
+        "deeptech",
+        "phononic-vibes.com"
+      ],
+      "hex": "#B9CFD0",
+      "source": "https://phononic-vibes.com/",
+      "license": "Official brand asset",
+      "attribution": "Phononic Vibes logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://phononic-vibes.com/",
+      "svgPath": "packages/brands/svg/phononic-vibes.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/phononic-vibes.svg",
+      "registryName": "brand-phononic-vibes",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-phononic-vibes.json"
     },
     {
       "name": "piaggio",
@@ -9672,6 +10789,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/pisa-sc.svg",
       "registryName": "brand-pisa-sc",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-pisa-sc.json"
+    },
+    {
+      "name": "planky",
+      "title": "Planky",
+      "category": "Finanza",
+      "tags": [
+        "dati finanziari",
+        "fintech",
+        "planky.com"
+      ],
+      "hex": "#161C26",
+      "source": "https://planky.com/_next/static/media/logo_bkn.dce1c900.svg",
+      "license": "Official brand asset",
+      "attribution": "Planky logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://planky.com/_next/static/media/logo_bkn.dce1c900.svg",
+      "svgPath": "packages/brands/svg/planky.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/planky.svg",
+      "registryName": "brand-planky",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-planky.json"
     },
     {
       "name": "plenitude-be-charge",
@@ -9795,6 +10930,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/prestitionline.svg",
       "registryName": "brand-prestitionline",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-prestitionline.json"
+    },
+    {
+      "name": "profound",
+      "title": "Profound",
+      "category": "Tech",
+      "tags": [
+        "visibilità dei brand nelle ai",
+        "marketing",
+        "tryprofound.com"
+      ],
+      "hex": "#111827",
+      "source": "https://www.tryprofound.com/site-logos.svg",
+      "license": "Official brand asset",
+      "attribution": "Profound logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.tryprofound.com/site-logos.svg",
+      "svgPath": "packages/brands/svg/profound.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/profound.svg",
+      "registryName": "brand-profound",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-profound.json"
     },
     {
       "name": "prontopro",
@@ -9998,6 +11151,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-rai5.json"
     },
     {
+      "name": "ramp",
+      "title": "Ramp",
+      "category": "Finanza",
+      "tags": [
+        "gestione spese aziendali",
+        "fintech",
+        "ramp.com"
+      ],
+      "hex": "#111827",
+      "source": "https://commons.wikimedia.org/wiki/File:Ramp_Business_Corporation_Logo.svg",
+      "license": "Public domain",
+      "attribution": "Ramp logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ramp_Business_Corporation_Logo.svg",
+      "svgPath": "packages/brands/svg/ramp.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/ramp.svg",
+      "registryName": "brand-ramp",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-ramp.json"
+    },
+    {
       "name": "rcs",
       "title": "RCS MediaGroup",
       "category": "Media",
@@ -10048,6 +11219,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/registro-it.svg",
       "registryName": "brand-registro-it",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-registro-it.json"
+    },
+    {
+      "name": "replit",
+      "title": "Replit",
+      "category": "Tech",
+      "tags": [
+        "ide",
+        "codice",
+        "ai"
+      ],
+      "hex": "#F26207",
+      "source": "https://repl.it",
+      "license": "CC0-1.0",
+      "attribution": "Replit logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://repl.it",
+      "svgPath": "packages/brands/svg/replit.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/replit.svg",
+      "registryName": "brand-replit",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-replit.json"
     },
     {
       "name": "reply",
@@ -10136,6 +11325,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-roberto-cavalli.json"
     },
     {
+      "name": "rogo",
+      "title": "Rogo",
+      "category": "Finanza",
+      "tags": [
+        "ai per la finanza",
+        "fintech",
+        "rogo.com"
+      ],
+      "hex": "#111827",
+      "source": "https://rogo.com/press",
+      "license": "Official brand asset",
+      "attribution": "Rogo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://rogo.com/press",
+      "svgPath": "packages/brands/svg/rogo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/rogo.svg",
+      "registryName": "brand-rogo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-rogo.json"
+    },
+    {
       "name": "roma-tre",
       "title": "Università Roma Tre",
       "category": "Università",
@@ -10151,6 +11358,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/roma-tre.svg",
       "registryName": "brand-roma-tre",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-roma-tre.json"
+    },
+    {
+      "name": "rougetx",
+      "title": "RougeTx",
+      "category": "Sanità",
+      "tags": [
+        "biotech",
+        "salute",
+        "rougetx.com"
+      ],
+      "hex": "#842027",
+      "source": "https://rougetx.com/wp-content/uploads/2026/09/rougetx_logo_colour_RGB.svg",
+      "license": "Official brand asset",
+      "attribution": "RougeTx logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://rougetx.com/wp-content/uploads/2026/09/rougetx_logo_colour_RGB.svg",
+      "svgPath": "packages/brands/svg/rougetx.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/rougetx.svg",
+      "registryName": "brand-rougetx",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-rougetx.json"
     },
     {
       "name": "rtl1025",
@@ -10289,6 +11514,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-satispay.json"
     },
     {
+      "name": "scalable-capital",
+      "title": "Scalable Capital",
+      "category": "Finanza",
+      "tags": [
+        "investimenti e conti finanziari",
+        "fintech",
+        "scalable.capital"
+      ],
+      "hex": "#111827",
+      "source": "https://de.scalable.capital/",
+      "license": "Official brand asset",
+      "attribution": "Scalable Capital logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://de.scalable.capital/",
+      "svgPath": "packages/brands/svg/scalable-capital.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/scalable-capital.svg",
+      "registryName": "brand-scalable-capital",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-scalable-capital.json"
+    },
+    {
       "name": "scalapay",
       "title": "Scalapay",
       "category": "Pagamenti",
@@ -10304,6 +11547,61 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/scalapay.svg",
       "registryName": "brand-scalapay",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-scalapay.json"
+    },
+    {
+      "name": "scalestack",
+      "title": "Scalestack",
+      "category": "Tech",
+      "tags": [
+        "governance ai",
+        "software",
+        "scalestack.ai"
+      ],
+      "hex": "#111827",
+      "source": "https://scalestack.ai/",
+      "license": "Official brand asset",
+      "attribution": "Scalestack logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://scalestack.ai/",
+      "svgPath": "packages/brands/svg/scalestack.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/scalestack.svg",
+      "registryName": "brand-scalestack",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-scalestack.json"
+    },
+    {
+      "name": "scaleway",
+      "title": "Scaleway",
+      "category": "Tech",
+      "tags": [
+        "cloud",
+        "hosting",
+        "infrastruttura"
+      ],
+      "hex": "#4F0599",
+      "source": "https://ultraviolet.scaleway.com",
+      "guidelines": "https://ultraviolet.scaleway.com",
+      "license": "CC0-1.0",
+      "attribution": "Scaleway logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://ultraviolet.scaleway.com",
+      "svgPath": "packages/brands/svg/scaleway.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/scaleway.svg",
+      "registryName": "brand-scaleway",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-scaleway.json"
+    },
+    {
+      "name": "scialytics",
+      "title": "Scialytics",
+      "category": "Sanità",
+      "tags": [
+        "chirurgia digitale",
+        "salute",
+        "scialytics.io"
+      ],
+      "hex": "#111827",
+      "source": "https://cdn.prod.website-files.com/67717ba3221b882c4a246138/6772cbc41b68d70823ca8b47_ScialyticsLogo-14.svg",
+      "license": "Official brand asset",
+      "attribution": "Scialytics logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/67717ba3221b882c4a246138/6772cbc41b68d70823ca8b47_ScialyticsLogo-14.svg",
+      "svgPath": "packages/brands/svg/scialytics.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/scialytics.svg",
+      "registryName": "brand-scialytics",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-scialytics.json"
     },
     {
       "name": "scuola-normale",
@@ -10358,6 +11656,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-segafredo.json"
     },
     {
+      "name": "sensor-tower",
+      "title": "Sensor Tower",
+      "category": "Tech",
+      "tags": [
+        "analisi delle app",
+        "marketing",
+        "sensortower.com"
+      ],
+      "hex": "#111827",
+      "source": "https://images.ctfassets.net/vfkpgemp7ek3/7Jx3SQGFT1CWvrXnbgypA/c8b5b934530d88d3257f6a989099dd6d/ST_Logo_Black__2_.svg",
+      "license": "Official brand asset",
+      "attribution": "Sensor Tower logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://images.ctfassets.net/vfkpgemp7ek3/7Jx3SQGFT1CWvrXnbgypA/c8b5b934530d88d3257f6a989099dd6d/ST_Logo_Black__2_.svg",
+      "svgPath": "packages/brands/svg/sensor-tower.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/sensor-tower.svg",
+      "registryName": "brand-sensor-tower",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-sensor-tower.json"
+    },
+    {
       "name": "serenis",
       "title": "Serenis",
       "category": "Sanità",
@@ -10410,6 +11726,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-serie-d.json"
     },
     {
+      "name": "serval",
+      "title": "Serval",
+      "category": "Tech",
+      "tags": [
+        "automazione it con ai",
+        "software",
+        "serval.com"
+      ],
+      "hex": "#101010",
+      "source": "https://cdn.sanity.io/images/0dz925b3/production/77c16d798abfcc47ddc880117891c6d5b4353e60-365x108.svg",
+      "license": "Official brand asset",
+      "attribution": "Serval logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.sanity.io/images/0dz925b3/production/77c16d798abfcc47ddc880117891c6d5b4353e60-365x108.svg",
+      "svgPath": "packages/brands/svg/serval.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/serval.svg",
+      "registryName": "brand-serval",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-serval.json"
+    },
+    {
       "name": "siae",
       "title": "SIAE",
       "category": "PA",
@@ -10442,6 +11776,42 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/sibill.svg",
       "registryName": "brand-sibill",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-sibill.json"
+    },
+    {
+      "name": "similarweb",
+      "title": "Similarweb",
+      "category": "Tech",
+      "tags": [
+        "analytics",
+        "marketing",
+        "traffico web"
+      ],
+      "hex": "#092540",
+      "source": "https://www.similarweb.com",
+      "license": "CC0-1.0",
+      "attribution": "Similarweb logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.similarweb.com",
+      "svgPath": "packages/brands/svg/similarweb.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/similarweb.svg",
+      "registryName": "brand-similarweb",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-similarweb.json"
+    },
+    {
+      "name": "simpl",
+      "title": "SimpL",
+      "category": "Tech",
+      "tags": [
+        "ai per vendite b2b",
+        "marketing",
+        "simplsales.ai"
+      ],
+      "hex": "#121212",
+      "source": "https://www.simplsales.ai/images/logo-light.svg",
+      "license": "Official brand asset",
+      "attribution": "SimpL logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.simplsales.ai/images/logo-light.svg",
+      "svgPath": "packages/brands/svg/simpl.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/simpl.svg",
+      "registryName": "brand-simpl",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-simpl.json"
     },
     {
       "name": "siremar",
@@ -10649,6 +12019,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-spid.json"
     },
     {
+      "name": "spiko",
+      "title": "Spiko",
+      "category": "Finanza",
+      "tags": [
+        "fondi tokenizzati",
+        "fintech",
+        "spiko.io"
+      ],
+      "hex": "#111827",
+      "source": "https://www.spiko.io/media/logo-spiko-white.svg",
+      "license": "Official brand asset",
+      "attribution": "Spiko logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.spiko.io/media/logo-spiko-white.svg",
+      "svgPath": "packages/brands/svg/spiko.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/spiko.svg",
+      "registryName": "brand-spiko",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-spiko.json"
+    },
+    {
       "name": "spreaker",
       "title": "Spreaker",
       "category": "Media",
@@ -10665,6 +12053,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/spreaker.svg",
       "registryName": "brand-spreaker",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-spreaker.json"
+    },
+    {
+      "name": "stacker",
+      "title": "Stacker",
+      "category": "Media",
+      "tags": [
+        "distribuzione di contenuti",
+        "marketing",
+        "stacker.com"
+      ],
+      "hex": "#141739",
+      "source": "https://stacker.com/hubfs/Stacker%202026/stacker%20icon%20+%20word.svg",
+      "license": "Official brand asset",
+      "attribution": "Stacker logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://stacker.com/hubfs/Stacker%202026/stacker%20icon%20+%20word.svg",
+      "svgPath": "packages/brands/svg/stacker.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/stacker.svg",
+      "registryName": "brand-stacker",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-stacker.json"
     },
     {
       "name": "start2impact",
@@ -10754,6 +12160,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-subbyx.json"
     },
     {
+      "name": "suno",
+      "title": "Suno",
+      "category": "Media",
+      "tags": [
+        "musica",
+        "audio",
+        "ai"
+      ],
+      "hex": "#000000",
+      "source": "https://suno.com",
+      "license": "CC0-1.0",
+      "attribution": "Suno logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://suno.com",
+      "svgPath": "packages/brands/svg/suno.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/suno.svg",
+      "registryName": "brand-suno",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-suno.json"
+    },
+    {
       "name": "superga",
       "title": "Superga",
       "category": "Moda",
@@ -10805,6 +12229,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/talent-garden.svg",
       "registryName": "brand-talent-garden",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-talent-garden.json"
+    },
+    {
+      "name": "tally",
+      "title": "Tally",
+      "category": "Tech",
+      "tags": [
+        "moduli online",
+        "software",
+        "tally.so"
+      ],
+      "hex": "#111827",
+      "source": "https://tally.so/help/press-kit",
+      "license": "Official brand asset",
+      "attribution": "Tally logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://tally.so/help/press-kit",
+      "svgPath": "packages/brands/svg/tally.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/tally.svg",
+      "registryName": "brand-tally",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-tally.json"
     },
     {
       "name": "tannico",
@@ -10894,6 +12336,42 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-telespazio.json"
     },
     {
+      "name": "temple",
+      "title": "Temple",
+      "category": "Sport",
+      "tags": [
+        "dispositivi indossabili",
+        "servizi",
+        "temple.com"
+      ],
+      "hex": "#111827",
+      "source": "https://temple.com/assets/icons/landing/temple-mark.svg",
+      "license": "Official brand asset",
+      "attribution": "Temple logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://temple.com/assets/icons/landing/temple-mark.svg",
+      "svgPath": "packages/brands/svg/temple.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/temple.svg",
+      "registryName": "brand-temple",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-temple.json"
+    },
+    {
+      "name": "tender",
+      "title": "Tender",
+      "category": "Corrieri",
+      "tags": [
+        "logistica",
+        "servizi",
+        "tndr.it"
+      ],
+      "hex": "#FD00FD",
+      "source": "https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Tender logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://tndr.it/wp-content/uploads/2025/09/Tender-logo.svg",
+      "svgPath": "packages/brands/svg/tender.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/tender.svg",
+      "registryName": "brand-tender",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-tender.json"
+    },
+    {
       "name": "tep-parma",
       "title": "TEP Parma",
       "category": "Trasporti",
@@ -10926,6 +12404,42 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/terna.svg",
       "registryName": "brand-terna",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-terna.json"
+    },
+    {
+      "name": "testbusters",
+      "title": "Testbusters",
+      "category": "Tech",
+      "tags": [
+        "preparazione ai test universitari",
+        "servizi",
+        "testbusters.it"
+      ],
+      "hex": "#FF2800",
+      "source": "https://www.testbusters.it/logos/tb_logo.svg",
+      "license": "Official brand asset",
+      "attribution": "Testbusters logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.testbusters.it/logos/tb_logo.svg",
+      "svgPath": "packages/brands/svg/testbusters.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/testbusters.svg",
+      "registryName": "brand-testbusters",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-testbusters.json"
+    },
+    {
+      "name": "textyess",
+      "title": "TextYess",
+      "category": "Tech",
+      "tags": [
+        "crm ai per e-commerce",
+        "marketing",
+        "textyess.com"
+      ],
+      "hex": "#503ADC",
+      "source": "https://www.textyess.com/",
+      "license": "Official brand asset",
+      "attribution": "TextYess logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.textyess.com/",
+      "svgPath": "packages/brands/svg/textyess.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/textyess.svg",
+      "registryName": "brand-textyess",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-textyess.json"
     },
     {
       "name": "three-bee",
@@ -11239,6 +12753,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-treviso-airport.json"
     },
     {
+      "name": "truelayer",
+      "title": "TrueLayer",
+      "category": "Pagamenti",
+      "tags": [
+        "pagamenti e open banking",
+        "fintech",
+        "truelayer.com"
+      ],
+      "hex": "#111827",
+      "source": "https://truelayer.com/",
+      "license": "Official brand asset",
+      "attribution": "TrueLayer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://truelayer.com/",
+      "svgPath": "packages/brands/svg/truelayer.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/truelayer.svg",
+      "registryName": "brand-truelayer",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-truelayer.json"
+    },
+    {
       "name": "trussardi",
       "title": "Trussardi",
       "category": "Moda",
@@ -11308,6 +12840,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-tv8.json"
     },
     {
+      "name": "uau",
+      "title": "UATTZY",
+      "category": "Energia",
+      "tags": [
+        "ricarica auto elettriche",
+        "deeptech",
+        "uattzy.com"
+      ],
+      "hex": "#3300CC",
+      "source": "https://www.uattzy.com/press-e-media-kit/",
+      "license": "Official brand asset",
+      "attribution": "UATTZY logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.uattzy.com/press-e-media-kit/",
+      "svgPath": "packages/brands/svg/uau.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/uau.svg",
+      "registryName": "brand-uau",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-uau.json"
+    },
+    {
       "name": "udinese",
       "title": "Udinese Calcio",
       "category": "Sport",
@@ -11340,6 +12890,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/uffizi.svg",
       "registryName": "brand-uffizi",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-uffizi.json"
+    },
+    {
+      "name": "underdogs-group",
+      "title": "Underdogs Group",
+      "category": "Tech",
+      "tags": [
+        "martech",
+        "marketing",
+        "underdogsgroup.it"
+      ],
+      "hex": "#111827",
+      "source": "https://cdn.prod.website-files.com/6a9eb4a3da68cf89005e423b/6afebd6b4612e299b5a2a3fc_Logo_underdogs_group_white.svg",
+      "license": "Official brand asset",
+      "attribution": "Underdogs Group logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/6a9eb4a3da68cf89005e423b/6afebd6b4612e299b5a2a3fc_Logo_underdogs_group_white.svg",
+      "svgPath": "packages/brands/svg/underdogs-group.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/underdogs-group.svg",
+      "registryName": "brand-underdogs-group",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-underdogs-group.json"
     },
     {
       "name": "unibz",
@@ -11586,6 +13154,24 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-velasca.json"
     },
     {
+      "name": "veliu",
+      "title": "Veliu",
+      "category": "Tech",
+      "tags": [
+        "commercio tramite agenti ai",
+        "marketing",
+        "veliu.com"
+      ],
+      "hex": "#111827",
+      "source": "https://veliu.com/nuovo-sito/logotype.svg",
+      "license": "Official brand asset",
+      "attribution": "Veliu logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://veliu.com/nuovo-sito/logotype.svg",
+      "svgPath": "packages/brands/svg/veliu.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/veliu.svg",
+      "registryName": "brand-veliu",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-veliu.json"
+    },
+    {
       "name": "venchi",
       "title": "Venchi",
       "category": "Alimentari",
@@ -11618,6 +13204,25 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/venezia-airport.svg",
       "registryName": "brand-venezia-airport",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-venezia-airport.json"
+    },
+    {
+      "name": "vercel",
+      "title": "Vercel",
+      "category": "Tech",
+      "tags": [
+        "cloud",
+        "hosting",
+        "sviluppo web"
+      ],
+      "hex": "#000000",
+      "source": "https://vercel.com/geist/brands",
+      "guidelines": "https://vercel.com/geist/brands",
+      "license": "CC0-1.0",
+      "attribution": "Vercel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://vercel.com/geist/brands",
+      "svgPath": "packages/brands/svg/vercel.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/vercel.svg",
+      "registryName": "brand-vercel",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-vercel.json"
     },
     {
       "name": "verona-airport",
@@ -11756,6 +13361,24 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/volley-lube.svg",
       "registryName": "brand-volley-lube",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-volley-lube.json"
+    },
+    {
+      "name": "vouched",
+      "title": "Vouched",
+      "category": "Tech",
+      "tags": [
+        "verifica identità di persone e agenti ai",
+        "cybersecurity",
+        "vouched.id"
+      ],
+      "hex": "#111827",
+      "source": "https://www.vouched.id/hubfs/raw_assets/public/vouched-2026/images/vouched-lockup-white.svg",
+      "license": "Official brand asset",
+      "attribution": "Vouched logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.vouched.id/hubfs/raw_assets/public/vouched-2026/images/vouched-lockup-white.svg",
+      "svgPath": "packages/brands/svg/vouched.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/vouched.svg",
+      "registryName": "brand-vouched",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-vouched.json"
     },
     {
       "name": "walliance",
@@ -11897,6 +13520,43 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/young-platform.svg",
       "registryName": "brand-young-platform",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-young-platform.json"
+    },
+    {
+      "name": "zapier",
+      "title": "Zapier",
+      "category": "Tech",
+      "tags": [
+        "automazione",
+        "integrazioni",
+        "workflow"
+      ],
+      "hex": "#FF4F00",
+      "source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+      "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+      "license": "CC0-1.0",
+      "attribution": "Zapier logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
+      "svgPath": "packages/brands/svg/zapier.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/zapier.svg",
+      "registryName": "brand-zapier",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-zapier.json"
+    },
+    {
+      "name": "znext",
+      "title": "ZNEXT",
+      "category": "Tech",
+      "tags": [
+        "creazione e acquisizione di aziende tech",
+        "software",
+        "znext.io"
+      ],
+      "hex": "#CB403F",
+      "source": "https://cdn.prod.website-files.com/68407c12d3198ac4d66b0200/684e8c5e3ba68b4bb196460a_Logo.svg",
+      "license": "Official brand asset",
+      "attribution": "ZNEXT logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/68407c12d3198ac4d66b0200/684e8c5e3ba68b4bb196460a_Logo.svg",
+      "svgPath": "packages/brands/svg/znext.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/znext.svg",
+      "registryName": "brand-znext",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-znext.json"
     }
   ],
   "regions": [
