@@ -76,10 +76,13 @@ describe('SEO build output', () => {
 
   it('describes packages, counts and categories in llms.txt', () => {
     const llms = read('llms.txt')
-    for (const name of ['@italia-svg/icons', '@italia-svg/brands', '@italia-svg/maps']) expect(llms).toContain(name)
+    for (const name of ['@italia-svg/icons', '@italia-svg/brands', '@italia-svg/maps']) {
+      expect(llms).toContain(`npm install ${name}`)
+      expect(llms).toContain(`from '${name}${name.endsWith('/maps') ? '/react' : ''}'`)
+    }
     expect(llms).toContain(`${icons.length} icons, ${brands.length} brand logos, ${regions.length} regions`)
     for (const { category } of [...icons, ...brands]) expect(llms).toContain(`- ${category} (`)
-    expect(llms).toContain('not published to npm')
+    expect(llms).not.toContain('not published to npm')
     for (const path of [...slugs.map((slug) => `${slug}/`), ...detailPaths]) {
       expect(llms).toContain(`](${site}${path})`)
     }
@@ -107,7 +110,16 @@ describe('SEO build output', () => {
     expect(html).toMatch(/<title>[^<]+<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]{50,}">/)
     expect(html).toContain(`<link rel="canonical" href="${site}${slug}/">`)
-    expect(html).toMatch(/href="\.\.\/#(brands|maps|icons)"/)
+    const link = html.match(/href="\.\.\/#(all|brands|maps|icons)\?assets=([^"]+)"/)!
+    expect(link).not.toBeNull()
+    const items = jsonLd(html).mainEntity.itemListElement.map(({ url }: { url: string }) =>
+      url.slice(site.length).replace(/^svg\/(icons|brands|regions)\/(.+)\.svg$/, (_, folder, name) =>
+        `${folder === 'regions' ? 'map' : folder.slice(0, -1)}:${name}`))
+    expect(link[2].split(',')).toEqual([...new Set(items)])
+    for (const item of new Set<string>(items)) {
+      const kind = item.split(':')[0]
+      expect(html).toContain(`npm install @italia-svg/${kind}s`)
+    }
     expect(html).not.toContain('undefined')
     expect(jsonLd(html).mainEntity.numberOfItems).toBeGreaterThan(0)
     for (const [, path] of html.matchAll(/href="\.\.\/(svg\/[^"]+)"/g)) expect(existsSync(join(out, path)), path).toBe(true)
@@ -186,6 +198,7 @@ describe('SEO build output', () => {
     expect(html).toContain(`href="../../${assetPath}" download`)
     expect(html).toContain(`<code>${brand.hex}</code>`)
     expect(html).toContain('@italia-svg/brands')
+    expect(html).toContain('npm install @italia-svg/brands')
     expect(html).toContain(`&lt;img src=&quot;${site}${assetPath}&quot;`)
     expect(html).toContain(`npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${registryItem}`)
     expect(existsSync(join(root, 'registry', registryItem))).toBe(true)
@@ -220,6 +233,7 @@ describe('SEO build output', () => {
     expect(html).toContain(`<dt>ISO 3166-2</dt><dd>${id}</dd>`)
     expect(html).toContain(`<dt>Macro-area</dt><dd>${macroAreas.find((area) => area.id === macroArea)!.name}</dd>`)
     expect(html).toContain(`&lt;ItalyMap selected=&quot;${id}&quot;`)
+    expect(html).toContain('npm install @italia-svg/maps')
     expect(html).toContain(`fills={{ '${id}': '#1f4bff' }}`)
     expect(html).toContain('creativecommons.org/licenses/by/4.0/')
     expect(html).toContain('href="../">Mappa di tutte le regioni')

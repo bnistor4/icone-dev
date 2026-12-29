@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brandAssets, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
 import { italySvg } from '@italia-svg/maps'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
@@ -77,6 +77,17 @@ describe('@italia-svg/mcp protocol', () => {
 })
 
 describe('@italia-svg/mcp tools', () => {
+  it('prefers an icon title over a normalized brand slug while preserving explicit slug and type lookups', () => {
+    expect(findGraphic('Parmigiano Reggiano')).toMatchObject({ type: 'icon', name: 'parmigiano' })
+    expect(findGraphic('Parmigiano Reggiano', 'brand')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })
+    expect(findGraphic('parmigiano-reggiano')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })
+  })
+
+  it('still retrieves the carnival mask by its original title', () => {
+    expect(findGraphic('Maschera')).toMatchObject({ type: 'icon', name: 'carnival-mask' })
+    expect(call('get_svg', { name: 'Maschera' })).toMatchObject({ type: 'icon', name: 'carnival-mask' })
+  })
+
   it('searches without accents, by type and category, exact names first', () => {
     expect(call('search_assets', { query: 'caffe', type: 'icon' }).total).toBeGreaterThan(0)
     expect(call('search_assets', { query: 'Ferrari' }).results[0]).toMatchObject({ type: 'brand', name: 'ferrari' })
@@ -88,11 +99,30 @@ describe('@italia-svg/mcp tools', () => {
 
   it('finds and retrieves the ’nduja icon using a straight apostrophe', () => {
     const search = (query: string) => call('search_assets', { query, type: 'icon' })
-    for (const query of ["'nduja", 'nduja']) {
+    for (const query of ["'nduja", '’nduja', 'nduja']) {
       expect(search(query).results[0]).toMatchObject({ name: 'burnia-nduja' })
     }
     expect(search("'nduja toscana")).toEqual({ total: 0, results: [] })
     expect(call('get_svg', { name: "Vasetto di 'nduja" })).toMatchObject({ name: 'burnia-nduja', type: 'icon' })
+  })
+
+  it.each([
+    ['fico india', 'icon', 'fico-dindia'],
+    ['fico d’India', 'icon', 'fico-dindia'],
+    ['giro italia', 'icon', 'casco-ciclismo'],
+    ['giro d’Italia', 'icon', 'casco-ciclismo'],
+    ['A.C. Milan', 'brand', 'ac-milan'],
+  ] as const)('finds %s across punctuation and elision', (query, type, name) => {
+    expect(searchAssets({ query, type }).results.map((asset) => asset.name)).toContain(name)
+  })
+
+  it('ranks normalized names and aliases and expands thematic synonyms', () => {
+    expect(call('search_assets', { query: 'A.C. Milan' }).results[0].name).toBe('ac-milan')
+    expect(call('search_assets', { query: 'Istituto nazionale di statistica' }).results[0].name).toBe('istat')
+    expect(call('search_assets', { query: 'coffee', type: 'icon', limit: 100 }).results).toContainEqual(expect.objectContaining({ name: 'moka' }))
+    expect(call('search_assets', { query: 'farmacia', type: 'icon' }).results[0]).toMatchObject({
+      name: 'farmacia', category: 'Sanità & Farmacia',
+    })
   })
 
   it('pages through results', () => {

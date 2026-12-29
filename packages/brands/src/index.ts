@@ -7,6 +7,7 @@ export interface Brand {
   readonly title: string
   readonly category: string
   readonly tags: readonly string[]
+  readonly aliases?: readonly string[]
   /** Official brand colour, `#RRGGBB` */
   readonly hex: string
   /** Where the logo geometry was taken from */

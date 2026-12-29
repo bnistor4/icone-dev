@@ -726,8 +726,8 @@
     {
       "name": "icon-carnival-mask",
       "type": "registry:component",
-      "title": "Maschera",
-      "description": "Maschera (Cultura & Sport): SVG React component. MIT.",
+      "title": "Maschera di Carnevale",
+      "description": "Maschera di Carnevale (Cultura & Sport): SVG React component. MIT.",
       "categories": [
         "icon",
         "Cultura & Sport"
@@ -1303,10 +1303,10 @@
       "name": "icon-farmacia",
       "type": "registry:component",
       "title": "Farmacia",
-      "description": "Farmacia (Vita quotidiana & E-commerce): SVG React component. MIT.",
+      "description": "Farmacia (Sanità & Farmacia): SVG React component. MIT.",
       "categories": [
         "icon",
-        "Vita quotidiana & E-commerce"
+        "Sanità & Farmacia"
       ],
       "files": [
         {
@@ -1494,8 +1494,8 @@
     {
       "name": "icon-football",
       "type": "registry:component",
-      "title": "Calcio",
-      "description": "Calcio (Cultura & Sport): SVG React component. MIT.",
+      "title": "Pallone da calcio",
+      "description": "Pallone da calcio (Cultura & Sport): SVG React component. MIT.",
       "categories": [
         "icon",
         "Cultura & Sport"

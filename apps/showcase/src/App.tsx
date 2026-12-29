@@ -1,4 +1,4 @@
-import { regions, type Region } from '@italia-svg/maps'
+import { macroAreas, regions, type Region } from '@italia-svg/maps'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
 import { ColorPicker } from './components/ColorPicker'
@@ -17,14 +17,19 @@ import { assetKey, brandAssets, iconAssets, type Asset } from './lib/assets'
 import { buildAssetZip, regionKey } from './lib/bulkExport'
 import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
-import { matches } from './lib/search'
+import { rankSearch } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
 import { assetVerticals, extraVerticals, mapVertical, type Vertical } from './lib/verticals'
 
 const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
 type Tab = (typeof tabs)[number][0]
-const readTab = () => location.hash.startsWith(mapHashPrefix)
-  ? 'maps' : tabs.find(([id]) => `#${id}` === location.hash)?.[0]
+const readCatalog = () => {
+  const [hash, params] = location.hash.split('?')
+  const tab = tabs.find(([id]) => `#${id}` === hash)?.[0]
+  const filters = new URLSearchParams(params)
+  const keys = tab && filters.get('assets')?.split(',').filter((key) => /^(icon|brand|map):[a-z0-9-]+$/.test(key))
+  return { tab, collection: keys && keys.length ? new Set(keys) : null }
+}
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"] .catalog-content .official .card .glyph {}'
 const repository = 'https://github.com/bnistor4/italia-svg'
@@ -41,8 +46,10 @@ const readSharedAsset = () => {
 const mobileQuery = '(max-width: 767px)'
 export function App() {
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState<Tab>(() => readTab() ?? 'all')
-  const [vertical, setVertical] = useState<Vertical | ''>('')
+  const [initialCatalog] = useState(readCatalog)
+  const [tab, setTab] = useState<Tab>(initialCatalog.tab ?? 'all')
+  const [collection, setCollection] = useState(initialCatalog.collection)
+  const [vertical, setVertical] = useState<Vertical | ''>(() => initialCatalog.tab === 'maps' && initialCatalog.collection ? mapVertical : '')
   const [sharedHash, setSharedHash] = useState(location.hash)
   const [initialMap] = useState(() => decodeMapHash(location.hash))
   const [initialAsset] = useState(readSharedAsset)
@@ -133,8 +140,8 @@ export function App() {
   }, [toast])
 
   useEffect(() => {
-    if (decodeMapHash(sharedHash)) catalogControls.current?.scrollIntoView?.()
-  }, [sharedHash])
+    if (collection || decodeMapHash(sharedHash)) catalogControls.current?.scrollIntoView?.()
+  }, [collection, sharedHash])
 
   useEffect(() => {
     const target = jump && document.getElementById(jump.id)
@@ -162,6 +169,7 @@ export function App() {
       const sharedAsset = readSharedAsset()
       if (sharedAsset) {
         setTab('all')
+        setCollection(null)
         setVertical('')
         setQuery('')
         setSharedHash(location.hash)
@@ -170,11 +178,13 @@ export function App() {
         setOpen(sharedAsset.asset)
         return
       }
-      const next = readTab()
+      const { tab: next, collection } = readCatalog()
       if (next || !location.hash) {
         setOpen(null)
         setTab(next ?? 'all')
-        setVertical('')
+        setCollection(collection)
+        setVertical(next === 'maps' && collection ? mapVertical : '')
+        if (collection) setQuery('')
         setSharedHash(location.hash)
         const shared = decodeMapHash(location.hash)
         if (shared) {
@@ -192,17 +202,22 @@ export function App() {
     }
   }, [focusSearch])
 
-  const select = (next: Tab) => {
+  const select = (next: Tab, { clearCollection = false } = {}) => {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
+    const leavingMapCollection = (next === 'icons' || next === 'brands')
+      && collection && [...collection].every((key) => key.startsWith('map:'))
+    const nextCollection = clearCollection || leavingMapCollection || (next === 'maps' && tab !== 'maps') ? null : collection
     setTab(next)
+    setCollection(nextCollection)
+    if (leavingMapCollection || (next === 'maps' && vertical !== mapVertical)) setVertical('')
     setSharedHash('')
-    history.replaceState(null, '', `#${next}`)
+    history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
   const jumpTo = (link: QuickLink) => {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link === 'kits' ? 'all' : link)
+    select(link === 'kits' ? 'all' : link, { clearCollection: true })
     setJump({ id: `${link}-title` })
   }
   const closeSidebar = () => {
@@ -235,16 +250,25 @@ export function App() {
   }
 
   const brands = brandColor ? officialBrands : monochromeBrands
+  const collectionIcons = useMemo(() => collection ? iconAssets.filter((asset) => collection.has(assetKey(asset))) : iconAssets, [collection])
+  const collectionBrands = useMemo(() => collection ? brands.filter((asset) => collection.has(assetKey(asset))) : brands, [brands, collection])
   const { matchedIcons, matchedBrands, foundRegions } = useMemo(() => {
-    const find = (asset: Asset) => matches(query, [asset.name, asset.title, asset.category, ...asset.tags, ...extraVerticals(asset)])
+    const describe = (asset: Asset) => ({ ...asset, tags: [...asset.tags, ...extraVerticals(asset)] })
     return {
-      matchedIcons: iconAssets.filter(find),
-      matchedBrands: brands.filter(find),
-      foundRegions: regions.filter((r) => matches(query, [r.name, r.id, r.slug, 'regione mappa'])),
+      matchedIcons: rankSearch(query, collectionIcons, describe),
+      matchedBrands: rankSearch(query, collectionBrands, describe),
+      foundRegions: rankSearch(query, collection ? regions.filter((region) => collection.has(`map:${region.slug}`)) : regions, (region) => ({
+        name: region.slug,
+        title: region.name,
+        aliases: [region.capital.name, region.istatCode, region.id],
+        tags: [region.macroArea, 'regione mappa'],
+        category: macroAreas.find(({ id }) => id === region.macroArea)?.name ?? '',
+      })),
     }
-  }, [brands, query])
+  }, [collection, collectionBrands, collectionIcons, query])
   const { scopedMatches, verticalCounts } = useMemo(() => {
-    const scopedAssets = tab === 'all' ? [...iconAssets, ...brands] : tab === 'icons' ? iconAssets : tab === 'brands' ? brands : []
+    const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
+      : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
     const verticalCounts = new Map<Vertical, number>(scopedAssets.flatMap(assetVerticals).map((name) => [name, 0]))
     if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, foundRegions.length)
@@ -252,15 +276,15 @@ export function App() {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
     return { scopedMatches, verticalCounts }
-  }, [brands, foundRegions, matchedBrands, matchedIcons, tab])
+  }, [collectionBrands, collectionIcons, foundRegions, matchedBrands, matchedIcons, tab])
   const { iconsShown, brandsShown } = useMemo(() => {
     const inVertical = (asset: Asset) => !vertical || assetVerticals(asset).includes(vertical)
     return {
-      iconsShown: [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]
-        .filter(inVertical),
+      iconsShown: (query.trim() ? matchedIcons
+        : [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]).filter(inVertical),
       brandsShown: matchedBrands.filter(inVertical),
     }
-  }, [matchedBrands, matchedIcons, vertical])
+  }, [matchedBrands, matchedIcons, query, vertical])
   const mapCount = !vertical || vertical === mapVertical ? foundRegions.length : 0
   const counts = {
     all: iconsShown.length + brandsShown.length + mapCount,
@@ -355,6 +379,7 @@ export function App() {
                   </button>
                 ))}
               </nav>
+              {collection && <button className="button" type="button" onClick={() => { setVertical(''); select(tab, { clearCollection: true }) }}>Rimuovi filtro raccolta</button>}
             </div>
             {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
@@ -378,13 +403,13 @@ export function App() {
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>
-            {tab === 'all' && !query.trim() && !vertical && <KitsStrip onFeedback={feedback} />}
+            {tab === 'all' && !query.trim() && !vertical && !collection && <KitsStrip onFeedback={feedback} />}
             {!showIcons && !showBrands && !showMaps && (
               <section className="empty">
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
                 <div className="actions empty-actions">
-                  <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all') }}>Reimposta filtri</button>
+                  <button className="button primary" type="button" onClick={() => { setQuery(''); setVertical(''); select('all', { clearCollection: true }) }}>Reimposta filtri</button>
                   <button className="button" type="button" aria-haspopup="dialog" onClick={() => setRequestName(query)}>Richiedi icona</button>
                 </div>
               </section>

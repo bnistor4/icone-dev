@@ -1,6 +1,7 @@
 import { brands, colored, type Brand } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { componentName } from './jsx'
+import { normalize } from './search'
 
 export interface Asset {
   kind: 'icon' | 'brand'
@@ -8,6 +9,7 @@ export interface Asset {
   title: string
   category: string
   tags: readonly string[]
+  aliases?: readonly string[]
   svg: string
   component: string
   importLine: string
@@ -36,3 +38,6 @@ export const brandAssets = (useBrandColor: boolean): Asset[] =>
     importLine: `import { ${camel(brand.name)} } from '@italia-svg/brands'`,
     brand,
   }))
+
+const brandTitles = new Set(brands.map(({ title }) => normalize(title)))
+export const collidingTitles = new Set(icons.map(({ title }) => normalize(title)).filter((title) => brandTitles.has(title)))
