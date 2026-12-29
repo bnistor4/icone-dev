@@ -18,12 +18,14 @@
     "preview": "npm run preview -w @italia-svg/showcase",
     "typecheck": "npm run build:packages && tsc -p tsconfig.json",
     "test": "npm run build:packages && vitest run",
-    "check": "npm run typecheck && vitest run && npm run build -w @italia-svg/showcase",
+    "check:optical": "node scripts/check-icons-optical.mjs",
+    "check": "npm run typecheck && npm run check:optical && vitest run && npm run build -w @italia-svg/showcase",
     "generate:catalog": "npm run build:packages && node scripts/generate-catalog.mjs",
     "sync:brands": "node scripts/sync-brands.mjs",
     "sync:maps": "node scripts/build-maps.mjs"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.20.8",
