@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
-import { getRegion, italySvg } from '@italia-svg/maps'
+import { getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
@@ -19,7 +19,7 @@ import { buildAssetZip } from '../apps/showcase/src/lib/bulkExport'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
 import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
-import { matches } from '../apps/showcase/src/lib/search'
+import { matches, rankSearch } from '../apps/showcase/src/lib/search'
 import { assetVertical, verticals } from '../apps/showcase/src/lib/verticals'
 import { buildZip } from '../apps/showcase/src/lib/zip'
 
@@ -260,6 +260,19 @@ describe('search', () => {
     expect(matches("'nduja", fields)).toBe(true)
     expect(matches('nduja', fields)).toBe(true)
     expect(matches("'nduja toscana", fields)).toBe(false)
+  })
+
+  it('orders exact titles, aliases, title words, then tags and returns nothing for unmatched queries', () => {
+    const entries = [
+      { name: 'tag', title: 'Football Club', tags: ['AC Milan'], category: 'Sport' },
+      { name: 'word', title: 'Stadio AC Milan', tags: [], category: 'Sport' },
+      { name: 'alias', title: 'Rossoneri', aliases: ['AC Milan'], tags: [], category: 'Sport' },
+      { name: 'exact', title: 'AC Milan', tags: [], category: 'Sport' },
+    ]
+    const search = (query: string) => rankSearch(query, entries, (entry) => entry).map(({ name }) => name)
+    expect(search('A.C. Milan')).toEqual(['exact', 'alias', 'word', 'tag'])
+    expect(search('   ')).toEqual(['tag', 'word', 'alias', 'exact'])
+    expect(search('Milan Parma')).toEqual([])
   })
 })
 
@@ -1035,6 +1048,65 @@ describe('showcase', () => {
     expect(container.querySelector('path[data-region="IT-34"]')?.classList).toContain('is-selected')
   })
 
+  it.each(['Torino', '01', 'Nord-Ovest'])('finds Piemonte via %s', (query) => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: query } })
+    const list = within(screen.getByRole('list', { name: 'Regioni italiane' }))
+    expect(list.getByRole('button', { name: 'Piemonte' })).toBeDefined()
+    expect(list.queryByRole('button', { name: 'Sicilia' })).toBeNull()
+  })
+
+  it('clears an unrelated vertical when switching to Mappe', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /^Sanità/ }))
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    expect(tabs.getByRole('button', { name: 'Mappe 0' })).toBeDefined()
+    fireEvent.click(tabs.getByRole('button', { name: 'Mappe 0' }))
+    expect(screen.getByRole('list', { name: 'Regioni italiane' })).toBeDefined()
+  })
+
+  it('opens an exact collection from the URL and lets users clear its filter', () => {
+    history.replaceState(null, '', '#all?assets=icon:moka,brand:ac-milan')
+    render(<App />)
+    const results = document.getElementById('results')!
+    expect([...results.querySelectorAll<HTMLElement>('[data-asset]')].map((asset) => asset.dataset.asset)).toEqual(['moka', 'ac-milan'])
+    expect(screen.queryByRole('list', { name: 'Regioni italiane' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Rimuovi filtro raccolta' }))
+    expect(results.querySelectorAll('[data-asset]').length).toBeGreaterThan(2)
+    expect(location.hash).toBe('#all')
+  })
+
+  it('distinguishes colliding icon and brand titles in their cards', () => {
+    render(<App />)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'Parmigiano Reggiano' } })
+    for (const kind of ['Icona', 'Brand']) {
+      expect(within(screen.getByRole('button', { name: `Anteprima Parmigiano Reggiano (${kind})` })).getByText(kind)).toBeDefined()
+    }
+  })
+
+  it('credits copied SVG and JSX for Italy and the selected map, including small silhouettes', async () => {
+    history.replaceState(null, '', '#maps')
+    const u = user()
+    render(<App />)
+    Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
+    const panel = within(screen.getByRole('region', { name: 'Regione selezionata' }))
+    const copy = async (label: string) => {
+      await u.click(panel.getByRole('button', { name: label }))
+      return navigator.clipboard.readText()
+    }
+    expect(panel.queryByRole('button', { name: 'SVG regione' })).toBeNull()
+    expect(await copy('SVG Italia')).toMatch(/<svg[^>]*><!-- [^>]*CC BY 4\.0/)
+    expect(await copy('JSX Italia')).toMatch(/^\/\/ .*CC BY 4\.0.*\nexport function ItalyRegionsMap/)
+    fireEvent.click(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Piemonte' }))
+    expect(await copy('SVG regione')).toMatch(/<svg[^>]*><!-- [^>]*CC BY 4\.0/)
+    expect(await copy('JSX regione')).toMatch(/^\/\/ .*CC BY 4\.0.*\nexport function PiemonteMap/)
+    fireEvent.change(panel.getByLabelText('Variante mappa'), { target: { value: 'small' } })
+    expect((await copy('SVG regione')).replace(/<!--.*?-->/, '')).toBe(regionSvg(getRegion('piemonte')!, { variant: 'small' }))
+    fireEvent.change(panel.getByLabelText('Macro-area ISTAT'), { target: { value: 'nord-ovest' } })
+    expect((await copy('SVG macro-area')).replace(/<!--.*?-->/, '')).toBe(macroAreaSvg('nord-ovest', { variant: 'small' }))
+  })
+
   it('updates SVG previews and offers all four formats in the inspector modal', async () => {
     const u = user()
     render(<App />)
@@ -1062,12 +1134,16 @@ describe('showcase', () => {
     await u.click(inspector.getByRole('button', { name: '48px' }))
     expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('48')
     expect(inspector.getByLabelText('Codice SVG').textContent).toContain('stroke-width="2.5"')
+    expect(inspector.getByLabelText('Codice SVG').textContent).toMatch(/(?:width="48".*height="48"|height="48".*width="48")/)
     await u.click(inspector.getByRole('button', { name: 'Riproduci stroke-draw' }))
     expect(dialog.querySelector('[data-replay="true"]')).not.toBeNull()
     await u.click(inspector.getByRole('button', { name: 'Vue' }))
     expect(inspector.getByLabelText('Codice Vue').textContent).toContain('<template>')
+    expect(inspector.getByLabelText('Codice Vue').textContent).toContain('width="48"')
     await u.click(inspector.getByRole('button', { name: 'CSS URI' }))
     expect(inspector.getByLabelText('Codice CSS URI').textContent).toContain('data:image/svg+xml;')
+    expect(inspector.getByLabelText('Codice CSS URI').textContent).toContain('width: 48px;\n  height: 48px;')
+    expect(inspector.getByLabelText('Codice CSS URI').textContent).toContain('width%3D%2248%22')
     expect(inspector.getByRole('link', { name: 'Scarica .svg' }).getAttribute('download')).toBe('moka.svg')
     await u.keyboard('{Escape}')
     expect(screen.queryByRole('dialog', { name: 'Moka' })).toBeNull()
@@ -1083,6 +1159,32 @@ describe('showcase', () => {
     expect(within(dialog).getByRole('button', { name: '40px', pressed: true })).toBeDefined()
     expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('40')
     expect(within(dialog).getByRole('button', { name: 'Scarica .png' }).textContent).toContain('40 × 40 px')
+  })
+
+  it('switches a dark official logo to monochrome and actual size only in its preview', async () => {
+    const proto = SVGElement.prototype as unknown as { getBBox?: () => object }
+    proto.getBBox = () => ({ x: 0, y: 10, width: 24, height: 4 })
+    onTestFinished(() => { delete proto.getBBox })
+    const u = user()
+    history.replaceState(null, '', '#brands')
+    render(<App />)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'campari' } })
+    await u.click(screen.getByRole('button', { name: 'Anteprima Campari' }))
+    const dialog = screen.getByRole('dialog', { name: 'Campari' })
+    const inspector = within(dialog)
+    const preview = () => dialog.querySelector('.preview-sizes svg')!
+    const officialFill = brands.find(({ name }) => name === 'campari')!.hex
+    const originalBox = preview().getAttribute('viewBox')
+    expect(originalBox).not.toBe('0 0 24 24')
+    expect(preview().getAttribute('fill')).toBe(officialFill)
+    await u.click(inspector.getByRole('button', { name: 'Scuro' }))
+    await u.click(inspector.getByRole('button', { name: 'Vista 1:1' }))
+    expect(preview().getAttribute('viewBox')).toBe('0 0 24 24')
+    await u.click(inspector.getByRole('button', { name: 'Anteprima monocromatica' }))
+    expect(preview().getAttribute('fill')).toBe('currentColor')
+    expect(inspector.getByLabelText('Codice SVG').textContent).toContain(`fill="${officialFill}"`)
+    await u.click(inspector.getByRole('button', { name: 'Vista 1:1' }))
+    expect(preview().getAttribute('viewBox')).toBe(originalBox)
   })
 
   it('shows indented code and copies exactly what the inspector renders', async () => {

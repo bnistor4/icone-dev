@@ -23,7 +23,7 @@
     {
       "type": "icon",
       "category": "Vita quotidiana & E-commerce",
-      "count": 15
+      "count": 14
     },
     {
       "type": "icon",
@@ -33,7 +33,7 @@
     {
       "type": "icon",
       "category": "Sanità & Farmacia",
-      "count": 16
+      "count": 17
     },
     {
       "type": "icon",
@@ -785,9 +785,10 @@
       "tags": [
         "calabria",
         "peperoncino",
-        "'nduja",
+        "spicy spread"
+      ],
+      "aliases": [
         "nduja",
-        "spicy spread",
         "nduja jar"
       ],
       "license": "MIT",
@@ -1033,7 +1034,7 @@
     },
     {
       "name": "carnival-mask",
-      "title": "Maschera",
+      "title": "Maschera di Carnevale",
       "category": "Cultura & Sport",
       "tags": [
         "carnevale",
@@ -1676,7 +1677,7 @@
     {
       "name": "farmacia",
       "title": "Farmacia",
-      "category": "Vita quotidiana & E-commerce",
+      "category": "Sanità & Farmacia",
       "tags": [
         "salute",
         "croce",
@@ -1882,13 +1883,16 @@
     },
     {
       "name": "football",
-      "title": "Calcio",
+      "title": "Pallone da calcio",
       "category": "Cultura & Sport",
       "tags": [
         "soccer",
         "pallone",
         "serie a",
         "culture"
+      ],
+      "aliases": [
+        "Calcio"
       ],
       "license": "MIT",
       "attribution": "© Italia SVG contributors, MIT License",
@@ -4976,6 +4980,9 @@
         "calcio",
         "serie a",
         "milano"
+      ],
+      "aliases": [
+        "Associazione Calcio Milan"
       ],
       "hex": "#E4002B",
       "source": "https://commons.wikimedia.org/wiki/File:Logo_of_AC_Milan.svg",
@@ -8878,7 +8885,12 @@
       "title": "ISTAT",
       "category": "PA",
       "tags": [
-        "statistica"
+        "statistica",
+        "censimento",
+        "demografia"
+      ],
+      "aliases": [
+        "Istituto nazionale di statistica"
       ],
       "hex": "#E42618",
       "source": "https://commons.wikimedia.org/wiki/File:ISTAT_-_logo_(Italy,_2005).svg",
@@ -11025,7 +11037,12 @@
       "category": "Media",
       "tags": [
         "televisione",
-        "notizie"
+        "notizie",
+        "informazione",
+        "servizio pubblico"
+      ],
+      "aliases": [
+        "RaiNews24"
       ],
       "hex": "#000099",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_News_24_logo_(2022).svg",
@@ -11042,7 +11059,9 @@
       "category": "Media",
       "tags": [
         "sport",
-        "tv"
+        "televisione",
+        "servizio pubblico",
+        "cronaca sportiva"
       ],
       "hex": "#0A39F4",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_Sport_-_Logo_2022.svg",
@@ -11059,7 +11078,11 @@
       "category": "Media",
       "tags": [
         "televisione",
-        "servizio pubblico"
+        "servizio pubblico",
+        "radio"
+      ],
+      "aliases": [
+        "Radiotelevisione italiana"
       ],
       "hex": "#000099",
       "source": "https://commons.wikimedia.org/wiki/File:Logo_of_RAI_(2016).svg",
@@ -11075,7 +11098,9 @@
       "title": "Rai 1",
       "category": "Media",
       "tags": [
-        "televisione"
+        "televisione",
+        "servizio pubblico",
+        "intrattenimento"
       ],
       "hex": "#4144C5",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_1_-_Logo_2016.svg",
@@ -11091,7 +11116,9 @@
       "title": "Rai 2",
       "category": "Media",
       "tags": [
-        "televisione"
+        "televisione",
+        "servizio pubblico",
+        "intrattenimento"
       ],
       "hex": "#E61C23",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg",
@@ -11107,7 +11134,9 @@
       "title": "Rai 3",
       "category": "Media",
       "tags": [
-        "televisione"
+        "televisione",
+        "servizio pubblico",
+        "attualità"
       ],
       "hex": "#00B46E",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_3_-_Logo_2016.svg",
@@ -11123,7 +11152,9 @@
       "title": "Rai 4",
       "category": "Media",
       "tags": [
-        "televisione"
+        "televisione",
+        "cinema",
+        "serie tv"
       ],
       "hex": "#9D2FE5",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_4_-_Logo_2016.svg",
@@ -11139,7 +11170,9 @@
       "title": "Rai 5",
       "category": "Media",
       "tags": [
-        "televisione"
+        "televisione",
+        "cultura",
+        "arte"
       ],
       "hex": "#606923",
       "source": "https://commons.wikimedia.org/wiki/File:Rai_5_-_Logo_2017.svg",

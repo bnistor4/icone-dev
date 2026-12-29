@@ -37,6 +37,8 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const [stage, setStage] = useState<(typeof stages)[number][0]>('light')
   const [sampleSize, setSampleSize] = useState<{ from: Appearance; size: number }>()
   const [exportingPng, setExportingPng] = useState(false)
+  const [actualViewBox, setActualViewBox] = useState(false)
+  const [monochrome, setMonochrome] = useState(false)
   const size = sampleSize?.from === appearance ? sampleSize.size : appearance.size
   const preview = { ...appearance, size }
 
@@ -51,11 +53,11 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     }
   }, [])
 
-  const svg = assetSvg(asset, appearance)
+  const svg = assetSvg(asset, preview)
   const uri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
   const source = format === 'React JSX' ? svgToJsx(svg, asset.component)
     : format === 'Vue' ? `<template>\n${indentSvg(svg).replace(/^/gm, '  ')}\n</template>`
-    : format === 'CSS URI' ? `.icon-${asset.name} {\n  background: center / contain no-repeat url("${uri}");\n  width: ${appearance.size}px;\n  height: ${appearance.size}px;\n}`
+    : format === 'CSS URI' ? `.icon-${asset.name} {\n  background: center / contain no-repeat url("${uri}");\n  width: ${size}px;\n  height: ${size}px;\n}`
     : indentSvg(svg)
   const lines = source.replace(/\n$/, '').split('\n')
   const filename = format === 'React JSX' ? `${asset.component}.jsx`
@@ -63,6 +65,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     : `${asset.name}.${format === 'CSS URI' ? 'css' : 'svg'}`
   const bytes = new TextEncoder().encode(source).length
   const brand = asset.brand
+  const monochromePreview = Boolean(brand && official && monochrome)
+  const previewSvg = brand && monochromePreview
+    ? drawableSvg({ ...asset, svg: brand.svg }, { ...preview, color: '' })
+    : drawableSvg(asset, preview)
   const fromCommons = brand?.source.startsWith('https://commons.wikimedia.org/')
   const license = brand?.license ?? (fromCommons ? 'non indicata' : 'CC0-1.0')
   const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
@@ -72,7 +78,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
     `Import npm: ${asset.importLine}`,
     `Dimensione: ${size}px${asset.kind === 'icon' ? ` · Spessore: ${appearance.stroke}` : ''} · Colore: ${brand && official ? brand.hex : appearance.color || 'currentColor'}`,
     ...(brand ? [`${asset.title} è un marchio del rispettivo titolare. Licenza della geometria: ${license}. Fonte: ${brand.source}.`] : []),
-    `SVG di riferimento:\n${assetSvg(asset, preview)}`,
+    `SVG di riferimento:\n${svg}`,
   ].join('\n')
   const shareUrl = `${location.origin}${location.pathname}${encodeAssetHash(asset, preview, official)}`
 
@@ -115,15 +121,20 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               ))}
             </div>
             <div className={`preview-sizes ${asset.kind}`} data-replay={replay > 0} key={replay}
+              data-actual-view-box={actualViewBox} data-monochrome={monochromePreview}
               style={{ '--preview-size': `${size}px` } as CSSProperties}>
-              <Svg svg={ownIds(drawableSvg(asset, preview))} className="glyph" crop={asset.kind === 'brand'} />
+              <Svg key={String(actualViewBox)} svg={ownIds(previewSvg)} className="glyph" crop={asset.kind === 'brand' && !actualViewBox} />
             </div>
-            <div className="ruler" role="group" aria-label="Dimensione anteprima">
+            <div className="ruler" role="group" aria-label="Dimensione anteprima ed export">
               {[...new Set([...ruler, appearance.size])].sort((a, b) => a - b).map((sample) => (
                 <button className="button" key={sample} type="button" aria-pressed={size === sample}
                   onClick={() => setSampleSize({ from: appearance, size: sample })}>{sample}px</button>
               ))}
             </div>
+            {brand && <div className="stage-switch" role="group" aria-label="Opzioni solo anteprima">
+              <button className="button" type="button" aria-pressed={actualViewBox} onClick={() => setActualViewBox(!actualViewBox)}>Vista 1:1</button>
+              {official && <button className="button" type="button" aria-pressed={monochrome} onClick={() => setMonochrome(!monochrome)}>Anteprima monocromatica</button>}
+            </div>}
             {asset.kind === 'icon' && (
               <button className="button replay" type="button" onClick={() => setReplay(replay + 1)}>Riproduci stroke-draw</button>
             )}

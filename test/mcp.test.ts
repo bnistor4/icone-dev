@@ -93,6 +93,15 @@ describe('@italia-svg/mcp tools', () => {
     expect(call('get_svg', { name: "Vasetto di 'nduja" })).toMatchObject({ name: 'burnia-nduja', type: 'icon' })
   })
 
+  it('ranks normalized names and aliases and expands thematic synonyms', () => {
+    expect(call('search_assets', { query: 'A.C. Milan' }).results[0].name).toBe('ac-milan')
+    expect(call('search_assets', { query: 'Istituto nazionale di statistica' }).results[0].name).toBe('istat')
+    expect(call('search_assets', { query: 'coffee', type: 'icon', limit: 100 }).results).toContainEqual(expect.objectContaining({ name: 'moka' }))
+    expect(call('search_assets', { query: 'farmacia', type: 'icon' }).results[0]).toMatchObject({
+      name: 'farmacia', category: 'Sanità & Farmacia',
+    })
+  })
+
   it('pages through results', () => {
     const all = searchAssets({ limit: 3 })
     expect(call('search_assets', { limit: 1, offset: 2 }).results[0].name).toBe(all.results[2].name)

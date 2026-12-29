@@ -57,7 +57,7 @@ export const tools: readonly Tool[] = [
   {
     name: 'search_assets',
     description:
-      'Search Italian-themed icons, Italian brand logos and Italian regions. All arguments are optional; every word of the query must match the name, title, category or tags.',
+      'Search Italian-themed icons, Italian brand logos and Italian regions. All arguments are optional; query words match names, titles, aliases, categories and tags, including common synonyms.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -78,7 +78,9 @@ export const tools: readonly Tool[] = [
       })
       return {
         total,
-        results: results.map(({ type, name, title, category, tags }) => ({ type, name, title, category, tags })),
+        results: results.map(({ type, name, title, category, tags, aliases }) => ({
+          type, name, title, category, tags, ...(aliases && { aliases }),
+        })),
       }
     },
   },
@@ -89,7 +91,7 @@ export const tools: readonly Tool[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        name: { type: 'string', description: 'Slug or title, e.g. "moka" or "ferrari"' },
+        name: { type: 'string', description: 'Slug, title or alias, e.g. "moka" or "ferrari"' },
         type: typeSchema(['icon', 'brand']),
       },
       required: ['name'],

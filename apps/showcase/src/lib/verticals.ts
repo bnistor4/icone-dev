@@ -56,7 +56,7 @@ const iconOverrides: Readonly<Record<string, Vertical>> = {
   'pacco-spedizione': 'Trasporti', 'corriere-espresso': 'Trasporti',
   passaporto: 'Pagamenti & PA', 'cassetta-postale': 'Pagamenti & PA',
   'carrello-spesa': 'Pagamenti & PA',
-  flag: 'Territorio', agriturismo: 'Territorio', farmacia: 'Sanità',
+  flag: 'Territorio', agriturismo: 'Territorio',
   'menu-ristorante': 'Food & DOP', 'mercato-rionale': 'Food & DOP',
   'bici-da-corsa': 'Sport',
 }

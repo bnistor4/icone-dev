@@ -14,6 +14,7 @@
   "ac-milan": {
     "title": "AC Milan",
     "category": "Sport",
+    "aliases": ["Associazione Calcio Milan"],
     "tags": [
       "calcio",
       "serie a",
@@ -2571,8 +2572,11 @@
   "istat": {
     "title": "ISTAT",
     "category": "PA",
+    "aliases": ["Istituto nazionale di statistica"],
     "tags": [
-      "statistica"
+      "statistica",
+      "censimento",
+      "demografia"
     ],
     "hex": "#E42618",
     "source": "https://commons.wikimedia.org/wiki/File:ISTAT_-_logo_(Italy,_2005).svg",
@@ -3970,9 +3974,11 @@
   "rai": {
     "title": "Rai",
     "category": "Media",
+    "aliases": ["Radiotelevisione italiana"],
     "tags": [
       "televisione",
-      "servizio pubblico"
+      "servizio pubblico",
+      "radio"
     ],
     "hex": "#000099",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_of_RAI_(2016).svg",
@@ -3981,9 +3987,12 @@
   "rai-news24": {
     "title": "Rai News 24",
     "category": "Media",
+    "aliases": ["RaiNews24"],
     "tags": [
       "televisione",
-      "notizie"
+      "notizie",
+      "informazione",
+      "servizio pubblico"
     ],
     "hex": "#000099",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_News_24_logo_(2022).svg",
@@ -3994,7 +4003,9 @@
     "category": "Media",
     "tags": [
       "sport",
-      "tv"
+      "televisione",
+      "servizio pubblico",
+      "cronaca sportiva"
     ],
     "hex": "#0A39F4",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_Sport_-_Logo_2022.svg",
@@ -4004,7 +4015,9 @@
     "title": "Rai 1",
     "category": "Media",
     "tags": [
-      "televisione"
+      "televisione",
+      "servizio pubblico",
+      "intrattenimento"
     ],
     "hex": "#4144C5",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_1_-_Logo_2016.svg",
@@ -4014,7 +4027,9 @@
     "title": "Rai 2",
     "category": "Media",
     "tags": [
-      "televisione"
+      "televisione",
+      "servizio pubblico",
+      "intrattenimento"
     ],
     "hex": "#E61C23",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_2_-_Logo_2016.svg",
@@ -4024,7 +4039,9 @@
     "title": "Rai 3",
     "category": "Media",
     "tags": [
-      "televisione"
+      "televisione",
+      "servizio pubblico",
+      "attualità"
     ],
     "hex": "#00B46E",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_3_-_Logo_2016.svg",
@@ -4034,7 +4051,9 @@
     "title": "Rai 4",
     "category": "Media",
     "tags": [
-      "televisione"
+      "televisione",
+      "cinema",
+      "serie tv"
     ],
     "hex": "#9D2FE5",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_4_-_Logo_2016.svg",
@@ -4044,7 +4063,9 @@
     "title": "Rai 5",
     "category": "Media",
     "tags": [
-      "televisione"
+      "televisione",
+      "cultura",
+      "arte"
     ],
     "hex": "#606923",
     "source": "https://commons.wikimedia.org/wiki/File:Rai_5_-_Logo_2017.svg",

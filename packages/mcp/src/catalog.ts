@@ -1,6 +1,9 @@
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
+import { normalize, rankSearch } from './search.js'
+
+export { normalize }
 
 export const assetTypes = ['icon', 'brand', 'region'] as const
 export type AssetType = (typeof assetTypes)[number]
@@ -16,6 +19,7 @@ export interface Asset extends License {
   readonly title: string
   readonly category: string
   readonly tags: readonly string[]
+  readonly aliases?: readonly string[]
 }
 
 export interface GraphicAsset extends Asset {
@@ -30,12 +34,13 @@ export interface GraphicAsset extends Asset {
 const sized = (svg: string) =>
   /^<svg[^>]*\swidth=/.test(svg) ? svg : svg.replace('<svg', '<svg width="24" height="24"')
 
-export const iconAssets: readonly GraphicAsset[] = icons.map(({ name, title, category, tags, svg }) => ({
+export const iconAssets: readonly GraphicAsset[] = icons.map(({ name, title, category, tags, aliases, svg }) => ({
   type: 'icon',
   name,
   title,
   category,
   tags,
+  ...(aliases && { aliases }),
   svg: sized(svg),
   license: 'MIT',
   attribution: '© Italia SVG contributors, MIT License',
@@ -47,6 +52,7 @@ export const brandAssets: readonly GraphicAsset[] = brands.map((brand) => ({
   title: brand.title,
   category: brand.category,
   tags: brand.tags,
+  ...(brand.aliases && { aliases: brand.aliases }),
   svg: sized(brand.svg),
   hex: brand.hex,
   source: brand.source,
@@ -75,9 +81,6 @@ export const regionAssets: readonly Asset[] = regions.map((region) => ({
 
 export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets]
 
-export const normalize = (value: string) =>
-  value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-
 export interface SearchOptions {
   query?: string
   type?: AssetType
@@ -86,27 +89,15 @@ export interface SearchOptions {
   offset?: number
 }
 
-/** Assets where every word of the query appears, exact and prefix name matches first */
+/** Filter and rank assets before paginating results. */
 export function searchAssets({ query = '', type, category, limit = 20, offset = 0 }: SearchOptions = {}) {
-  const needle = normalize(query).trim()
-  const words = needle.split(/\s+/)
   const wanted = category === undefined ? undefined : normalize(category)
-
-  const rank = (asset: Asset) => {
-    const names = [asset.name, asset.title].map(normalize)
-    if (names.includes(needle)) return 0
-    return names.some((name) => name.startsWith(needle)) ? 1 : 2
-  }
-
   const found = assets.filter((asset) => {
     if (type && asset.type !== type) return false
-    if (wanted !== undefined && normalize(asset.category) !== wanted) return false
-    const haystack = normalize([asset.name, asset.title, asset.category, ...asset.tags].join(' '))
-    return words.every((word) => haystack.includes(word))
+    return wanted === undefined || normalize(asset.category) === wanted
   })
-  if (needle) found.sort((a, b) => rank(a) - rank(b))
-
-  return { total: found.length, results: found.slice(offset, offset + limit) }
+  const ranked = rankSearch(query, found, (asset) => asset)
+  return { total: ranked.length, results: ranked.slice(offset, offset + limit) }
 }
 
 export function listCategories(type?: AssetType) {
@@ -123,10 +114,13 @@ export function listCategories(type?: AssetType) {
 
 /** Icons and brand logos by slug or title */
 export function findGraphic(key: string, type?: 'icon' | 'brand'): GraphicAsset | undefined {
-  const wanted = normalize(key).trim()
+  const wanted = normalize(key)
+  if (!wanted) return undefined
   const pool = [...iconAssets, ...brandAssets].filter((asset) => !type || asset.type === type)
   return (
-    pool.find((asset) => asset.name === wanted) ?? pool.find((asset) => normalize(asset.title) === wanted)
+    pool.find((asset) => normalize(asset.name) === wanted)
+      ?? pool.find((asset) => normalize(asset.title) === wanted)
+      ?? pool.find((asset) => asset.aliases?.some((alias) => normalize(alias) === wanted))
   )
 }
 
