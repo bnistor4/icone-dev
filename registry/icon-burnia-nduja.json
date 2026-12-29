@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-burnia-nduja",
   "type": "registry:component",
-  "title": "Vasetto di ’nduja",
-  "description": "Vasetto di ’nduja (Enogastronomia Regionale): SVG React component. MIT.",
+  "title": "Vasetto di 'nduja",
+  "description": "Vasetto di 'nduja (Enogastronomia Regionale): SVG React component. MIT.",
   "categories": [
     "icon",
     "Enogastronomia Regionale"
@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/burnia-nduja-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function BurniaNdujaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M7 7c0 2-2 2-2 5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7c0-3-2-3-2-5\"/>\n      <rect x=\"6\" y=\"3\" width=\"12\" height=\"4\" rx=\"1\"/>\n      <path d=\"M9 17c1-4 6-1 6-5\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function BurniaNdujaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M7 8c0 2-2 2-2 5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6c0-3-2-3-2-5\"/>\n      <rect x=\"6\" y=\"3\" width=\"12\" height=\"5\" rx=\"1.5\"/>\n      <path d=\"M9 17c0-4 6-1 6-5\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",

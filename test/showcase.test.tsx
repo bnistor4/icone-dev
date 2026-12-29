@@ -98,6 +98,14 @@ describe('search', () => {
     expect(searchFor('coffee')).not.toContain('corriere-espresso')
     expect(searchFor('corriere espresso')).toContain('corriere-espresso')
   })
+
+  it('finds ’nduja using a straight apostrophe', () => {
+    const icon = iconAssets.find(({ name }) => name === 'burnia-nduja')!
+    const fields = [icon.name, icon.title, icon.category, ...icon.tags]
+    expect(matches("'nduja", fields)).toBe(true)
+    expect(matches('nduja', fields)).toBe(true)
+    expect(matches("'nduja toscana", fields)).toBe(false)
+  })
 })
 
 describe('verticals', () => {

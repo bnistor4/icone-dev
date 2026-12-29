@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/fiocco-di-neve-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FioccoDiNeveIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 3v18M4 7.5l16 9M4 16.5l16-9M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.5-1.5L7 6m13 7-3.5 1.5L17 18m3-7-3.5-1.5L17 6M4 13l3.5 1.5L7 18\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FioccoDiNeveIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 3v18M4 7.5l16 9M4 16.5l16-9\"/>\n      <path d=\"m8.5 4 3.5 3.5L15.5 4m-7 16 3.5-3.5 3.5 3.5M5 5l1 3.5-3.5 1M19 5l-1 3.5 3.5 1M5 19l1-3.5-3.5-1M19 19l-1-3.5 3.5-1\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",

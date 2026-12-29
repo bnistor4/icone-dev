@@ -84,6 +84,15 @@ describe('@italia-svg/mcp tools', () => {
     expect(call('search_assets', { query: 'zzzz' })).toEqual({ total: 0, results: [] })
   })
 
+  it('finds and retrieves the ’nduja icon using a straight apostrophe', () => {
+    const search = (query: string) => call('search_assets', { query, type: 'icon' })
+    for (const query of ["'nduja", 'nduja']) {
+      expect(search(query).results[0]).toMatchObject({ name: 'burnia-nduja' })
+    }
+    expect(search("'nduja toscana")).toEqual({ total: 0, results: [] })
+    expect(call('get_svg', { name: "Vasetto di 'nduja" })).toMatchObject({ name: 'burnia-nduja', type: 'icon' })
+  })
+
   it('pages through results', () => {
     const all = searchAssets({ limit: 3 })
     expect(call('search_assets', { limit: 1, offset: 2 }).results[0].name).toBe(all.results[2].name)
