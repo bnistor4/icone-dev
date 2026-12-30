@@ -143,14 +143,15 @@ export function paintPoster({ title, fills, legend }: MapState, theme: PosterThe
   const width = 672
   const margin = 32
   const contentWidth = width - margin * 2
+  const titleWidthWithFallback = contentWidth * 0.88
   const safeFills = Object.fromEntries(regions.flatMap(({ id }) => isColor(fills[id]) ? [[id, fills[id]]] : []))
   const colors = usedColors(safeFills)
   const safeTitle = cleanText(title, titleLimit).trim() || 'La mia mappa d’Italia'
   let headingSize = 28
-  let titleLines = wrapWords(safeTitle, contentWidth, textMeasure(context, headingSize, 800))
+  let titleLines = wrapWords(safeTitle, titleWidthWithFallback, textMeasure(context, headingSize, 800))
   if (titleLines.length === 3) {
     const smallerHeading = textMeasure(context, headingSize - 2, 800)
-    const compactLines = wrapWords(safeTitle, contentWidth, smallerHeading)
+    const compactLines = wrapWords(safeTitle, titleWidthWithFallback, smallerHeading)
     if (compactLines.length === 2) {
       headingSize -= 2
       titleLines = compactLines
@@ -158,7 +159,7 @@ export function paintPoster({ title, fills, legend }: MapState, theme: PosterThe
   }
   while (titleLines.length > 3 && headingSize > 20) {
     headingSize -= 2
-    titleLines = wrapWords(safeTitle, contentWidth, textMeasure(context, headingSize, 800))
+    titleLines = wrapWords(safeTitle, titleWidthWithFallback, textMeasure(context, headingSize, 800))
   }
   const titleY = margin + headingSize
   const titleLeading = Math.ceil(headingSize * 1.25)

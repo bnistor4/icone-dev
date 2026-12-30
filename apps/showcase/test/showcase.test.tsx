@@ -108,6 +108,33 @@ describe('Painted map posters', () => {
     expect(Number(doc.querySelector('g > svg')?.getAttribute('y'))).toBeGreaterThan(Number(lines[3].getAttribute('y')))
     expect(height).toBeGreaterThan(paintPoster(blankMap).height)
   })
+
+  it('reserves title width for SVG viewers with a wider fallback font', async () => {
+    vi.resetModules()
+    const measureManrope = (text: string) => Array.from(text).reduce((width, letter) => width + (letter === 'M' ? 24.078125 : 27.6875), 0)
+    const measureDejaVu = (text: string) => Array.from(text).reduce((width, letter) => width + (letter === 'M' ? 27.859375 : 30.890625), 0)
+    const add = vi.fn()
+    vi.stubGlobal('FontFace', class {
+      async load() { return this }
+    })
+    vi.stubGlobal('OffscreenCanvas', class {
+      getContext() {
+        return { measureText: (text: string) => ({ width: measureManrope(text) }) }
+      }
+    })
+    vi.stubGlobal('document', { fonts: { add } })
+    const { preparePaintPoster } = await import('../src/lib/mapShare')
+    const title = `${'W'.repeat(21)}M`
+    const { svg, width } = await preparePaintPoster({ ...blankMap, title })
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    const lines = Array.from(doc.querySelectorAll('text > tspan'), (line) => line.textContent ?? '')
+    expect(add).toHaveBeenCalledOnce()
+    expect(measureManrope(title)).toBeLessThan(width - 64)
+    expect(measureDejaVu(title)).toBeGreaterThan(width)
+    expect(lines).toHaveLength(2)
+    expect(lines.join('')).toBe(title)
+    expect(lines.every((line) => measureDejaVu(line) < width)).toBe(true)
+  })
 })
 
 describe('National map gestures', () => {
