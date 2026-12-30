@@ -2,6 +2,7 @@
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
+import * as provinceMaps from '@italia-svg/maps/provinces'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
@@ -10,14 +11,15 @@ import { crc32 } from 'node:zlib'
 import { createElement, isValidElement, type FC, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { afterEach, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
-import { brandAssets, iconAssets } from '../apps/showcase/src/lib/assets'
+import { brandSummaries, iconAssets, loadBrandCatalog } from '../apps/showcase/src/lib/assets'
+import { brandAssets } from '../apps/showcase/src/lib/brandGeometry'
 import { buildAssetZip } from '../apps/showcase/src/lib/bulkExport'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
-import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
+import { createKits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches, rankSearch } from '../apps/showcase/src/lib/search'
 import { assetVertical, assetVerticals, verticals } from '../apps/showcase/src/lib/verticals'
@@ -30,6 +32,7 @@ vi.mock('../apps/showcase/src/lib/settings', async (importOriginal) => ({
 }))
 
 afterEach(cleanup)
+beforeAll(async () => { await loadBrandCatalog() })
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -375,7 +378,7 @@ describe('map sharing', () => {
 
 describe('kit sprites', () => {
   it('keeps the map geometry attribution inside the Regions sprite only', () => {
-    for (const kit of kits) {
+    for (const kit of createKits(brandAssets(true))) {
       const svg = new DOMParser().parseFromString(kitSprite(kit), 'image/svg+xml')
       expect(svg.querySelector('parsererror')).toBeNull()
       const attribution = Array.from(svg.documentElement.childNodes).find((node) => node.nodeType === Node.COMMENT_NODE)
@@ -431,7 +434,7 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP' }))
     expect(within(screen.getByRole('list', { name: 'Regioni italiane' }))
       .getByRole('button', { name: 'Lazio', pressed: false })).toBeDefined()
-    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe (1)' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[2][0])).keys()]).toEqual(['maps/lazio.svg', 'metadata.json', 'NOTICE-MAPS.md'])
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP (3)' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[3][0])).keys()]).toEqual([
@@ -442,7 +445,7 @@ describe('showcase', () => {
     expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP', pressed: false })).toBeDefined()
     createObjectURL.mockImplementationOnce(() => { throw new Error('Failed download') })
-    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe (1)' }))
     expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare lo ZIP')
   })
 
@@ -639,6 +642,14 @@ describe('showcase', () => {
 
     const map = within(await screen.findByRole('group', { name: 'Province: Lazio' }))
     expect(map.getAllByRole('button')).toHaveLength(5)
+    const paths = map.getAllByRole('button')
+    expect(paths.filter((path) => path.getAttribute('tabindex') === '0')).toEqual([paths[0]])
+    paths[0].focus()
+    await u.keyboard('{ArrowUp}')
+    expect(document.activeElement).toBe(paths.at(-1))
+    expect(paths.filter((path) => path.getAttribute('tabindex') === '0')).toEqual([paths.at(-1)])
+    await u.keyboard('{Home}{ArrowDown}')
+    expect(document.activeElement).toBe(paths[1])
     const roma = map.getByRole('button', { name: 'Roma' })
     fireEvent.keyDown(roma, { key: 'Enter' })
     expect(roma.getAttribute('aria-pressed')).toBe('true')
@@ -648,8 +659,21 @@ describe('showcase', () => {
     expect(svg.querySelector('path#province-058')).not.toBeNull()
     expect(svg.querySelector('metadata')?.textContent).toContain('CC BY 4.0')
 
+    const types = within(screen.getByRole('group', { name: 'Tipo di provincia' }))
+    await u.click(types.getByRole('button', { name: 'Province' }))
+    expect(map.queryByRole('button', { name: 'Roma' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'SVG provincia' })).toBeNull()
+    expect(screen.getByText('4 province')).toBeDefined()
+    await u.click(types.getByRole('button', { name: 'Città metropolitane' }))
+    expect(map.getAllByRole('button')).toHaveLength(1)
+    expect(map.getByRole('button', { name: 'Roma' }).getAttribute('tabindex')).toBe('0')
+    expect(within(screen.getByRole('list', { name: 'Elenco province: Lazio' })).getByRole('button', { name: 'Roma' })).toBeDefined()
+    await u.click(types.getByRole('button', { name: 'Tutte' }))
+    expect(map.getAllByRole('button')).toHaveLength(5)
+
     await u.click(screen.getByRole('button', { name: 'Torna alle regioni' }))
     expect(screen.queryByRole('group', { name: 'Province: Lazio' })).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
     const restored = within(screen.getByRole('list', { name: 'Regioni italiane' }))
     expect(restored.getByRole('button', { name: 'Lazio', pressed: true })).toBeDefined()
     await u.click(restored.getByRole('button', { name: 'Sardegna' }))
@@ -674,6 +698,19 @@ describe('showcase', () => {
     expect(canvas?.querySelector('svg.map[aria-hidden="true"]')?.getAttribute('viewBox')).toBe(regionViewBox)
     const provinces = await screen.findByRole('group', { name: 'Province: Lazio' })
     expect(canvas?.querySelector('svg.map')).toBe(provinces)
+  })
+
+  it('can retry failed province geometry without losing the region context', async () => {
+    vi.spyOn(provinceMaps, 'loadProvinces').mockRejectedValueOnce(new Error('Unavailable'))
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lazio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
+    const retry = await screen.findByRole('button', { name: 'Riprova' })
+    expect(screen.getByRole('heading', { name: 'Lazio' })).toBeDefined()
+    expect(screen.getByText('Impossibile caricare le province')).toBeDefined()
+    fireEvent.click(retry)
+    expect(await screen.findByRole('group', { name: 'Province: Lazio' })).toBeDefined()
   })
 
   it('returns to filtered regions when a search excludes the open province map', async () => {
@@ -737,13 +774,18 @@ describe('showcase', () => {
     expect(lazio.style.fill).toBe('')
     expect(map.getByRole('button', { name: 'Lazio', pressed: false })).toBe(lazio)
     expect(list.getByRole('button', { name: 'Lazio', pressed: false })).toBe(lazioList)
-    fireEvent.change(screen.getByLabelText('Colore mappa personalizzato'), { target: { value: '#123456' } })
+    const studio = within(screen.getByRole('region', { name: 'Personalizza la mappa' }))
+    await u.click(studio.getByRole('button', { name: 'Colore personalizzato' }))
+    const hex = studio.getByRole('textbox', { name: 'Colore HEX' })
+    fireEvent.change(hex, { target: { value: '#123456' } })
+    fireEvent.keyDown(hex, { key: 'Enter' })
+    await u.keyboard('{Escape}')
     fireEvent.click(lazio)
     expect(lazio.style.fill).toBe('rgb(18, 52, 86)')
     await u.click(screen.getByRole('button', { name: 'Gomma' }))
     fireEvent.click(lazio)
     expect(lazio.style.fill).toBe('')
-    await u.click(screen.getByRole('button', { name: 'Usa #1f4bff' }))
+    await u.click(studio.getByRole('button', { name: '#1F4BFF' }))
     fireEvent.click(lazio)
     fireEvent.change(screen.getByLabelText('Titolo della mappa'), { target: { value: 'Giro d’Italia' } })
     fireEvent.change(screen.getByLabelText('Etichetta #1f4bff'), { target: { value: 'Visitata' } })
@@ -916,7 +958,7 @@ describe('showcase', () => {
     await u.type(screen.getByLabelText('Cerca'), 'ferrari')
     expect(screen.getByLabelText('Anteprima Ferrari')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Pizza')).toBeNull()
-    expect(screen.queryByText('Mappa delle regioni')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Mappa delle regioni' })).toBeNull()
 
     await u.clear(screen.getByLabelText('Cerca'))
     await u.type(screen.getByLabelText('Cerca'), 'toscana')
@@ -1274,6 +1316,24 @@ describe('showcase', () => {
     expect(location.hash).toBe('#all')
   })
 
+  it('clears the map collection and its category without clearing the search', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps?assets=map:piemonte')
+    render(<App />)
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    const map = within(screen.getByRole('region', { name: 'Mappa delle regioni' }))
+    expect(categories.getByRole('button', { name: /^Territorio /, pressed: true })).toBeDefined()
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Ferrari' } })
+    await u.click(map.getByRole('button', { name: 'Azzera raccolta' }))
+    expect(location.hash).toBe('#maps')
+    expect(search).toHaveProperty('value', 'Ferrari')
+    expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    await u.click(tabs.getByRole('button', { name: /^Brand / }))
+    expect(screen.getByRole('button', { name: 'Anteprima Ferrari' })).toBeDefined()
+  })
+
   it('keeps collection filters in the results and URL when switching graphic tabs', () => {
     const filter = '?assets=icon:moka,brand:ac-milan'
     history.replaceState(null, '', `#all${filter}`)
@@ -1335,10 +1395,156 @@ describe('showcase', () => {
     fireEvent.click(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Piemonte' }))
     expect(await copy('SVG regione')).toMatch(/<svg[^>]*><!-- [^>]*CC BY 4\.0/)
     expect(await copy('JSX regione')).toMatch(/^\/\/ .*CC BY 4\.0.*\nexport function PiemonteMap/)
-    fireEvent.change(panel.getByLabelText('Variante mappa'), { target: { value: 'small' } })
+    const variants = within(panel.getByRole('group', { name: 'Variante mappa' }))
+    expect(variants.getByRole('button', { name: 'Dettagliata', pressed: true })).toBeDefined()
+    await u.click(variants.getByRole('button', { name: 'Silhouette piccola' }))
+    expect(variants.getByRole('button', { name: 'Silhouette piccola', pressed: true })).toBeDefined()
     expect((await copy('SVG regione')).replace(/<!--.*?-->/, '')).toBe(regionSvg(getRegion('piemonte')!, { variant: 'small' }))
-    fireEvent.change(panel.getByLabelText('Macro-area ISTAT'), { target: { value: 'nord-ovest' } })
+    fireEvent.click(within(screen.getByRole('group', { name: 'Macro-area ISTAT' })).getByRole('button', { name: 'Nord-Ovest' }))
     expect((await copy('SVG macro-area')).replace(/<!--.*?-->/, '')).toBe(macroAreaSvg('nord-ovest', { variant: 'small' }))
+  })
+
+  it('keeps the macro-area active while browsing, intersects it with search and lets users reset it', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const filters = within(screen.getByRole('group', { name: 'Macro-area ISTAT' }))
+    const list = within(screen.getByRole('list', { name: 'Regioni italiane' }))
+    const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))
+    expect(filters.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
+    await u.click(filters.getByRole('button', { name: 'Nord-Ovest' }))
+    expect(list.getAllByRole('listitem')).toHaveLength(4)
+    expect(screen.getByText('4 regioni')).toBeDefined()
+    expect(map.getByRole('button', { name: 'Lazio' }).classList.contains('is-dimmed')).toBe(true)
+    expect(map.getByRole('button', { name: 'Piemonte' }).classList.contains('is-dimmed')).toBe(false)
+    await u.click(list.getByRole('button', { name: 'Piemonte' }))
+    expect(filters.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+    expect(screen.getByRole('heading', { name: 'Piemonte' })).toBeDefined()
+    await u.click(screen.getByRole('button', { name: 'Deseleziona regione' }))
+    expect(screen.getByRole('heading', { name: 'Nord-Ovest' })).toBeDefined()
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'lombardia' } })
+    expect(list.getAllByRole('listitem')).toHaveLength(1)
+    expect(list.getByRole('button', { name: 'Lombardia' })).toBeDefined()
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    expect(screen.getByText('0 regioni')).toBeDefined()
+    expect(screen.getByText('Nessuna regione corrisponde ai filtri.')).toBeDefined()
+    expect(list.queryAllByRole('listitem')).toHaveLength(0)
+    await u.click(filters.getByRole('button', { name: 'Tutta Italia' }))
+    expect(list.getByRole('button', { name: 'Lazio' })).toBeDefined()
+  })
+
+  it('keeps the paint studio visible when switching modes with no regions in Tutto', async () => {
+    const u = user()
+    render(<App />)
+    const explorer = screen.getByRole('region', { name: 'Mappa delle regioni' })
+    const map = within(explorer)
+    await u.click(map.getByRole('button', { name: 'Nord-Ovest' }))
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Atlantide' } })
+    await u.click(map.getByRole('button', { name: 'Colora la tua mappa d’Italia' }))
+    expect(screen.getByRole('region', { name: 'Mappa delle regioni' })).toBe(explorer)
+    expect(map.getByRole('region', { name: 'Personalizza la mappa' })).toBeDefined()
+    await u.click(map.getByRole('button', { name: 'Azzera ricerca' }))
+    expect(search).toHaveProperty('value', '')
+    await u.click(map.getByRole('button', { name: 'Esplora' }))
+    expect(map.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+  })
+
+  it('preserves the map detail through a zero-result search and exports only the visible regions', async () => {
+    const u = user()
+    const { createObjectURL } = downloads()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const explorer = screen.getByRole('region', { name: 'Mappa delle regioni' })
+    const map = within(explorer)
+    await u.click(map.getByRole('button', { name: 'Nord-Ovest' }))
+    const zip = (count: number) => map.getByRole('button', { name: `Scarica ZIP mappe (${count})` })
+    await u.click(zip(4))
+    const files = await zipFiles(createObjectURL.mock.calls[0][0])
+    expect([...files.keys()].filter((name) => name.startsWith('maps/')).sort()).toEqual([
+      'maps/liguria.svg', 'maps/lombardia.svg', 'maps/piemonte.svg', 'maps/valle-d-aosta.svg',
+    ])
+    const list = within(map.getByRole('list', { name: 'Regioni italiane' }))
+    await u.click(list.getByRole('button', { name: 'Piemonte' }))
+    await u.click(map.getByRole('button', { name: 'Silhouette piccola' }))
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Atlantide' } })
+    expect(screen.getByRole('region', { name: 'Mappa delle regioni' })).toBe(explorer)
+    expect(map.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+    expect(map.getByText('Nessuna regione corrisponde ai filtri.')).toBeDefined()
+    expect(zip(0)).toHaveProperty('disabled', true)
+    await u.click(zip(0))
+    expect(createObjectURL).toHaveBeenCalledTimes(1)
+    await u.click(map.getByRole('button', { name: 'Azzera ricerca' }))
+    expect(search).toHaveProperty('value', '')
+    expect(document.activeElement).toBe(search)
+    expect(list.getByRole('button', { name: 'Piemonte', pressed: true })).toBeDefined()
+    expect(map.getByRole('button', { name: 'Silhouette piccola', pressed: true })).toBeDefined()
+    fireEvent.change(search, { target: { value: 'lombardia' } })
+    await u.click(zip(1))
+    expect([...(await zipFiles(createObjectURL.mock.calls[1][0])).keys()]).toContain('maps/lombardia.svg')
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    await u.click(map.getByRole('button', { name: 'Azzera macro-area' }))
+    expect(search).toHaveProperty('value', 'lazio')
+    expect(map.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
+    expect(zip(1)).toHaveProperty('disabled', false)
+  })
+
+  it('tabs through the region map in one stop and navigates its shapes with the keyboard', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))
+    const paths = map.getAllByRole('button')
+    const stops = () => paths.filter((path) => path.getAttribute('tabindex') === '0')
+    expect(stops()).toEqual([paths[0]])
+    screen.getByRole('button', { name: 'Isole' }).focus()
+    await u.tab()
+    expect(document.activeElement).toBe(paths[0])
+    await u.keyboard('{End}{ArrowRight}{ArrowDown}')
+    expect(document.activeElement).toBe(paths[1])
+    expect(stops()).toEqual([paths[1]])
+    expect(paths[1].getAttribute('aria-pressed')).toBe('false')
+    await u.keyboard('{ArrowLeft}{Enter}')
+    expect(paths[0].getAttribute('aria-pressed')).toBe('true')
+    await u.tab()
+    expect(paths).not.toContain(document.activeElement)
+    await u.tab({ shift: true })
+    expect(document.activeElement).toBe(paths[0])
+  })
+
+  it('uses the same search metadata before and after loading the brand geometry', () => {
+    expect(brandSummaries.map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
+      .toEqual([...brands].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name))
+        .map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
+  })
+
+  it('uses a listbox with keyboard, focus and dismissal for the request category', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    await u.click(within(screen.getByRole('navigation', { name: 'Collegamenti' })).getByRole('button', { name: 'Richiedi icona' }))
+    const dialog = within(screen.getByRole('dialog'))
+    const trigger = dialog.getByRole('button', { name: /^Categoria/ })
+    trigger.focus()
+    await u.keyboard('{ArrowDown}')
+    const list = dialog.getByRole('listbox', { name: /^Categoria/ })
+    expect(document.activeElement).toBe(list)
+    expect(within(list).getByRole('option', { selected: true }).textContent).toBe('Seleziona una categoria')
+    await u.keyboard('{End}{Escape}')
+    expect(dialog.queryByRole('listbox')).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+    await u.keyboard(' {End}{ArrowUp}{ArrowDown} ')
+    expect(trigger.textContent).toBe('Altra / nuova')
+    expect(document.activeElement).toBe(trigger)
+    await u.click(trigger)
+    expect(within(dialog.getByRole('listbox')).getByRole('option', { selected: true }).textContent).toBe('Altra / nuova')
+    await u.click(dialog.getByRole('textbox', { name: 'Nome icona o brand' }))
+    expect(dialog.queryByRole('listbox')).toBeNull()
+    await u.click(trigger)
+    await u.keyboard('{Home}{Enter}')
+    expect(trigger.textContent).toBe('Seleziona una categoria')
   })
 
   it('updates SVG previews and offers all four formats in the inspector modal', async () => {

@@ -1,4 +1,4 @@
-import type { Asset } from './assets'
+import type { AssetSummary } from './assets'
 
 export const verticals = [
   'Pagamenti & PA', 'Trasporti', 'Food & DOP', 'Sport', 'Territorio',
@@ -81,13 +81,13 @@ const brandOverrides: Readonly<Record<string, Vertical>> = {
 export const mapVertical: Vertical = 'Territorio'
 
 /** Categories an asset belongs to besides its sector */
-export function extraVerticals({ kind, tags }: Asset): Vertical[] {
+export function extraVerticals({ kind, tags }: AssetSummary): Vertical[] {
   return kind === 'brand' && tags.includes('startup italiana') ? ['Startup italiane'] : []
 }
 
-export const assetVerticals = (asset: Asset): Vertical[] => [assetVertical(asset), ...extraVerticals(asset)]
+export const assetVerticals = (asset: AssetSummary): Vertical[] => [assetVertical(asset), ...extraVerticals(asset)]
 
-export function assetVertical({ kind, name, category }: Asset): Vertical {
+export function assetVertical({ kind, name, category }: AssetSummary): Vertical {
   if (kind === 'icon') {
     if (cultureIcons.has(name)) return 'Media & Cultura'
     return iconOverrides[name] ?? iconCategories[category] ?? 'Marchi & Lifestyle'

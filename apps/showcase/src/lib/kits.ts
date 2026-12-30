@@ -1,5 +1,5 @@
 import { italySvg } from '@italia-svg/maps'
-import { brandAssets, iconAssets } from './assets'
+import { iconAssets, type Asset } from './assets'
 
 interface KitAsset {
   id: string
@@ -13,20 +13,21 @@ export interface Kit {
   assets: readonly KitAsset[]
 }
 
-const catalog = [...iconAssets, ...brandAssets(true)]
 const mapAttribution = 'Region geometry © ISTAT (https://www.istat.it/), published by openpolis/geojson-italy '
   + '(https://github.com/openpolis/geojson-italy), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). '
   + 'Modified: simplified, small islands removed, reprojected to Web Mercator.'
 
-function pick(kind: 'icon' | 'brand', ...names: string[]): KitAsset[] {
-  return names.map((name) => {
-    const asset = catalog.find((entry) => entry.kind === kind && entry.name === name)
-    if (!asset) throw new Error(`Missing kit asset: ${kind}/${name}`)
-    return { id: `${kind}-${name}`, svg: asset.svg }
-  })
-}
+export function createKits(officialBrands: readonly Asset[]): readonly Kit[] {
+  function pick(kind: 'icon' | 'brand', ...names: string[]): KitAsset[] {
+    const catalog = kind === 'icon' ? iconAssets : officialBrands
+    return names.map((name) => {
+      const asset = catalog.find((entry) => entry.name === name)
+      if (!asset) throw new Error(`Missing kit asset: ${kind}/${name}`)
+      return { id: `${kind}-${name}`, svg: asset.svg }
+    })
+  }
 
-export const kits: readonly Kit[] = [
+  return [
   {
     id: 'checkout-italia',
     title: 'Checkout Italia',
@@ -60,7 +61,8 @@ export const kits: readonly Kit[] = [
     description: 'La mappa delle 20 regioni con simboli del territorio.',
     assets: [{ id: 'map-italia', svg: italySvg() }, ...pick('icon', 'flag', 'dolomiti', 'vesuvio', 'trullo', 'nuraghe')],
   },
-]
+  ]
+}
 
 export function kitSprite(kit: Kit): string {
   const symbols = kit.assets.map(({ id, svg }) => svg
