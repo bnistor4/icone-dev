@@ -64,7 +64,7 @@ function boundedField(value: string, budget: number, whole: boolean): string {
 
 export function emailRequestUrl(request: IssueRequest): string {
   const { title, fields } = requestDetails(request)
-  const body = ['Ciao, vorrei fare una proposta per Italia SVG.', '', ...fields.map(([, label, value]) =>
+  const body = ['Ciao, vorrei fare una proposta per icone.dev.', '', ...fields.map(([, label, value]) =>
     value ? `${label}: ${value}` : `${label}:`,
   )].join('\n').replace(/\r?\n/g, '\r\n')
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`
