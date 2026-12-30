@@ -325,7 +325,7 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
               <div className="actions">
                 <button className="button" type="button" onClick={downloadSvg}>Scarica SVG</button>
                 <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica PNG</button>
-                <button className="button primary" type="button" onClick={share}>Copia link</button>
+                <button className="button" type="button" onClick={share}>Copia link</button>
               </div>
             </section>
           ) : <section className="panel map-details" aria-label="Regione selezionata">
