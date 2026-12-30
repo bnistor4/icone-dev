@@ -1,5 +1,6 @@
 import { macroAreas, regions, type MacroArea, type Region } from '@italia-svg/maps'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { islandAssets, provinceAssets } from '../../../packages/mcp/src/map-assets'
 import { AssetGrid } from './components/AssetGrid'
 import { ColorPicker } from './components/ColorPicker'
 import { EffectsPanel } from './components/EffectsPanel'
@@ -281,11 +282,13 @@ export function App() {
   const brands = (brandColor ? brandCatalog?.official : brandCatalog?.monochrome) ?? noBrands
   const collectionIcons = useMemo(() => collection ? iconAssets.filter((asset) => collection.has(assetKey(asset))) : iconAssets, [collection])
   const collectionBrands = useMemo(() => collection ? brandSummaries.filter((asset) => collection.has(assetKey(asset))) : brandSummaries, [collection])
-  const { matchedIcons, matchedBrands, foundRegions } = useMemo(() => {
+  const { matchedIcons, matchedBrands, foundRegions, foundProvinces, foundIslands } = useMemo(() => {
     const describe = (asset: AssetSummary) => ({ ...asset, tags: [...asset.tags, ...extraVerticals(asset)] })
     return {
       matchedIcons: rankSearch(query, collectionIcons, describe),
       matchedBrands: rankSearch(query, collectionBrands, describe),
+      foundProvinces: collection ? [] : rankSearch(query, provinceAssets, (asset) => asset).map(({ metadata }) => metadata),
+      foundIslands: collection ? [] : rankSearch(query, islandAssets, (asset) => asset).map(({ metadata }) => metadata),
       foundRegions: rankSearch(query, collection ? regions.filter((region) => collection.has(`map:${region.slug}`)) : regions, (region) => ({
         name: region.slug,
         title: region.name,
@@ -295,17 +298,26 @@ export function App() {
       })),
     }
   }, [collection, collectionBrands, collectionIcons, query])
+  const { visibleRegions, visibleProvinces, visibleIslands } = useMemo(() => {
+    const includes = (code: string) => !area || painting || area.regionCodes.includes(code)
+    return {
+      visibleRegions: foundRegions.filter(({ istatCode }) => includes(istatCode)),
+      visibleProvinces: foundProvinces.filter(({ regionCode }) => includes(regionCode)),
+      visibleIslands: foundIslands.filter(({ regionCode }) => includes(regionCode)),
+    }
+  }, [area, foundRegions, foundProvinces, foundIslands, painting])
+  const matchingMapCount = visibleRegions.length + visibleProvinces.length + visibleIslands.length
   const { scopedMatches, verticalCounts } = useMemo(() => {
     const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
       : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
     const verticalCounts = new Map<Vertical, number>(scopedAssets.flatMap(assetVerticals).map((name) => [name, 0]))
-    if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, foundRegions.length)
+    if (tab === 'maps' || tab === 'all') verticalCounts.set(mapVertical, matchingMapCount)
     for (const group of scopedMatches.flatMap(assetVerticals)) {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
     return { scopedMatches, verticalCounts }
-  }, [collectionBrands, collectionIcons, foundRegions, matchedBrands, matchedIcons, tab])
+  }, [collectionBrands, collectionIcons, matchingMapCount, matchedBrands, matchedIcons, tab])
   const { iconsShown, matchedBrandSummaries } = useMemo(() => {
     const inVertical = (asset: AssetSummary) => !vertical || assetVerticals(asset).includes(vertical)
     return {
@@ -321,9 +333,7 @@ export function App() {
       return brand ? [brand] : []
     })
   }, [brands, matchedBrandSummaries])
-  const mapCount = !vertical || vertical === mapVertical ? foundRegions.length : 0
-  const visibleRegions = useMemo(() => area && !painting
-    ? foundRegions.filter((region) => area.regionCodes.includes(region.istatCode)) : foundRegions, [area, foundRegions, painting])
+  const mapCount = !vertical || vertical === mapVertical ? matchingMapCount : 0
   const counts = {
     all: iconsShown.length + matchedBrandSummaries.length + mapCount,
     icons: iconsShown.length,
@@ -413,7 +423,7 @@ export function App() {
         {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
           aria-label="Chiudi categorie" onClick={closeSidebar} />}
         <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts}
-          total={scopedMatches.length + (tab === 'all' || tab === 'maps' ? foundRegions.length : 0)}
+          total={scopedMatches.length + (tab === 'all' || tab === 'maps' ? matchingMapCount : 0)}
           onJump={jumpTo} onSelect={selectVertical} onClose={closeSidebar} />
         <div className="workspace">
           <Hero onOpen={setOpen} />
@@ -423,7 +433,7 @@ export function App() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
                 </svg>
-                <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, regioni…"
+                <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, mappe…"
                   aria-label="Cerca" value={query} onChange={(event) => {
                     if (kitsView) select('all')
                     setQuery(event.target.value)
@@ -512,7 +522,8 @@ export function App() {
                   disabled={visibleRegions.length === 0}
                   onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
               </div>
-              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} area={area} onAreaChange={setArea}
+              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+                area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}
                 query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}

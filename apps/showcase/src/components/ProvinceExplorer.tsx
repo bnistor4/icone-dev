@@ -2,9 +2,10 @@ import { regions, viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type ProvinceMap } from '@italia-svg/maps/provinces'
 import { useMapRovingFocus } from '@italia-svg/maps/react'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { componentName, svgToJsx } from '../lib/jsx'
-import { CopyButton } from './CopyButton'
+import { componentName } from '../lib/jsx'
 import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
+import { MapSvgActions } from './MapSvgActions'
+import { MapVariantToggle, type MapVariant } from './MapVariantToggle'
 import { Select } from './Select'
 import { Svg } from './Svg'
 
@@ -29,6 +30,7 @@ export default function ProvinceExplorer({
 }: Props) {
   const [loaded, setLoaded] = useState<{ region: Region; map: ProvinceMap | undefined }>()
   const [attempt, setAttempt] = useState(0)
+  const [variant, setVariant] = useState<MapVariant>('detailed')
   const [hoveredCode, setHoveredCode] = useState<string | null>(null)
   const [filter, setFilter] = useState<ProvinceType>('')
   const back = useRef<HTMLButtonElement>(null)
@@ -45,6 +47,7 @@ export default function ProvinceExplorer({
   const municipalityProvince = selected ?? visible[0] ?? provinces[0]
   const hovered = provinces.find((province) => province.istatCode === hoveredCode)
   const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
+  const svg = selected && provinceSvg(selected, { variant })
   const { tabStop, setActive, moveFocus } = useMapRovingFocus(municipalities ? [] : visible.map(({ id }) => id), selected?.id)
 
   useLayoutEffect(() => {
@@ -158,16 +161,14 @@ export default function ProvinceExplorer({
       </div>
       <aside className="map-side">
         <section className="panel" aria-label="Provincia selezionata">
-          {selected ? (
+          {selected && svg ? (
             <>
-              <Svg key={selected.id} svg={provinceSvg(selected)} className="region-shape" />
+              <Svg key={selected.id} svg={svg} className="region-shape" />
               <h3>{selected.name}</h3>
               <p className="meta">{selected.type} · {selected.abbreviation} · ISTAT {selected.istatCode}</p>
-              <div className="actions">
-                <CopyButton key={`${selected.id}-svg`} label="SVG provincia" text={() => provinceSvg(selected)} onFeedback={onFeedback} />
-                <CopyButton key={`${selected.id}-jsx`} label="JSX provincia"
-                  text={() => svgToJsx(provinceSvg(selected), componentName(selected.id, 'Map'))} onFeedback={onFeedback} />
-              </div>
+              <MapVariantToggle value={variant} onChange={setVariant} />
+              <MapSvgActions key={`${selected.id}:${variant}`} label="provincia" svg={svg}
+                component={componentName(selected.id, 'Map')} filename={`${selected.id}${variant === 'small' ? '-small' : ''}.svg`} onFeedback={onFeedback} />
               <div className="actions">
                 <button type="button" className="button primary map-drill" ref={municipalityTrigger}
                   aria-label={`Esplora comuni: ${selected.name}`} onClick={() => {

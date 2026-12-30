@@ -1,6 +1,6 @@
 # @italia-svg/maps
 
-The 20 Italian regions, 110 province-level units, and 7,896 municipalities as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
+Italy, its 20 regions, 110 province-level units, 7,896 municipalities, and 17 islands and archipelagos as SVG, with ISTAT codes, capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
 
 ```sh
 npm install @italia-svg/maps
@@ -50,16 +50,17 @@ const svg = macroAreaSvg(islands.id, { fills: { 'IT-82': '#007a3d' } })
 Use `variant: 'small'` (typed by `MapVariantOptions`) for standalone maps at icon sizes, especially 16px. The silhouettes sit in a square view box with optical padding.
 
 ```ts
-import { getRegion, macroAreaSvg, regionSvg } from '@italia-svg/maps'
+import { getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
 
+const italy = italySvg({ variant: 'small' })
 const liguria = regionSvg(getRegion('liguria')!, { variant: 'small' })
 const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' })
 ```
 
-- All 20 regions and five divisions have a small variant. Detailed geometry is the default (`variant: 'detailed'`) and is the only variant for national and React maps. Use `regionGeometry(region, variant)` for the matching path and view box. A custom region without a matching ISO code keeps its own geometry.
+- Italy, all 20 regions, and all five divisions have a small variant. Detailed geometry is the default (`variant: 'detailed'`) and remains the only variant for the interactive React map. Use `regionGeometry(region, variant)` for the matching path and view box. A custom region without a matching ISO code keeps its own geometry.
 - Small maps depict the main landmass with rounded outlines, thicker narrow sections and compact proportions. Shapes and relative positions are intentionally exaggerated: Sud has a redrawn boot silhouette, and Isole places enlarged Sicily and Sardinia side by side. Use the detailed maps when geographical proportions or minor islands matter.
-- Small divisions have no internal borders. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
-- Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
+- Small national and division maps have no internal borders. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
+- Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/italy.svg`, `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
 - To regenerate the maps, run `npm run sync:maps` from the repository root.
 
 ## Provinces and metropolitan cities
@@ -67,18 +68,38 @@ const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' }
 The 1 January 2026 ISTAT ProvCM edition includes 110 province-level units after the Sardinian reform. It includes metropolitan cities and equivalent statistical units as well as provinces.
 
 ```ts
-import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
+import { getProvince, loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
 
-const lazio = await loadProvinces('12')
-const roma = lazio?.provinces.find(({ istatCode }) => istatCode === '058')
-if (roma) console.log(provinceSvg(roma))
+const metadata = getProvince('Verbania')! // Verbano-Cusio-Ossola
+const map = await loadProvinces(metadata.regionCode)
+const province = map?.provinces.find(({ istatCode }) => istatCode === metadata.istatCode)
+if (province) console.log(provinceSvg(province, { variant: 'small' }))
 ```
 
 `loadProvinces` takes a two-digit ISTAT region code and loads only that region's province geometry. It returns `undefined` for an unknown code. Use the result's `viewBox` to draw its province paths together, or use `provinceSvg` for a cropped single-province SVG. The three-digit province codes are from ISTAT's `COD_PROV` field, including for metropolitan cities.
 
-Standalone files are available at `@italia-svg/maps/svg/provinces/<code>.svg`, e.g. `@italia-svg/maps/svg/provinces/058.svg` for Roma.
+`provinceMetadata` lists names, slugs, abbreviations, types, codes, capitals and aliases for all 110 units without loading detailed geometry. `getProvince` accepts any of those identifiers, including a capital or alias, and ignores case and accents.
+
+Standalone files are available at `@italia-svg/maps/svg/provinces/<code>.svg` and `@italia-svg/maps/svg/small/provinces/<code>.svg`, e.g. `@italia-svg/maps/svg/provinces/058.svg` for Roma.
 
 Style the React map through the `italy-region`, `is-selected` and `is-dimmed` classes.
+
+## Islands and archipelagos
+
+```ts
+import { getIsland, islandSvg } from '@italia-svg/maps/islands'
+
+const pelagie = getIsland('Lampedusa')!
+const svg = islandSvg(pelagie, { variant: 'small' })
+```
+
+`islands` contains both variants and `islandMetadata` lists the same entries without geometry.
+`getIsland` matches an ID, slug, name or alias, ignoring case and accents. A member with a
+standalone map (e.g. Ischia) takes precedence over the archipelago when looked up by name.
+For maps spanning multiple provinces (Arcipelago Toscano), `provinceCode` identifies the
+main landmass and `provinceCodes` lists all included provinces.
+
+Standalone files are available at `@italia-svg/maps/svg/islands/<slug>.svg` and `@italia-svg/maps/svg/small/islands/<slug>.svg`.
 
 ## Municipalities
 

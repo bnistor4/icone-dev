@@ -35,12 +35,15 @@ describe('@italia-svg/mcp protocol', () => {
     expect(request('initialize', { protocolVersion: '1999-01-01' }).result.protocolVersion).toBe('2025-11-25')
   })
 
-  it('lists the five tools', () => {
+  it('lists the tools', () => {
     expect(request('tools/list').result.tools.map((t: { name: string }) => t.name)).toEqual([
       'search_assets',
       'get_svg',
       'get_region',
       'get_macro_area',
+      'get_province',
+      'get_island',
+      'get_italy',
       'list_categories',
     ])
   })
@@ -194,6 +197,38 @@ describe('@italia-svg/mcp tools', () => {
     expect(parse(small.svg).getAttribute('viewBox')).toBe('-2 -2 104 104')
   })
 
+  it.each([
+    ['province', 'Verbania', 'verbano-cusio-ossola'],
+    ['province', 'Bergamo', 'bergamo'],
+    ['province', 'Lanusei', 'ogliastra'],
+    ['province', 'Milano', 'milano'],
+    ['province', 'MI', 'milano'],
+    ['province', 'Südtirol', 'bolzano-bozen'],
+    ['island', 'Lampedusa', 'isole-pelagie'],
+    ['island', 'Elba', 'elba'],
+    ['island', 'Capri', 'capri'],
+    ['island', 'Lipari', 'isole-eolie'],
+    ['island', 'Ponza', 'isole-pontine'],
+  ])('finds %s by %s', (type, query, name) => {
+    expect(call('search_assets', { query, type }).results[0]).toMatchObject({ type, name })
+  })
+
+  it('returns province, island and national SVGs in both variants', () => {
+    const province = (variant?: string) => call('get_province', { province: 'Verbania', variant })
+    const island = (variant?: string) => call('get_island', { island: 'Lampedusa', variant })
+    expect(province()).toMatchObject({ istatCode: '103', capitals: ['Verbania'], license: 'CC-BY-4.0' })
+    expect(island()).toMatchObject({ slug: 'isole-pelagie', kind: 'archipelago', license: 'CC-BY-4.0' })
+    for (const get of [province, island]) {
+      const detailed = parse(get().svg)
+      const small = parse(get('small').svg)
+      expect(detailed.querySelector('path')?.getAttribute('d')).not.toBe(small.querySelector('path')?.getAttribute('d'))
+      expect(small.getAttribute('viewBox')).toBe('-2 -2 104 104')
+    }
+    expect(call('get_italy').svg).toBe(italySvg())
+    expect(call('get_italy', { variant: 'small' }).svg).toBe(italySvg({ variant: 'small' }))
+    expect(call('search_assets', { type: 'island', query: 'Atlantide' })).toEqual({ total: 0, results: [] })
+  })
+
   it('counts categories', () => {
     const { categories } = call('list_categories', { type: 'region' })
     expect(categories).toHaveLength(5)
@@ -208,6 +243,9 @@ describe('@italia-svg/mcp tools', () => {
     ['get_macro_area', {}],
     ['get_macro_area', { macroArea: 'nope' }],
     ['get_macro_area', { macroArea: 'Centro', variant: 'tiny' }],
+    ['get_province', { province: 'nope' }],
+    ['get_island', { island: 'nope' }],
+    ['get_italy', { variant: 'tiny' }],
     ['search_assets', { type: 'font' }],
     ['search_assets', { limit: 0 }],
     ['search_assets', { query: 3 }],
@@ -228,8 +266,8 @@ describe('scripts/generate-catalog.mjs', () => {
 
   it('catalogues every asset with a file that exists', () => {
     const catalog = json('catalog.json')
-    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20, macroAreas: 5 })
-    for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions, ...catalog.macroAreas]) {
+    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20, macroAreas: 5, provinces: 110, islands: 17 })
+    for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions, ...catalog.macroAreas, ...catalog.provinces, ...catalog.islands, catalog.italy]) {
       expect(existsSync(join(root, asset.svgPath)), asset.svgPath).toBe(true)
       expect(asset.license).toEqual(expect.any(String))
     }
@@ -238,7 +276,7 @@ describe('scripts/generate-catalog.mjs', () => {
   it('writes one shadcn item per graphic and two per map', () => {
     const { items } = json('registry', 'index.json')
     const names = items.map((i: { name: string }) => i.name)
-    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 2 * (20 + 5))
+    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 2 * (20 + 5 + 110 + 17 + 1))
     expect(readdirSync(join(out, 'registry')).sort()).toEqual(
       [...names.map((n: string) => `${n}.json`), 'index.json'].sort(),
     )
@@ -263,10 +301,10 @@ describe('scripts/generate-catalog.mjs', () => {
   })
 
   it('links both variants of every map to SVGs and registry components', () => {
-    const { regions, macroAreas } = json('catalog.json')
-    for (const [type, assets] of [['region', regions], ['macro-area', macroAreas]]) {
+    const { regions, macroAreas, provinces, islands, italy } = json('catalog.json')
+    for (const [type, assets] of [['region', regions], ['macro-area', macroAreas], ['province', provinces], ['island', islands], ['italy', [italy]]]) {
       for (const asset of assets) {
-        const name = `${type}-${asset.slug ?? asset.id}`
+        const name = type === 'italy' ? 'italy' : `${type}-${asset.slug ?? asset.id}`
         expect(asset.registryName).toBe(name)
         expect(asset.smallRegistryName).toBe(`${name}-small`)
         for (const [path, url, registryName, registryUrl] of [

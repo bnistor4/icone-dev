@@ -1,9 +1,15 @@
-import { getMacroArea, macroAreaSvg, regionGeometry, regionSvg } from '@italia-svg/maps'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { getMacroArea, italySvg, macroAreaSvg, regionGeometry, regionSvg } from '@italia-svg/maps'
+import { getIsland, islandSvg } from '@italia-svg/maps/islands'
+import { getProvince } from '@italia-svg/maps/provinces'
 import {
   assetTypes,
   findGraphic,
   getRegion,
+  islandLicense,
   listCategories,
+  provinceLicense,
   regionLicense,
   searchAssets,
   type AssetType,
@@ -55,12 +61,13 @@ const typeSchema = (values: readonly string[]) => ({ type: 'string', enum: value
 const variants = ['detailed', 'small'] as const
 const variantSchema = { ...typeSchema(variants), default: 'detailed' }
 const mapVariant = (args: Args) => oneOf(args, 'variant', variants) ?? 'detailed'
+const resolve = createRequire(import.meta.url).resolve
 
 export const tools: readonly Tool[] = [
   {
     name: 'search_assets',
     description:
-      'Search Italian-themed icons, Italian brand logos, regions and ISTAT macro-areas. All arguments are optional; query words match names, titles, aliases, categories and tags, including common synonyms.',
+      'Search Italian-themed icons, brand logos, regions, macro-areas, provinces, and islands. All arguments are optional; query words match names, titles, aliases, categories and tags, including province capitals.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -90,7 +97,7 @@ export const tools: readonly Tool[] = [
   {
     name: 'get_svg',
     description:
-      'Get an icon or brand logo as a clean 24x24 SVG plus React, Vue and Svelte components, with its licence and attribution. For maps use get_region or get_macro_area.',
+      'Get an icon or brand logo as a clean 24x24 SVG plus React, Vue and Svelte components, with its licence and attribution. For maps use get_italy, get_region, get_macro_area, get_province or get_island.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -150,6 +157,52 @@ export const tools: readonly Tool[] = [
       if (!area) throw new Error(`No macro-area "${key}". Use search_assets with type "macro-area" to list them.`)
       return { ...area, svg: macroAreaSvg(area.id, { variant: mapVariant(args) }), ...regionLicense }
     },
+  },
+  {
+    name: 'get_province',
+    description: 'Get an Italian province or metropolitan city: standalone SVG, territorial metadata, capitals and attribution.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        province: { type: 'string', description: 'Name, slug, ISTAT code, abbreviation, capital or alias' },
+        variant: variantSchema,
+      },
+      required: ['province'],
+    },
+    run: (args) => {
+      const key = requiredString(args, 'province')
+      const province = getProvince(key)
+      if (!province) throw new Error(`No province "${key}". Use search_assets with type "province" to list them.`)
+      const folder = mapVariant(args) === 'small' ? 'small/provinces' : 'provinces'
+      const svg = readFileSync(resolve(`@italia-svg/maps/svg/${folder}/${province.istatCode}.svg`), 'utf8')
+      return { ...province, svg, ...provinceLicense }
+    },
+  },
+  {
+    name: 'get_island',
+    description: 'Get an Italian island or archipelago: standalone SVG, territorial metadata and attribution.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        island: { type: 'string', description: 'Name, slug or alias, e.g. "Lampedusa" or "isole-pelagie"' },
+        variant: variantSchema,
+      },
+      required: ['island'],
+    },
+    run: (args) => {
+      const key = requiredString(args, 'island')
+      const island = getIsland(key)
+      if (!island) throw new Error(`No island "${key}". Use search_assets with type "island" to list them.`)
+      const { path, viewBox, small, ...metadata } = island
+      const variant = mapVariant(args)
+      return { ...metadata, ...(variant === 'small' ? small : { path, viewBox }), svg: islandSvg(island, { variant }), ...islandLicense }
+    },
+  },
+  {
+    name: 'get_italy',
+    description: 'Get the entire map of Italy: standalone SVG with regional borders or as a small silhouette.',
+    inputSchema: { type: 'object', properties: { variant: variantSchema } },
+    run: (args) => ({ id: 'italy', name: 'Italia', svg: italySvg({ variant: mapVariant(args) }), ...regionLicense }),
   },
   {
     name: 'list_categories',

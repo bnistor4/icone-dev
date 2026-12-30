@@ -1,11 +1,13 @@
 import { brandProvenance, brands, type BrandProvenance } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
+import { islandAssets, provinceAssets } from './map-assets.js'
 import { normalize, rankSearch } from './search.js'
 
 export { normalize }
+export { islandAssets, islandLicense, provinceAssets, provinceLicense } from './map-assets.js'
 
-export const assetTypes = ['icon', 'brand', 'region', 'macro-area'] as const
+export const assetTypes = ['icon', 'brand', 'region', 'macro-area', 'province', 'island'] as const
 export type AssetType = (typeof assetTypes)[number]
 
 export interface License {
@@ -91,7 +93,7 @@ export const macroAreaAssets: readonly Asset[] = macroAreas.map((area) => ({
   ...regionLicense,
 }))
 
-export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets, ...macroAreaAssets]
+export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets, ...macroAreaAssets, ...provinceAssets, ...islandAssets]
 
 export interface SearchOptions {
   query?: string

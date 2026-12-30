@@ -18,7 +18,7 @@ it('keeps brand geometry off the map route and loads it with retry when opening 
   history.replaceState(null, '', '/?tab=maps')
   render(<App />)
   const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
-  expect(tabs.getByRole('button', { name: 'Mappe 20', current: 'page' })).toBeDefined()
+  expect(tabs.getByRole('button', { name: 'Mappe 147', current: 'page' })).toBeDefined()
   expect(tabs.getByRole('button', { name: `Brand ${brandSummaries.length}` })).toBeDefined()
   fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'Ferrari' } })
   expect(tabs.getByRole('button', { name: /^Brand [1-9]/ })).toBeDefined()
