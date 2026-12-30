@@ -2,7 +2,7 @@ import type { Region } from '@italia-svg/maps'
 import { loadProvinceMunicipalities, municipalityLicense, municipalitySource, municipalitySvg, type Municipality, type ProvinceMunicipalities } from '@italia-svg/maps/municipalities'
 import type { Province } from '@italia-svg/maps/provinces'
 import { useMapRovingFocus } from '@italia-svg/maps/react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { downloadBlob, svgBlob } from '../lib/download'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { normalize } from '../lib/search'
@@ -19,14 +19,13 @@ interface Props {
 const matchesMunicipality = (municipality: Municipality, needle: string) =>
   normalize(municipality.name).includes(needle) || municipality.istatCode.includes(needle)
 
-export default function MunicipalityExplorer({ region, province, onBack, onFeedback }: Props) {
+export default function MunicipalityExplorer({ region, province, onFeedback }: Props) {
   const [map, setMap] = useState<ProvinceMunicipalities | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<Municipality | null>(null)
   const [hovered, setHovered] = useState<Municipality | null>(null)
-  const back = useRef<HTMLButtonElement>(null)
   const municipalities = map?.municipalities ?? []
   const needle = normalize(query)
   const visible = needle ? municipalities.filter((municipality) => matchesMunicipality(municipality, needle)) : municipalities
@@ -34,8 +33,6 @@ export default function MunicipalityExplorer({ region, province, onBack, onFeedb
   const visibleSet = new Set(visibleIds)
   const { tabStop, setActive, moveFocus } = useMapRovingFocus(visibleIds, selected?.id)
   const svg = selected ? municipalitySvg(selected) : ''
-
-  useLayoutEffect(() => { back.current?.focus() }, [])
 
   useEffect(() => {
     let active = true
@@ -50,32 +47,6 @@ export default function MunicipalityExplorer({ region, province, onBack, onFeedb
   }, [region.istatCode, province.istatCode, attempt])
 
   return (
-    <>
-      <div className="map-province-head">
-        <button className="button" type="button" ref={back} onClick={onBack}>
-          <span aria-hidden="true">←</span> Torna alle province
-        </button>
-        <div>
-          <h3>{province.name}</h3>
-          <div className="meta">{region.name}<span aria-live="polite">{map && (
-            ' · ' + (visible.length === municipalities.length
-              ? `${municipalities.length} comuni`
-              : `${visible.length} di ${municipalities.length} comuni`)
-          )}</span></div>
-        </div>
-        <div className="search-wrap municipality-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-          </svg>
-          <input type="search" className="search" placeholder="Cerca comune…" aria-label="Cerca comune" value={query}
-            onChange={(event) => {
-              const next = event.target.value
-              setQuery(next)
-              setHovered(null)
-              if (selected && !matchesMunicipality(selected, normalize(next))) setSelected(null)
-            }} />
-        </div>
-      </div>
       <div className="map-layout municipality-layout">
         <div className="map-canvas dots">
           <p className="map-label" aria-live="polite">
@@ -108,6 +79,26 @@ export default function MunicipalityExplorer({ region, province, onBack, onFeedb
           ) : <svg className="map" viewBox={province.viewBox} aria-hidden="true" />}
         </div>
         <aside className="map-side">
+          <div className="panel municipality-controls">
+            <h3>{province.name}</h3>
+            <div className="meta">{region.name}<span aria-live="polite">{map && (
+              ' · ' + (visible.length === municipalities.length
+                ? `${municipalities.length} comuni`
+                : `${visible.length} di ${municipalities.length} comuni`)
+            )}</span></div>
+            <div className="search-wrap municipality-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" className="search" placeholder="Cerca comune…" aria-label="Cerca comune" value={query}
+                onChange={(event) => {
+                  const next = event.target.value
+                  setQuery(next)
+                  setHovered(null)
+                  if (selected && !matchesMunicipality(selected, normalize(next))) setSelected(null)
+                }} />
+            </div>
+          </div>
           <section className="panel" aria-label="Comune selezionato">
             {selected ? (
               <>
@@ -154,6 +145,5 @@ export default function MunicipalityExplorer({ region, province, onBack, onFeedb
           <p className="notice">Confini: <a href={municipalitySource}>ISTAT Com, 1 gennaio 2026</a>, <a href={municipalityLicense}>CC BY 4.0</a>.</p>
         </aside>
       </div>
-    </>
   )
 }

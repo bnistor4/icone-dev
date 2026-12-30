@@ -1,6 +1,6 @@
 import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
-import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
@@ -13,6 +13,8 @@ import { Svg } from './Svg'
 
 const palette = ['#1F4BFF', '#E8382C', '#FF8F2B', '#F9CE54', '#19966D', '#00A1BB', '#854FCE', '#334155']
 const variants = [['detailed', 'Dettagliata'], ['small', 'Silhouette piccola']] as const
+const levels = [['regions', 'Regioni'], ['provinces', 'Province'], ['municipalities', 'Comuni']] as const
+type Level = (typeof levels)[number][0]
 const noColorPreview = () => {}
 const full = italySvg()
 const attribution = 'Confini © ISTAT via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometria modificata.'
@@ -40,36 +42,65 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   const [selected, setSelected] = useState<Region | null>(null)
   const [variant, setVariant] = useState<'detailed' | 'small'>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
-  const [showProvinces, setShowProvinces] = useState(false)
+  const [level, setLevel] = useState<Level>('regions')
+  const [lastRegion, setLastRegion] = useState<Region>(regions[0])
+  const [provinceCode, setProvinceCode] = useState<string | null>(null)
+  const [focusBack, setFocusBack] = useState(false)
   const [previousQuery, setPreviousQuery] = useState(query)
   const [color, setColor] = useState(palette[0])
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const provinceTrigger = useRef<HTMLButtonElement>(null)
+  const regionsLevel = useRef<HTMLButtonElement>(null)
   const returningFromProvinces = useRef(false)
   const filtered = visibleRegions.length < regions.length
-  const provinceRegion = !painting && showProvinces ? selected : null
+  const drilling = !painting && level !== 'regions'
+  const territory = selected ?? (drilling || visibleRegions.length === 0 || visibleRegions.some(({ id }) => id === lastRegion.id)
+    ? lastRegion : visibleRegions[0] ?? regions[0])
   if (query !== previousQuery) {
     setPreviousQuery(query)
-    if (provinceRegion && !matching.some((region) => region.id === provinceRegion.id)) setShowProvinces(false)
+    if (drilling && !matching.some((region) => region.id === territory.id)) setLevel('regions')
   }
 
   useLayoutEffect(() => {
-    if (provinceRegion || !returningFromProvinces.current) return
+    if (drilling || !returningFromProvinces.current) return
     returningFromProvinces.current = false
-    provinceTrigger.current?.focus()
-  }, [provinceRegion])
+    const trigger = provinceTrigger.current ?? regionsLevel.current
+    trigger?.focus({ preventScroll: true })
+  }, [drilling])
+
+  const chooseLevel = (next: Level, fromDrill = false) => {
+    if (next !== 'regions' && territory.id !== lastRegion.id) {
+      setLastRegion(territory)
+      setProvinceCode(null)
+    }
+    setLevel(next)
+    setFocusBack(fromDrill)
+    setHovered(null)
+  }
 
   const chooseMode = (next: boolean) => {
-    setShowProvinces(false)
-    setHovered(null)
+    if (next === painting) return
+    chooseLevel('regions')
     onPaintingChange(next)
   }
 
   const backToRegions = () => {
     returningFromProvinces.current = true
-    setShowProvinces(false)
+    chooseLevel('regions')
   }
+
+  const selectTerritory = (region: Region) => {
+    if (region.id !== lastRegion.id) setProvinceCode(null)
+    setFocusBack(false)
+    setLastRegion(region)
+    setSelected(region)
+  }
+
+  const selectProvince = useCallback((code: string | null) => {
+    setProvinceCode(code)
+    setFocusBack(false)
+  }, [])
 
   const options = variant === 'small' ? { variant } : undefined
   const shape = selected ? {
@@ -90,7 +121,8 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   }
   const chooseRegion = (region: Region) => {
     if (!painting) {
-      setSelected(selected?.id === region.id ? null : region)
+      if (selected?.id === region.id) setSelected(null)
+      else selectTerritory(region)
       return
     }
     onStateChange((previous) => {
@@ -136,7 +168,15 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
           <button className="button" type="button" aria-pressed={!painting} onClick={() => chooseMode(false)}>Esplora</button>
           <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
         </div>
-        {!painting && !provinceRegion && (
+        {!painting && (
+          <div className="map-segment map-levels" role="group" aria-label="Livello territoriale">
+            {levels.map(([value, label]) => (
+              <button key={value} ref={value === 'regions' ? regionsLevel : undefined} className="button"
+                type="button" aria-pressed={level === value} onClick={() => chooseLevel(value)}>{label}</button>
+            ))}
+          </div>
+        )}
+        {!painting && !drilling && (
           <div className="map-filters">
             <span className="map-caption">Macro-area ISTAT</span>
             <div className="map-pills" role="group" aria-label="Macro-area ISTAT">
@@ -149,10 +189,16 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
           </div>
         )}
       </div>
-      {provinceRegion ? (
-        <ExplorerErrorBoundary key={provinceRegion.istatCode} load={() => import('./ProvinceExplorer')}
-          explorerProps={{ region: provinceRegion, onFeedback, onBack: backToRegions }}
-          title={provinceRegion.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />
+      {drilling ? (
+        <ExplorerErrorBoundary load={() => import('./ProvinceExplorer')}
+          explorerProps={{
+            region: territory, provinceCode: territory.id === lastRegion.id ? provinceCode : null,
+            municipalities: level === 'municipalities', focusBack, onFeedback, onBack: backToRegions,
+            onRegionChange: selectTerritory,
+            onProvinceChange: selectProvince,
+            onLevelChange: (municipalities: boolean) => chooseLevel(municipalities ? 'municipalities' : 'provinces', municipalities),
+          }}
+          title={territory.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />
       ) :
       <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
         <div className="map-canvas dots">
@@ -237,10 +283,9 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
                 </div>
                 {selected && (
                   <button className="button primary map-drill" type="button" ref={provinceTrigger}
-                    aria-label={`Esplora province: ${selected.name}`} onClick={() => {
-                      setHovered(null)
-                      setShowProvinces(true)
-                    }}>Esplora province <span aria-hidden="true">→</span></button>
+                    aria-label={`Esplora province: ${selected.name}`} onClick={() => chooseLevel('provinces', true)}>
+                    Esplora province <span aria-hidden="true">→</span>
+                  </button>
                 )}
               </div>
             ) : (
