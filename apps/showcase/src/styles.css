@@ -745,10 +745,14 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   .workspace:has(> .catalog-content[data-tab='maps']) > .controls { position: static; }
   .catalog-content[data-tab='maps'] > [aria-labelledby='maps-title'] { min-width: 0; }
   .map-toolbar .map-segment { width: 100%; }
-  .map-toolbar .map-segment > .button { flex: 1 1 auto; min-width: 0; }
-  .map-modes:has(> .button:last-child[aria-pressed='true']) > .button {
-    min-width: 0; padding-inline: var(--space-2); white-space: normal;
+  .map-toolbar .map-levels > .button { flex: 1 1 auto; min-width: 0; }
+  .map-toolbar .map-filters { display: grid; min-width: 0; width: 100%; }
+  .map-toolbar :is(.map-modes, .map-pills) { flex-wrap: nowrap; overflow-x: auto; }
+  .map-toolbar :is(.map-modes, .map-pills) > .button {
+    flex: 0 0 auto; padding-inline: 6px; white-space: nowrap;
   }
+  .map-toolbar .map-modes > .button:last-child { flex-grow: 1; }
+  .map-toolbar :is(.map-modes, .map-pills) > .button:focus-visible { outline-offset: -3px; }
   :is(.map-segment, .map-pills, .map-province-head, .map-details) .button, .region-list button { min-height: 40px; }
   .map-toolbar .map-pills .button { min-height: 36px; }
   .map-province-head .map-pills { margin-inline-start: 0; }
