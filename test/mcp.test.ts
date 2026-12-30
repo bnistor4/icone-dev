@@ -319,6 +319,15 @@ describe('scripts/generate-catalog.mjs', () => {
     }
   })
 
+  it('uses a dark registry backing for light PNG artwork without overriding caller styles', () => {
+    for (const name of ['dalfilo', 'glasspoint', 'pando-labs', 'sava-health', 'spacepilot', 'yk-robotics']) {
+      const { content } = json('registry', `brand-${name}.json`).files[0]
+      expect(content).toContain('{ style, ...props }')
+      expect(content).toMatch(/style=\{\{ backgroundColor: "#111827", .*\.\.\.style \}\}/)
+    }
+    expect(json('registry', 'brand-cyberkord.json').files[0].content).not.toContain('backgroundColor')
+  })
+
   it('includes minimum widths in the catalog, get_svg and registry only for wide marks', () => {
     const catalog = json('catalog.json')
     for (const [name, minWidth] of [['sisley', 132], ['arduino', undefined]] as const) {

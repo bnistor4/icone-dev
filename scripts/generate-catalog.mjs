@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { rasterBrands } from '@italia-svg/brands'
 import { getMacroArea, getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
 import { getIsland, islandSvg } from '@italia-svg/maps/islands'
 import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
@@ -30,6 +31,7 @@ const { version } = JSON.parse(readFileSync(join(root, 'packages/mcp/package.jso
 const write = (path, data) => writeFileSync(join(out, path), `${JSON.stringify(data, null, 2)}\n`)
 
 const registryItems = []
+const darkBackedLogos = new Set(rasterBrands.filter(({ backdrop }) => backdrop === 'dark').map(({ name }) => name))
 
 const register = (asset, svg) => {
   const name = asset.type === 'italy' ? asset.name : `${asset.type}-${asset.name}`
@@ -38,8 +40,9 @@ const register = (asset, svg) => {
   const file = `${asset.name}-${suffix}.tsx`
   const { license, attribution, provider, source, geometryLicense, trademarkNotice, guidelines, minWidth } = asset
   const raster = asset.format === 'png'
+  const darkBackdrop = raster && darkBackedLogos.has(asset.name)
   const content = raster
-    ? `import type { ImgHTMLAttributes } from 'react'\n\nexport function ${component}(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={${JSON.stringify(asset.pngUrl)}} alt={${JSON.stringify(asset.title)}} {...props} />\n}\n`
+    ? `import type { ImgHTMLAttributes } from 'react'\n\nexport function ${component}(${darkBackdrop ? '{ style, ...props }' : 'props'}: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={${JSON.stringify(asset.pngUrl)}} alt={${JSON.stringify(asset.title)}}${darkBackdrop ? ' style={{ backgroundColor: "#111827", borderRadius: "0.25rem", padding: "0.125rem", ...style }}' : ''} {...props} />\n}\n`
     : reactSnippet(svg, component)
   const summary = {
     name,

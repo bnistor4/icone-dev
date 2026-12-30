@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/clutch-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Clutch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://dude-assets.fra1.digitaloceanspaces.com/website-clone/0dceb863d04d8198b3dea6dcfcdc3782.png?format=webp\nexport function ClutchLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/clutch.png\"} alt={\"Clutch\"} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Clutch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://dude-assets.fra1.digitaloceanspaces.com/website-clone/0dceb863d04d8198b3dea6dcfcdc3782.png?format=webp\nexport function ClutchLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/clutch.png\"} alt={\"Clutch\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). Clutch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://dude-assets.fra1.digitaloceanspaces.com/website-clone/0dceb863d04d8198b3dea6dcfcdc3782.png?format=webp",
