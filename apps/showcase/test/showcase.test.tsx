@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { App } from '../src/App'
 import { ColorPicker } from '../src/components/ColorPicker'
 
@@ -19,11 +19,18 @@ const cssColor = (hex: string) => {
   sample.style.color = hex
   return sample.style.color
 }
+const renderColorCatalog = () => {
+  const url = location.href
+  const { state } = history
+  history.replaceState(state, '', '#icons?assets=icon:acquedotto')
+  onTestFinished(() => history.replaceState(state, '', url))
+  return render(<App />)
+}
 
 describe('ColorPicker', () => {
   it('selects a preset and resets to the theme default', async () => {
     const user = userEvent.setup()
-    const { container } = render(<App />)
+    const { container } = renderColorCatalog()
     const glyph = container.querySelector('.catalog-content .card .glyph')!
     const defaultColor = getComputedStyle(glyph).color
     const preset = screen.getByRole('button', { name: '#FF8F2B' })
@@ -119,7 +126,7 @@ describe('ColorPicker', () => {
     const schedule = vi.fn((callback: FrameRequestCallback) => { frame = callback; return 1 })
     vi.stubGlobal('requestAnimationFrame', schedule)
     vi.stubGlobal('cancelAnimationFrame', () => { frame = undefined })
-    const { container } = render(<App />)
+    const { container } = renderColorCatalog()
     const catalog = container.querySelector<HTMLElement>('.catalog-content')!
     const glyph = catalog.querySelector('.card .glyph')!
     const root = container.querySelector<HTMLElement>('.showcase')!
