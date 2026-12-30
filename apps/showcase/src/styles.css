@@ -373,7 +373,11 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .map-province-head { margin-bottom: var(--space-3); }
 .map-province-head .map-pills { margin-inline-start: auto; }
+.map-province-head .municipality-search { flex: 1 1 180px; }
+.municipality-layout .italy-region { stroke-width: .65; }
+.municipality-layout .italy-region:focus-visible { stroke-width: 2.5; }
 .region-list { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-4); list-style: none; }
+.municipality-list { max-height: 16rem; overflow-y: auto; align-content: start; }
 .region-list li { display: flex; }
 .region-list button {
   padding: 5px 7px; font: var(--text-xs-plus) var(--font-mono); background: var(--bg);
