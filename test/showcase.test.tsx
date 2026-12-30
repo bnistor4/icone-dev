@@ -776,6 +776,24 @@ describe('showcase', () => {
     expect(screen.getByRole('group', { name: `Province: ${name}` })).toBe(map)
   })
 
+  it('uses the active province filter for the default Comuni province', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const levels = within(screen.getByRole('group', { name: 'Livello territoriale' }))
+    fireEvent.click(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lazio' }))
+    fireEvent.click(levels.getByRole('button', { name: 'Province' }))
+    await screen.findByRole('group', { name: 'Province: Lazio' })
+    const types = within(screen.getByRole('group', { name: 'Tipo di provincia' }))
+    fireEvent.click(types.getByRole('button', { name: 'Città metropolitane' }))
+    fireEvent.click(levels.getByRole('button', { name: 'Comuni' }))
+    expect(await screen.findByRole('group', { name: 'Comuni: Roma' })).toBeDefined()
+
+    fireEvent.click(levels.getByRole('button', { name: 'Province' }))
+    const restoredTypes = within(screen.getByRole('group', { name: 'Tipo di provincia' }))
+    expect(restoredTypes.getByRole('button', { name: 'Città metropolitane', pressed: true })).toBeDefined()
+    expect(within(screen.getByRole('group', { name: 'Province: Lazio' })).getByRole('button', { name: 'Roma', pressed: true })).toBeDefined()
+  })
+
   it('keeps the region picker usable when no provinces are available for Comuni', async () => {
     vi.spyOn(provinceMaps, 'loadProvinces').mockResolvedValueOnce({ regionCode: regions[0].istatCode, viewBox: '0 0 100 100', provinces: [] })
     history.replaceState(null, '', '#maps')

@@ -41,9 +41,9 @@ export default function ProvinceExplorer({
   const failed = current !== undefined && !map
   const provinces = map?.provinces ?? []
   const selected = provinces.find((province) => province.istatCode === provinceCode)
-  const municipalityProvince = selected ?? provinces[0]
-  const hovered = provinces.find((province) => province.istatCode === hoveredCode)
   const visible = filter ? provinces.filter((province) => province.type === filter) : provinces
+  const municipalityProvince = selected ?? visible[0] ?? provinces[0]
+  const hovered = provinces.find((province) => province.istatCode === hoveredCode)
   const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
   const { tabStop, setActive, moveFocus } = useMapRovingFocus(municipalities ? [] : visible.map(({ id }) => id), selected?.id)
 
