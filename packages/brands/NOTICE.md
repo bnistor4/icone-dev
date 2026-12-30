@@ -162,6 +162,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | FIDAL | Federazione Italiana di Atletica Leggera |
 | FIGC | Federazione Italiana Giuoco Calcio |
 | Fiscozen | Fiscozen S.p.A. |
+| Flaskk | Flaskk S.r.l. |
 | Fratelli Carli | Fratelli Carli S.p.A. |
 | Gaggia | Koninklijke Philips N.V. |
 | Gallerie degli Uffizi | Gallerie degli Uffizi |
@@ -284,6 +285,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Il Post | Il Post S.r.l. |
 | Il Sole 24 Ore | Il Sole 24 Ore S.p.A. |
 | iliad | Iliad Italia S.p.A. |
+| illimity | Banca Ifis S.p.A. (successore di illimity Bank S.p.A.) |
 | illy | illycaffè S.p.A. |
 | INAF | Istituto Nazionale di Astrofisica |
 | INAIL | Istituto Nazionale per l'Assicurazione contro gli Infortuni sul Lavoro |
@@ -333,6 +335,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Menarini | A. Menarini Industrie Farmaceutiche Riunite S.r.l. |
 | Metaview | Metaview Labs Inc. |
 | Metriks AI | Metriks AI S.p.A. Società Benefit |
+| MicThera | MicThera Sagl |
 | Mila | Latte Montagna Alto Adige |
 | Milano Linate | SEA S.p.A. |
 | Milano Malpensa | SEA S.p.A. |
@@ -351,6 +354,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Nazionale italiana di calcio | Federazione Italiana Giuoco Calcio |
 | Nebuly | Nebuly S.r.l. |
 | Netsec | Barbican SAS |
+| newcleo | newcleo plc |
 | Niulinx | Niulinx S.p.A. |
 | Nordica | Tecnica Group S.p.A. |
 | Notion | Notion Labs, Inc. |
@@ -437,6 +441,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | ProntoPro | ProntoPro S.r.l. |
 | Prysmian | Prysmian S.p.A. |
 | Qomodo | Qomodo S.r.l. |
+| QSENSATO | QSENSATO S.r.l. |
 | Radio Deejay | GEDI Gruppo Editoriale S.p.A. |
 | Radio 105 | RadioMediaset S.p.A. |
 | Rai | RAI - Radiotelevisione italiana S.p.A. |
@@ -582,6 +587,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Vespa | Piaggio & C. S.p.A. |
 | Virgilio | Italiaonline S.p.A. |
 | Voiello | Barilla G. e R. Fratelli S.p.A. |
+| VoiSmart | VoiSmart S.r.l. |
 | Vouched | Vouched |
 | Walliance | Walliance SIM S.p.A. |
 | Webuild | Webuild S.p.A. |
@@ -593,6 +599,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | xFarm | xFarm Technologies SA |
 | Yamamay | Inticom S.p.A. |
 | YOLO Group | YOLO Group S.p.A. |
+| YOOX | YOOX NET-A-PORTER GROUP S.p.A. |
 | Young Platform | Young Platform S.p.A. |
 | Zapier | Zapier, Inc. |
 | Zegna | Consitex S.A. |

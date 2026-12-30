@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-newcleo",
+  "type": "registry:component",
+  "title": "newcleo",
+  "description": "newcleo (Energia): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Energia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/newcleo-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). newcleo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N\nexport function NewcleoLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>newcleo</title>\n      <g transform=\"matrix(0.182595181 0 0 0.182595181 -11.87569908 -212.3143461)\">\n      <path d=\"M74.068 1222.84L79.94 1222.84L79.441 1225.188C80.818 1223.798 82.644 1222.469 85.024 1222.469C88.608 1222.469 90.216 1224.786 89.403 1228.618L87.077 1239.556L81.238 1239.556L83.161 1230.503C83.556 1228.648 82.839 1227.66 81.387 1227.66C79.936 1227.66 78.705 1228.648 78.311 1230.503L76.386 1239.556L70.515 1239.556L74.068 1222.84\"/>\n      <path d=\"M101.166 1229.823C101.344 1227.969 100.482 1226.794 98.875 1226.794C97.299 1226.794 96.061 1227.969 95.327 1229.823L101.166 1229.823M89.486 1231.276L89.5 1231.213C90.532 1226.362 94.851 1222.469 99.794 1222.469C105.541 1222.469 107.299 1226.705 106.255 1231.616C106.175 1231.989 106.085 1232.418 105.967 1232.82L94.789 1232.82C94.858 1234.674 95.965 1235.57 97.82 1235.57C99.271 1235.57 100.427 1235.072 101.889 1233.871L104.555 1236.559C102.508 1238.63 99.945 1239.958 96.603 1239.958C91.349 1239.958 88.39 1236.435 89.486 1231.276\"/>\n      <path d=\"M106.8943 1222.84L112.6103 1222.84L113.0173 1231.245L117.4133 1222.773L122.2333 1222.773L123.0153 1231.302L127.0703 1222.83L132.7253 1222.83L123.9853 1239.68L118.9173 1239.68L118.0523 1230.967L113.4183 1239.68L108.4133 1239.68L106.8943 1222.84\"/>\n      <path d=\"M130.641 1231.276L130.641 1231.214C130.641 1226.486 134.288 1222.5 139.571 1222.5C143.032 1222.5 145.257 1223.983 146.71 1226.208L142.753 1229.174C141.918 1228.093 141.022 1227.413 139.638 1227.413C137.722 1227.413 136.332 1229.082 136.332 1231.15L136.332 1231.211C136.332 1233.343 137.691 1235.012 139.67 1235.012C141.121 1235.012 141.987 1234.363 142.882 1233.282L146.807 1236.125C145.231 1238.442 143.069 1239.956 139.392 1239.956C134.319 1239.958 130.641 1236.004 130.641 1231.276\"/>\n      <path d=\"M147.592 1239.557L153.432 1239.557 153.432 1217 147.592 1217Z\"/>\n      <path d=\"M166.1408 1229.823C165.9248 1227.969 164.8118 1226.794 163.2048 1226.794C161.6288 1226.794 160.6408 1227.969 160.3008 1229.823L166.1408 1229.823M154.7688 1231.276L154.7688 1231.213C154.7688 1226.362 158.2568 1222.469 163.2048 1222.469C168.9528 1222.469 171.6088 1226.705 171.6088 1231.616C171.6088 1231.989 171.6088 1232.418 171.5788 1232.82L160.3928 1232.82C160.8558 1234.674 162.1538 1235.57 164.0058 1235.57C165.4578 1235.57 166.5088 1235.072 167.7128 1233.871L170.9518 1236.559C169.3448 1238.63 167.0588 1239.958 163.7268 1239.958C158.4778 1239.958 154.7688 1236.435 154.7688 1231.276\"/>\n      <path d=\"M185.3141 1231.276L185.3141 1231.214C185.3141 1229.143 183.8311 1227.413 181.7301 1227.413C179.5981 1227.413 178.2411 1229.082 178.2411 1231.15L178.2411 1231.211C178.2411 1233.251 179.7241 1234.981 181.7951 1234.981C183.9241 1234.984 185.3141 1233.284 185.3141 1231.276M172.5531 1231.276L172.5531 1231.214C172.5531 1226.425 176.4461 1222.469 181.7921 1222.469C187.1381 1222.469 191.0001 1226.394 191.0001 1231.153L191.0001 1231.214C191.0001 1236.004 187.0761 1239.958 181.7301 1239.958C176.4151 1239.958 172.5531 1236.061 172.5531 1231.276\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). newcleo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "newcleo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N",
+    "provider": "Official brand asset",
+    "source": "https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}

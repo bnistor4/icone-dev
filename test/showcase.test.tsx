@@ -337,10 +337,16 @@ describe('verticals', () => {
     expect(verticalsOf('moneyfarm')).toEqual(['Finanza', 'Startup italiane'])
     expect(verticalsOf('exein')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
     expect(verticalsOf('dataimed')).toEqual(['Sanità', 'Startup italiane'])
+    expect(verticalsOf('newcleo')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
+    expect(verticalsOf('qsensato')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
+    expect(verticalsOf('flaskk')).toEqual(['Food & DOP', 'Startup italiane'])
     for (const name of ['notion', 'vercel', 'scalestack', 'netsec', 'enel', 'moka', 'airtable', 'classiq', 'traveltribe', 'workgroup']) {
       expect(verticalsOf(name)).not.toContain('Startup italiane')
     }
-    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(97)
+    for (const name of ['illimity', 'micthera', 'voismart', 'yoox']) {
+      expect(verticalsOf(name)).not.toContain('Startup italiane')
+    }
+    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(100)
   })
 })
 
@@ -620,7 +626,7 @@ describe('showcase', () => {
     const u = user()
     render(<App />)
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    await u.click(categories.getByRole('button', { name: 'Startup italiane 97' }))
+    await u.click(categories.getByRole('button', { name: 'Startup italiane 100' }))
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
     await u.click(categories.getByRole('button', { name: /^Finanza / }))
@@ -632,7 +638,7 @@ describe('showcase', () => {
     render(<App />)
     await u.type(screen.getByLabelText('Cerca'), 'Startup italiane')
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    expect(categories.getByRole('button', { name: 'Startup italiane 97' })).toBeDefined()
+    expect(categories.getByRole('button', { name: 'Startup italiane 100' })).toBeDefined()
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
   })
