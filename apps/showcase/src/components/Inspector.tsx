@@ -162,7 +162,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               {official && <button className="button" type="button" aria-pressed={monochrome} onClick={() => setMonochrome(!monochrome)}>Anteprima monocromatica</button>}
             </div>}
             {asset.kind === 'icon' && (
-              <button className="button replay" type="button" onClick={() => setReplay(replay + 1)}>Riproduci stroke-draw</button>
+              <button className="button replay" type="button" onClick={() => setReplay((value) => value + 1)}>Riproduci stroke-draw</button>
             )}
           </div>
           <div className="inspector-body">

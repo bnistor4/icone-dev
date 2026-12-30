@@ -42,15 +42,17 @@ export function Sidebar({ open, tab, vertical, counts, total, onJump, onSelect, 
           </button>
         ))}
       </nav>
-      <div className="eyebrow">Per caso d’uso</div>
-      <button type="button" aria-pressed={!vertical} onClick={() => onSelect('')}>
-        Tutte <span className="count">{total}</span>
-      </button>
-      {verticals.filter((name) => counts.has(name) || name === vertical).map((name) => (
-        <button key={name} type="button" aria-pressed={vertical === name} onClick={() => onSelect(name)}>
-          {glyph(verticalIcons[name])}{name} <span className="count">{counts.get(name) ?? 0}</span>
+      {tab !== 'kits' && <>
+        <div className="eyebrow">Per caso d’uso</div>
+        <button type="button" aria-pressed={!vertical} onClick={() => onSelect('')}>
+          Tutte <span className="count">{total}</span>
         </button>
-      ))}
+        {verticals.filter((name) => counts.has(name) || name === vertical).map((name) => (
+          <button key={name} type="button" aria-pressed={vertical === name} onClick={() => onSelect(name)}>
+            {glyph(verticalIcons[name])}{name} <span className="count">{counts.get(name) ?? 0}</span>
+          </button>
+        ))}
+      </>}
     </aside>
   )
 }
