@@ -4,30 +4,22 @@ import { downloadBlob, svgBlob } from '../lib/download'
 import { createKits, kitSprite, type Kit } from '../lib/kits'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
-import { Toast, type Feedback } from './Toast'
 
-function KitCard({ kit, sprite, previews }: {
+function KitCard({ kit, sprite, previews, onFeedback }: {
   kit: Kit
   sprite: string
   previews: readonly { id: string; svg: string }[]
+  onFeedback: (message: string) => void
 }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const [feedback, setFeedback] = useState<Feedback | null>(null)
   const filename = `${kit.id}.svg`
   const iconCount = `${kit.assets.length} icone`
-  const onFeedback = (message: string) => setFeedback((previous) => ({ message, id: (previous?.id ?? 0) + 1 }))
 
   useEffect(() => {
     if (status === 'idle') return
     const timer = setTimeout(() => setStatus('idle'), 1500)
     return () => clearTimeout(timer)
   }, [status])
-
-  useEffect(() => {
-    if (!feedback) return
-    const timer = setTimeout(() => setFeedback(null), 2400)
-    return () => clearTimeout(timer)
-  }, [feedback])
 
   const download = () => {
     try {
@@ -38,7 +30,7 @@ function KitCard({ kit, sprite, previews }: {
       return
     }
     setStatus('copied')
-    onFeedback(`Scaricato ${filename} (${iconCount})`)
+    onFeedback(`Scaricato ${filename}`)
   }
 
   return (
@@ -51,17 +43,16 @@ function KitCard({ kit, sprite, previews }: {
       <p>{kit.description}</p>
       <div className="actions">
         <CopyButton label="Copia SVG" describe={`Copia SVG ${kit.title}`} text={sprite}
-          onFeedback={onFeedback} feedbackMessage={`Copiato ${kit.title} (${iconCount} SVG)`} />
+          onFeedback={onFeedback} feedbackMessage={`Copiato ${filename}`} />
         <button className={`button ${status}`} type="button" aria-label={`Scarica .svg (${filename}, ${kit.title})`} onClick={download}>
           <span>{status === 'idle' ? 'Scarica .svg' : status === 'copied' ? 'Scaricato ✓' : 'Errore'}</span>
         </button>
       </div>
-      <Toast feedback={feedback} inline />
     </article>
   )
 }
 
-export function KitsStrip({ officialBrands }: { officialBrands: readonly Asset[] }) {
+export function KitsStrip({ officialBrands, onFeedback }: { officialBrands: readonly Asset[]; onFeedback: (message: string) => void }) {
   const preparedKits = useMemo(() => createKits(officialBrands).map((kit) => ({
     kit,
     sprite: kitSprite(kit),
@@ -74,7 +65,7 @@ export function KitsStrip({ officialBrands }: { officialBrands: readonly Asset[]
     <>
       <div className="kits-grid">
         {preparedKits.map(({ kit, sprite, previews }) => (
-          <KitCard key={kit.id} {...{ kit, sprite, previews }} />
+          <KitCard key={kit.id} {...{ kit, sprite, previews, onFeedback }} />
         ))}
       </div>
       <p className="notice catalog-notice">

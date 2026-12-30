@@ -666,7 +666,7 @@ describe('showcase', () => {
     await u.click(download)
     expect(download.textContent).toBe('Errore')
     expect(download.classList.contains('failed')).toBe(true)
-    expect(within(download.closest('article')!).getByRole('status').textContent).toBe('Impossibile scaricare regioni-italia.svg')
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare regioni-italia.svg')
   })
 
   it.each([
@@ -681,6 +681,7 @@ describe('showcase', () => {
     render(<App />)
     const section = within(screen.getByRole('region', { name: 'Kits' }))
     const card = within(section.getByRole('heading', { name: title }).closest('article')!)
+    const toast = screen.getByRole('status')
     const copy = card.getByRole('button', { name: `Copia SVG ${title}` })
     const download = card.getByRole('button', { name: `Scarica .svg (${filename}, ${title})` })
 
@@ -689,6 +690,7 @@ describe('showcase', () => {
     expect(copy.textContent).toBe('Copia SVG')
     expect(download.textContent).toBe('Scarica .svg')
     expect(card.queryByRole('status')).toBeNull()
+    expect(toast.textContent).toBe('')
 
     await u.click(copy)
     const sprite = new DOMParser().parseFromString(await navigator.clipboard.readText(), 'image/svg+xml')
@@ -697,15 +699,16 @@ describe('showcase', () => {
     expect(sprite.querySelectorAll('svg > defs > symbol')).toHaveLength(count)
     expect(sprite.querySelector('symbol')?.id).toBe(firstId)
     expect(copy.textContent).toBe('Copiato ✓')
-    const toast = card.getByRole('status')
-    expect(toast.textContent).toBe(`Copiato ${title} (${count} icone SVG)`)
+    expect(card.queryByRole('status')).toBeNull()
+    expect(toast.textContent).toBe(`Copiato ${filename}`)
     expect(toast.querySelector('.toast')?.getAttribute('data-copied')).toBe('true')
 
     await u.click(download)
     expect(files).toEqual([filename])
     expect(download.textContent).toBe('Scaricato ✓')
     expect(download.classList.contains('copied')).toBe(true)
-    expect(toast.textContent).toBe(`Scaricato ${filename} (${count} icone)`)
+    expect(card.queryByRole('status')).toBeNull()
+    expect(toast.textContent).toBe(`Scaricato ${filename}`)
     expect(toast.querySelector('.toast')?.getAttribute('data-copied')).toBe('false')
 
     await waitFor(() => expect(download.textContent).toBe('Scarica .svg'), { timeout: 2000 })

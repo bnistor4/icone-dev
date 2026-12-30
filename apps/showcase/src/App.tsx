@@ -478,7 +478,7 @@ export function App() {
                 <h2 id="kits-title" tabIndex={-1}>Kits</h2>
               </div>
               <p className="kit-intro">Copia tutte le icone del kit o scaricale in un unico file SVG.</p>
-              {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} /> : brandLoading}
+              {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} /> : brandLoading}
             </section>}
             {!showKits && !showIcons && !showBrands && !showMaps && (
               <section className="empty">
