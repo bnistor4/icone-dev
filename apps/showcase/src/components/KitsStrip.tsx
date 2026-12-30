@@ -45,7 +45,7 @@ function KitCard({ kit, sprite, previews, onFeedback }: {
       <div className="actions">
         <CopyButton label="Copia sprite" describe={`Copia sprite SVG ${kit.title}`} text={sprite}
           onFeedback={onFeedback} feedbackMessage={`Copiato sprite ${kit.title} (${symbolCount})`} />
-        <button className={`button ${status}`} type="button" aria-label={`Scarica ${filename} (${kit.title})`} onClick={download}>
+        <button className={`button ${status}`} type="button" aria-label={`Scarica .svg (${filename}, ${kit.title})`} onClick={download}>
           <span>{status === 'idle' ? 'Scarica .svg' : status === 'copied' ? 'Scaricato ✓' : 'Errore'}</span>
         </button>
       </div>
