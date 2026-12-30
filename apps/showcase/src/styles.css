@@ -2,6 +2,18 @@
 @import './effects.css';
 
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+
+@supports (scrollbar-color: auto) {
+  * { scrollbar-width: thin; scrollbar-color: var(--ink-4) var(--surface); }
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: var(--space-2); height: var(--space-2); }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--ink-4); border-radius: var(--radius-control); }
+}
+
 body { margin: 0; background: var(--bg); color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); }
 h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: var(--tracking-tight); margin: 0; }
 a { color: inherit; }
@@ -412,7 +424,6 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .inspector-inner { display: flex; flex-direction: column; height: 100%; }
 .inspector::backdrop { background: rgb(14 14 15 / 44%); backdrop-filter: blur(3px); }
-body:has(.inspector[open]) { overflow: hidden; }
 .inspector-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; }
 .inspector-head h2 { font-size: var(--text-2xl); }
 .inspector-columns {
@@ -461,7 +472,6 @@ body:has(.inspector[open]) { overflow: hidden; }
 .code-head > .button:hover { background: var(--accent-hover); }
 .code-panel pre {
   flex: 1; min-height: 0; margin: 0; padding: 10px 12px 10px 0; overflow: auto; counter-reset: line;
-  scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent;
   font-size: var(--text-xs); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
 }
 .code-panel pre:focus-visible { outline-offset: -2px; }
@@ -514,10 +524,9 @@ body:has(.inspector[open]) { overflow: hidden; }
   width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0;
   border: 1px solid var(--panel-border); border-radius: var(--panel-radius);
   color: var(--ink); background: var(--bg); box-shadow: var(--shadow-dialog);
-  overflow: auto; scrollbar-width: none; overscroll-behavior: contain;
+  overflow: auto; overscroll-behavior: contain;
 }
 .request-dialog::backdrop { background: rgb(14 14 15 / 44%); backdrop-filter: blur(3px); }
-body:has(.request-dialog[open]) { overflow: hidden; }
 .request-head {
   position: relative; display: flex; align-items: start; justify-content: space-between; gap: 12px;
   padding: 18px; border-bottom: 1px solid var(--line); background: var(--surface);
