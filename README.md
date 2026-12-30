@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bnistor4/icone-dev/stargazers"><img src="https://img.shields.io/github/stars/bnistor4/icone-dev?style=flat-square" alt="GitHub stars"></a>
+  <a href="https://github.com/bnistor4/icone-dev"><img src="https://img.shields.io/github/stars/bnistor4/icone-dev?style=flat-square" alt="GitHub stars"></a>
   <a href="https://github.com/bnistor4/icone-dev/actions/workflows/ci.yml"><img src="https://github.com/bnistor4/icone-dev/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT code license"></a>
   <a href="https://www.npmjs.com/package/@icone-dev/icons"><img src="https://img.shields.io/npm/v/%40icone-dev%2Ficons?label=icons&amp;style=flat-square" alt="@icone-dev/icons npm version"></a>
