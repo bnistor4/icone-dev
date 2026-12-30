@@ -297,7 +297,15 @@ export function App() {
       })),
     }
   }, [collection, collectionBrands, collectionIcons, query])
-  const matchingMapCount = foundRegions.length + foundProvinces.length + foundIslands.length
+  const { visibleRegions, visibleProvinces, visibleIslands } = useMemo(() => {
+    const includes = (code: string) => !area || painting || area.regionCodes.includes(code)
+    return {
+      visibleRegions: foundRegions.filter(({ istatCode }) => includes(istatCode)),
+      visibleProvinces: foundProvinces.filter(({ regionCode }) => includes(regionCode)),
+      visibleIslands: foundIslands.filter(({ regionCode }) => includes(regionCode)),
+    }
+  }, [area, foundRegions, foundProvinces, foundIslands, painting])
+  const matchingMapCount = visibleRegions.length + visibleProvinces.length + visibleIslands.length
   const { scopedMatches, verticalCounts } = useMemo(() => {
     const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
       : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
@@ -325,8 +333,6 @@ export function App() {
     })
   }, [brands, matchedBrandSummaries])
   const mapCount = !vertical || vertical === mapVertical ? matchingMapCount : 0
-  const visibleRegions = useMemo(() => area && !painting
-    ? foundRegions.filter((region) => area.regionCodes.includes(region.istatCode)) : foundRegions, [area, foundRegions, painting])
   const counts = {
     all: iconsShown.length + matchedBrandSummaries.length + mapCount,
     icons: iconsShown.length,
@@ -498,7 +504,7 @@ export function App() {
                   disabled={visibleRegions.length === 0}
                   onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
               </div>
-              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={foundProvinces} matchingIslands={foundIslands}
+              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}

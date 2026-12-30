@@ -88,11 +88,15 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
     returningFromProvinces.current = { code: provinceView?.code }
     setProvinceView(null)
   }
-  const chooseIsland = (slug: string | null) => {
+  const inspectMap = (regionCode?: string) => {
+    if (painting && regionCode && area && !area.regionCodes.includes(regionCode)) onAreaChange(null)
+    onPaintingChange(false)
+  }
+  const chooseIsland = (slug: string | null, regionCode?: string) => {
     setProvinceView(null)
     setBrowsingIslands(true)
     setIslandSlug(slug)
-    onPaintingChange(false)
+    inspectMap(regionCode)
   }
 
   const options = variant === 'small' ? { variant } : undefined
@@ -189,7 +193,7 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
                     <button type="button" data-province-code={province.istatCode}
                       onClick={() => {
                         setProvinceView({ region, code: province.istatCode })
-                        onPaintingChange(false)
+                        inspectMap(province.regionCode)
                       }}>{province.name} · {province.abbreviation}</button>
                   </li>
                 })}
@@ -200,8 +204,8 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
             <>
               <h3>Isole e arcipelaghi</h3>
               <ul className="region-list" aria-label="Isole e arcipelaghi trovati">
-                {matchingIslands.map(({ id, slug, name }) => (
-                  <li key={id}><button type="button" onClick={() => chooseIsland(slug)}>{name}</button></li>
+                {matchingIslands.map(({ id, slug, name, regionCode }) => (
+                  <li key={id}><button type="button" onClick={() => chooseIsland(slug, regionCode)}>{name}</button></li>
                 ))}
               </ul>
             </>
