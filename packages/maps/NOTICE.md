@@ -16,6 +16,12 @@ Province geometry and territorial data (`svg/provinces/`, `src/province-data/`):
 Web Mercator, simplified, and small islands removed. The 2026 edition includes the
 Sardinian reform effective 1 January 2026, bringing the nationwide total to 110 units.
 
+Municipality geometry and territorial data (`src/municipality-data/`):
+© [ISTAT](https://www.istat.it/), [generalized Com boundaries, 1 January 2026](https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to
+Web Mercator and simplified. This edition includes 7,896 municipalities in 110
+province-level units and 20 regions.
+
 Territorial metadata (`src/territory.ts`): © ISTAT, [Elenco dei comuni italiani](https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx)
 (21 February 2026 edition, including the Sardinian recoding effective 1 January 2026)
 and [2021 locality points](https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/)

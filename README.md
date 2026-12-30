@@ -16,7 +16,7 @@ mappa interattiva delle regioni) e quattro pacchetti separati:
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 267 icone originali a tema italiano | MIT |
 | [`@italia-svg/brands`](packages/brands) | 350 loghi di marchi italiani | Codice MIT; **i loghi sono marchi dei titolari** ([NOTICE](packages/brands/NOTICE.md)) |
-| [`@italia-svg/maps`](packages/maps) | Le 20 regioni, con componente React, e 110 unità provinciali | Codice MIT; confini CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
+| [`@italia-svg/maps`](packages/maps) | 20 regioni, con componente React, 110 unità provinciali e 7.896 comuni caricati per regione su richiesta | Codice MIT; confini ISTAT CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 | [`@italia-svg/mcp`](packages/mcp) | Server MCP su stdio per tutti gli asset | Server MIT; si applicano le licenze degli asset |
 
 Prima della prima pubblicazione su npm, usa i pacchetti da questo repository.
@@ -50,7 +50,7 @@ interactive region map) and four separate packages:
 | --- | --- | --- |
 | [`@italia-svg/icons`](packages/icons) | 267 original Italian-themed icons | MIT |
 | [`@italia-svg/brands`](packages/brands) | 350 Italian brand logos | MIT code; **logos are trademarks of their owners** ([NOTICE](packages/brands/NOTICE.md)) |
-| [`@italia-svg/maps`](packages/maps) | The 20 regions, with a React component, and 110 province-level units | MIT code; boundaries CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
+| [`@italia-svg/maps`](packages/maps) | 20 regions, with a React component, 110 province-level units, and 7,896 municipalities loaded by region on demand | MIT code; ISTAT boundaries CC BY 4.0 ([NOTICE](packages/maps/NOTICE.md)) |
 | [`@italia-svg/mcp`](packages/mcp) | Stdio MCP server for all assets | MIT server; asset terms still apply |
 
 Before the first npm release, use the packages from this repository.

@@ -1,7 +1,7 @@
 {
   "name": "@italia-svg/maps",
   "version": "0.1.0",
-  "description": "SVG maps of the Italian regions and provinces",
+  "description": "SVG maps of the Italian regions, provinces and municipalities",
   "license": "SEE LICENSE IN NOTICE.md",
   "type": "module",
   "sideEffects": false,
@@ -11,6 +11,7 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./provinces": { "types": "./dist/provinces.d.ts", "default": "./dist/provinces.js" },
+    "./municipalities": { "types": "./dist/municipalities.d.ts", "default": "./dist/municipalities.js" },
     "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
