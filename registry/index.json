@@ -4884,6 +4884,22 @@
       ]
     },
     {
+      "name": "brand-airtable",
+      "type": "registry:component",
+      "title": "Airtable",
+      "description": "Airtable (Tech): SVG React component. CC0 1.0.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/airtable-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-algida",
       "type": "registry:component",
       "title": "Algida",
@@ -5151,6 +5167,22 @@
       "files": [
         {
           "path": "registry/italia-svg/arst-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-artcraft",
+      "type": "registry:component",
+      "title": "ArtCraft",
+      "description": "ArtCraft (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/artcraft-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6164,6 +6196,22 @@
       ]
     },
     {
+      "name": "brand-circuit-mind",
+      "type": "registry:component",
+      "title": "Circuit Mind",
+      "description": "Circuit Mind (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/circuit-mind-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-circumvesuviana",
       "type": "registry:component",
       "title": "Circumvesuviana",
@@ -6191,6 +6239,22 @@
       "files": [
         {
           "path": "registry/italia-svg/cirio-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-classiq",
+      "type": "registry:component",
+      "title": "Classiq",
+      "description": "Classiq (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/classiq-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6548,6 +6612,22 @@
       ]
     },
     {
+      "name": "brand-dataimed",
+      "type": "registry:component",
+      "title": "DatAIMed",
+      "description": "DatAIMed (Sanità): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dataimed-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-datalogic",
       "type": "registry:component",
       "title": "Datalogic",
@@ -6607,6 +6687,22 @@
       "files": [
         {
           "path": "registry/italia-svg/de-rosa-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-dealroom",
+      "type": "registry:component",
+      "title": "Dealroom",
+      "description": "Dealroom (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dealroom-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6692,6 +6788,22 @@
       ]
     },
     {
+      "name": "brand-depthfirst",
+      "type": "registry:component",
+      "title": "depthfirst",
+      "description": "depthfirst (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/depthfirst-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-despar",
       "type": "registry:component",
       "title": "Despar",
@@ -6751,6 +6863,22 @@
       "files": [
         {
           "path": "registry/italia-svg/diasorin-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-docebo",
+      "type": "registry:component",
+      "title": "Docebo",
+      "description": "Docebo (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/docebo-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7071,6 +7199,38 @@
       "files": [
         {
           "path": "registry/italia-svg/eurospin-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-even-healthcare",
+      "type": "registry:component",
+      "title": "Even Healthcare",
+      "description": "Even Healthcare (Sanità): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/even-healthcare-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-everli",
+      "type": "registry:component",
+      "title": "Everli",
+      "description": "Everli (GDO): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "GDO"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/everli-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -7668,6 +7828,22 @@
       ]
     },
     {
+      "name": "brand-generative-bionics",
+      "type": "registry:component",
+      "title": "Generative Bionics",
+      "description": "Generative Bionics (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/generative-bionics-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-genertel",
       "type": "registry:component",
       "title": "Genertel",
@@ -7919,6 +8095,22 @@
       "files": [
         {
           "path": "registry/italia-svg/gumloop-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-hanover-park",
+      "type": "registry:component",
+      "title": "Hanover Park",
+      "description": "Hanover Park (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/hanover-park-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -8772,6 +8964,22 @@
       ]
     },
     {
+      "name": "brand-learnn",
+      "type": "registry:component",
+      "title": "Learnn",
+      "description": "Learnn (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/learnn-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-legea",
       "type": "registry:component",
       "title": "Legea",
@@ -9316,6 +9524,22 @@
       ]
     },
     {
+      "name": "brand-miro",
+      "type": "registry:component",
+      "title": "Miro",
+      "description": "Miro (Tech): SVG React component. CC0 1.0.",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/miro-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-miscusi",
       "type": "registry:component",
       "title": "Miscusi",
@@ -9732,6 +9956,22 @@
       ]
     },
     {
+      "name": "brand-nebuly",
+      "type": "registry:component",
+      "title": "Nebuly",
+      "description": "Nebuly (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nebuly-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-netsec",
       "type": "registry:component",
       "title": "Netsec",
@@ -9775,6 +10015,22 @@
       "files": [
         {
           "path": "registry/italia-svg/nexive-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-niulinx",
+      "type": "registry:component",
+      "title": "Niulinx",
+      "description": "Niulinx (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/niulinx-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9919,6 +10175,22 @@
       "files": [
         {
           "path": "registry/italia-svg/open-fiber-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-openclaw",
+      "type": "registry:component",
+      "title": "OpenClaw",
+      "description": "OpenClaw (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/openclaw-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -10180,6 +10452,22 @@
       ]
     },
     {
+      "name": "brand-planckian",
+      "type": "registry:component",
+      "title": "Planckian",
+      "description": "Planckian (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/planckian-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-planky",
       "type": "registry:component",
       "title": "Planky",
@@ -10276,6 +10564,22 @@
       ]
     },
     {
+      "name": "brand-postpickr",
+      "type": "registry:component",
+      "title": "Postpickr",
+      "description": "Postpickr (Media): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Media"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/postpickr-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-prada",
       "type": "registry:component",
       "title": "Prada",
@@ -10319,6 +10623,22 @@
       "files": [
         {
           "path": "registry/italia-svg/profound-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-promethence",
+      "type": "registry:component",
+      "title": "Promethence",
+      "description": "Promethence (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/promethence-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -10548,6 +10868,22 @@
       ]
     },
     {
+      "name": "brand-ratepay",
+      "type": "registry:component",
+      "title": "Ratepay",
+      "description": "Ratepay (Pagamenti): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Pagamenti"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ratepay-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-rcs",
       "type": "registry:component",
       "title": "RCS MediaGroup",
@@ -10724,6 +11060,22 @@
       ]
     },
     {
+      "name": "brand-rotonium",
+      "type": "registry:component",
+      "title": "Rotonium",
+      "description": "Rotonium (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rotonium-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-rougetx",
       "type": "registry:component",
       "title": "RougeTx",
@@ -10767,6 +11119,22 @@
       "files": [
         {
           "path": "registry/italia-svg/rugby-italia-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-rulen",
+      "type": "registry:component",
+      "title": "Rulen",
+      "description": "Rulen (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rulen-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -11428,6 +11796,22 @@
       ]
     },
     {
+      "name": "brand-starting-finance",
+      "type": "registry:component",
+      "title": "Starting Finance",
+      "description": "Starting Finance (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/starting-finance-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-stmicroelectronics",
       "type": "registry:component",
       "title": "STMicroelectronics",
@@ -11748,6 +12132,22 @@
       ]
     },
     {
+      "name": "brand-testersuite",
+      "type": "registry:component",
+      "title": "Testersuite",
+      "description": "Testersuite (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/testersuite-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-textyess",
       "type": "registry:component",
       "title": "TextYess",
@@ -11759,6 +12159,22 @@
       "files": [
         {
           "path": "registry/italia-svg/textyess-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-thinking-machines",
+      "type": "registry:component",
+      "title": "Thinking Machines Lab",
+      "description": "Thinking Machines Lab (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/thinking-machines-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -11908,6 +12324,22 @@
       ]
     },
     {
+      "name": "brand-toolhouse",
+      "type": "registry:component",
+      "title": "Toolhouse",
+      "description": "Toolhouse (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/toolhouse-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-tor-vergata",
       "type": "registry:component",
       "title": "Università di Roma Tor Vergata",
@@ -11967,6 +12399,22 @@
       "files": [
         {
           "path": "registry/italia-svg/translated-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-traveltribe",
+      "type": "registry:component",
+      "title": "TravelTribe",
+      "description": "TravelTribe (Turismo): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Turismo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/traveltribe-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -12740,6 +13188,22 @@
       ]
     },
     {
+      "name": "brand-workgroup",
+      "type": "registry:component",
+      "title": "WorkGroup",
+      "description": "WorkGroup (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/workgroup-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-xfarm",
       "type": "registry:component",
       "title": "xFarm",
@@ -12767,6 +13231,22 @@
       "files": [
         {
           "path": "registry/italia-svg/yamamay-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-yolo-group",
+      "type": "registry:component",
+      "title": "YOLO Group",
+      "description": "YOLO Group (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/yolo-group-logo.tsx",
           "type": "registry:component"
         }
       ]

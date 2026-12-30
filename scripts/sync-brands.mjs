@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import * as simpleIcons from 'simple-icons'
 
 const italianBrands = {
+  airtable: { category: 'Tech', tags: ['database', 'no-code', 'collaborazione'] },
   arduino: { category: 'Tech', tags: ['elettronica', 'hardware', 'ivrea'] },
   chartmogul: { category: 'Tech', tags: ['analytics', 'saas', 'abbonamenti'] },
   cursor: { category: 'Tech', tags: ['editor', 'codice', 'ai'] },
@@ -20,6 +21,7 @@ const italianBrands = {
   lamborghini: { category: 'Motori', tags: ['auto', 'sant agata bolognese'] },
   linear: { category: 'Tech', tags: ['project management', 'issue tracking', 'software'] },
   maserati: { category: 'Motori', tags: ['auto', 'modena'] },
+  miro: { category: 'Tech', tags: ['lavagna digitale', 'collaborazione', 'design'] },
   mistralai: { category: 'Tech', tags: ['ai', 'modelli linguistici', 'software'] },
   notion: { category: 'Tech', tags: ['produttività', 'note', 'collaborazione'] },
   obsidian: { category: 'Tech', tags: ['produttività', 'note', 'markdown'] },

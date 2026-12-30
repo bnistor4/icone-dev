@@ -336,10 +336,11 @@ describe('verticals', () => {
     const verticalsOf = (name: string) => assetVerticals(assets.find((asset) => asset.name === name)!)
     expect(verticalsOf('moneyfarm')).toEqual(['Finanza', 'Startup italiane'])
     expect(verticalsOf('exein')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
-    for (const name of ['notion', 'vercel', 'scalestack', 'netsec', 'enel', 'moka']) {
+    expect(verticalsOf('dataimed')).toEqual(['Sanità', 'Startup italiane'])
+    for (const name of ['notion', 'vercel', 'scalestack', 'netsec', 'enel', 'moka', 'airtable', 'classiq', 'traveltribe', 'workgroup']) {
       expect(verticalsOf(name)).not.toContain('Startup italiane')
     }
-    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(86)
+    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(97)
   })
 })
 
@@ -578,7 +579,7 @@ describe('showcase', () => {
     const u = user()
     render(<App />)
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    await u.click(categories.getByRole('button', { name: 'Startup italiane 86' }))
+    await u.click(categories.getByRole('button', { name: 'Startup italiane 97' }))
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
     await u.click(categories.getByRole('button', { name: /^Finanza / }))
@@ -590,7 +591,7 @@ describe('showcase', () => {
     render(<App />)
     await u.type(screen.getByLabelText('Cerca'), 'Startup italiane')
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    expect(categories.getByRole('button', { name: 'Startup italiane 86' })).toBeDefined()
+    expect(categories.getByRole('button', { name: 'Startup italiane 97' })).toBeDefined()
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
   })

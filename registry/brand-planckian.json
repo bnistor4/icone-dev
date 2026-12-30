@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-planckian",
+  "type": "registry:component",
+  "title": "Planckian",
+  "description": "Planckian (Tech): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/planckian-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Planckian logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.planckian.co/wp-content/themes/planckian/assets/images/planckian.svg\nexport function PlanckianLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Planckian</title>\n      <g transform=\"matrix(0.1476510067 0 0 0.1476510067 1 10.52348993)\">\n      <path d=\"M141.598 5.10597C146.224 5.10597 148.96 7.39084 148.96 11.0863V19.7742H145.66V11.5655C145.66 9.33706 144.306 8.06762 141.598 8.06762C138.891 8.06762 137.537 9.33706 137.537 11.5655V19.7742H134.236V11.0863C134.236 7.39084 136.973 5.10597 141.599 5.10597H141.598ZM62.0786 5.10597C66.592 5.10597 69.4413 7.3344 69.4413 10.804V19.7742H66.141V11.5655C66.141 9.22417 64.7304 7.95474 62.0792 7.95474C59.428 7.95474 58.0174 9.22417 58.0174 11.5655V19.7742H54.7171V10.804C54.7171 7.3344 57.5659 5.10597 62.0797 5.10597H62.0786ZM130.145 19.7742H126.901V17.4329C125.914 18.9846 123.94 20 121.175 20C117.649 20 115.646 18.3637 115.646 15.5714C115.646 11.7348 119.511 11.5378 122.783 11.3403C125.124 11.1992 126.845 11.0863 126.845 9.67572C126.845 8.54739 125.66 7.89884 123.629 7.89884C121.26 7.89884 119.793 8.77317 119.059 10.1837L116.013 9.11183C117.198 6.54473 119.963 5.10651 123.657 5.10651C127.832 5.10651 130.145 6.96806 130.145 9.93026V19.7742ZM121.852 17.2071C124.813 17.2071 126.845 15.9095 126.845 13.8786V13.0607C125.491 13.4276 124.221 13.5405 123.093 13.5969C120.695 13.7662 118.947 13.8509 118.947 15.4585C118.947 16.6997 119.99 17.2071 121.852 17.2071ZM108.933 0V3.32854H112.515V0H108.933ZM109.074 5.38764V19.7737H112.374V5.38764H109.074ZM106.591 5.38764L99.6803 11.1139L106.083 19.7737H101.993L97.2826 13.1448L94.1234 15.7401V19.7737H90.8231V0.112887H94.1234V11.8477L101.655 5.38819H106.591V5.38764ZM80.4423 7.95474C77.7341 7.95474 75.9008 9.61928 75.9008 12.5245C75.9008 15.3733 77.6212 17.1507 80.4141 17.1507C82.4732 17.1507 83.9402 16.1917 84.4759 14.4425L87.6633 15.1193C86.8736 18.1374 84.0525 19.9995 80.3571 19.9995C75.7027 19.9995 72.5999 17.1507 72.5999 12.5245C72.5999 7.87007 75.8156 5.10597 80.3853 5.10597C84.109 5.10597 86.8731 6.9393 87.6633 9.98616L84.4759 10.6629C83.9397 8.91428 82.5014 7.95474 80.4423 7.95474ZM50.626 19.7742H47.3822V17.4329C46.3667 18.9846 44.3923 20 41.6559 20C38.1015 20 36.1271 18.3637 36.1271 15.5714C36.1271 11.7348 39.9919 11.5378 43.2357 11.3403C45.6053 11.1992 47.3257 11.0863 47.3257 9.67572C47.3257 8.54739 46.1409 7.89884 44.0818 7.89884C41.7123 7.89884 40.2735 8.77317 39.5403 10.1837L36.494 9.11183C37.6505 6.54473 40.4434 5.10651 44.1101 5.10651C48.3129 5.10651 50.626 6.96806 50.626 9.93026V19.7742ZM42.3044 17.2071C45.2661 17.2071 47.3257 15.9095 47.3257 13.8786V13.0607C45.9434 13.4276 44.7022 13.5405 43.5456 13.5969C41.1479 13.7662 39.4274 13.8509 39.4274 15.4585C39.4274 16.6997 40.4429 17.2071 42.3044 17.2071ZM28.0524 0.112887H20.013V3.04632H24.7521V19.7737H33.3554V16.8402H28.0524V0.112887ZM17.4606 6.34718C17.4606 10.099 15.0628 13.1454 10.4366 13.1454H3.38498V19.7742H0V0.112887H10.8882C15.0346 0.112887 17.4606 2.67998 17.4606 6.34718ZM3.38444 9.95794H10.2391C12.5522 9.95794 13.9909 8.66028 13.9909 6.51651C13.9909 4.48563 12.6086 3.32908 10.4648 3.32908H3.38498L3.38444 9.95794Z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). Planckian logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.planckian.co/wp-content/themes/planckian/assets/images/planckian.svg",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "Planckian logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.planckian.co/wp-content/themes/planckian/assets/images/planckian.svg",
+    "provider": "Official brand asset",
+    "source": "https://www.planckian.co/wp-content/themes/planckian/assets/images/planckian.svg",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}

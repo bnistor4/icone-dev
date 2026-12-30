@@ -190,6 +190,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Air_Dolomiti_logo.svg",
     "license": "Public domain"
   },
+  "airtable": {
+    "title": "Airtable",
+    "category": "Tech",
+    "tags": [
+      "database",
+      "no-code",
+      "collaborazione"
+    ],
+    "hex": "#18BFFF",
+    "source": "https://airtable.com/newsroom"
+  },
   "algida": {
     "title": "Algida",
     "category": "Alimentari",
@@ -386,6 +397,18 @@
     "hex": "#223362",
     "source": "https://commons.wikimedia.org/wiki/File:ARST_logo.svg",
     "license": "Public domain"
+  },
+  "artcraft": {
+    "title": "ArtCraft",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "creatività",
+      "video"
+    ],
+    "hex": "#4E7BFB",
+    "source": "https://getartcraft.com/artcraft-icon.svg",
+    "license": "Official brand asset"
   },
   "aruba": {
     "title": "Aruba",
@@ -1135,6 +1158,18 @@
     "license": "Official brand asset",
     "minWidth": 64
   },
+  "circuit-mind": {
+    "title": "Circuit Mind",
+    "category": "Tech",
+    "tags": [
+      "elettronica",
+      "hardware",
+      "progettazione"
+    ],
+    "hex": "#2D8AE8",
+    "source": "https://www.circuitmind.io/",
+    "license": "Official brand asset"
+  },
   "circumvesuviana": {
     "title": "Circumvesuviana",
     "category": "Trasporti",
@@ -1157,6 +1192,17 @@
     "hex": "#002856",
     "source": "https://commons.wikimedia.org/wiki/File:Cirio_1856_Logo.svg",
     "license": "Public domain"
+  },
+  "classiq": {
+    "title": "Classiq",
+    "category": "Tech",
+    "tags": [
+      "software",
+      "calcolo quantistico"
+    ],
+    "hex": "#D7F75B",
+    "source": "https://cdn.prod.website-files.com/60000db7a5f449af5e4590ac/60003654676fe148a0178cc2_Logo.svg",
+    "license": "Official brand asset"
   },
   "clay": {
     "title": "Clay",
@@ -1427,6 +1473,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Dallara_logo.svg",
     "license": "Public domain"
   },
+  "dataimed": {
+    "title": "DatAIMed",
+    "category": "Sanità",
+    "tags": [
+      "ai",
+      "salute digitale",
+      "torino",
+      "startup italiana"
+    ],
+    "hex": "#00A19A",
+    "source": "https://www.dataimed.com/",
+    "license": "Official brand asset"
+  },
   "datalogic": {
     "title": "Datalogic",
     "category": "Tech",
@@ -1475,6 +1534,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:De_Rosa_logo.svg",
     "license": "Public domain",
     "minWidth": 76
+  },
+  "dealroom": {
+    "title": "Dealroom",
+    "category": "Finanza",
+    "tags": [
+      "venture capital",
+      "analytics",
+      "startup"
+    ],
+    "hex": "#001234",
+    "source": "https://storage.googleapis.com/dealroom-ecosystems-production/logos/dealroom-blue.svg",
+    "license": "Official brand asset"
   },
   "dedalus": {
     "title": "Dedalus",
@@ -1535,6 +1606,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Depop_logo.svg",
     "license": "Public domain"
   },
+  "depthfirst": {
+    "title": "depthfirst",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "sicurezza informatica",
+      "software"
+    ],
+    "hex": "#0C0C0C",
+    "source": "https://depthfirst.com/uploads/press-kit/depthfirst-logo-kit.zip",
+    "license": "Official brand asset"
+  },
   "despar": {
     "title": "Despar",
     "category": "GDO",
@@ -1580,6 +1663,18 @@
     "hex": "#06255B",
     "source": "https://commons.wikimedia.org/wiki/File:Diasorin_-_logo_(Italy,_2023).svg",
     "license": "Public domain"
+  },
+  "docebo": {
+    "title": "Docebo",
+    "category": "Tech",
+    "tags": [
+      "e-learning",
+      "lms",
+      "formazione"
+    ],
+    "hex": "#06065D",
+    "source": "https://www.docebo.com/wp-content/uploads/sites/2/2026/06/Docebo_Full-Logo_Navy.svg",
+    "license": "Official brand asset"
   },
   "doctronic": {
     "title": "Doctronic",
@@ -1813,6 +1908,30 @@
     "hex": "#0069B1",
     "source": "https://commons.wikimedia.org/wiki/File:Eurospin_New_Logo.svg",
     "license": "Public domain"
+  },
+  "even-healthcare": {
+    "title": "Even Healthcare",
+    "category": "Sanità",
+    "tags": [
+      "assistenza sanitaria",
+      "salute digitale",
+      "india"
+    ],
+    "hex": "#0055FF",
+    "source": "https://even.in/faq/",
+    "license": "Official brand asset"
+  },
+  "everli": {
+    "title": "Everli",
+    "category": "GDO",
+    "tags": [
+      "spesa online",
+      "consegne",
+      "supermercato"
+    ],
+    "hex": "#52B800",
+    "source": "https://ir.everli.com/everli-logo.svg",
+    "license": "Official brand asset"
   },
   "exa": {
     "title": "Exa",
@@ -2244,6 +2363,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Generali_wordmark_logo.svg",
     "license": "Public domain"
   },
+  "generative-bionics": {
+    "title": "Generative Bionics",
+    "category": "Tech",
+    "tags": [
+      "robotica",
+      "ai",
+      "genova",
+      "startup italiana"
+    ],
+    "hex": "#A20304",
+    "source": "https://gbionics.ai/downloads/GB_Brand_Guidelines.pdf",
+    "license": "Official brand asset"
+  },
   "genertel": {
     "title": "Genertel",
     "category": "Finanza",
@@ -2428,6 +2560,18 @@
     ],
     "hex": "#111827",
     "source": "https://www.gumloop.com/brand/Wordmark.svg",
+    "license": "Official brand asset"
+  },
+  "hanover-park": {
+    "title": "Hanover Park",
+    "category": "Finanza",
+    "tags": [
+      "private equity",
+      "contabilità",
+      "software"
+    ],
+    "hex": "#0F3B33",
+    "source": "https://www.hanoverpark.com/logo/hanover-park-logo-white.svg",
     "license": "Official brand asset"
   },
   "hera": {
@@ -3055,6 +3199,19 @@
     "source": "https://leaf.space/wp-content/uploads/2024/08/leaf_space-logo-purple.svg",
     "license": "Official brand asset"
   },
+  "learnn": {
+    "title": "Learnn",
+    "category": "Tech",
+    "tags": [
+      "formazione",
+      "e-learning",
+      "milano",
+      "startup italiana"
+    ],
+    "hex": "#7C3AED",
+    "source": "https://learnn.com/images/svg/logo_learnn_90x24.svg",
+    "license": "Official brand asset"
+  },
   "legea": {
     "title": "Legea",
     "category": "Sport",
@@ -3450,6 +3607,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:MilanoSerravalle_MilanoTangenziali_Logo.svg",
     "license": "Public domain"
   },
+  "miro": {
+    "title": "Miro",
+    "category": "Tech",
+    "tags": [
+      "lavagna digitale",
+      "collaborazione",
+      "design"
+    ],
+    "hex": "#050038",
+    "source": "https://miro.com"
+  },
   "miscusi": {
     "title": "Miscusi",
     "category": "Alimentari",
@@ -3761,6 +3929,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Italy_National_Football_Team_-_2023.svg",
     "license": "Public domain"
   },
+  "nebuly": {
+    "title": "Nebuly",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "analytics",
+      "torino",
+      "startup italiana"
+    ],
+    "hex": "#221F20",
+    "source": "https://mintcdn.com/nebulyai/Z4cH-Z3_KpwmkdSB/images/black_logo.svg?fit=max&auto=format&n=Z4cH-Z3_KpwmkdSB&q=85&s=88e0930f5ecc7197a8159a23f17ceb3d",
+    "license": "Official brand asset"
+  },
   "netsec": {
     "title": "Netsec",
     "category": "Tech",
@@ -3794,6 +3975,19 @@
     "hex": "#F17D14",
     "source": "https://commons.wikimedia.org/wiki/File:Nexive-logo.svg",
     "license": "Public domain"
+  },
+  "niulinx": {
+    "title": "Niulinx",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "ingegneria",
+      "milano",
+      "startup italiana"
+    ],
+    "hex": "#5E17EB",
+    "source": "https://www.niulinx.ai/favicon.svg",
+    "license": "Official brand asset"
   },
   "nordica": {
     "title": "Nordica",
@@ -3897,6 +4091,18 @@
     ],
     "hex": "#0067B1",
     "source": "https://openfiber.it/media/press-kit/#logo",
+    "license": "Official brand asset"
+  },
+  "openclaw": {
+    "title": "OpenClaw",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "assistente",
+      "open source"
+    ],
+    "hex": "#FF4D4D",
+    "source": "https://openclaw.ai/brand/openclaw-horizontal-light-text.svg",
     "license": "Official brand asset"
   },
   "oversonic-robotics": {
@@ -4085,6 +4291,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg",
     "license": "Public domain"
   },
+  "planckian": {
+    "title": "Planckian",
+    "category": "Tech",
+    "tags": [
+      "calcolo quantistico",
+      "hardware",
+      "pisa",
+      "startup italiana"
+    ],
+    "hex": "#07093E",
+    "source": "https://www.planckian.co/wp-content/themes/planckian/assets/images/planckian.svg",
+    "license": "Official brand asset"
+  },
   "planky": {
     "title": "Planky",
     "category": "Finanza",
@@ -4159,6 +4378,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Postepay.svg",
     "license": "Public domain"
   },
+  "postpickr": {
+    "title": "Postpickr",
+    "category": "Media",
+    "tags": [
+      "social media",
+      "marketing",
+      "puglia",
+      "startup italiana"
+    ],
+    "hex": "#FC0058",
+    "source": "https://app.postpickr.com/assets/img/brand/logo.svg",
+    "license": "Official brand asset"
+  },
   "prada": {
     "title": "Prada",
     "category": "Moda",
@@ -4194,6 +4426,19 @@
     "source": "https://www.tryprofound.com/site-logos.svg",
     "license": "Official brand asset",
     "minWidth": 52
+  },
+  "promethence": {
+    "title": "Promethence",
+    "category": "Tech",
+    "tags": [
+      "calcolo quantistico",
+      "software",
+      "milano",
+      "startup italiana"
+    ],
+    "hex": "#F92C2C",
+    "source": "https://www.promethence.net/images/favicon.svg",
+    "license": "Official brand asset"
   },
   "prontopro": {
     "title": "ProntoPro",
@@ -4370,6 +4615,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Ramp_Business_Corporation_Logo.svg",
     "license": "Public domain"
   },
+  "ratepay": {
+    "title": "Ratepay",
+    "category": "Pagamenti",
+    "tags": [
+      "pagamenti differiti",
+      "fintech",
+      "germania"
+    ],
+    "hex": "#05003E",
+    "source": "https://www.ratepay.com/images/ratepay-logo-white.svg",
+    "license": "Official brand asset"
+  },
   "rcs": {
     "title": "RCS MediaGroup",
     "category": "Media",
@@ -4495,6 +4752,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Roma_Tre_University_logo.svg",
     "license": "Public domain"
   },
+  "rotonium": {
+    "title": "Rotonium",
+    "category": "Tech",
+    "tags": [
+      "calcolo quantistico",
+      "fotonica",
+      "padova",
+      "startup italiana"
+    ],
+    "hex": "#C80815",
+    "source": "https://static.wixstatic.com/shapes/fd739f_4a3f441efaa34f94b0d2fb799fd32f9f.svg",
+    "license": "Official brand asset"
+  },
   "rougetx": {
     "title": "RougeTx",
     "category": "Sanità",
@@ -4527,6 +4797,20 @@
     "hex": "#124D82",
     "source": "https://commons.wikimedia.org/wiki/File:Lega_Italiana_Rugby_logo.svg",
     "license": "Public domain"
+  },
+  "rulen": {
+    "title": "Rulen",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "fiscalità",
+      "lexsa",
+      "milano",
+      "startup italiana"
+    ],
+    "hex": "#214F4B",
+    "source": "https://app.rulen.ai/favicon.svg",
+    "license": "Official brand asset"
   },
   "sacla": {
     "title": "Saclà",
@@ -5005,6 +5289,19 @@
     "source": "https://www.start2impact.it/chi-siamo/",
     "license": "Official brand asset"
   },
+  "starting-finance": {
+    "title": "Starting Finance",
+    "category": "Finanza",
+    "tags": [
+      "educazione finanziaria",
+      "media",
+      "roma",
+      "startup italiana"
+    ],
+    "hex": "#000000",
+    "source": "https://startingfinance.com/",
+    "license": "Official brand asset"
+  },
   "stmicroelectronics": {
     "title": "STMicroelectronics",
     "category": "Tech",
@@ -5245,6 +5542,18 @@
     "source": "https://www.testbusters.it/logos/tb_logo.svg",
     "license": "Official brand asset"
   },
+  "testersuite": {
+    "title": "Testersuite",
+    "category": "Tech",
+    "tags": [
+      "test",
+      "gestione test",
+      "software"
+    ],
+    "hex": "#2976FF",
+    "source": "https://cdn.prod.website-files.com/5ffad0afd33f51a076c0007a/67d564fb39b868e7caf50e0f_logo-testersuite.svg",
+    "license": "Official brand asset"
+  },
   "textyess": {
     "title": "TextYess",
     "category": "Tech",
@@ -5256,6 +5565,18 @@
     ],
     "hex": "#503ADC",
     "source": "https://www.textyess.com/about",
+    "license": "Official brand asset"
+  },
+  "thinking-machines": {
+    "title": "Thinking Machines Lab",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "machine learning",
+      "ricerca"
+    ],
+    "hex": "#000000",
+    "source": "https://thinkingmachines.ai/brand-assets/thinking-machines/logo/thinking-machines-logo-black.svg",
     "license": "Official brand asset"
   },
   "three-bee": {
@@ -5360,6 +5681,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tods.svg",
     "license": "Public domain"
   },
+  "toolhouse": {
+    "title": "Toolhouse",
+    "category": "Tech",
+    "tags": [
+      "ai",
+      "automazione",
+      "agenti"
+    ],
+    "hex": "#0088FF",
+    "source": "https://raw.githubusercontent.com/toolhouseai/n8n-nodes-toolhouse/HEAD/nodes/Toolhouse/toolhouse.svg",
+    "license": "Official brand asset"
+  },
   "tor-vergata": {
     "title": "Università di Roma Tor Vergata",
     "category": "Università",
@@ -5404,6 +5737,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Translated_company_logo.svg",
     "license": "Public domain"
+  },
+  "traveltribe": {
+    "title": "TravelTribe",
+    "category": "Turismo",
+    "tags": [
+      "viaggi di gruppo",
+      "community",
+      "svizzera"
+    ],
+    "hex": "#000000",
+    "source": "https://traveltribe.com/",
+    "license": "Official brand asset"
   },
   "treedom": {
     "title": "Treedom",
@@ -5976,6 +6321,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Wind_Tre_logo_2020.svg",
     "license": "Public domain"
   },
+  "workgroup": {
+    "title": "WorkGroup",
+    "category": "Tech",
+    "tags": [
+      "software gestionale",
+      "erp",
+      "napoli"
+    ],
+    "hex": "#5D5C5D",
+    "source": "https://wgs.it/wp-content/uploads/2026/04/WORKGROUP_LOGO_PAYOFF_BIANCO_WEB-1.svg",
+    "license": "Official brand asset"
+  },
   "xfarm": {
     "title": "xFarm",
     "category": "Tech",
@@ -5999,6 +6356,18 @@
     "hex": "#B51032",
     "source": "https://commons.wikimedia.org/wiki/File:Yamamay_logo.svg",
     "license": "Public domain"
+  },
+  "yolo-group": {
+    "title": "YOLO Group",
+    "category": "Finanza",
+    "tags": [
+      "assicurazioni",
+      "insurtech",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://yolo-insurance.com/site/chi-siamo/",
+    "license": "Official brand asset"
   },
   "young-platform": {
     "title": "Young Platform",
