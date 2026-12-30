@@ -125,7 +125,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   display: block; width: 6rem; height: var(--space-6); background: var(--ink);
   mask: url('../../../packages/brands/svg/devin.svg') center / 100% auto no-repeat;
 }
-.sidebar-credits-mascot { width: 5rem; height: 4rem; min-width: 0; }
+.sidebar-credits-mascot { display: block; width: 4.5rem; height: auto; min-width: 0; object-fit: contain; }
 .sidebar-credits-copy { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3) var(--space-3); }
 .sidebar-credits-badge {
   justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-control);
