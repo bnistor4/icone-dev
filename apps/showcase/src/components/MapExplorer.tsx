@@ -54,12 +54,12 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   const regionsLevel = useRef<HTMLButtonElement>(null)
   const returningFromProvinces = useRef(false)
   const filtered = visibleRegions.length < regions.length
-  const territory = selected ?? (visibleRegions.length === 0 || visibleRegions.some(({ id }) => id === lastRegion.id)
-    ? lastRegion : visibleRegions[0] ?? regions[0])
   const drilling = !painting && level !== 'regions'
+  const territory = selected ?? (drilling || visibleRegions.length === 0 || visibleRegions.some(({ id }) => id === lastRegion.id)
+    ? lastRegion : visibleRegions[0] ?? regions[0])
   if (query !== previousQuery) {
     setPreviousQuery(query)
-    if (drilling && !matching.some((region) => region.id === (selected ?? lastRegion).id)) setLevel('regions')
+    if (drilling && !matching.some((region) => region.id === territory.id)) setLevel('regions')
   }
 
   useLayoutEffect(() => {

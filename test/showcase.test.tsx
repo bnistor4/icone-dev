@@ -761,6 +761,21 @@ describe('showcase', () => {
     expect(screen.getByRole('button', { name: 'Regione Lombardia' })).toBeDefined()
   })
 
+  it('keeps the open region when clearing a search reveals regions in a different macro-area', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(within(screen.getByRole('group', { name: 'Macro-area ISTAT' })).getByRole('button', { name: 'Centro' }))
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Lombardia' } })
+    expect(screen.getByText('Nessuna regione corrisponde ai filtri.')).toBeDefined()
+    fireEvent.click(within(screen.getByRole('group', { name: 'Livello territoriale' })).getByRole('button', { name: 'Province' }))
+    const name = regions[0].name
+    const map = await screen.findByRole('group', { name: `Province: ${name}` })
+
+    fireEvent.change(search, { target: { value: '' } })
+    expect(screen.getByRole('group', { name: `Province: ${name}` })).toBe(map)
+  })
+
   it('keeps the region picker usable when no provinces are available for Comuni', async () => {
     vi.spyOn(provinceMaps, 'loadProvinces').mockResolvedValueOnce({ regionCode: regions[0].istatCode, viewBox: '0 0 100 100', provinces: [] })
     history.replaceState(null, '', '#maps')
