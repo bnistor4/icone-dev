@@ -14,6 +14,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
+import { ExplorerErrorBoundary } from '../apps/showcase/src/components/ExplorerErrorBoundary'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
 import { brandSummaries, iconAssets, loadBrandCatalog } from '../apps/showcase/src/lib/assets'
@@ -704,6 +705,33 @@ describe('showcase', () => {
     finish(loaded)
     const provinces = await screen.findByRole('group', { name: 'Province: Lazio' })
     expect(canvas?.querySelector('svg.map')).toBe(provinces)
+  })
+
+  it('keeps the showcase mounted if a lazy explorer fails and retries with a fresh load', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const load = vi.fn(async () => ({ default: () => <p>Esploratore caricato</p> }))
+      .mockRejectedValueOnce(new Error('UI chunk unavailable'))
+    const onBack = vi.fn()
+    history.replaceState(null, '', '#maps')
+    render(<>
+      <App />
+      <ExplorerErrorBoundary load={load} explorerProps={{ onBack }} title="Lazio"
+        backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox="0 0 600 600" />
+    </>)
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    expect((await screen.findByRole('alert')).textContent).toBe('Impossibile caricare l’esploratore')
+    expect(screen.getByRole('searchbox', { name: 'Cerca' })).toBe(search)
+    expect(search).toHaveProperty('value', 'lazio')
+    fireEvent.click(screen.getByRole('button', { name: 'Torna alle regioni' }))
+    expect(onBack).toHaveBeenCalledOnce()
+    const retry = screen.getByRole('button', { name: 'Riprova' })
+    expect(document.activeElement).toBe(retry)
+    fireEvent.click(retry)
+    expect(await screen.findByText('Esploratore caricato')).toBeDefined()
+    expect(load).toHaveBeenCalledTimes(2)
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole('searchbox', { name: 'Cerca' })).toBe(search)
   })
 
   const openRomaMunicipalities = async () => {
