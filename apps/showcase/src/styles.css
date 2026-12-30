@@ -747,7 +747,18 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   .map-toolbar .map-segment { width: 100%; }
   .map-toolbar .map-levels > .button { flex: 1 1 auto; min-width: 0; }
   .map-toolbar .map-filters { display: grid; min-width: 0; width: 100%; }
-  .map-toolbar :is(.map-modes, .map-pills) { flex-wrap: nowrap; overflow-x: auto; }
+  .map-toolbar :is(.map-modes, .map-pills) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .map-toolbar :is(.map-modes, .map-pills)::-webkit-scrollbar { display: none; }
+  @supports (animation-timeline: scroll(self inline)) {
+    .map-toolbar :is(.map-modes, .map-pills):not(:has(> .button:focus-visible)) {
+      animation: map-toolbar-fade 1ms step-end both;
+      animation-timeline: scroll(self inline);
+    }
+    @keyframes map-toolbar-fade {
+      from { mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent); }
+      to { mask-image: none; }
+    }
+  }
   .map-toolbar :is(.map-modes, .map-pills) > .button {
     flex: 0 0 auto; padding-inline: 6px; white-space: nowrap;
   }
