@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-affollamento-mezzo",
+  "type": "registry:component",
+  "title": "Affollamento passeggeri",
+  "description": "Affollamento passeggeri (Stato Trasporto Pubblico): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Stato Trasporto Pubblico"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/affollamento-mezzo-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function AffollamentoMezzoIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <circle cx=\"12\" cy=\"8\" r=\"2\"/>\n      <path d=\"M8.5 20v-3.5a3.5 3.5 0 0 1 7 0V20M6.5 8.5a1.75 1.75 0 1 0-1.25 2.95M17.5 8.5a1.75 1.75 0 1 1 1.25 2.95M5.5 15a2.5 2.5 0 0 0-2.5 2.5V20m15.5-5a2.5 2.5 0 0 1 2.5 2.5V20\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

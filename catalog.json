@@ -5,7 +5,7 @@
   "notice": "Licences differ per asset. Brand logos are trademarks of their owners: https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md",
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
-    "icons": 267,
+    "icons": 302,
     "brands": 493,
     "regions": 20,
     "macroAreas": 5
@@ -20,6 +20,11 @@
       "type": "icon",
       "category": "Landmarks & Architettura",
       "count": 23
+    },
+    {
+      "type": "icon",
+      "category": "Stato Trasporto Pubblico",
+      "count": 5
     },
     {
       "type": "icon",
@@ -48,6 +53,11 @@
     },
     {
       "type": "icon",
+      "category": "Accessibilità",
+      "count": 6
+    },
+    {
+      "type": "icon",
       "category": "Fintech & PA",
       "count": 21
     },
@@ -60,6 +70,16 @@
       "type": "icon",
       "category": "Trasporti Locali",
       "count": 10
+    },
+    {
+      "type": "icon",
+      "category": "Lavoro & Previdenza",
+      "count": 6
+    },
+    {
+      "type": "icon",
+      "category": "Università & Scuola",
+      "count": 12
     },
     {
       "type": "icon",
@@ -83,12 +103,17 @@
     },
     {
       "type": "icon",
+      "category": "Energia & Utenze",
+      "count": 6
+    },
+    {
+      "type": "icon",
       "category": "Festività & Tradizioni",
       "count": 6
     },
     {
       "type": "icon",
-      "category": "Università & Scuola",
+      "category": "Sanità Digitale",
       "count": 6
     },
     {
@@ -268,6 +293,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-acquedotto.json"
     },
     {
+      "name": "affollamento-mezzo",
+      "title": "Affollamento passeggeri",
+      "category": "Stato Trasporto Pubblico",
+      "tags": [
+        "capienza",
+        "folla",
+        "mezzo pubblico"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/affollamento-mezzo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/affollamento-mezzo.svg",
+      "registryName": "icon-affollamento-mezzo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-affollamento-mezzo.json"
+    },
+    {
       "name": "agriturismo",
       "title": "Agriturismo",
       "category": "Vita quotidiana & E-commerce",
@@ -424,6 +465,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-arena-di-verona.json"
     },
     {
+      "name": "ascensore-accessibile",
+      "title": "Ascensore accessibile",
+      "category": "Accessibilità",
+      "tags": [
+        "cabina",
+        "piano",
+        "elevatore"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/ascensore-accessibile.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/ascensore-accessibile.svg",
+      "registryName": "icon-ascensore-accessibile",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ascensore-accessibile.json"
+    },
+    {
       "name": "assegno",
       "title": "Assegno",
       "category": "Fintech & PA",
@@ -517,6 +574,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bacchetta-direttore.json"
     },
     {
+      "name": "badge-aziendale",
+      "title": "Badge aziendale",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "tesserino",
+        "dipendente",
+        "identificazione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/badge-aziendale.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/badge-aziendale.svg",
+      "registryName": "icon-badge-aziendale",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-badge-aziendale.json"
+    },
+    {
       "name": "bandiera-scacchi",
       "title": "Bandiera a scacchi",
       "category": "Cultura & Sport",
@@ -574,6 +647,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/basilico.svg",
       "registryName": "icon-basilico",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-basilico.json"
+    },
+    {
+      "name": "bastone-bianco",
+      "title": "Bastone bianco",
+      "category": "Accessibilità",
+      "tags": [
+        "cecità",
+        "orientamento",
+        "mobilità"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/bastone-bianco.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/bastone-bianco.svg",
+      "registryName": "icon-bastone-bianco",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bastone-bianco.json"
+    },
+    {
+      "name": "biblioteca",
+      "title": "Biblioteca",
+      "category": "Università & Scuola",
+      "tags": [
+        "libri",
+        "scaffale",
+        "lettura"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/biblioteca.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/biblioteca.svg",
+      "registryName": "icon-biblioteca",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-biblioteca.json"
     },
     {
       "name": "bici-da-corsa",
@@ -751,6 +856,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-bottega.json"
     },
     {
+      "name": "braille",
+      "title": "Scrittura Braille",
+      "category": "Accessibilità",
+      "tags": [
+        "lettura",
+        "tattile",
+        "punti"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/braille.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/braille.svg",
+      "registryName": "icon-braille",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-braille.json"
+    },
+    {
       "name": "bruschetta",
       "title": "Bruschetta",
       "category": "Food & DOP",
@@ -839,6 +960,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cabina-balneare.svg",
       "registryName": "icon-cabina-balneare",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cabina-balneare.json"
+    },
+    {
+      "name": "calcolatrice",
+      "title": "Calcolatrice",
+      "category": "Università & Scuola",
+      "tags": [
+        "matematica",
+        "calcolo",
+        "scuola"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/calcolatrice.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/calcolatrice.svg",
+      "registryName": "icon-calcolatrice",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-calcolatrice.json"
+    },
+    {
+      "name": "caldaia-domestica",
+      "title": "Caldaia murale",
+      "category": "Energia & Utenze",
+      "tags": [
+        "riscaldamento",
+        "acqua calda",
+        "gas"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/caldaia-domestica.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/caldaia-domestica.svg",
+      "registryName": "icon-caldaia-domestica",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-caldaia-domestica.json"
     },
     {
       "name": "calza-befana",
@@ -1093,6 +1246,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-carta-di-credito.json"
     },
     {
+      "name": "cartella-clinica",
+      "title": "Cartella clinica elettronica",
+      "category": "Sanità Digitale",
+      "tags": [
+        "ricovero",
+        "diagnosi",
+        "ospedale"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/cartella-clinica.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/cartella-clinica.svg",
+      "registryName": "icon-cartella-clinica",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-cartella-clinica.json"
+    },
+    {
       "name": "cartellino-arbitro",
       "title": "Cartellino arbitrale",
       "category": "Cultura & Sport",
@@ -1173,6 +1342,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/casco-motori.svg",
       "registryName": "icon-casco-motori",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-casco-motori.json"
+    },
+    {
+      "name": "casco-sicurezza",
+      "title": "Elmetto antinfortunistico DPI",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "sicurezza",
+        "cantiere",
+        "protezione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/casco-sicurezza.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/casco-sicurezza.svg",
+      "registryName": "icon-casco-sicurezza",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-casco-sicurezza.json"
     },
     {
       "name": "casello",
@@ -1425,6 +1610,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-colline-toscane.json"
     },
     {
+      "name": "colonnina-ricarica",
+      "title": "Colonnina di ricarica EV",
+      "category": "Energia & Utenze",
+      "tags": [
+        "auto elettrica",
+        "batteria",
+        "mobilità"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/colonnina-ricarica.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/colonnina-ricarica.svg",
+      "registryName": "icon-colonnina-ricarica",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-colonnina-ricarica.json"
+    },
+    {
       "name": "colosseum",
       "title": "Colosseo",
       "category": "Landmarks & Architettura",
@@ -1439,6 +1640,70 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/colosseum.svg",
       "registryName": "icon-colosseum",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-colosseum.json"
+    },
+    {
+      "name": "compasso-scuola",
+      "title": "Compasso da disegno",
+      "category": "Università & Scuola",
+      "tags": [
+        "geometria",
+        "disegno tecnico",
+        "misura"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/compasso-scuola.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/compasso-scuola.svg",
+      "registryName": "icon-compasso-scuola",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-compasso-scuola.json"
+    },
+    {
+      "name": "contatore-gas",
+      "title": "Contatore del gas",
+      "category": "Energia & Utenze",
+      "tags": [
+        "metano",
+        "utenze",
+        "misuratore"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/contatore-gas.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/contatore-gas.svg",
+      "registryName": "icon-contatore-gas",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-contatore-gas.json"
+    },
+    {
+      "name": "contatore-luce",
+      "title": "Contatore elettrico elettronico",
+      "category": "Energia & Utenze",
+      "tags": [
+        "elettricità",
+        "consumi",
+        "misuratore"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/contatore-luce.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/contatore-luce.svg",
+      "registryName": "icon-contatore-luce",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-contatore-luce.json"
+    },
+    {
+      "name": "contratto-lavoro",
+      "title": "Contratto di lavoro",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "documento",
+        "firma",
+        "assunzione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/contratto-lavoro.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/contratto-lavoro.svg",
+      "registryName": "icon-contratto-lavoro",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-contratto-lavoro.json"
     },
     {
       "name": "cornetto",
@@ -1532,6 +1797,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-dare-precedenza.json"
     },
     {
+      "name": "defibrillatore",
+      "title": "Defibrillatore DAE",
+      "category": "Sanità Digitale",
+      "tags": [
+        "rianimazione",
+        "emergenza",
+        "cuore"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/defibrillatore.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/defibrillatore.svg",
+      "registryName": "icon-defibrillatore",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-defibrillatore.json"
+    },
+    {
       "name": "dente",
       "title": "Dente",
       "category": "Sanità & Farmacia",
@@ -1546,6 +1827,38 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/dente.svg",
       "registryName": "icon-dente",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-dente.json"
+    },
+    {
+      "name": "deviazione-linea",
+      "title": "Deviazione di linea",
+      "category": "Stato Trasporto Pubblico",
+      "tags": [
+        "variazione",
+        "percorso",
+        "itinerario"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/deviazione-linea.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/deviazione-linea.svg",
+      "registryName": "icon-deviazione-linea",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-deviazione-linea.json"
+    },
+    {
+      "name": "diario-scolastico",
+      "title": "Diario scolastico",
+      "category": "Università & Scuola",
+      "tags": [
+        "agenda",
+        "quaderno",
+        "compiti"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/diario-scolastico.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/diario-scolastico.svg",
+      "registryName": "icon-diario-scolastico",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-diario-scolastico.json"
     },
     {
       "name": "divieto-sosta",
@@ -1716,6 +2029,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/faro-mediterraneo.svg",
       "registryName": "icon-faro-mediterraneo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-faro-mediterraneo.json"
+    },
+    {
+      "name": "fascicolo-sanitario",
+      "title": "Fascicolo Sanitario Elettronico",
+      "category": "Sanità Digitale",
+      "tags": [
+        "fse",
+        "documenti",
+        "salute"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/fascicolo-sanitario.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/fascicolo-sanitario.svg",
+      "registryName": "icon-fascicolo-sanitario",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-fascicolo-sanitario.json"
     },
     {
       "name": "fattura",
@@ -2257,6 +2586,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lavagna-aula.json"
     },
     {
+      "name": "lavori-linea",
+      "title": "Lavori sulla linea",
+      "category": "Stato Trasporto Pubblico",
+      "tags": [
+        "cantiere",
+        "cono",
+        "manutenzione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/lavori-linea.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/lavori-linea.svg",
+      "registryName": "icon-lavori-linea",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-lavori-linea.json"
+    },
+    {
       "name": "lemon",
       "title": "Limone",
       "category": "Food & DOP",
@@ -2306,6 +2651,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/letto-ospedaliero.svg",
       "registryName": "icon-letto-ospedaliero",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-letto-ospedaliero.json"
+    },
+    {
+      "name": "libretto-universitario",
+      "title": "Libretto universitario",
+      "category": "Università & Scuola",
+      "tags": [
+        "esami",
+        "studente",
+        "carriera"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/libretto-universitario.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/libretto-universitario.svg",
+      "registryName": "icon-libretto-universitario",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-libretto-universitario.json"
     },
     {
       "name": "libro-antico",
@@ -2469,6 +2830,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/manichino-sartoria.svg",
       "registryName": "icon-manichino-sartoria",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-manichino-sartoria.json"
+    },
+    {
+      "name": "mappamondo",
+      "title": "Mappamondo scolastico",
+      "category": "Università & Scuola",
+      "tags": [
+        "geografia",
+        "globo",
+        "aula"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/mappamondo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/mappamondo.svg",
+      "registryName": "icon-mappamondo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-mappamondo.json"
     },
     {
       "name": "marca-da-bollo",
@@ -2830,6 +3207,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-onda-mare.json"
     },
     {
+      "name": "orologio-presenze",
+      "title": "Rilevazione presenze",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "orario",
+        "turno",
+        "timbratura"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/orologio-presenze.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/orologio-presenze.svg",
+      "registryName": "icon-orologio-presenze",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-orologio-presenze.json"
+    },
+    {
       "name": "pacco-spedizione",
       "title": "Pacco da spedire",
       "category": "Vita quotidiana & E-commerce",
@@ -2879,6 +3272,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pagopa.svg",
       "registryName": "icon-pagopa",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pagopa.json"
+    },
+    {
+      "name": "pala-eolica",
+      "title": "Pala eolica",
+      "category": "Energia & Utenze",
+      "tags": [
+        "vento",
+        "turbina",
+        "rinnovabili"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/pala-eolica.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/pala-eolica.svg",
+      "registryName": "icon-pala-eolica",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pala-eolica.json"
     },
     {
       "name": "palco-opera",
@@ -3440,6 +3849,38 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-pos-terminale.json"
     },
     {
+      "name": "prenotazione-cup",
+      "title": "Prenotazione visita CUP",
+      "category": "Sanità Digitale",
+      "tags": [
+        "agenda",
+        "appuntamento",
+        "visite"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/prenotazione-cup.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/prenotazione-cup.svg",
+      "registryName": "icon-prenotazione-cup",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-prenotazione-cup.json"
+    },
+    {
+      "name": "presa-italiana",
+      "title": "Presa elettrica italiana Tipo L",
+      "category": "Energia & Utenze",
+      "tags": [
+        "elettricità",
+        "spina",
+        "tre poli"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/presa-italiana.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/presa-italiana.svg",
+      "registryName": "icon-presa-italiana",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-presa-italiana.json"
+    },
+    {
       "name": "proiettore-cinema",
       "title": "Proiettore cinematografico",
       "category": "Cultura & Sport",
@@ -3563,6 +4004,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ravioli.json"
     },
     {
+      "name": "referto-mobile",
+      "title": "Referto su smartphone",
+      "category": "Sanità Digitale",
+      "tags": [
+        "app salute",
+        "risultati",
+        "referti"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/referto-mobile.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/referto-mobile.svg",
+      "registryName": "icon-referto-mobile",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-referto-mobile.json"
+    },
+    {
       "name": "reso-ordine",
       "title": "Reso ordine",
       "category": "Pagamenti & E-commerce",
@@ -3671,6 +4128,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-risotto.json"
     },
     {
+      "name": "ritardo-trasporto",
+      "title": "Ritardo del trasporto pubblico",
+      "category": "Stato Trasporto Pubblico",
+      "tags": [
+        "orario",
+        "attesa",
+        "avviso"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/ritardo-trasporto.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/ritardo-trasporto.svg",
+      "registryName": "icon-ritardo-trasporto",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-ritardo-trasporto.json"
+    },
+    {
       "name": "ritiro-armadietto",
       "title": "Ritiro in armadietto",
       "category": "Pagamenti & E-commerce",
@@ -3739,6 +4212,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sacca-flebo.svg",
       "registryName": "icon-sacca-flebo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sacca-flebo.json"
+    },
+    {
+      "name": "salvadanaio-previdenza",
+      "title": "Salvadanaio previdenza",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "tfr",
+        "risparmio",
+        "pensione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/salvadanaio-previdenza.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/salvadanaio-previdenza.svg",
+      "registryName": "icon-salvadanaio-previdenza",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-salvadanaio-previdenza.json"
     },
     {
       "name": "san-pietro",
@@ -3924,6 +4413,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-scultura-classica.json"
     },
     {
+      "name": "sedia-a-rotelle",
+      "title": "Sedia a rotelle",
+      "category": "Accessibilità",
+      "tags": [
+        "carrozzina",
+        "mobilità",
+        "accesso"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/sedia-a-rotelle.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sedia-a-rotelle.svg",
+      "registryName": "icon-sedia-a-rotelle",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sedia-a-rotelle.json"
+    },
+    {
       "name": "segnale-ferroviario",
       "title": "Segnale ferroviario",
       "category": "Segnaletica Stradale & Ferroviaria",
@@ -4025,6 +4530,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sole-mediterraneo.svg",
       "registryName": "icon-sole-mediterraneo",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sole-mediterraneo.json"
+    },
+    {
+      "name": "sottotitoli-cc",
+      "title": "Sottotitoli",
+      "category": "Accessibilità",
+      "tags": [
+        "video",
+        "caption",
+        "testo"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/sottotitoli-cc.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/sottotitoli-cc.svg",
+      "registryName": "icon-sottotitoli-cc",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sottotitoli-cc.json"
     },
     {
       "name": "spartito-musicale",
@@ -4226,6 +4747,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tabaccheria.json"
     },
     {
+      "name": "tabellone-arrivi",
+      "title": "Tabellone arrivi",
+      "category": "Stato Trasporto Pubblico",
+      "tags": [
+        "stazione",
+        "orari",
+        "display"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/tabellone-arrivi.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tabellone-arrivi.svg",
+      "registryName": "icon-tabellone-arrivi",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tabellone-arrivi.json"
+    },
+    {
       "name": "tabellone-calcio",
       "title": "Tabellone calcio",
       "category": "Cultura & Sport",
@@ -4315,6 +4852,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/teatro-opera.svg",
       "registryName": "icon-teatro-opera",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-teatro-opera.json"
+    },
+    {
+      "name": "telemedicina",
+      "title": "Televisita",
+      "category": "Sanità Digitale",
+      "tags": [
+        "telemedicina",
+        "consulto",
+        "ecg"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/telemedicina.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/telemedicina.svg",
+      "registryName": "icon-telemedicina",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-telemedicina.json"
     },
     {
       "name": "tennis",
@@ -4621,6 +5174,22 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-trullo.json"
     },
     {
+      "name": "udito-accessibile",
+      "title": "Accessibilità uditiva",
+      "category": "Accessibilità",
+      "tags": [
+        "orecchio",
+        "ascolto",
+        "suono"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/udito-accessibile.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/udito-accessibile.svg",
+      "registryName": "icon-udito-accessibile",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-udito-accessibile.json"
+    },
+    {
       "name": "ulivo",
       "title": "Ulivo",
       "category": "Natura & Territorio",
@@ -4688,6 +5257,22 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/vaccino-siringa.svg",
       "registryName": "icon-vaccino-siringa",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-vaccino-siringa.json"
+    },
+    {
+      "name": "valigetta-lavoro",
+      "title": "Valigetta professionale",
+      "category": "Lavoro & Previdenza",
+      "tags": [
+        "ufficio",
+        "borsa",
+        "professione"
+      ],
+      "license": "MIT",
+      "attribution": "© Italia SVG contributors, MIT License",
+      "svgPath": "packages/icons/svg/valigetta-lavoro.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/valigetta-lavoro.svg",
+      "registryName": "icon-valigetta-lavoro",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-valigetta-lavoro.json"
     },
     {
       "name": "valigia-viaggio",

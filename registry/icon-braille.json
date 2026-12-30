@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-braille",
+  "type": "registry:component",
+  "title": "Scrittura Braille",
+  "description": "Scrittura Braille (Accessibilità): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Accessibilità"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/braille-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function BrailleIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <circle cx=\"8.5\" cy=\"5.5\" r=\"2\"/>\n      <circle cx=\"15.5\" cy=\"5.5\" r=\".55\"/>\n      <circle cx=\"8.5\" cy=\"12\" r=\".55\"/>\n      <circle cx=\"15.5\" cy=\"12\" r=\"2\"/>\n      <circle cx=\"8.5\" cy=\"18.5\" r=\"2\"/>\n      <circle cx=\"15.5\" cy=\"18.5\" r=\".55\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}
