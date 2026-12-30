@@ -2288,8 +2288,9 @@ describe('showcase', () => {
     render(<App />)
     const sidebar = within(screen.getByRole('complementary', { name: 'Categorie' }))
     const credits = sidebar.getByRole('region', { name: 'Crediti' })
+    expect(credits.textContent).toContain('Costruito da Bogdan Nistor, grazie a Devin AI.')
     expect(credits.textContent).toContain('Devin Ambassador')
-    expect(within(credits).getByText('Vuoi provare Devin o costruire qualcosa insieme?')).toBeDefined()
+    expect(within(credits).getByText('Se vuoi provare Devin o costruire qualcosa insieme, parliamone!')).toBeDefined()
     for (const [name, href] of [
       ['Bogdan Nistor', 'https://bnistor.dev'], ['Devin AI', 'https://devin.ai'], ['Contattami', 'https://bnistor.dev'],
     ]) {
