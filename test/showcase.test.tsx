@@ -2147,4 +2147,16 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: '❚❚ Pausa', pressed: false }))
     expect(screen.getByRole('button', { name: '❚❚ Pausa', pressed: true })).toBeDefined()
   })
+
+  it('opens the Inspector from the hero marquee without exposing duplicate tiles', async () => {
+    render(<App />)
+    const hero = screen.getByRole('region', { name: 'Italia SVG' })
+    const tiles = within(hero).getAllByRole('button', { name: /^Apri Inspector: / })
+    const duplicateTiles = hero.querySelectorAll('button[aria-hidden="true"]')
+    expect(tiles).toHaveLength(20)
+    expect(duplicateTiles).toHaveLength(tiles.length)
+    expect(Array.from(duplicateTiles).every((tile) => tile.getAttribute('tabindex') === '-1')).toBe(true)
+    await user().click(tiles[0])
+    expect(screen.getByRole('dialog', { name: tiles[0].getAttribute('aria-label')?.replace('Apri Inspector: ', '') })).toBeDefined()
+  })
 })
