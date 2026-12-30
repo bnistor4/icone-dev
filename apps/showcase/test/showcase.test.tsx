@@ -26,21 +26,25 @@ describe('ColorPicker', () => {
     const { container } = render(<App />)
     const glyph = container.querySelector('.catalog-content .card .glyph')!
     const defaultColor = getComputedStyle(glyph).color
-    const preset = screen.getByRole('button', { name: '#FF8F2B' })
+    const colors = within(container.querySelector<HTMLElement>('.color-picker')!)
+    const preset = colors.getByRole('button', { name: '#FF8F2B' })
+    const pickerTrigger = colors.getByRole('button', { name: 'Colore personalizzato' })
 
     await user.click(preset)
     expect(preset.getAttribute('aria-pressed')).toBe('true')
-    expect(trigger().textContent).toBe('#FF8F2B')
+    expect(pickerTrigger.textContent).toBe('#FF8F2B')
     expect(getComputedStyle(glyph).color).toBe('rgb(255, 143, 43)')
 
-    await user.click(trigger())
-    expect(trigger().getAttribute('aria-expanded')).toBe('true')
-    expect(hexField().value).toBe('#FF8F2B')
-    await user.click(within(panel()).getByRole('button', { name: 'Predefinito' }))
+    await user.click(pickerTrigger)
+    expect(pickerTrigger.getAttribute('aria-expanded')).toBe('true')
+    const pickerPanel = within(colors.getByRole('dialog', { name: 'Selettore colore' }))
+    const hex = pickerPanel.getByRole<HTMLInputElement>('textbox', { name: 'Colore HEX' })
+    expect(hex.value).toBe('#FF8F2B')
+    await user.click(pickerPanel.getByRole('button', { name: 'Predefinito' }))
 
     expect(preset.getAttribute('aria-pressed')).toBe('false')
-    expect(trigger().textContent).toBe('Personalizza')
-    expect(hexField().value).toBe('')
+    expect(pickerTrigger.textContent).toBe('Personalizza')
+    expect(hex.value).toBe('')
     expect(getComputedStyle(glyph).color).toBe(defaultColor)
   })
 

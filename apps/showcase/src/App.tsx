@@ -446,7 +446,7 @@ export function App() {
                 <button className="button" type="button" aria-label="Scarica ZIP mappe"
                   onClick={() => downloadZip([], foundRegions, 'italia-svg-mappe')}>Scarica ZIP</button>
               </div>
-              <MapExplorer matching={foundRegions} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
+              <MapExplorer matching={foundRegions} query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 selection={selection} onToggleSelection={toggleSelection}
                 state={mapState} onStateChange={setMapState} />
             </section>}

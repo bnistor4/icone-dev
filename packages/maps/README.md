@@ -1,6 +1,6 @@
 # @italia-svg/maps
 
-The 20 Italian regions as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
+The 20 Italian regions and 110 province-level units as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
 
 ```sh
 npm install @italia-svg/maps
@@ -42,7 +42,7 @@ const svg = macroAreaSvg(islands.id, { fills: { 'IT-82': '#007a3d' } })
 
 - `macroAreas` lists Nord-Ovest, Nord-Est, Centro, Sud and Isole. Look up a division by slug, name or ISTAT division code with `getMacroArea` (case-insensitive).
 - `regions` and `getRegion` include geometry and metadata; use `regionMetadata` for records without paths or view boxes. The exported types are `EnrichedRegion`, `RegionMetadata`, `MacroArea`, `MacroAreaId`, and `RegionalCapital`.
-- Capital `latitude` and `longitude` are WGS84 decimal degrees for the main inhabited locality, not the municipality centroid, a civic building, or an SVG position. Trento is the capital of Trentino-Alto Adige/Südtirol; Bolzano is the capital of its autonomous province, not a second regional capital. The package does not model provinces.
+- Capital `latitude` and `longitude` are WGS84 decimal degrees for the main inhabited locality, not the municipality centroid, a civic building, or an SVG position. Trento is the capital of Trentino-Alto Adige/Südtirol; Bolzano is the capital of its autonomous province, not a second regional capital.
 - `macroAreaSvg` renders only the selected division's region paths and crops the view box to their bounds. Like `italySvg` and `regionSvg`, it supports fill and stroke options, preserves ISO path IDs, and includes the two-digit ISTAT region code as `data-istat-code`. The existing standalone national and regional SVG files are still available through `@italia-svg/maps/svg/*`.
 
 ### Small-size silhouettes
@@ -60,6 +60,22 @@ const islands = macroAreaSvg('isole', { variant: 'small', fill: 'currentColor' }
 - Small maps depict the main landmass with rounded outlines, thicker narrow sections and compact proportions. Shapes and relative positions are intentionally exaggerated: Sud has a redrawn boot silhouette, and Isole places enlarged Sicily and Sardinia side by side. Use the detailed maps when geographical proportions or minor islands matter.
 - Small divisions have no internal borders. They support a single `fill` and an optional `stroke`; use the detailed version for per-region `fills` or choropleths.
 - Small SVGs default to `currentColor` with no stroke on light or dark backgrounds. Standalone files are available at `@italia-svg/maps/svg/small/regions/<slug>.svg` and `@italia-svg/maps/svg/small/macro-areas/<id>.svg`.
-- To regenerate both sets from the pinned source, run `npm run sync:maps` from the repository root.
+- To regenerate the maps, run `npm run sync:maps` from the repository root.
+
+## Provinces and metropolitan cities
+
+The 1 January 2026 ISTAT ProvCM edition includes 110 province-level units after the Sardinian reform. It includes metropolitan cities and equivalent statistical units as well as provinces.
+
+```ts
+import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
+
+const lazio = await loadProvinces('12')
+const roma = lazio?.provinces.find(({ istatCode }) => istatCode === '058')
+if (roma) console.log(provinceSvg(roma))
+```
+
+`loadProvinces` takes a two-digit ISTAT region code and loads only that region's province geometry. It returns `undefined` for an unknown code. Use the result's `viewBox` to draw its province paths together, or use `provinceSvg` for a cropped single-province SVG. The three-digit province codes are from ISTAT's `COD_PROV` field, including for metropolitan cities.
+
+Standalone files are available at `@italia-svg/maps/svg/provinces/<code>.svg`, e.g. `@italia-svg/maps/svg/provinces/058.svg` for Roma.
 
 Style the React map through the `italy-region`, `is-selected` and `is-dimmed` classes.

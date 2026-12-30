@@ -334,7 +334,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   padding: 5px 7px; font: var(--text-xs-plus) var(--font-mono); background: var(--bg);
   border: 1px solid var(--line); border-radius: var(--radius-control);
 }
-.region-list button:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.region-list button:first-child:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
 .region-list .zip-toggle { border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 0; }
 .region-list button.is-selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .map-side > .notice { padding: 0 12px 12px; }

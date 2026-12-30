@@ -2,13 +2,19 @@
 
 Code: MIT.
 
-Map geometry (`svg/`, `src/data.ts`, `src/small-data.ts`): © [ISTAT](https://www.istat.it/), published by
+Region and division geometry (`svg/italy-regions.svg`, `svg/regions/`, `svg/small/`, `src/data.ts`, `src/small-data.ts`): © [ISTAT](https://www.istat.it/), published by
 [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: simplified, small islands removed,
 reprojected to Web Mercator, and the Sant'Antioco causeway is omitted from the detailed coastline.
 Small silhouettes further simplify and round the main
 landmass, omit holes, widen narrow features, compact proportions, and remove internal
 division borders. The Sud boot is redrawn; Sicily and Sardinia are repositioned in Isole.
+
+Province geometry and territorial data (`svg/provinces/`, `src/province-data/`):
+© [ISTAT](https://www.istat.it/), [generalized ProvCM boundaries, 1 January 2026](https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to
+Web Mercator, simplified, and small islands removed. The 2026 edition includes the
+Sardinian reform effective 1 January 2026, bringing the nationwide total to 110 units.
 
 Territorial metadata (`src/territory.ts`): © ISTAT, [Elenco dei comuni italiani](https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx)
 (21 February 2026 edition, including the Sardinian recoding effective 1 January 2026)

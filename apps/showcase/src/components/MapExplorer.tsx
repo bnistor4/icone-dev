@@ -7,6 +7,7 @@ import { downloadBlob, svgBlob } from '../lib/download'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
 import { CopyButton } from './CopyButton'
+import { ProvinceExplorer } from './ProvinceExplorer'
 import { Svg } from './Svg'
 
 const palette = ['#1f4bff', '#e8382c', '#ff8f2b', '#f9ce54', '#19966d', '#00a1bb', '#854fce', '#334155']
@@ -17,6 +18,7 @@ const attributedJsx = (svg: string, name: string) => `// ${attribution}\n${svgTo
 
 interface Props {
   matching: readonly Region[]
+  query: string
   selection: ReadonlySet<string>
   onToggleSelection: (key: string) => void
   painting: boolean
@@ -26,15 +28,18 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ matching, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ matching, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
   const [area, setArea] = useState<MacroArea | null>(null)
   const [variant, setVariant] = useState<'detailed' | 'small'>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
+  const [showProvinces, setShowProvinces] = useState(false)
+  const [previousQuery, setPreviousQuery] = useState(query)
   const [color, setColor] = useState(palette[0])
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const filtered = matching.length < regions.length
+  const provinceRegion = !painting && showProvinces ? selected : null
   const highlighted = area ? matching.filter((region) => area.regionCodes.includes(region.istatCode)) : matching
   const options = variant === 'small' ? { variant } : undefined
   const shape = selected ? {
@@ -42,6 +47,16 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
   } : area ? {
     title: area.name, svg: macroAreaSvg(area.id, options), component: componentName(area.id, 'Map'), label: 'macro-area',
   } : null
+
+  if (query !== previousQuery) {
+    setPreviousQuery(query)
+    if (provinceRegion && !matching.some((region) => region.id === provinceRegion.id)) setShowProvinces(false)
+  }
+
+  const chooseMode = (next: boolean) => {
+    setShowProvinces(false)
+    onPaintingChange(next)
+  }
 
   const chooseColor = (next: string) => {
     setColor(next)
@@ -91,9 +106,16 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
   return (
     <>
       <div className="actions map-modes" role="group" aria-label="Modalità mappa">
-        <button className="button" type="button" aria-pressed={!painting} onClick={() => onPaintingChange(false)}>Esplora</button>
-        <button className="button" type="button" aria-pressed={painting} onClick={() => onPaintingChange(true)}>Colora la tua mappa d’Italia</button>
+        <button className="button" type="button" aria-pressed={!painting} onClick={() => chooseMode(false)}>Esplora</button>
+        <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
+        {!painting && selected && (
+          <button className="button" type="button" onClick={() => {
+            setHovered(null)
+            setShowProvinces(!showProvinces)
+          }}>{provinceRegion ? 'Torna alle regioni' : `Esplora province: ${selected.name}`}</button>
+        )}
       </div>
+      {provinceRegion ? <ProvinceExplorer key={provinceRegion.istatCode} region={provinceRegion} onFeedback={onFeedback} /> :
       <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
         <div className="map-canvas dots">
           {painting && state.title.trim() && <h3 className="map-preview-title">{state.title}</h3>}
@@ -188,7 +210,7 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
                 </div>
               </>
             ) : (
-              <p className="meta">Clicca sulla mappa o sull’elenco per copiare una singola regione.</p>
+              <p className="meta">Seleziona una regione sulla mappa o nell’elenco per copiarla o esplorarne le province.</p>
             )}
             <div className="actions">
               <CopyButton label="SVG Italia" text={attributedSvg(full)} onFeedback={onFeedback} />
@@ -213,7 +235,7 @@ export function MapExplorer({ matching, selection, onToggleSelection, painting, 
           </ul>
           <p className="notice">Confini: ISTAT via openpolis/geojson-italy, CC BY 4.0.</p>
         </aside>
-      </div>
+      </div>}
     </>
   )
 }
