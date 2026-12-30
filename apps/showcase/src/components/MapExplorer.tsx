@@ -6,7 +6,8 @@ import { useId, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
-import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
+import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, preparePaintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
+import type { Theme } from '../lib/settings'
 import { ColorPicker } from './ColorPicker'
 import { IslandExplorer } from './IslandExplorer'
 import type { MapVariant } from './MapVariantToggle'
@@ -30,18 +31,20 @@ interface Props {
   selection: ReadonlySet<string>
   onToggleSelection: (key: string) => void
   painting: boolean
+  theme: Theme
   state: MapState
   onPaintingChange: (painting: boolean) => void
   onStateChange: Dispatch<SetStateAction<MapState>>
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands, onDownloadRegions, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands, onDownloadRegions, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, theme, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [variant, setVariant] = useState<MapVariant>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
   const [browsingIslands, setBrowsingIslands] = useState(false)
   const [islandSlug, setIslandSlug] = useState<string | null>(null)
   const [color, setColor] = useState(palette[0])
+  const [exportingSvg, setExportingSvg] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const titleId = useId()
   const history = useMapHistory()
@@ -50,6 +53,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
   const exploring = !painting && !islandMode
   const title = painting ? 'Colora la tua mappa d’Italia' : islandMode ? 'Mappa delle isole e degli arcipelaghi' : mapTitles[view.level]
   const searching = !!query.trim()
+  const posterTheme = theme === 'graphite' ? 'dark' : 'light'
 
   const chooseMode = (next: boolean) => {
     if (next === painting && !islandMode) return
@@ -82,17 +86,23 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
       return { ...previous, fills }
     })
   }
-  const downloadSvg = () => {
+  const downloadSvg = async () => {
+    setExportingSvg(true)
     try {
-      downloadBlob(svgBlob(paintPoster(state).svg), 'mappa-italia.svg')
+      const { svg } = await preparePaintPoster(state, posterTheme)
+      downloadBlob(svgBlob(svg), 'mappa-italia.svg')
+      onFeedback('Download SVG avviato')
     } catch {
       onFeedback('Impossibile scaricare la mappa SVG')
+    } finally {
+      setExportingSvg(false)
     }
   }
   const downloadPng = async () => {
     setExportingPng(true)
     try {
-      await downloadPaintPng(state)
+      await downloadPaintPng(state, posterTheme)
+      onFeedback('Download PNG avviato')
     } catch {
       onFeedback('Impossibile scaricare la mappa PNG')
     } finally {
@@ -217,7 +227,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
               ))}
             </fieldset>
             <div className="actions">
-              <button className="button" type="button" onClick={downloadSvg}>Scarica SVG</button>
+              <button className="button" type="button" disabled={exportingSvg} onClick={downloadSvg}>Scarica SVG</button>
               <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica PNG</button>
               <button className="button" type="button" onClick={share}>Copia link</button>
             </div>

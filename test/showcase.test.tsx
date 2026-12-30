@@ -367,17 +367,19 @@ describe('map sharing', () => {
     expect(doc.querySelector('title')?.textContent).toBe('<Italia & isole>')
     expect(doc.querySelector('[id="IT-62"]')?.getAttribute('fill')).toBe('#1f4bff')
     expect(svg).toContain('&lt;Visitate&gt;')
-    expect(doc.querySelector('a')?.textContent).toBe('italia-svg')
-    expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://github.com/bnistor4/italia-svg')
+    expect(doc.querySelector('a')?.getAttribute('aria-label')).toBe('icone.dev')
+    expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://icone.dev')
   })
 
   it.each(['地図'.repeat(25), '🇮🇹'.repeat(20), 'W'.repeat(70)])('fits a wide poster title inside the canvas', (title) => {
-    const { svg, width } = paintPoster({ ...blankMap, title })
-    const heading = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('text')
+    const { svg } = paintPoster({ ...blankMap, title })
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    const heading = doc.querySelector('text')
     expect(heading?.textContent).toBe(title)
     expect(heading?.getAttribute('text-anchor')).toBe('middle')
-    expect(heading?.getAttribute('textLength')).toBe(String(width - 72))
-    expect(heading?.getAttribute('lengthAdjust')).toBe('spacingAndGlyphs')
+    expect(heading?.children.length).toBeGreaterThan(1)
+    expect(heading?.children.length).toBeLessThanOrEqual(3)
+    expect(doc.querySelector('[textLength], [lengthAdjust]')).toBeNull()
   })
 })
 
@@ -532,6 +534,9 @@ describe('showcase', () => {
     const inspector = within(screen.getByRole('dialog', { name: 'Moka' }))
     await u.click(inspector.getByRole('button', { name: 'Scuro' }))
     await u.click(inspector.getByRole('button', { name: '48px' }))
+    const computedStyle = window.getComputedStyle.bind(window)
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) =>
+      element.matches('.inspector-preview') ? { color: '' } as CSSStyleDeclaration : computedStyle(element, pseudo))
     await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
     expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 48, 48)
     expect(files).toEqual(['moka.png'])
@@ -544,7 +549,11 @@ describe('showcase', () => {
     expect(files).toEqual(['moka.png'])
   })
 
-  it('uses the Graphite checkerboard preview ink when exporting an asset without a custom color', async () => {
+  it.each([
+    ['Chiaro', 'light', '#1b1b1c', 'rgb(27, 27, 28)'],
+    ['Scuro', 'dark', '#f4f4fa', 'rgb(244, 244, 250)'],
+    ['Scacchiera', 'checker', '#f4f4fa', 'rgb(244, 244, 250)'],
+  ])('uses the %s preview ink when exporting an asset without a custom color', async (label, stage, ink, computedInk) => {
     const u = user()
     const { createObjectURL } = downloads()
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext')
@@ -560,16 +569,16 @@ describe('showcase', () => {
     render(<App />)
     const dialog = screen.getByRole('dialog', { name: 'Moka' })
     const inspector = within(dialog)
-    await u.click(inspector.getByRole('button', { name: 'Scacchiera' }))
+    await u.click(inspector.getByRole('button', { name: label }))
     const preview = dialog.querySelector<HTMLDivElement>('.inspector-preview')!
     const css = document.createElement('style')
-    css.textContent = '[data-theme="graphite"] .inspector-preview[data-stage="checker"] { color: #f4f4fa }'
+    css.textContent = `[data-theme="graphite"] .inspector-preview[data-stage="${stage}"] { color: ${ink} }`
     document.head.append(css)
     try {
       await u.click(inspector.getByRole('button', { name: 'Scarica .png' }))
       const svg = new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))
-      expect(getComputedStyle(preview).color).toBe('rgb(244, 244, 250)')
-      expect(svg).toContain('stroke="rgb(244, 244, 250)"')
+      expect(getComputedStyle(preview).color).toBe(computedInk)
+      expect(svg).toContain(`stroke="${computedInk}"`)
     } finally {
       css.remove()
     }
@@ -957,9 +966,15 @@ describe('showcase', () => {
     fireEvent.change(screen.getByLabelText('Titolo della mappa'), { target: { value: 'Giro d’Italia' } })
     expect(screen.getByRole('heading', { name: 'Giro d’Italia' })).toBeDefined()
     fireEvent.change(screen.getByLabelText('Etichetta #1f4bff'), { target: { value: 'Visitata' } })
+    await u.click(screen.getByRole('switch', { name: 'Tema scuro' }))
     await u.click(screen.getByRole('button', { name: 'Scarica SVG' }))
     expect(files).toEqual(['mappa-italia.svg'])
     expect(createObjectURL).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/svg+xml;charset=utf-8' }))
+    expect(new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))).toContain('fill="#0e0e0f"')
+    expect(screen.getByRole('status').textContent).toBe('Download SVG avviato')
+    createObjectURL.mockImplementationOnce(() => { throw new Error('Unavailable') })
+    await u.click(screen.getByRole('button', { name: 'Scarica SVG' }))
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare la mappa SVG')
     await u.click(screen.getByRole('button', { name: 'Copia link' }))
     const url = new URL(await navigator.clipboard.readText())
     expect(decodeMapHash(url.hash)).toEqual({ title: 'Giro d’Italia', fills: { 'IT-62': '#1f4bff' }, legend: { '#1f4bff': 'Visitata' } })
@@ -971,7 +986,7 @@ describe('showcase', () => {
 
   it('hydrates shared maps on load and hashchange and supports PNG export', async () => {
     const u = user()
-    const { files } = downloads()
+    const { files, createObjectURL } = downloads()
     const drawImage = vi.fn()
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage } as unknown as CanvasRenderingContext2D)
     vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((done) => done(new Blob([], { type: 'image/png' })))
@@ -989,10 +1004,13 @@ describe('showcase', () => {
     history.replaceState(null, '', encodeMapHash(second))
     fireEvent(window, new HashChangeEvent('hashchange'))
     expect(screen.getByLabelText('Titolo della mappa')).toHaveProperty('value', 'A Venezia')
+    await u.click(screen.getByRole('switch', { name: 'Tema scuro' }))
     await u.click(screen.getByRole('button', { name: 'Scarica PNG' }))
     const { width, height } = paintPoster(second)
     expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, width * 2, height * 2)
     expect(files).toEqual(['mappa-italia.png'])
+    expect(new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))).toContain('fill="#0e0e0f"')
+    expect(screen.getByRole('status').textContent).toBe('Download PNG avviato')
     vi.mocked(HTMLCanvasElement.prototype.toBlob).mockImplementationOnce((done) => done(null))
     await u.click(screen.getByRole('button', { name: 'Scarica PNG' }))
     expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare la mappa PNG')
