@@ -22,14 +22,14 @@ import { rankSearch } from './lib/search'
 import { readEffects, readTheme, saveEffects, saveTheme, showEffectsButton, type Effects } from './lib/settings'
 import { assetVerticals, extraVerticals, mapVertical, type Vertical } from './lib/verticals'
 
-const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe']] as const
+const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps', 'Mappe'], ['kits', 'Kit']] as const
 type Tab = (typeof tabs)[number][0]
 const readCatalog = () => {
   const [hash, params] = location.hash.split('?')
   const requested = hash ? hash.slice(1) : new URLSearchParams(location.search).get('tab')
   const tab = tabs.find(([id]) => id === requested)?.[0]
   const filters = new URLSearchParams(params)
-  const keys = tab && filters.get('assets')?.split(',').filter((key) => /^(icon|brand|map):[a-z0-9-]+$/.test(key))
+  const keys = tab && tab !== 'kits' && filters.get('assets')?.split(',').filter((key) => /^(icon|brand|map):[a-z0-9-]+$/.test(key))
   return { tab, collection: keys && keys.length ? new Set(keys) : null }
 }
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
@@ -81,8 +81,8 @@ export function App() {
   const pendingColor = useRef('')
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
-  const wantsBrands = tab === 'all' || tab === 'brands'
-  const kitsReady = Boolean(jump?.id === 'kits-title' && brandCatalog)
+  const kitsView = tab === 'kits'
+  const wantsBrands = tab === 'all' || tab === 'brands' || kitsView
 
   useEffect(() => {
     if (!wantsBrands || brandCatalog) return
@@ -179,7 +179,7 @@ export function App() {
     target.scrollIntoView?.({
       behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
-  }, [jump, kitsReady])
+  }, [jump])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -209,7 +209,7 @@ export function App() {
         setTab(next ?? 'all')
         setCollection(collection)
         setVertical(next === 'maps' && collection ? mapVertical : '')
-        if (collection) setQuery('')
+        if (collection || next === 'kits') setQuery('')
         setSharedHash(location.hash)
         const shared = decodeMapHash(location.hash)
         if (shared) {
@@ -231,10 +231,11 @@ export function App() {
     if (tab === 'maps' && next === 'maps' && location.hash.startsWith(mapHashPrefix)) return
     const leavingMapCollection = (next === 'icons' || next === 'brands')
       && collection && [...collection].every((key) => key.startsWith('map:'))
-    const nextCollection = clearCollection || leavingMapCollection || (next === 'maps' && tab !== 'maps') ? null : collection
+    const nextCollection = clearCollection || leavingMapCollection || next === 'kits' || (next === 'maps' && tab !== 'maps') ? null : collection
     setTab(next)
     setCollection(nextCollection)
-    if (leavingMapCollection || (next === 'maps' && vertical !== mapVertical)) setVertical('')
+    if (leavingMapCollection || next === 'kits' || (next === 'maps' && vertical !== mapVertical)) setVertical('')
+    if (next === 'kits') setQuery('')
     setSharedHash('')
     history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
@@ -242,7 +243,7 @@ export function App() {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link === 'kits' ? 'all' : link, { clearCollection: true })
+    select(link, { clearCollection: true })
     setJump({ id: `${link}-title` })
   }
   const clearCollection = () => {
@@ -340,9 +341,19 @@ export function App() {
     maps: mapCount,
   }
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
-  const showBrands = wantsBrands && matchedBrandSummaries.length > 0
+  const showBrands = (tab === 'all' || tab === 'brands') && matchedBrandSummaries.length > 0
+  const showKits = kitsView || (tab === 'all' && !query.trim() && !vertical && !collection && brandCatalog)
   const mapSection = (tab === 'maps' || tab === 'all') && (!vertical || vertical === mapVertical)
   const showMaps = mapSection && (tab === 'maps' || mapCount > 0 || painting || area !== null)
+  const brandLoading = (
+    <div className="actions">
+      <p className="meta" role="status">{brandFailed ? 'Impossibile caricare i loghi.' : 'Caricamento loghi…'}</p>
+      {brandFailed && <button className="button" type="button" onClick={() => {
+        setBrandFailed(false)
+        setBrandAttempt((attempt) => attempt + 1)
+      }}>Riprova</button>}
+    </div>
+  )
 
   return (
     <div className="showcase" data-fx-i={effects.i} data-fx-g={effects.g} data-fx-r={effects.r}
@@ -366,11 +377,19 @@ export function App() {
               <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />
             </svg>
           </button>
-          <a className="logo" href="#top" aria-label="Italia SVG" onClick={(event) => {
+          <a className="logo" href="#top" aria-label="icone.dev" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
             window.scrollTo(0, 0)
-          }}><img src="./favicon.svg" alt="" width="28" height="28" /><span>Italia SVG</span></a>
+          }}>
+            <picture>
+              <source media="(max-width: 640px)"
+                srcSet={theme === 'graphite' ? './brand/icone-dev-simbolo-colore-dark.svg' : './brand/icone-dev-simbolo-colore.svg'}
+                width="24" height="24" />
+              <img src={theme === 'graphite' ? './brand/icone-dev-lockup-orizzontale-dark.svg' : './brand/icone-dev-lockup-orizzontale-colore.svg'}
+                alt="" width="144" height="30" />
+            </picture>
+          </a>
           <nav className="header-nav" aria-label="Collegamenti">
             <a href="#catalog" onClick={(event) => {
               event.preventDefault()
@@ -415,21 +434,24 @@ export function App() {
                   <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
                 </svg>
                 <input ref={search} type="search" className="search" placeholder="Cerca icone, brand, mappe…"
-                  aria-label="Cerca" value={query} onChange={(event) => setQuery(event.target.value)} />
+                  aria-label="Cerca" value={query} onChange={(event) => {
+                    if (kitsView) select('all')
+                    setQuery(event.target.value)
+                  }} />
                 <kbd>/</kbd>
               </div>
-              {tab !== 'maps' && <button className="button filters-toggle" type="button" aria-expanded={filtersOpen}
+              {tab !== 'maps' && !kitsView && <button className="button filters-toggle" type="button" aria-expanded={filtersOpen}
                 aria-controls="appearance-controls" onClick={() => setFiltersOpen(!filtersOpen)}>Filtri</button>}
               <nav className="tabs" aria-label="Sezioni catalogo">
                 {tabs.map(([id, label]) => (
                   <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => select(id)}>
-                    {label} <span className="count">{counts[id]}</span>
+                    {label}{id !== 'kits' && <> <span className="count">{counts[id]}</span></>}
                   </button>
                 ))}
               </nav>
               {collection && <button className="button" type="button" onClick={clearCollection}>Rimuovi filtro raccolta</button>}
             </div>
-            {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
+            {tab !== 'maps' && !kitsView && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
                 <label className="ctrl-group" key={key}>
                   <span>{label}</span>
@@ -451,9 +473,13 @@ export function App() {
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>
-            {tab === 'all' && !query.trim() && !vertical && !collection && brandCatalog &&
-              <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} />}
-            {!showIcons && !showBrands && !showMaps && (
+            {showKits && <section aria-labelledby="kits-title">
+              <div className="section-head">
+                <h2 id="kits-title" tabIndex={-1}>Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
+              </div>
+              {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} /> : brandLoading}
+            </section>}
+            {!showKits && !showIcons && !showBrands && !showMaps && (
               <section className="empty">
                 <h2>Nessun risultato</h2>
                 <p>{query ? `Nessun asset corrisponde a “${query}”.` : 'Nessun asset corrisponde ai filtri attivi.'}</p>
@@ -487,15 +513,7 @@ export function App() {
                 <AssetGrid effects={effects} assets={brandsShown} getAppearance={getAppearance} selected={open?.kind === 'brand' ? open.name : undefined}
                   selection={selection} onToggleSelection={toggleSelection}
                   onOpen={setOpen} onFeedback={feedback} />
-              </div> : (
-                <div className="actions">
-                  <p className="meta" role="status">{brandFailed ? 'Impossibile caricare i loghi.' : 'Caricamento loghi…'}</p>
-                  {brandFailed && <button className="button" type="button" onClick={() => {
-                    setBrandFailed(false)
-                    setBrandAttempt((attempt) => attempt + 1)
-                  }}>Riprova</button>}
-                </div>
-              )}
+              </div> : brandLoading}
             </section>}
             {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
               <div className="section-head">

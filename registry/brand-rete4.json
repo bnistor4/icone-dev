@@ -18,6 +18,10 @@
   "docs": "Public domain. Rete 4 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Rete 4 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg"
+    "attribution": "Rete 4 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

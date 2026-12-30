@@ -1245,7 +1245,7 @@ describe('showcase', () => {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     try {
       render(<App />)
-      await user().click(screen.getByRole('link', { name: 'Italia SVG' }))
+      await user().click(screen.getByRole('link', { name: 'icone.dev' }))
       expect(scroll).toHaveBeenCalledWith(0, 0)
       expect(location.hash).toBe('#icons')
       expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
@@ -1264,7 +1264,7 @@ describe('showcase', () => {
     try {
       render(<App />)
       window.addEventListener('click', record)
-      const logo = screen.getByRole('link', { name: 'Italia SVG' })
+      const logo = screen.getByRole('link', { name: 'icone.dev' })
       for (const options of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
         fireEvent.click(logo, options)
       }
@@ -1489,6 +1489,17 @@ describe('showcase', () => {
   ])('migrates the %s theme to %s and remembers live changes', async (legacy, theme) => {
     localStorage.setItem('theme', legacy)
     render(<App />)
+    const logo = screen.getByRole('link', { name: 'icone.dev' })
+    const expectBrandTheme = (theme: string) => {
+      const dark = theme === 'graphite'
+      expect(logo.querySelector('img')?.getAttribute('src')).toBe(
+        `./brand/icone-dev-lockup-orizzontale-${dark ? 'dark' : 'colore'}.svg`,
+      )
+      expect(logo.querySelector('source')?.getAttribute('srcset')).toBe(
+        `./brand/icone-dev-simbolo-colore${dark ? '-dark' : ''}.svg`,
+      )
+    }
+    expectBrandTheme(theme)
     expect(document.documentElement.dataset.theme).toBe(theme)
     expect(localStorage.getItem('theme')).toBe(theme)
     const u = user()
@@ -1497,9 +1508,11 @@ describe('showcase', () => {
     await u.click(dark)
     expect(dark.getAttribute('aria-checked')).toBe('true')
     expect(localStorage.getItem('theme')).toBe('graphite')
+    expectBrandTheme('graphite')
     await u.click(dark)
     expect(dark.getAttribute('aria-checked')).toBe('false')
     expect(localStorage.getItem('theme')).toBe('porcelain')
+    expectBrandTheme('porcelain')
   })
 
   it('keeps themes and URL-backed effects usable if storage is blocked', async () => {
@@ -1511,6 +1524,8 @@ describe('showcase', () => {
       history.replaceState(null, '', '?fx=md#icons')
       render(<App />)
       expect(document.documentElement.dataset.theme).toBe('porcelain')
+      expect(screen.getByRole('link', { name: 'icone.dev' }).querySelector('img')?.getAttribute('src'))
+        .toBe('./brand/icone-dev-lockup-orizzontale-colore.svg')
       await u.click(screen.getByRole('switch', { name: 'Tema scuro' }))
       expect(document.documentElement.dataset.theme).toBe('graphite')
       await u.click(screen.getByText('Effetti', { selector: 'summary' }))
@@ -1973,6 +1988,50 @@ describe('showcase', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it('starts and restarts stroke-draw only in the Inspector preview', async () => {
+    const u = user()
+    render(<App />)
+    await u.click(screen.getByRole('button', { name: 'Apri Inspector' }))
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    const replay = inspector.getByRole('button', { name: 'Riproduci stroke-draw' })
+    const preview = () => dialog.querySelector('.preview-sizes [pathLength="100"]')
+    expect(dialog.querySelector('[data-replay="false"]')).not.toBeNull()
+    const initial = preview()
+    expect(initial).not.toBeNull()
+    await u.click(replay)
+    const first = preview()
+    expect(first).not.toBeNull()
+    expect(first).not.toBe(initial)
+    await u.click(replay)
+    expect(preview()).not.toBeNull()
+    expect(preview()).not.toBe(first)
+    expect(inspector.getByLabelText('Codice SVG').textContent).not.toContain('pathLength')
+  })
+
+  it('clears stroke-draw when it ends or the preview size changes', async () => {
+    const u = user()
+    render(<App />)
+    await u.click(screen.getByRole('button', { name: 'Apri Inspector' }))
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    const replay = inspector.getByRole('button', { name: 'Riproduci stroke-draw' })
+    const preview = () => dialog.querySelector('.preview-sizes')!
+    await u.click(replay)
+    expect(preview().getAttribute('data-replay')).toBe('true')
+    const animationEnd = 'AnimationEvent' in window ? 'animationend' : 'webkitAnimationEnd'
+    fireEvent(preview().querySelector('[pathLength]')!, Object.assign(
+      new Event(animationEnd, { bubbles: true }), { animationName: 'inspectorStrokeDraw' },
+    ))
+    expect(preview().getAttribute('data-replay')).toBe('false')
+
+    await u.click(replay)
+    expect(preview().getAttribute('data-replay')).toBe('true')
+    await u.click(inspector.getByRole('button', { name: '48px' }))
+    expect(preview().querySelector('svg')?.getAttribute('width')).toBe('48')
+    expect(preview().getAttribute('data-replay')).toBe('false')
+  })
+
   it('opens the inspector at the globally selected size, even off the ruler', async () => {
     const u = user()
     render(<App />)
@@ -2053,14 +2112,43 @@ describe('showcase', () => {
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
     for (const [link, heading, hash] of [
       ['Mappa d’Italia', 'Mappa delle regioni', '#maps'], ['Icone', 'Icone', '#icons'],
-      ['Brand', 'Brand', '#brands'], ['Kit pronti', 'Kits', '#all'],
+      ['Brand', 'Brand', '#brands'], ['Kit pronti', 'Kits', '#kits'],
     ]) {
       await u.click(categories.getByRole('button', { name: /^Territorio / }))
       await u.click(links.getByRole('button', { name: link }))
       expect(location.hash).toBe(hash)
       expect(document.activeElement).toBe(screen.getByRole('heading', { name: heading }))
-      expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+      expect(links.getAllByRole('button', { current: 'page' })).toEqual([links.getByRole('button', { name: link })])
+      if (hash !== '#kits') expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
     }
+    expect(categories.queryByText('Per caso d’uso')).toBeNull()
+    expect(within(document.getElementById('results')!).getAllByRole('region')).toEqual([screen.getByRole('region', { name: 'Kits' })])
+  })
+
+  it('supports a Kits deep link and switches back to asset results when searching', async () => {
+    const u = user()
+    history.replaceState(null, '', '#kits')
+    render(<App />)
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    expect(tabs.getByRole('button', { name: 'Kit', current: 'page' })).toBeDefined()
+    expect(screen.getByRole('heading', { name: 'Checkout Italia' })).toBeDefined()
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    await u.type(search, 'moka')
+    expect(location.hash).toBe('#all')
+    expect(screen.queryByRole('region', { name: 'Kits' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Anteprima Moka' })).toBeDefined()
+    await u.click(tabs.getByRole('button', { name: 'Kit' }))
+    expect(location.hash).toBe('#kits')
+    expect(search).toHaveProperty('value', '')
+    expect(screen.getByRole('region', { name: 'Kits' })).toBeDefined()
+    history.replaceState(null, '', '#icons')
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(screen.getByRole('button', { name: 'Icone', current: 'page' })).toBeDefined()
+    expect(screen.queryByRole('region', { name: 'Kits' })).toBeNull()
+    history.replaceState(null, '', '#kits')
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect(tabs.getByRole('button', { name: 'Kit', current: 'page' })).toBeDefined()
+    expect(screen.getByRole('region', { name: 'Kits' })).toBeDefined()
   })
 
   it('allows for a heading still rising when it jumps to it', async () => {

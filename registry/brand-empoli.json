@@ -18,6 +18,10 @@
   "docs": "Public domain. Empoli FC logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Empoli_FC_logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Empoli FC logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Empoli_FC_logo.svg"
+    "attribution": "Empoli FC logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Empoli_FC_logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Empoli_FC_logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

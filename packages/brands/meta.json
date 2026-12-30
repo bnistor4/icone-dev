@@ -200,6 +200,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Algida.svg",
     "license": "Public domain"
   },
+  "almaviva": {
+    "title": "Almaviva",
+    "category": "Tech",
+    "tags": [
+      "software",
+      "consulenza",
+      "roma"
+    ],
+    "hex": "#1D418E",
+    "source": "https://www.almavivagroup.com/assets/images/Almaviva-logo.svg",
+    "license": "Official brand asset"
+  },
   "alpinestars": {
     "title": "Alpinestars",
     "category": "Sport",
@@ -374,6 +386,19 @@
     "hex": "#223362",
     "source": "https://commons.wikimedia.org/wiki/File:ARST_logo.svg",
     "license": "Public domain"
+  },
+  "aruba": {
+    "title": "Aruba",
+    "category": "Tech",
+    "tags": [
+      "cloud",
+      "hosting",
+      "domini",
+      "pec"
+    ],
+    "hex": "#EB5B25",
+    "source": "https://www.aruba.it/images/banner/2026/09/aruba-logo.aspx",
+    "license": "Official brand asset"
   },
   "asi": {
     "title": "Agenzia Spaziale Italiana",
@@ -577,6 +602,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Banca_Sistema_logo.svg",
     "license": "Public domain"
   },
+  "banco-bpm": {
+    "title": "Banco BPM",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "credito",
+      "milano"
+    ],
+    "hex": "#042F5F",
+    "source": "https://www.bancobpm.it/media/2022/05/logoBancoBPM.svg",
+    "license": "Official brand asset"
+  },
   "bancomat": {
     "title": "BANCOMAT",
     "category": "Pagamenti",
@@ -625,6 +662,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bending_Spoons.svg",
     "license": "Public domain",
     "minWidth": 60
+  },
+  "benetton": {
+    "title": "United Colors of Benetton",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "maglieria",
+      "treviso"
+    ],
+    "hex": "#009848",
+    "source": "https://it.benetton.com/cdn/shop/files/benetton_logo_primary.svg?v=1772541710",
+    "license": "Official brand asset",
+    "aliases": ["Benetton"]
   },
   "betamotor": {
     "title": "Beta",
@@ -840,6 +890,18 @@
     "source": "https://www.brumbrum.it/chi-siamo",
     "license": "Official brand asset",
     "minWidth": 76
+  },
+  "brunello-cucinelli": {
+    "title": "Brunello Cucinelli",
+    "category": "Moda",
+    "tags": [
+      "lusso",
+      "cashmere",
+      "solomeo"
+    ],
+    "hex": "#262626",
+    "source": "https://www.brunellocucinelli.com/on/demandware.static/Sites-bc-corp-new-Site/-/default/dwbf961b1b/images/logo-black.svg",
+    "license": "Official brand asset"
   },
   "buddyfit": {
     "title": "Buddyfit",
@@ -1167,6 +1229,18 @@
     ],
     "hex": "#111827",
     "source": "https://www.computis.it/chi-siamo/",
+    "license": "Official brand asset"
+  },
+  "conad": {
+    "title": "Conad",
+    "category": "GDO",
+    "tags": [
+      "supermercati",
+      "cooperativa",
+      "bologna"
+    ],
+    "hex": "#E30613",
+    "source": "https://www.conad.it/assets/logos/conad_logo_rosso.svg",
     "license": "Official brand asset"
   },
   "contents-com": {
@@ -1658,6 +1732,31 @@
     "source": "https://commons.wikimedia.org/wiki/File:Energy_Dome_logo.svg",
     "license": "Public domain"
   },
+  "engineering": {
+    "title": "Engineering",
+    "category": "Tech",
+    "tags": [
+      "software",
+      "consulenza",
+      "trasformazione digitale"
+    ],
+    "hex": "#24292F",
+    "source": "https://www.eng.it/content/dam/eng-portal/site/logos/corporate/eng-logo.svg",
+    "license": "Official brand asset",
+    "aliases": ["Engineering Ingegneria Informatica"]
+  },
+  "eni": {
+    "title": "Eni",
+    "category": "Energia",
+    "tags": [
+      "petrolio",
+      "gas",
+      "cane a sei zampe"
+    ],
+    "hex": "#FAB600",
+    "source": "https://www.eni.com/en-IT/media/press-kit.html",
+    "license": "Official brand asset"
+  },
   "erg": {
     "title": "ERG",
     "category": "Energia",
@@ -1679,6 +1778,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Erre%C3%A0_Sport_logo.svg",
     "license": "Public domain"
+  },
+  "esselunga": {
+    "title": "Esselunga",
+    "category": "GDO",
+    "tags": [
+      "supermercati",
+      "grande distribuzione",
+      "lombardia"
+    ],
+    "hex": "#DA291C",
+    "source": "https://www.esselunga.it/content/dam/istituzionale20/sostenibilita/Contributo-SDGs-Esselunga.pdf",
+    "license": "Official brand asset"
   },
   "etro": {
     "title": "Etro",
@@ -2873,6 +2984,18 @@
     "license": "Public domain",
     "minWidth": 68
   },
+  "la7": {
+    "title": "La7",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "informazione",
+      "cairo communication"
+    ],
+    "hex": "#FFD300",
+    "source": "https://www.la7play.it/assets/img/la7-logo.svg",
+    "license": "Official brand asset"
+  },
   "lamborghini": {
     "title": "Lamborghini",
     "category": "Motori",
@@ -3496,6 +3619,18 @@
     "source": "https://framerusercontent.com/images/dt2qoBLvKQ2bzlVvH2GBzLvDoI.svg?width=308&height=88",
     "license": "Official brand asset"
   },
+  "mulino-bianco": {
+    "title": "Mulino Bianco",
+    "category": "Alimentari",
+    "tags": [
+      "prodotti da forno",
+      "biscotti",
+      "barilla"
+    ],
+    "hex": "#0075BD",
+    "source": "https://www.barillagroup.com/media/filer_public/99/73/9973934d-3596-4f37-9897-4f9dfd92d907/eng_barilla_group_2022_sustainability_report_-_who_we_are.pdf#page=8",
+    "license": "Official brand asset"
+  },
   "musement": {
     "title": "TUI Musement",
     "category": "Turismo",
@@ -3531,6 +3666,18 @@
     "hex": "#FF3D5A",
     "source": "https://commons.wikimedia.org/wiki/File:Musixmatch_logo_icon_only.svg",
     "license": "Public domain"
+  },
+  "mutti": {
+    "title": "Mutti",
+    "category": "Alimentari",
+    "tags": [
+      "pomodoro",
+      "conserve",
+      "parma"
+    ],
+    "hex": "#D71916",
+    "source": "https://mutti-parma.com/app/uploads/sites/7/2026/07/mutti-report-di-sostenibilita-2025-ita-1.pdf#page=97",
+    "license": "Official brand asset"
   },
   "mutuionline": {
     "title": "MutuiOnline",
@@ -3739,6 +3886,18 @@
     "hex": "#005385",
     "source": "https://commons.wikimedia.org/wiki/File:Olivetti_logo_(1971-2009).svg",
     "license": "Public domain"
+  },
+  "open-fiber": {
+    "title": "Open Fiber",
+    "category": "Telco",
+    "tags": [
+      "fibra ottica",
+      "ftth",
+      "rete"
+    ],
+    "hex": "#0067B1",
+    "source": "https://openfiber.it/media/press-kit/#logo",
+    "license": "Official brand asset"
   },
   "oversonic-robotics": {
     "title": "Oversonic Robotics",
@@ -4049,6 +4208,20 @@
     "source": "https://prontopro.it/about-us",
     "license": "Official brand asset",
     "minWidth": 60
+  },
+  "prysmian": {
+    "title": "Prysmian",
+    "category": "Energia",
+    "tags": [
+      "industria",
+      "cavi",
+      "fibra ottica",
+      "milano"
+    ],
+    "hex": "#005A85",
+    "source": "https://nl.prysmian.com/en/media/prysmian-brandcenter",
+    "license": "Official brand asset",
+    "aliases": ["Prysmian Group"]
   },
   "qomodo": {
     "title": "Qomodo",
@@ -4506,6 +4679,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:SDA_poste_logo.svg",
     "license": "Public domain"
   },
+  "seeweb": {
+    "title": "Seeweb",
+    "category": "Tech",
+    "tags": [
+      "cloud",
+      "hosting",
+      "data center"
+    ],
+    "hex": "#F6CA22",
+    "source": "https://www.seeweb.it/assets/images/logo-seeweb.svg",
+    "license": "Official brand asset"
+  },
   "segafredo": {
     "title": "Segafredo Zanetti",
     "category": "Alimentari",
@@ -4713,6 +4898,18 @@
     "hex": "#000000",
     "source": "https://commons.wikimedia.org/wiki/File:Smeg_logo.svg",
     "license": "Public domain"
+  },
+  "snam": {
+    "title": "Snam",
+    "category": "Energia",
+    "tags": [
+      "industria",
+      "gas",
+      "infrastrutture"
+    ],
+    "hex": "#005CA9",
+    "source": "https://www.snam.it/etc.clientlibs/snam/clientlibs/clientlib-react/resources/favicon/safari-pinned-tab.svg",
+    "license": "Official brand asset"
   },
   "sole365": {
     "title": "Sole 365",
@@ -4929,6 +5126,18 @@
     "source": "https://www.tannico.it/cdn/shop/t/245/assets/logo-white.svg?v=174125293785456961291797584976",
     "license": "Official brand asset",
     "minWidth": 60
+  },
+  "teamsystem": {
+    "title": "TeamSystem",
+    "category": "Tech",
+    "tags": [
+      "software",
+      "gestionali",
+      "pesaro"
+    ],
+    "hex": "#0057FF",
+    "source": "https://www.teamsystem.com/il-gruppo/#logo-mobile",
+    "license": "Official brand asset"
   },
   "teatro-ariston": {
     "title": "Teatro Ariston",
@@ -5208,6 +5417,18 @@
     "hex": "#52A344",
     "source": "https://www.treedom.net/it",
     "license": "Official brand asset"
+  },
+  "trenitalia": {
+    "title": "Trenitalia",
+    "category": "Trasporti",
+    "tags": [
+      "ferrovia",
+      "treni",
+      "ferrovie dello stato"
+    ],
+    "hex": "#E31936",
+    "source": "https://commons.wikimedia.org/wiki/File:Trenitalia_logo.svg",
+    "license": "Public domain"
   },
   "trenord": {
     "title": "Trenord",
@@ -5690,6 +5911,19 @@
     ],
     "hex": "#000000",
     "source": "https://www.walliance.eu/assets/images/icons/logo-walliance-white.svg",
+    "license": "Official brand asset"
+  },
+  "webuild": {
+    "title": "Webuild",
+    "category": "Tech",
+    "tags": [
+      "industria",
+      "costruzioni",
+      "infrastrutture",
+      "ingegneria"
+    ],
+    "hex": "#005CA9",
+    "source": "https://www.webuildgroup.com/_next/static/media/logo-header.ee38ced7.svg#logo-header",
     "license": "Official brand asset"
   },
   "weroad": {

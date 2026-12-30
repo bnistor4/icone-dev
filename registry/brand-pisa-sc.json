@@ -18,6 +18,10 @@
   "docs": "Public domain. Pisa Sporting Club logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Pisa Sporting Club logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg"
+    "attribution": "Pisa Sporting Club logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Pisa_Sporting_Club.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

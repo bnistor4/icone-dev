@@ -18,6 +18,10 @@
   "docs": "Public domain. Ferrovie dello Stato Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Ferrovie_dello_Stato_Italiane.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Ferrovie dello Stato Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Ferrovie_dello_Stato_Italiane.svg"
+    "attribution": "Ferrovie dello Stato Italiane logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Ferrovie_dello_Stato_Italiane.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Ferrovie_dello_Stato_Italiane.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

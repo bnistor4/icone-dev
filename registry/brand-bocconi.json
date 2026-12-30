@@ -18,6 +18,10 @@
   "docs": "Public domain. Università Bocconi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bocconi_University_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Università Bocconi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bocconi_University_Logo.svg"
+    "attribution": "Università Bocconi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bocconi_University_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Bocconi_University_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

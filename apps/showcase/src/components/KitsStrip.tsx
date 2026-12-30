@@ -15,10 +15,7 @@ export function KitsStrip({ officialBrands, onFeedback }: { officialBrands: read
     })),
   })), [officialBrands])
   return (
-    <section aria-labelledby="kits-title">
-      <div className="section-head">
-        <h2 id="kits-title" tabIndex={-1}>Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
-      </div>
+    <>
       <div className="kits-grid">
         {preparedKits.map(({ kit, sprite, previews }) => {
           const download = () => {
@@ -49,6 +46,6 @@ export function KitsStrip({ officialBrands, onFeedback }: { officialBrands: read
       <p className="notice catalog-notice">
         I loghi restano marchi dei rispettivi titolari. Confini: ISTAT via openpolis/geojson-italy, CC BY 4.0.
       </p>
-    </section>
+    </>
   )
 }

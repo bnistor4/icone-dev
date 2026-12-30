@@ -3,7 +3,7 @@
   "name": "brand-netsec",
   "type": "registry:component",
   "title": "Netsec",
-  "description": "Netsec (Tech): SVG React component. Official brand asset.",
+  "description": "Netsec (Tech): SVG React component. Proprietary (no open license).",
   "categories": [
     "brand",
     "Tech"
@@ -12,12 +12,16 @@
     {
       "path": "registry/italia-svg/netsec-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/\nexport function NetsecLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Netsec</title>\n      <g transform=\"matrix(0.7931034483 0 0 0.7931034483 -0.6896551724 -1.0862068966)\">\n      <clipPath id=\"netsec-viewport\">\n      <rect x=\"0\" y=\"0\" width=\"32\" height=\"32\"/>\n      </clipPath>\n      <g clipPath=\"url(#netsec-viewport)\">\n      <g>\n      <mask id=\"netsec-outline-1\" maskUnits=\"userSpaceOnUse\" x=\"-15\" y=\"-17\" width=\"62\" height=\"67\">\n      <path d=\"M16 3l11 4v9c0 7.2-4.7 12.6-11 14-6.3-1.4-11-6.8-11-14V7l11-4z\" fill=\"none\" strokeWidth=\"2\" strokeLinejoin=\"round\" stroke=\"#fff\"/>\n      </mask>\n      <rect x=\"-15\" y=\"-17\" width=\"62\" height=\"67\" mask=\"url(#netsec-outline-1)\"/>\n      </g>\n      <g>\n      <mask id=\"netsec-outline-2\" maskUnits=\"userSpaceOnUse\" x=\"-9\" y=\"-7\" width=\"50\" height=\"46.5\">\n      <path d=\"M11 16l3.5 3.5L21 13\" fill=\"none\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" stroke=\"#fff\"/>\n      </mask>\n      <rect x=\"-9\" y=\"-7\" width=\"50\" height=\"46.5\" mask=\"url(#netsec-outline-2)\"/>\n      </g>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/about\nexport function NetsecLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Netsec</title>\n      <g transform=\"matrix(0.7931034483 0 0 0.7931034483 -0.6896551724 -1.0862068966)\">\n      <clipPath id=\"netsec-viewport\">\n      <rect x=\"0\" y=\"0\" width=\"32\" height=\"32\"/>\n      </clipPath>\n      <g clipPath=\"url(#netsec-viewport)\">\n      <g>\n      <mask id=\"netsec-outline-1\" maskUnits=\"userSpaceOnUse\" x=\"-15\" y=\"-17\" width=\"62\" height=\"67\">\n      <path d=\"M16 3l11 4v9c0 7.2-4.7 12.6-11 14-6.3-1.4-11-6.8-11-14V7l11-4z\" fill=\"none\" strokeWidth=\"2\" strokeLinejoin=\"round\" stroke=\"#fff\"/>\n      </mask>\n      <rect x=\"-15\" y=\"-17\" width=\"62\" height=\"67\" mask=\"url(#netsec-outline-1)\"/>\n      </g>\n      <g>\n      <mask id=\"netsec-outline-2\" maskUnits=\"userSpaceOnUse\" x=\"-9\" y=\"-7\" width=\"50\" height=\"46.5\">\n      <path d=\"M11 16l3.5 3.5L21 13\" fill=\"none\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" stroke=\"#fff\"/>\n      </mask>\n      <rect x=\"-9\" y=\"-7\" width=\"50\" height=\"46.5\" mask=\"url(#netsec-outline-2)\"/>\n      </g>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "Official brand asset. Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/",
+  "docs": "Proprietary (no open license). Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/about",
   "meta": {
-    "license": "Official brand asset",
-    "attribution": "Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/"
+    "license": "Proprietary (no open license)",
+    "attribution": "Netsec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.netsec.it/about",
+    "provider": "Official brand asset",
+    "source": "https://www.netsec.it/about",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

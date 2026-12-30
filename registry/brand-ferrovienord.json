@@ -18,6 +18,10 @@
   "docs": "Public domain. Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg"
+    "attribution": "Ferrovie Nord Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrovie_Nord_Milano_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }
