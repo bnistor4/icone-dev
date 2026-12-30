@@ -1348,6 +1348,23 @@ describe('showcase', () => {
     expect(list.getByRole('button', { name: 'Lazio' })).toBeDefined()
   })
 
+  it('keeps the paint studio visible when switching modes with no regions in Tutto', async () => {
+    const u = user()
+    render(<App />)
+    const explorer = screen.getByRole('region', { name: 'Mappa delle regioni' })
+    const map = within(explorer)
+    await u.click(map.getByRole('button', { name: 'Nord-Ovest' }))
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Atlantide' } })
+    await u.click(map.getByRole('button', { name: 'Colora la tua mappa d’Italia' }))
+    expect(screen.getByRole('region', { name: 'Mappa delle regioni' })).toBe(explorer)
+    expect(map.getByRole('region', { name: 'Personalizza la mappa' })).toBeDefined()
+    await u.click(map.getByRole('button', { name: 'Azzera ricerca' }))
+    expect(search).toHaveProperty('value', '')
+    await u.click(map.getByRole('button', { name: 'Esplora' }))
+    expect(map.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+  })
+
   it('preserves the map detail through a zero-result search and exports only the visible regions', async () => {
     const u = user()
     const { createObjectURL } = downloads()

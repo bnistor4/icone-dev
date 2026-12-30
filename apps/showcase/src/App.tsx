@@ -328,7 +328,7 @@ export function App() {
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
   const showBrands = wantsBrands && matchedBrandSummaries.length > 0
   const mapSection = (tab === 'maps' || tab === 'all') && (!vertical || vertical === mapVertical)
-  const showMaps = mapSection && (tab === 'maps' || mapCount > 0 || (!painting && area !== null))
+  const showMaps = mapSection && (tab === 'maps' || mapCount > 0 || painting || area !== null)
 
   return (
     <div className="showcase" data-fx-i={effects.i} data-fx-g={effects.g} data-fx-r={effects.r}
