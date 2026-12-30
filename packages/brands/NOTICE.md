@@ -6,15 +6,15 @@ The MIT license in this package covers **the code only**.
 - Each logo records its `source`:
   - [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0-1.0), with the owner's `guidelines` when published.
   - [Wikimedia Commons](https://commons.wikimedia.org), only SVGs marked public domain or CC0, with `source` pointing to the file page.
-  - Official vector artwork from the owner's site, press kit or publications, marked `Official brand asset`. This label identifies provenance, not a license grant. These protected marks are included solely for nominative identification of their owners, not under MIT, CC0 or a public-domain dedication.
-- Logos are normalized to a single colour and scaled to 24×24. Redrawing logos and tracing raster images are not permitted.
+  - Official vector or raster artwork published by the owner or an attributed source, marked `Official brand asset`. This label identifies provenance, not a license grant. These protected marks are included solely for nominative identification of their owners, not under MIT, CC0 or a public-domain dedication.
+- SVG logos are normalized to a single colour and scaled to 24×24. PNG artwork retains its original colours and proportions. Redrawing logos and tracing raster images are not permitted.
 - A public domain or CC0 mark concerns copyright only. It does not affect trademark rights.
 - No affiliation with or endorsement by any brand is implied.
 - Brand owners can ask for removal by opening an issue.
 
 ---
 
-La licenza MIT di questo pacchetto copre **solo il codice**. I loghi sono marchi dei rispettivi titolari; nessun diritto d'uso viene concesso e non è implicita alcuna affiliazione. I vettoriali ufficiali del sito, del kit stampa o di altre pubblicazioni del titolare sono contrassegnati come `Official brand asset`: sono marchi protetti, inclusi solo per identificare il titolare, non concessi in licenza MIT, CC0 o pubblico dominio. Non è consentito ridisegnare i loghi o vettorializzare immagini raster. I titolari possono chiederne la rimozione aprendo una issue.
+La licenza MIT di questo pacchetto copre **solo il codice**. I loghi sono marchi dei rispettivi titolari; nessun diritto d'uso viene concesso e non è implicita alcuna affiliazione. I loghi ufficiali, vettoriali o raster, sono contrassegnati come `Official brand asset`: sono marchi protetti, inclusi solo per identificare il titolare, non concessi in licenza MIT, CC0 o pubblico dominio. Non è consentito ridisegnare i loghi o vettorializzare immagini raster. I titolari possono chiederne la rimozione aprendo una issue.
 
 The [Versace Commons file](https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg?oldid=1213578570) retains its historical filename. Its March 2023 SVG contains the wordmark used on [the brand owner's site](https://www.1913group.com/en/brands/versace.html); only the visible artwork is used here.
 
@@ -78,7 +78,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Ansaldo Energia | Ansaldo Energia S.p.A. |
 | Aperol | Davide Campari-Milano N.V. |
 | Aprilia | Piaggio & C. S.p.A. |
+| AptaDir Therapeutics | AptaDir Therapeutics |
 | Arduino | Arduino S.r.l. |
+| Argotec | Argotec S.r.l. |
 | ArtCraft | Learning Machines, Inc. |
 | Aruba | Aruba S.p.A. |
 | Autobench | Autobench S.r.l. |
@@ -97,6 +99,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | brumbrum | brumbrum S.p.A. |
 | Brunello Cucinelli | Brunello Cucinelli S.p.A. |
 | Buddyfit | Buddyfit S.r.l. |
+| Build Trust | Build Trust S.r.l. |
 | Camera dei deputati | Camera dei deputati |
 | Campagnolo | Campagnolo S.r.l. |
 | Casavo | Casavo Management S.r.l. |
@@ -112,6 +115,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Cirio | Conserve Italia Soc. Coop. Agricola |
 | Classiq | Classiq Technologies Ltd. |
 | Clay | Clay Labs, Inc. |
+| Clutch | Clutch (Cosmico Group) |
 | Colavita | Colavita S.p.A. |
 | Colnago | Colnago Ernesto & C. S.r.l. |
 | Como 1907 | Como 1907 S.r.l. |
@@ -123,9 +127,12 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Cosmico | Cosmico S.r.l. |
 | Costa Crociere | Costa Crociere S.p.A. |
 | Coverzen | Coverzen S.r.l. |
+| Creactives Group | Creactives Group S.p.A. |
 | Cressi | Cressi-Sub S.p.A. |
 | Cursor | Anysphere, Inc. |
+| CyberKord | CyberKord |
 | D-Orbit | D-Orbit S.p.A. |
+| Dalfilo | Dalfilo S.r.l. |
 | DatAIMed | DatAIMed S.r.l. |
 | Datapizza | Datapizza S.r.l. |
 | De Rosa | De Rosa Ugo e Figli S.r.l. |
@@ -136,10 +143,13 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | depthfirst | DepthFirst AI, Inc. |
 | Devin | Cognition AI, Inc. |
 | DiaSorin | DiaSorin S.p.A. |
+| DNAswitch | DNAswitch S.r.l. |
 | Docebo | Docebo Inc. |
 | Doctronic | Doctronic, Inc. |
 | Domyn | DOMYN S.p.A. |
+| E-Plato | E-Plato S.r.l. |
 | EICMA | EICMA S.p.A. |
+| EloElo | Eloelo (Greenhorn Wellness Private Limited) |
 | EMERGENCY | EMERGENCY ONG ETS |
 | Empoli FC | Empoli F.C. S.p.A. |
 | ENAV | ENAV S.p.A. |
@@ -156,6 +166,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Facile.it | Facile.it S.p.A. |
 | Faema | Gruppo Cimbali S.p.A. |
 | Faire | Faire Wholesale, Inc. |
+| FANNAL Electronics | FANNAL Electronics Co., Ltd. |
 | Fantacalcio | Fantacalcio S.r.l. |
 | Fatture in Cloud | MadBit Entertainment S.r.l. |
 | Federazione Italiana Pallacanestro | Federazione Italiana Pallacanestro |
@@ -168,6 +179,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Gallerie degli Uffizi | Gallerie degli Uffizi |
 | Galup | Galup S.r.l. |
 | Gamma | Gamma Tech, Inc. |
+| Ganiga | Ganiga Innovation S.r.l. |
 | GEDI Gruppo Editoriale | GEDI Gruppo Editoriale S.p.A. |
 | Generative Bionics | Generative Bionics S.r.l. |
 | Genertel | Genertel S.p.A. |
@@ -258,6 +270,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Geox | Geox S.p.A. |
 | Giro d'Italia | RCS MediaGroup S.p.A. |
 | Givova | Givova S.r.l. |
+| GlassPoint | GlassPoint Solar, Inc. |
 | GLS | General Logistics Systems B.V. |
 | GNV | Grandi Navi Veloci S.p.A. |
 | Golden Goose | Golden Goose S.p.A. |
@@ -313,6 +326,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | La Sportiva | La Sportiva S.p.A. |
 | La7 | La7 S.p.A. |
 | LatentWorlds | LatentWorlds |
+| Latitudo 40 | Latitudo 40 S.r.l. |
 | Leaf Space | Leaf Space S.p.A. |
 | Learnn | Learnn S.r.l. |
 | Lega Italiana Rugby | Lega Italiana Rugby |
@@ -321,6 +335,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Lexroom | Lexroom S.r.l. |
 | Libera Università di Bolzano | Libera Università di Bolzano |
 | Linear | Linear Orbit, Inc. |
+| Looops | LOOOPS Food Lab S.r.l. |
 | Lovable | Lovable Labs Incorporated |
 | LR Vicenza | L.R. Vicenza |
 | Lube Volley | A.S. Volley Lube |
@@ -342,6 +357,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Miro | RealtimeBoard, Inc. |
 | Miscusi | Miscusi S.r.l. Società Benefit |
 | Mistral AI | Mistral AI SAS |
+| MMI | Medical Microinstruments, Inc. |
 | Moneyfarm | MFM Investment Ltd |
 | Mosaic Intelligence Labs | Mosaic Intelligence Labs |
 | Mosaico | Mosaico S.r.l. |
@@ -355,9 +371,12 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Nebuly | Nebuly S.r.l. |
 | Netsec | Barbican SAS |
 | newcleo | newcleo plc |
+| Newtwen | Hexadrive Engineering S.r.l. (Newtwen) |
 | Niulinx | Niulinx S.p.A. |
+| Noovle | Noovle (TIM Group) |
 | Nordica | Tecnica Group S.p.A. |
 | Notion | Notion Labs, Inc. |
+| Nouscom | Nouscom AG |
 | Now Vision | Now Vision S.r.l. |
 | NTV - Italo | Italo - Nuovo Trasporto Viaggiatori S.p.A. |
 | IVECO | Iveco Group N.V. |
@@ -402,6 +421,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Nexi | Nexi S.p.A. |
 | Nexive | Poste Italiane S.p.A. |
 | Nove | Warner Bros. Discovery |
+| NuovaVita / StandUp | NuovaVita (StandUp Way) |
 | Nutella | Ferrero S.p.A. |
 | Obsidian | Dynalist Inc. |
 | Olidata | Olidata S.p.A. |
@@ -411,6 +431,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Oversonic Robotics | Oversonic Robotics S.r.l. |
 | OVS | OVS S.p.A. |
 | Pagani | Pagani S.p.A. |
+| Palm Health | Palm Health |
+| Pando Labs | Pando Labs S.r.l. (TeiaCare Group) |
 | Parma Calcio 1913 | Parma Calcio 1913 S.r.l. |
 | Parmalat | Parmalat S.p.A. |
 | Parmigiano Reggiano | Consorzio del Formaggio Parmigiano-Reggiano |
@@ -420,6 +442,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Perugina | Société des Produits Nestlé S.A. |
 | Phononic Vibes | Phononic Vibes S.r.l. |
 | Piaggio | Piaggio & C. S.p.A. |
+| PICadvanced | PICadvanced, S.A. |
 | Pinarello | Cicli Pinarello S.r.l. |
 | Pininfarina | Pininfarina S.p.A. |
 | Pinko | Cris Conf S.p.A. |
@@ -440,6 +463,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Promethence | Promethence S.r.l. |
 | ProntoPro | ProntoPro S.r.l. |
 | Prysmian | Prysmian S.p.A. |
+| Qiyang Technology | Hangzhou Qiyang Intelligent Technology Co., Ltd. |
 | Qomodo | Qomodo S.r.l. |
 | QSENSATO | QSENSATO S.r.l. |
 | Radio Deejay | GEDI Gruppo Editoriale S.p.A. |
@@ -461,8 +485,10 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Reply | Reply S.p.A. |
 | Rete 4 | RTI - Mediaset |
 | Rete Ferroviaria Italiana | Rete Ferroviaria Italiana S.p.A. |
+| Revolv Space | Revolv Space B.V. |
 | Rigoni di Asiago | Rigoni di Asiago S.r.l. |
 | Roberto Cavalli | Roberto Cavalli S.p.A. |
+| Roborank | Roborank |
 | Rogo | Rogo Technologies, Inc. |
 | Rotonium | Rotonium S.r.l. |
 | RougeTx | RougeTx |
@@ -474,6 +500,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Sanpellegrino | Sanpellegrino S.p.A. |
 | Sapienza Università di Roma | Sapienza Università di Roma |
 | Satispay | Satispay S.p.A. |
+| SAVA Health | SAVA Health |
 | Scalable Capital | Scalable Capital GmbH |
 | Scalapay | Scalapay S.r.l. |
 | Scalestack | Scalestack Inc. |
@@ -502,6 +529,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Smeg | Smeg S.p.A. |
 | Snam | Snam S.p.A. |
 | Sole 365 | Sole 365 |
+| SpacePilot by CUS-GNC | CUS-GNC S.r.l. |
 | SPAL | SPAL |
 | Spezia Calcio | Spezia Calcio S.r.l. |
 | SPID | Agenzia per l'Italia Digitale (AgID) |
@@ -511,19 +539,23 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Stacker | Stacker Media, LLC |
 | start2impact | start2impact S.r.l. Società Benefit |
 | Starting Finance | Starting Finance S.r.l. |
+| Stemdo | Stemdo |
 | STMicroelectronics | STMicroelectronics |
 | Stone Island | Sportswear Company S.p.A. |
 | Strade Bianche | RCS MediaGroup S.p.A. |
 | Subbyx | Subbyx S.r.l. Società Benefit |
 | Suno | Suno, Inc. |
 | Superga | BasicNet S.p.A. |
+| Suprema | Suprema Tape S.r.l. |
 | Switcho | Switcho S.r.l. |
 | Talent Garden | Talent Garden S.p.A. |
+| Talentware | Talentware S.r.l. |
 | Tally | Tally BV |
 | Tannico | Tannico S.r.l. |
 | TeamSystem | TeamSystem S.p.A. |
 | Teatro Ariston | Teatro Ariston |
 | Technogym | Technogym S.p.A. |
+| TeiaCare | TeiaCare S.r.l. |
 | Telepass | Telepass S.p.A. |
 | Telespazio | Telespazio S.p.A. |
 | Temple | Temple Private Limited |
@@ -597,7 +629,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | WindTre | Wind Tre S.p.A. |
 | WorkGroup | Workgroup S.r.l. |
 | xFarm | xFarm Technologies SA |
+| XMetaReal | XMetaReal S.r.l. |
 | Yamamay | Inticom S.p.A. |
+| YK-Robotics | YK-Robotics S.r.l. |
 | YOLO Group | YOLO Group S.p.A. |
 | YOOX | YOOX NET-A-PORTER GROUP S.p.A. |
 | Young Platform | Young Platform S.p.A. |

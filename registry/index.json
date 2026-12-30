@@ -13732,6 +13732,550 @@
       ]
     },
     {
+      "name": "brand-aptadir-therapeutics",
+      "type": "registry:component",
+      "title": "AptaDir Therapeutics",
+      "description": "AptaDir Therapeutics (Biotech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Biotech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/aptadir-therapeutics-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-argotec",
+      "type": "registry:component",
+      "title": "Argotec",
+      "description": "Argotec (Aerospazio): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Aerospazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/argotec-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-build-trust",
+      "type": "registry:component",
+      "title": "Build Trust",
+      "description": "Build Trust (Edilizia): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Edilizia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/build-trust-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-clutch",
+      "type": "registry:component",
+      "title": "Clutch",
+      "description": "Clutch (Risorse umane): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Risorse umane"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/clutch-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-creactives-group",
+      "type": "registry:component",
+      "title": "Creactives Group",
+      "description": "Creactives Group (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/creactives-group-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-cyberkord",
+      "type": "registry:component",
+      "title": "CyberKord",
+      "description": "CyberKord (Cybersecurity): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Cybersecurity"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cyberkord-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-dalfilo",
+      "type": "registry:component",
+      "title": "Dalfilo",
+      "description": "Dalfilo (Casa): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Casa"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dalfilo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-dnaswitch",
+      "type": "registry:component",
+      "title": "DNAswitch",
+      "description": "DNAswitch (Biotech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Biotech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/dnaswitch-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-e-plato",
+      "type": "registry:component",
+      "title": "E-Plato",
+      "description": "E-Plato (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/e-plato-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-eloelo",
+      "type": "registry:component",
+      "title": "EloElo",
+      "description": "EloElo (Media): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Media"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/eloelo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-fannal-electronics",
+      "type": "registry:component",
+      "title": "FANNAL Electronics",
+      "description": "FANNAL Electronics (Elettronica): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Elettronica"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fannal-electronics-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-ganiga",
+      "type": "registry:component",
+      "title": "Ganiga",
+      "description": "Ganiga (Robotica): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Robotica"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ganiga-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-glasspoint",
+      "type": "registry:component",
+      "title": "GlassPoint",
+      "description": "GlassPoint (Energia): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/glasspoint-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-latitudo-40",
+      "type": "registry:component",
+      "title": "Latitudo 40",
+      "description": "Latitudo 40 (Aerospazio): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Aerospazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/latitudo-40-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-looops",
+      "type": "registry:component",
+      "title": "Looops",
+      "description": "Looops (Food): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Food"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/looops-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-mmi",
+      "type": "registry:component",
+      "title": "MMI",
+      "description": "MMI (Medtech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Medtech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mmi-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-newtwen",
+      "type": "registry:component",
+      "title": "Newtwen",
+      "description": "Newtwen (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/newtwen-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-noovle",
+      "type": "registry:component",
+      "title": "Noovle",
+      "description": "Noovle (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/noovle-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-nouscom",
+      "type": "registry:component",
+      "title": "Nouscom",
+      "description": "Nouscom (Biotech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Biotech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nouscom-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-nuovavita-standup",
+      "type": "registry:component",
+      "title": "NuovaVita / StandUp",
+      "description": "NuovaVita / StandUp (Medtech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Medtech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nuovavita-standup-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-palm-health",
+      "type": "registry:component",
+      "title": "Palm Health",
+      "description": "Palm Health (Digital Health): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Digital Health"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/palm-health-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-pando-labs",
+      "type": "registry:component",
+      "title": "Pando Labs",
+      "description": "Pando Labs (Digital Health): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Digital Health"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pando-labs-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-picadvanced",
+      "type": "registry:component",
+      "title": "PICadvanced",
+      "description": "PICadvanced (Elettronica): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Elettronica"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/picadvanced-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-qiyang-technology",
+      "type": "registry:component",
+      "title": "Qiyang Technology",
+      "description": "Qiyang Technology (Elettronica): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Elettronica"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/qiyang-technology-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-revolv-space",
+      "type": "registry:component",
+      "title": "Revolv Space",
+      "description": "Revolv Space (Aerospazio): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Aerospazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/revolv-space-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-roborank",
+      "type": "registry:component",
+      "title": "Roborank",
+      "description": "Roborank (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/roborank-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-sava-health",
+      "type": "registry:component",
+      "title": "SAVA Health",
+      "description": "SAVA Health (Digital Health): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Digital Health"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sava-health-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-spacepilot",
+      "type": "registry:component",
+      "title": "SpacePilot by CUS-GNC",
+      "description": "SpacePilot by CUS-GNC (Aerospazio): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Aerospazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/spacepilot-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-stemdo",
+      "type": "registry:component",
+      "title": "Stemdo",
+      "description": "Stemdo (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/stemdo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-suprema",
+      "type": "registry:component",
+      "title": "Suprema",
+      "description": "Suprema (Energia): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/suprema-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-talentware",
+      "type": "registry:component",
+      "title": "Talentware",
+      "description": "Talentware (Risorse umane): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Risorse umane"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/talentware-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-teiacare",
+      "type": "registry:component",
+      "title": "TeiaCare",
+      "description": "TeiaCare (Digital Health): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Digital Health"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/teiacare-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-xmetareal",
+      "type": "registry:component",
+      "title": "XMetaReal",
+      "description": "XMetaReal (Tech): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/xmetareal-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-yk-robotics",
+      "type": "registry:component",
+      "title": "YK-Robotics",
+      "description": "YK-Robotics (Robotica): official PNG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Robotica"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/yk-robotics-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "region-piemonte",
       "type": "registry:component",
       "title": "Piemonte",

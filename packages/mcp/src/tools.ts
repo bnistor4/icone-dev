@@ -6,6 +6,7 @@ import { getProvince } from '@italia-svg/maps/provinces'
 import {
   assetTypes,
   findGraphic,
+  findRasterBrand,
   getRegion,
   islandLicense,
   listCategories,
@@ -88,8 +89,8 @@ export const tools: readonly Tool[] = [
       })
       return {
         total,
-        results: results.map(({ type, name, title, category, tags, aliases }) => ({
-          type, name, title, category, tags, ...(aliases && { aliases }),
+        results: results.map(({ type, name, title, category, tags, aliases, format }) => ({
+          type, name, title, category, tags, ...(aliases && { aliases }), ...(format && { format }),
         })),
       }
     },
@@ -108,7 +109,9 @@ export const tools: readonly Tool[] = [
     },
     run: (args) => {
       const name = requiredString(args, 'name')
-      const asset = findGraphic(name, oneOf(args, 'type', ['icon', 'brand'] as const))
+      const type = oneOf(args, 'type', ['icon', 'brand'] as const)
+      const asset = findGraphic(name, type)
+      if (!asset && type !== 'icon' && findRasterBrand(name)) throw new Error(`"${name}" is available as PNG only. Use get_png.`)
       if (!asset) throw new Error(`No icon or brand named "${name}". Use search_assets to find the slug.`)
       const component = componentName(asset.name, asset.type)
       return {
@@ -118,6 +121,21 @@ export const tools: readonly Tool[] = [
         vue: vueSnippet(asset.svg),
         svelte: svelteSnippet(asset.svg),
       }
+    },
+  },
+  {
+    name: 'get_png',
+    description: 'Get an official PNG brand logo URL, source, trademark notice and attribution. Use search_assets to discover available PNG brands.',
+    inputSchema: {
+      type: 'object',
+      properties: { name: { type: 'string', description: 'Brand slug, title or alias' } },
+      required: ['name'],
+    },
+    run: (args) => {
+      const name = requiredString(args, 'name')
+      const asset = findRasterBrand(name)
+      if (!asset) throw new Error(`No official PNG brand named "${name}". Use search_assets to find the slug.`)
+      return asset
     },
   },
   {

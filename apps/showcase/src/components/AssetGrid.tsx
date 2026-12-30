@@ -5,6 +5,7 @@ import { svgToJsx } from '../lib/jsx'
 import { normalize } from '../lib/search'
 import type { Effects } from '../lib/settings'
 import { CopyButton } from './CopyButton'
+import { RasterLogo } from './RasterLogo'
 import { Svg } from './Svg'
 
 interface Props {
@@ -28,26 +29,28 @@ interface CardProps extends Pick<Props, 'getAppearance' | 'onToggleSelection' | 
 }
 
 const AssetCard = memo(function AssetCard({ asset, index, featured, selected, inZip, getAppearance, onToggleSelection, onOpen, onFeedback }: CardProps) {
-  const preview = useMemo(() => drawableSvg(asset, defaultAppearance), [asset])
-  const copySvg = () => assetSvg(asset, getAppearance())
+  const preview = useMemo(() => asset.format === 'png' ? undefined : drawableSvg(asset, defaultAppearance), [asset])
+  const copySvg = () => asset.format === 'png' ? '' : assetSvg(asset, getAppearance())
   const kind = collidingTitles.has(normalize(asset.title)) ? (asset.kind === 'icon' ? 'Icona' : 'Brand') : ''
   const label = kind ? `${asset.title} (${kind})` : asset.title
   return (
     <li className={`card ${asset.kind}${featured ? ' featured' : ''}`}
-      data-asset={asset.name} data-selected={selected} data-in-zip={inZip}
+      data-asset={asset.name} data-format={asset.format} data-selected={selected} data-in-zip={inZip}
       style={{ '--tile-index': index } as CSSProperties}>
       <button type="button" className="preview" onClick={() => onOpen(asset)} aria-label={`Anteprima ${label}`}>
-        <Svg svg={preview} className="glyph" crop={asset.kind === 'brand'} />
+        {asset.format === 'png'
+          ? <RasterLogo asset={asset} />
+          : <Svg svg={preview!} className="glyph" crop={asset.kind === 'brand'} />}
         <span className="title">{asset.title}</span>
-        {kind && <span className="card-kind">{kind}</span>}
+        {asset.format === 'png' ? <span className="card-kind">PNG ufficiale</span> : kind && <span className="card-kind">{kind}</span>}
         <span className="chip-name" aria-hidden="true">{label}</span>
       </button>
       <button className="button zip-toggle" type="button" aria-label={`Seleziona ${label} per ZIP`}
         aria-pressed={inZip} onClick={() => onToggleSelection(assetKey(asset))}>{inZip ? '✓' : '+'}</button>
-      <div className="quick-copy">
+      {asset.format !== 'png' && <div className="quick-copy">
         <CopyButton label="SVG" text={copySvg} describe={`Copia SVG ${label}`} onFeedback={onFeedback} />
         <CopyButton label="JSX" text={() => svgToJsx(copySvg(), asset.component)} describe={`Copia JSX ${label}`} onFeedback={onFeedback} />
-      </div>
+      </div>}
     </li>
   )
 })

@@ -2,12 +2,13 @@ import { brandProvenance, type BrandProvenance } from '@italia-svg/brands'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
-import type { Asset } from '../lib/assets'
+import type { Asset, RasterAsset, VectorAsset } from '../lib/assets'
 import { indentSvg } from '../lib/code'
 import { downloadSvgPng } from '../lib/download'
 import { svgToJsx } from '../lib/jsx'
 import { Code } from './Code'
 import { CopyButton } from './CopyButton'
+import { RasterLogo } from './RasterLogo'
 import { Svg } from './Svg'
 import { Toast, type Feedback } from './Toast'
 
@@ -31,15 +32,68 @@ const downloadIcon = (
   </svg>
 )
 
-export function Inspector({ asset, appearance, official, toast, onFeedback, onClose }: {
+interface InspectorProps {
   asset: Asset
   appearance: Appearance
   official: boolean
   toast: Feedback | null
   onFeedback: (message: string) => void
   onClose: () => void
-}) {
+}
+
+export function Inspector({ asset, ...props }: InspectorProps) {
+  return asset.format === 'png'
+    ? <RasterInspector asset={asset} onClose={props.onClose} />
+    : <VectorInspector {...props} asset={asset} />
+}
+
+function useInspectorDialog() {
   const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = ref.current
+    const opener = document.activeElement
+    if (dialog?.showModal) dialog.showModal()
+    else dialog?.setAttribute('open', '')
+    return () => {
+      dialog?.close?.()
+      if (opener instanceof HTMLElement) opener.focus()
+    }
+  }, [])
+  return ref
+}
+
+function RasterInspector({ asset, onClose }: { asset: RasterAsset; onClose: () => void }) {
+  const ref = useInspectorDialog()
+  return (
+    <dialog ref={ref} className="inspector" aria-label={asset.title}
+      onCancel={(event) => { event.preventDefault(); onClose() }}
+      onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); onClose() } }}
+      onClick={(event) => event.target === event.currentTarget && onClose()}>
+      <div className="inspector-inner">
+        <header className="inspector-head">
+          <div>
+            <div className="eyebrow">Inspector / {asset.category}</div>
+            <h2>{asset.title}</h2>
+            <p className="meta">PNG ufficiale</p>
+          </div>
+          <button type="button" className="button" onClick={onClose}>Chiudi</button>
+        </header>
+        <div className="inspector-columns">
+          <div className="inspector-preview raster-inspector-preview"><RasterLogo asset={asset} /></div>
+          <div className="inspector-body">
+            <p>{trademarkNotice}</p>
+            <p>{geometryLicenses[brandProvenance(asset.raster).geometryLicense]}</p>
+            <a href={asset.raster.source} target="_blank" rel="noreferrer">Fonte del logo</a>
+            <a className="button" href={asset.pngUrl} download={`${asset.name}.png`}>{downloadIcon}Scarica PNG</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
+function VectorInspector({ asset, appearance, official, toast, onFeedback, onClose }: Omit<InspectorProps, 'asset'> & { asset: VectorAsset }) {
+  const ref = useInspectorDialog()
   const previewRef = useRef<HTMLDivElement>(null)
   const [format, setFormat] = useState<Format>('SVG')
   const [replay, setReplay] = useState(0)
@@ -55,17 +109,6 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   useLayoutEffect(() => {
     setReplaying(false)
   }, [asset, appearance, size])
-
-  useEffect(() => {
-    const dialog = ref.current
-    const opener = document.activeElement
-    if (dialog?.showModal) dialog.showModal()
-    else dialog?.setAttribute('open', '')
-    return () => {
-      dialog?.close?.()
-      if (opener instanceof HTMLElement) opener.focus()
-    }
-  }, [])
 
   const svg = assetSvg(asset, preview)
   const uri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`

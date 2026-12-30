@@ -1,4 +1,4 @@
-import { brandProvenance, brands, type BrandProvenance } from '@italia-svg/brands'
+import { brandProvenance, brands, rasterBrands, type BrandProvenance } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
 import { islandAssets, provinceAssets } from './map-assets.js'
@@ -22,6 +22,7 @@ export interface Asset extends License {
   readonly category: string
   readonly tags: readonly string[]
   readonly aliases?: readonly string[]
+  readonly format?: 'png'
 }
 
 export interface GraphicAsset extends Asset, Partial<BrandProvenance> {
@@ -32,6 +33,28 @@ export interface GraphicAsset extends Asset, Partial<BrandProvenance> {
   readonly guidelines?: string
   readonly minWidth?: number
 }
+
+export interface RasterGraphicAsset extends Asset, BrandProvenance {
+  readonly type: 'brand'
+  readonly format: 'png'
+  readonly pngPath: string
+  readonly pngUrl: string
+  readonly hex: string
+}
+
+export const rasterBrandAssets: readonly RasterGraphicAsset[] = rasterBrands.map(({ backdrop: _, license: provenanceLabel, pngPath, ...brand }) => {
+  const provenance = brandProvenance({ source: brand.source, license: provenanceLabel })
+  const path = `packages/brands/${pngPath}`
+  return {
+    ...brand,
+    type: 'brand',
+    ...provenance,
+    license: provenance.geometryLicense,
+    attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: ${provenance.source}`,
+    pngPath: path,
+    pngUrl: `https://raw.githubusercontent.com/bnistor4/italia-svg/main/${path}`,
+  }
+})
 
 const sized = (svg: string) =>
   /^<svg[^>]*\swidth=/.test(svg) ? svg : svg.replace('<svg', '<svg width="24" height="24"')
@@ -93,7 +116,7 @@ export const macroAreaAssets: readonly Asset[] = macroAreas.map((area) => ({
   ...regionLicense,
 }))
 
-export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...regionAssets, ...macroAreaAssets, ...provinceAssets, ...islandAssets]
+export const assets: readonly Asset[] = [...iconAssets, ...brandAssets, ...rasterBrandAssets, ...regionAssets, ...macroAreaAssets, ...provinceAssets, ...islandAssets]
 
 export interface SearchOptions {
   query?: string
@@ -128,10 +151,17 @@ export function listCategories(type?: AssetType) {
 
 /** Icons and brand logos by slug or title */
 export function findGraphic(key: string, type?: 'icon' | 'brand'): GraphicAsset | undefined {
+  return findByName([...iconAssets, ...brandAssets].filter((asset) => !type || asset.type === type), key)
+}
+
+export function findRasterBrand(key: string): RasterGraphicAsset | undefined {
+  return findByName(rasterBrandAssets, key)
+}
+
+function findByName<T extends Asset>(pool: readonly T[], key: string): T | undefined {
   const wanted = normalize(key)
   if (!wanted) return undefined
   const slug = key.trim().toLowerCase()
-  const pool = [...iconAssets, ...brandAssets].filter((asset) => !type || asset.type === type)
   return (
     pool.find((asset) => asset.name === slug)
       ?? pool.find((asset) => normalize(asset.title) === wanted)

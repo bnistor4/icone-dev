@@ -387,6 +387,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Aprilia-logo.svg",
     "license": "Public domain"
   },
+  "aptadir-therapeutics": {
+    "title": "AptaDir Therapeutics",
+    "category": "Biotech",
+    "tags": [
+      "aptameri",
+      "startup italiana"
+    ],
+    "hex": "#0E6F7D",
+    "source": "https://aptadir.com/wp-content/themes/aptadir/assets/logo.webp?v=1796408245",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "arduino": {
     "title": "Arduino",
     "category": "Tech",
@@ -398,6 +410,17 @@
     "hex": "#00878F",
     "source": "https://www.arduino.cc",
     "guidelines": "https://www.arduino.cc/en/trademark"
+  },
+  "argotec": {
+    "title": "Argotec",
+    "category": "Aerospazio",
+    "tags": [
+      "satelliti"
+    ],
+    "hex": "#171B60",
+    "source": "https://argotec.s3.eu-west-3.amazonaws.com/media/version2/Filtered-argotec-assets/logo-final.webp",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "armani": {
     "title": "Giorgio Armani",
@@ -1024,6 +1047,18 @@
     "source": "https://cdn.prod.website-files.com/61a75cef0d91e852b584a127/61d48e429342e8b0a7605cdb_buddyfit.svg",
     "license": "Official brand asset"
   },
+  "build-trust": {
+    "title": "Build Trust",
+    "category": "Edilizia",
+    "tags": [
+      "gestione cantieri",
+      "startup italiana"
+    ],
+    "hex": "#5895B4",
+    "source": "https://buildtrust.it/wp-content/uploads/2024/08/Logo_BT_253x114px.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "bulgari": {
     "title": "Bulgari",
     "category": "Moda",
@@ -1314,6 +1349,19 @@
     "source": "https://www.clay.com/press",
     "license": "Official brand asset"
   },
+  "clutch": {
+    "title": "Clutch",
+    "category": "Risorse umane",
+    "tags": [
+      "recruiting",
+      "startup italiana"
+    ],
+    "hex": "#D92F28",
+    "source": "https://dude-assets.fra1.digitaloceanspaces.com/website-clone/0dceb863d04d8198b3dea6dcfcdc3782.png?format=webp",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
+  },
   "colavita": {
     "title": "Colavita",
     "category": "Alimentari",
@@ -1498,6 +1546,17 @@
     "source": "https://cdn.prod.website-files.com/666ff5a270ddc8f7c0c8332c/668520eccf82f779a1a8f275_coverzen-logo-footer.svg",
     "license": "Official brand asset"
   },
+  "creactives-group": {
+    "title": "Creactives Group",
+    "category": "Tech",
+    "tags": [
+      "supply chain"
+    ],
+    "hex": "#85A300",
+    "source": "https://www.borsaitaliana.it/borsaitaliana/ufficio-stampa/comunicati-stampa/2023/creactives.pdf",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "credem": {
     "title": "Credem",
     "category": "Finanza",
@@ -1533,6 +1592,18 @@
     "hex": "#000000",
     "source": "https://cursor.com/brand"
   },
+  "cyberkord": {
+    "title": "CyberKord",
+    "category": "Cybersecurity",
+    "tags": [
+      "sicurezza informatica",
+      "startup italiana"
+    ],
+    "hex": "#171F28",
+    "source": "https://www.cyberkord.com/assets/logo-dark.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "d-heart": {
     "title": "D-Heart",
     "category": "Sanità",
@@ -1558,6 +1629,19 @@
     "hex": "#12243D",
     "source": "https://dorbit.space/site/images/logo.svg",
     "license": "Official brand asset"
+  },
+  "dalfilo": {
+    "title": "Dalfilo",
+    "category": "Casa",
+    "tags": [
+      "biancheria",
+      "startup italiana"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://www.dalfilo.com/cdn/shop/files/Dalfilo_logo_white_MIT_1.png?v=1782316976&width=800",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "dallara": {
     "title": "Dallara",
@@ -1774,6 +1858,18 @@
     "source": "https://otb-strapi-prod-assets.otb-frame.com/diesel_logo_a24e81c329.svg",
     "license": "Official brand asset"
   },
+  "dnaswitch": {
+    "title": "DNAswitch",
+    "category": "Biotech",
+    "tags": [
+      "diagnostica",
+      "startup italiana"
+    ],
+    "hex": "#111111",
+    "source": "https://wwwassets.unipd.it/sites/default/files/images/DNAswitch_0_0.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "docebo": {
     "title": "Docebo",
     "category": "Tech",
@@ -1846,6 +1942,18 @@
     "hex": "#CC0000",
     "source": "https://brandlogos.net/ducati-logo-vector-svg-92931.html"
   },
+  "e-plato": {
+    "title": "E-Plato",
+    "category": "Tech",
+    "tags": [
+      "ricerca semantica",
+      "startup italiana"
+    ],
+    "hex": "#111111",
+    "source": "https://www.smau.it/TEST/753156/logo/image-thumb__65747__partner-show-image/E-Plato%20srl%20-%20Logo.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "eataly": {
     "title": "Eataly",
     "category": "GDO",
@@ -1868,6 +1976,17 @@
     "hex": "#E32019",
     "source": "https://commons.wikimedia.org/wiki/File:EICMA.svg",
     "license": "Public domain"
+  },
+  "eloelo": {
+    "title": "EloElo",
+    "category": "Media",
+    "tags": [
+      "social entertainment"
+    ],
+    "hex": "#FF0062",
+    "source": "https://cdn.eloelo.in/dl/website/group/brand/og.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "emergency": {
     "title": "EMERGENCY",
@@ -2130,6 +2249,17 @@
     "hex": "#E55204",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Famila.svg",
     "license": "Public domain"
+  },
+  "fannal-electronics": {
+    "title": "FANNAL Electronics",
+    "category": "Elettronica",
+    "tags": [
+      "display"
+    ],
+    "hex": "#63A534",
+    "source": "https://ilrorwxhoqnnlr5p-static.micyjz.com/cloud/lpBpqKkmliSRoklnnkiojq/logo.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "fantacalcio": {
     "title": "Fantacalcio",
@@ -2467,6 +2597,18 @@
     "source": "https://static.gamma.app/images/ui/footer-logo-gradient-565fc8e9.svg",
     "license": "Official brand asset"
   },
+  "ganiga": {
+    "title": "Ganiga",
+    "category": "Robotica",
+    "tags": [
+      "riciclo",
+      "startup italiana"
+    ],
+    "hex": "#289FCE",
+    "source": "https://ganiga.ai/assets/ganiga-logo-Bdv6Spto.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "garr": {
     "title": "GARR",
     "category": "Tech",
@@ -2580,6 +2722,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Givova_(logo).svg",
     "license": "Public domain",
     "minWidth": 52
+  },
+  "glasspoint": {
+    "title": "GlassPoint",
+    "category": "Energia",
+    "tags": [
+      "solare termico"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://images.squarespace-cdn.com/content/v1/6a60f9797a3db65ed3e18c52/50dcf802-9613-4c3b-9c07-fa862d5a05cf/GlassPoint-Knockout-White.png?format=1500w",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "gls": {
     "title": "GLS",
@@ -3333,6 +3487,18 @@
     "license": "Official brand asset",
     "minWidth": 64
   },
+  "latitudo-40": {
+    "title": "Latitudo 40",
+    "category": "Aerospazio",
+    "tags": [
+      "osservazione terrestre",
+      "startup italiana"
+    ],
+    "hex": "#EF551F",
+    "source": "https://cdn.prod.website-files.com/662fae24bcdde006e6710116/66fd6324aab2ac76ea0dfaee_Latitudo_color%20(1).svg",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "lavazza": {
     "title": "Lavazza",
     "category": "Alimentari",
@@ -3475,6 +3641,18 @@
     "hex": "#D90812",
     "source": "https://commons.wikimedia.org/wiki/File:Loacker_logo.svg",
     "license": "Public domain"
+  },
+  "looops": {
+    "title": "Looops",
+    "category": "Food",
+    "tags": [
+      "ingredienti circolari",
+      "startup italiana"
+    ],
+    "hex": "#08684A",
+    "source": "https://www.linkedin.com/posts/looopsfoodlab_sigep-looops-founderjourney-activity-7420053965502906368-njd0",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "lotto": {
     "title": "Lotto",
@@ -3846,6 +4024,18 @@
     "hex": "#FA520F",
     "source": "https://chat.mistral.ai"
   },
+  "mmi": {
+    "title": "MMI",
+    "category": "Medtech",
+    "tags": [
+      "microchirurgia",
+      "startup italiana"
+    ],
+    "hex": "#394755",
+    "source": "https://mma.prnewswire.com/media/1826580/MMI_Logo_1.jpg",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "moleskine": {
     "title": "Moleskine",
     "category": "Design",
@@ -4183,6 +4373,18 @@
     "source": "https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N",
     "license": "Official brand asset"
   },
+  "newtwen": {
+    "title": "Newtwen",
+    "category": "Tech",
+    "tags": [
+      "gemelli digitali",
+      "startup italiana"
+    ],
+    "hex": "#1E1E1E",
+    "source": "https://www.newtwen.com/favicon.svg",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "nexi": {
     "title": "Nexi",
     "category": "Pagamenti",
@@ -4219,6 +4421,17 @@
     "source": "https://www.niulinx.ai/favicon.svg",
     "license": "Official brand asset"
   },
+  "noovle": {
+    "title": "Noovle",
+    "category": "Tech",
+    "tags": [
+      "cloud"
+    ],
+    "hex": "#006BB9",
+    "source": "https://www.noovle.com/wp-content/themes/custom/img/logo.svg",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "nordica": {
     "title": "Nordica",
     "category": "Sport",
@@ -4241,6 +4454,17 @@
     ],
     "hex": "#000000",
     "source": "https://www.notion.so"
+  },
+  "nouscom": {
+    "title": "Nouscom",
+    "category": "Biotech",
+    "tags": [
+      "immuno-oncologia"
+    ],
+    "hex": "#027DAB",
+    "source": "https://nouscom.com/wp-content/uploads/2018/03/artboard-3.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "nove": {
     "title": "Nove",
@@ -4265,6 +4489,19 @@
     "source": "https://nowvision.ai/press/",
     "license": "Official brand asset",
     "minWidth": 68
+  },
+  "nuovavita-standup": {
+    "title": "NuovaVita / StandUp",
+    "category": "Medtech",
+    "tags": [
+      "mobilità assistita",
+      "startup italiana"
+    ],
+    "hex": "#E82329",
+    "source": "https://standupway.it/assets/logo-standupway-HJVy0lPX.png",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "nutella": {
     "title": "Nutella",
@@ -4371,6 +4608,30 @@
     "source": "https://www.pagani.com/app/uploads/2023/12/Code-of-Ethics-of-the-Group.pdf#page=2",
     "license": "Official brand asset"
   },
+  "palm-health": {
+    "title": "Palm Health",
+    "category": "Digital Health",
+    "tags": [
+      "salute familiare"
+    ],
+    "hex": "#206148",
+    "source": "https://app.palmhealth.me/palm-logo.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
+  "pando-labs": {
+    "title": "Pando Labs",
+    "category": "Digital Health",
+    "tags": [
+      "domotica assistenziale",
+      "startup italiana"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://portale.siva.it/files/doc/company/pando%20-%20presentazione%20azienda.pdf",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
+  },
   "parma-calcio": {
     "title": "Parma Calcio 1913",
     "category": "Sport",
@@ -4475,6 +4736,17 @@
     "hex": "#004F9E",
     "source": "https://commons.wikimedia.org/wiki/File:Piaggio-logo.svg",
     "license": "Public domain"
+  },
+  "picadvanced": {
+    "title": "PICadvanced",
+    "category": "Elettronica",
+    "tags": [
+      "fotonica"
+    ],
+    "hex": "#ED1B34",
+    "source": "https://picadvanced.com/_next/static/images/PICadvanced_logo-70f8f322381c9adf168e532cd0c1d364.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "pinarello": {
     "title": "Pinarello",
@@ -4723,6 +4995,17 @@
     "license": "Official brand asset",
     "aliases": ["Prysmian Group"]
   },
+  "qiyang-technology": {
+    "title": "Qiyang Technology",
+    "category": "Elettronica",
+    "tags": [
+      "sistemi embedded"
+    ],
+    "hex": "#BF1530",
+    "source": "https://www.qiyangtech.com/imgs/logo.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "qomodo": {
     "title": "Qomodo",
     "category": "Pagamenti",
@@ -4962,6 +5245,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rete_4_-_Logo_2018.svg",
     "license": "Public domain"
   },
+  "revolv-space": {
+    "title": "Revolv Space",
+    "category": "Aerospazio",
+    "tags": [
+      "energia satellitare"
+    ],
+    "hex": "#C10065",
+    "source": "https://images-v2.aventure.vc/logos/osi/OSi32b8AYXmbuYIUyJrb3.png",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "rfi": {
     "title": "Rete Ferroviaria Italiana",
     "category": "Trasporti",
@@ -4995,6 +5289,18 @@
     "hex": "#1A171C",
     "source": "https://commons.wikimedia.org/wiki/File:Roberto-Cavalli-Logo.svg",
     "license": "Public domain"
+  },
+  "roborank": {
+    "title": "Roborank",
+    "category": "Tech",
+    "tags": [
+      "visibilità AI"
+    ],
+    "hex": "#818CF8",
+    "source": "https://roborank.io/public/logo-120.svg",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "rogo": {
     "title": "Rogo",
@@ -5145,6 +5451,18 @@
     "hex": "#FF3D00",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_di_Satispay.svg",
     "license": "Public domain"
+  },
+  "sava-health": {
+    "title": "SAVA Health",
+    "category": "Digital Health",
+    "tags": [
+      "monitoraggio metabolico"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://static.wixstatic.com/media/aaa55f_8b4107454e8f4e6caf6c9206d11149d7~mv2.png",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "scalable-capital": {
     "title": "Scalable Capital",
@@ -5473,6 +5791,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sole_365_Logo.svg",
     "license": "Public domain"
   },
+  "spacepilot": {
+    "title": "SpacePilot by CUS-GNC",
+    "category": "Aerospazio",
+    "tags": [
+      "navigazione autonoma",
+      "startup italiana"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://www.spacepilot.ai/logo-white.png",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
+  },
   "spal": {
     "title": "SPAL",
     "category": "Sport",
@@ -5569,6 +5900,17 @@
     "source": "https://startingfinance.com/",
     "license": "Official brand asset"
   },
+  "stemdo": {
+    "title": "Stemdo",
+    "category": "Tech",
+    "tags": [
+      "talenti digitali"
+    ],
+    "hex": "#4B36FF",
+    "source": "https://stemdo.io/hubfs/stemdo_2025/images/Header_logo.svg",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "stmicroelectronics": {
     "title": "STMicroelectronics",
     "category": "Tech",
@@ -5639,6 +5981,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Superga_logo.svg",
     "license": "Public domain"
   },
+  "suprema": {
+    "title": "Suprema",
+    "category": "Energia",
+    "tags": [
+      "superconduttori",
+      "startup italiana"
+    ],
+    "hex": "#141414",
+    "source": "https://www.nanoinnovation2026.eu/home/ABS/Scaling%20Up%20High%20Temperature%20Superconductors%20Tape%20Manufacturing%20for%20the%20Energy%20Transition.pdf",
+    "license": "Official brand asset",
+    "format": "png"
+  },
   "switcho": {
     "title": "Switcho",
     "category": "Finanza",
@@ -5664,6 +6018,18 @@
     "hex": "#FF5100",
     "source": "https://talentgarden.com/hubfs/build_assets/tag-website-project/147/js_client_assets/assets/logo_full_black-BUSzdeQA.svg",
     "license": "Official brand asset"
+  },
+  "talentware": {
+    "title": "Talentware",
+    "category": "Risorse umane",
+    "tags": [
+      "gestione competenze",
+      "startup italiana"
+    ],
+    "hex": "#4631ED",
+    "source": "https://talentware.ai/wp-content/uploads/2026/06/20260618_V2_web-siteLogo-talentware-cerchio-1024x210.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "tally": {
     "title": "Tally",
@@ -5724,6 +6090,18 @@
     "hex": "#F4E116",
     "source": "https://commons.wikimedia.org/wiki/File:Technogym_Logo.svg",
     "license": "Public domain"
+  },
+  "teiacare": {
+    "title": "TeiaCare",
+    "category": "Digital Health",
+    "tags": [
+      "assistenza residenziale",
+      "startup italiana"
+    ],
+    "hex": "#09274B",
+    "source": "https://teiacare.com/wp-content/uploads/2021/08/TeiaCare-logo.png",
+    "license": "Official brand asset",
+    "format": "png"
   },
   "telepass": {
     "title": "Telepass",
@@ -6636,6 +7014,19 @@
     "source": "https://cdn.prod.website-files.com/64634f7e4648fab8dc7f7917/64e5d37424a4e26729b44c41_xFarm%20black-green.svg",
     "license": "Official brand asset"
   },
+  "xmetareal": {
+    "title": "XMetaReal",
+    "category": "Tech",
+    "tags": [
+      "realtà estesa",
+      "startup italiana"
+    ],
+    "hex": "#732CF7",
+    "source": "https://web.archive.org/web/20251211210814id_/https://www.xmetareal.com/wp-content/uploads/2025/04/Logo_XMR-1.png",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
+  },
   "yamamay": {
     "title": "Yamamay",
     "category": "Moda",
@@ -6646,6 +7037,19 @@
     "hex": "#B51032",
     "source": "https://commons.wikimedia.org/wiki/File:Yamamay_logo.svg",
     "license": "Public domain"
+  },
+  "yk-robotics": {
+    "title": "YK-Robotics",
+    "category": "Robotica",
+    "tags": [
+      "automazione industriale",
+      "startup italiana"
+    ],
+    "hex": "#FFFFFF",
+    "source": "https://www.yk-robotics.com/wp-content/uploads/2024/02/yk-robotics-logo-bianco.png",
+    "license": "Official brand asset",
+    "format": "png",
+    "backdrop": "dark"
   },
   "yolo-group": {
     "title": "YOLO Group",

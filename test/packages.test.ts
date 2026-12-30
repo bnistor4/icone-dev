@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { readdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import * as brandsPkg from '@italia-svg/brands'
 import * as iconsPkg from '@italia-svg/icons'
@@ -24,6 +25,38 @@ const files = (pkg: string) =>
     .map((f) => f.slice(0, -4))
     .sort()
 
+describe('@italia-svg/brands official PNGs', () => {
+  const require = createRequire(import.meta.url)
+  const { PNG } = require('pngjs') as { PNG: { sync: { read: (bytes: Buffer) => { width: number; height: number } } } }
+
+  it('matches the PNG files, metadata and lookups without expanding the SVG collection', () => {
+    const meta = JSON.parse(readFileSync(inPackage('brands', 'meta.json'), 'utf8')) as Record<string, { format?: string }>
+    const names = brandsPkg.rasterBrands.map(({ name }) => name).sort()
+    expect(names).toHaveLength(34)
+    expect(names).toEqual(Object.keys(meta).filter((name) => meta[name].format === 'png').sort())
+    expect(names.map((name) => `${name}.png`)).toEqual(readdirSync(inPackage('brands', 'png')).sort())
+    expect(brandsPkg.getRasterBrand('ferrari')).toBeUndefined()
+    expect(brandsPkg.getRasterBrand('missing')).toBeUndefined()
+  })
+
+  it.each(brandsPkg.rasterBrands)('$name is a decodable official PNG with trademark attribution', (brand) => {
+    const path = inPackage('brands', brand.pngPath)
+    expect(require.resolve(`@italia-svg/brands/${brand.pngPath}`)).toBe(path)
+    const image = PNG.sync.read(readFileSync(path))
+    expect(image.width).toBeGreaterThan(0)
+    expect(image.height).toBeGreaterThan(0)
+    expect(brandsPkg.getRasterBrand(brand.name)).toBe(brand)
+    expect(brandsPkg.getBrand(brand.name)).toBeUndefined()
+    expect(brand).not.toHaveProperty('svg')
+    expect(brandsPkg.brandProvenance(brand)).toMatchObject({
+      source: expect.stringMatching(/^https:\/\//),
+      provider: 'Official brand asset',
+      geometryLicense: 'Proprietary (no open license)',
+      trademarkNotice: expect.stringContaining('Protected trademark'),
+    })
+    expect(readFileSync(inPackage('brands', 'NOTICE.md'), 'utf8')).toContain(`| ${brand.title} | `)
+  })
+})
 
 describe('@italia-svg/icons', () => {
   it('exports every SVG file', () => {

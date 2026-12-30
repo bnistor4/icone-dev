@@ -1,7 +1,7 @@
 // Adds robots.txt, sitemap.xml, llms.txt, raw SVG files and static landing pages to the built showcase,
 // and fills the __PLACEHOLDERS__ of its index.html. Run after `vite build`.
 // Usage: node scripts/generate-seo.mjs [outDir]    SITE_URL sets the public base URL.
-import { brands, colored } from '@italia-svg/brands'
+import { brands, colored, rasterBrands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { italySvg, macroAreas, regions, regionSvg } from '@italia-svg/maps'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -11,12 +11,13 @@ const outDir = resolve(process.argv[2] ?? join(import.meta.dirname, '..', 'apps'
 const siteUrl = `${(process.env.SITE_URL || 'https://bnistor4.github.io/italia-svg').replace(/\/+$/, '')}/`
 const repository = 'https://github.com/bnistor4/italia-svg'
 
-const assetCount = icons.length + brands.length + regions.length
+const brandCount = brands.length + rasterBrands.length
+const assetCount = icons.length + brandCount + regions.length
 const counts = {
   __SITE_URL__: siteUrl,
   __ASSET_COUNT__: assetCount,
   __ICON_COUNT__: icons.length,
-  __BRAND_COUNT__: brands.length,
+  __BRAND_COUNT__: brandCount,
   __REGION_COUNT__: regions.length,
 }
 
@@ -39,6 +40,7 @@ const flagSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2">${fla
 const files = [
   ...icons.map((icon) => [`svg/icons/${icon.name}.svg`, icon.svg]),
   ...brands.map((brand) => [`svg/brands/${brand.name}.svg`, colored(brand)]),
+  ...rasterBrands.map(({ pngPath }) => [`png/brands/${pngPath.slice(4)}`, readFileSync(new URL(`../packages/brands/${pngPath}`, import.meta.url))]),
   ...regions.map((region) => [`svg/regions/${region.slug}.svg`, attributed(regionSvg(region))]),
   ['svg/italia.svg', attributed(italySvg())],
   [flagPath, flagSvg],
@@ -522,7 +524,7 @@ const categories = (list) => {
 
 const llms = `# Italia SVG
 
-> Open source Italian SVG assets for developers: ${assetCount} assets (${icons.length} icons, ${brands.length} brand logos, ${regions.length} regions). Loghi, icone e mappe SVG italiane.
+> Italian-themed graphics for developers: ${assetCount} assets (${icons.length} icons, ${brandCount} brand logos, ${regions.length} regions). Loghi, icone e mappe italiane.
 
 - Website: ${siteUrl}
 - Source: ${repository}
@@ -530,7 +532,7 @@ const llms = `# Italia SVG
 ## Packages
 
 - \`${npmInstall('icons')}\`: ${icons.length} original 24×24 icons using \`currentColor\`. MIT.
-- \`${npmInstall('brands')}\`: ${brands.length} single-colour 24×24 logos of Italian brands. Code is MIT; logos are trademarks of their owners and are not MIT. See ${repository}/blob/main/packages/brands/NOTICE.md
+- \`${npmInstall('brands')}\`: ${brands.length} single-colour 24×24 SVG logos and ${rasterBrands.length} official PNG logos. Code is MIT; logos are trademarks of their owners and are not MIT. See ${repository}/blob/main/packages/brands/NOTICE.md
 - \`${npmInstall('maps')}\`: the ${regions.length} regions with ISO 3166-2 and ISTAT codes, ${macroAreas.length} macro-areas and a React component. Code is MIT; ${attribution}.
 
 ## Usage
@@ -578,7 +580,7 @@ ${categories(icons)}
 
 ## Brand categories
 
-${categories(brands)}
+${categories([...brands, ...rasterBrands])}
 
 ## Region slugs
 
@@ -587,7 +589,7 @@ ${regions.map((region) => region.slug).join(', ')}
 
 const indexFile = join(outDir, 'index.html')
 writeFileSync(indexFile, readFileSync(indexFile, 'utf8').replace(/__[A-Z_]+?__/g, (key) => counts[key] ?? key))
-for (const [path, content] of files) write(path, `${content}\n`)
+for (const [path, content] of files) write(path, typeof content === 'string' ? `${content}\n` : content)
 for (const { slug, lang, topic } of pages) write(`${slug}/index.html`, landing(topic, lang))
 for (const { slug, render } of [...brandPages, ...regionPages]) write(`${slug}/index.html`, render())
 write('robots.txt', robots)

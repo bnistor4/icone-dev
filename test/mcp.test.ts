@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
+import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, rasterBrandAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
 import { italySvg } from '@italia-svg/maps'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
@@ -39,6 +39,7 @@ describe('@italia-svg/mcp protocol', () => {
     expect(request('tools/list').result.tools.map((t: { name: string }) => t.name)).toEqual([
       'search_assets',
       'get_svg',
+      'get_png',
       'get_region',
       'get_macro_area',
       'get_province',
@@ -155,6 +156,20 @@ describe('@italia-svg/mcp tools', () => {
     }
   })
 
+  it('discovers official PNGs and directs raster-only requests to get_png', () => {
+    expect(call('search_assets', { query: 'dalfilo', type: 'brand' }).results[0]).toMatchObject({ name: 'dalfilo', format: 'png' })
+    const png = call('get_png', { name: 'Dalfilo' })
+    expect(png).toMatchObject({
+      type: 'brand', format: 'png', pngPath: 'packages/brands/png/dalfilo.png',
+      license: 'Proprietary (no open license)', trademarkNotice: expect.stringContaining('Protected trademark'),
+    })
+    expect(png).not.toHaveProperty('svg')
+    expect(png).not.toHaveProperty('svgPath')
+    expect(call('get_svg', { name: 'dalfilo' })).toMatchObject({ error: expect.stringContaining('Use get_png') })
+    expect(call('get_png', { name: 'ferrari' })).toMatchObject({ error: expect.stringContaining('No official PNG') })
+    expect(call('get_png')).toHaveProperty('error')
+  })
+
   it('lets React props override the map stroke without an inline style', () => {
     const svg = italySvg()
     const component = reactSnippet(svg, 'ItalyMap')
@@ -266,9 +281,13 @@ describe('scripts/generate-catalog.mjs', () => {
 
   it('catalogues every asset with a file that exists', () => {
     const catalog = json('catalog.json')
-    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length, regions: 20, macroAreas: 5, provinces: 110, islands: 17 })
+    expect(catalog.counts).toEqual({ icons: iconAssets.length, brands: brandAssets.length + rasterBrandAssets.length, regions: 20, macroAreas: 5, provinces: 110, islands: 17 })
     for (const asset of [...catalog.icons, ...catalog.brands, ...catalog.regions, ...catalog.macroAreas, ...catalog.provinces, ...catalog.islands, catalog.italy]) {
-      expect(existsSync(join(root, asset.svgPath)), asset.svgPath).toBe(true)
+      if (asset.format === 'png') {
+        expect(existsSync(join(root, asset.pngPath)), asset.pngPath).toBe(true)
+      } else {
+        expect(existsSync(join(root, asset.svgPath)), asset.svgPath).toBe(true)
+      }
       expect(asset.license).toEqual(expect.any(String))
     }
   })
@@ -276,13 +295,28 @@ describe('scripts/generate-catalog.mjs', () => {
   it('writes one shadcn item per graphic and two per map', () => {
     const { items } = json('registry', 'index.json')
     const names = items.map((i: { name: string }) => i.name)
-    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + 2 * (20 + 5 + 110 + 17 + 1))
+    expect(new Set(names).size).toBe(iconAssets.length + brandAssets.length + rasterBrandAssets.length + 2 * (20 + 5 + 110 + 17 + 1))
     expect(readdirSync(join(out, 'registry')).sort()).toEqual(
       [...names.map((n: string) => `${n}.json`), 'index.json'].sort(),
     )
     const item = json('registry', 'region-toscana.json')
     expect(item).toMatchObject({ type: 'registry:component', meta: { license: 'CC-BY-4.0' } })
     expect(item.files[0].content).toMatch(/^import type .*\n\n\/\/ CC-BY-4\.0\. .*ISTAT.*\nexport function ToscanaRegion/)
+  })
+
+  it('catalogues each official PNG with an image component and no SVG URL', () => {
+    const records = json('catalog.json').brands.filter((asset: { format?: string }) => asset.format === 'png')
+    expect(records.map(({ name }: { name: string }) => name)).toEqual(rasterBrandAssets.map(({ name }) => name))
+    for (const record of records) {
+      expect(record).not.toHaveProperty('svgPath')
+      expect(record).not.toHaveProperty('svgUrl')
+      expect(record.pngUrl.endsWith(`/${record.pngPath}`)).toBe(true)
+      const item = json('registry', `${record.registryName}.json`)
+      expect(item.meta).toMatchObject({ format: 'png', pngPath: record.pngPath, pngUrl: record.pngUrl, source: record.source })
+      expect(item.files[0].content).toContain('<img ')
+      expect(item.files[0].content).toContain(record.pngUrl)
+      expect(item.files[0].content).not.toContain('<svg')
+    }
   })
 
   it('includes minimum widths in the catalog, get_svg and registry only for wide marks', () => {

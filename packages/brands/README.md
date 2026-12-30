@@ -14,3 +14,5 @@ element.innerHTML = colored(ferrari)
 ```
 
 Raw files: `@italia-svg/brands/svg/ferrari.svg`. Per-logo sources and any recorded usage guidelines are also in the shipped `meta.json`.
+
+Official PNG logos are listed separately in `rasterBrands` and can be looked up with `getRasterBrand(name)`. Import the file via your bundler (for example, `@italia-svg/brands/png/dalfilo.png`) and render it as an image. PNGs retain their original colours and are not open-license artwork.

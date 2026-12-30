@@ -1,20 +1,21 @@
 {
   "name": "@italia-svg/brands",
   "version": "0.1.0",
-  "description": "SVG logos of Italian brands. Logos are trademarks of their owners.",
+  "description": "SVG and official PNG brand logos. Logos are trademarks of their owners.",
   "license": "SEE LICENSE IN NOTICE.md",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist", "svg", "meta.json", "README.md", "LICENSE", "NOTICE.md"],
+  "files": ["dist", "svg", "png", "meta.json", "README.md", "LICENSE", "NOTICE.md"],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./svg/*": "./svg/*",
+    "./png/*": "./png/*",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "node ../../scripts/generate.mjs . && tsc -p tsconfig.json"
+    "build": "node ../../scripts/generate.mjs . --raster && tsc -p tsconfig.json"
   },
   "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/brands" },
   "homepage": "https://github.com/bnistor4/italia-svg/tree/main/packages/brands#readme",

@@ -14,6 +14,7 @@ import {
   listCategories,
   macroAreaAssets,
   provinceAssets,
+  rasterBrandAssets,
   reactSnippet,
   regionAssets,
   regionLicense,
@@ -36,11 +37,15 @@ const register = (asset, svg) => {
   const suffix = { brand: 'logo', italy: 'map' }[asset.type] ?? asset.type
   const file = `${asset.name}-${suffix}.tsx`
   const { license, attribution, provider, source, geometryLicense, trademarkNotice, guidelines, minWidth } = asset
+  const raster = asset.format === 'png'
+  const content = raster
+    ? `import type { ImgHTMLAttributes } from 'react'\n\nexport function ${component}(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={${JSON.stringify(asset.pngUrl)}} alt={${JSON.stringify(asset.title)}} {...props} />\n}\n`
+    : reactSnippet(svg, component)
   const summary = {
     name,
     type: 'registry:component',
     title: asset.title,
-    description: `${asset.title} (${asset.category}): SVG React component. ${asset.license}.`,
+    description: `${asset.title} (${asset.category}): ${raster ? 'official PNG' : 'SVG'} React component. ${asset.license}.`,
     categories: [asset.type, asset.category],
   }
   registryItems.push({
@@ -53,13 +58,14 @@ const register = (asset, svg) => {
           path: `registry/italia-svg/${file}`,
           type: 'registry:component',
           // Below the import because the shadcn CLI drops comments above it
-          content: reactSnippet(svg, component).replace('\n\n', `\n\n// ${asset.license}. ${asset.attribution}\n`),
+          content: content.replace('\n\n', `\n\n// ${asset.license}. ${asset.attribution}\n`),
         },
       ],
       docs: `${asset.license}. ${asset.attribution}`,
       meta: {
         license, attribution,
         ...(asset.type === 'brand' && { provider, source, geometryLicense, trademarkNotice, guidelines, minWidth }),
+        ...(raster && { format: asset.format, pngPath: asset.pngPath, pngUrl: asset.pngUrl }),
       },
     },
   })
@@ -73,7 +79,13 @@ const graphic = (folder) => (asset) => {
 }
 
 const icons = iconAssets.map(graphic('icons'))
-const brands = brandAssets.map(graphic('brands'))
+const brands = [
+  ...brandAssets.map(graphic('brands')),
+  ...rasterBrandAssets.map((asset) => {
+    const { type, ...metadata } = asset
+    return { ...metadata, ...register(asset) }
+  }),
+]
 
 const mapVariants = (asset, folder, render, filename = asset.name, smallFilename = filename) => {
   const prefix = folder ? `${folder}/` : ''

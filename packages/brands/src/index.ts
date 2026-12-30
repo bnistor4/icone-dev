@@ -1,4 +1,4 @@
-import { all } from './generated.js'
+import { all, allRaster } from './generated.js'
 
 export * from './generated.js'
 
@@ -25,6 +25,17 @@ export interface Brand {
 export const brands: readonly Brand[] = all
 
 export const getBrand = (name: string): Brand | undefined => brands.find((brand) => brand.name === name)
+
+export interface RasterBrand extends Omit<Brand, 'svg' | 'license'> {
+  readonly format: 'png'
+  readonly license: 'Official brand asset'
+  readonly pngPath: `png/${string}.png`
+  readonly backdrop?: 'dark'
+}
+
+export const rasterBrands: readonly RasterBrand[] = allRaster
+
+export const getRasterBrand = (name: string): RasterBrand | undefined => rasterBrands.find((brand) => brand.name === name)
 
 export function brandProvenance({ source, license }: Pick<Brand, 'source' | 'license'>) {
   const fromCommons = source.includes('commons.wikimedia.org')
