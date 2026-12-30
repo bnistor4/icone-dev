@@ -12,6 +12,11 @@
 
 :root,
 [data-theme="porcelain"] {
+  --brand-ink: #1b1b1c;
+  --brand-accent: #1650e0;
+  --brand-canvas: #f4f4fa;
+  --brand-ink-muted: #575759;
+
   /* ---- Raw Neutral Scale ("sand" from Scallop Graphite / A) ---- */
   --sand-50: #f4f4fa;
   --sand-100: #eeeef3;
@@ -100,6 +105,11 @@
    Secondary Theme: Graphite Dark (exact dark tokens from Scallop Graphite / A)
    ========================================================================== */
 [data-theme="graphite"] {
+  --brand-ink: #f4f4fa;
+  --brand-accent: #5b93ff;
+  --brand-canvas: #0e0e0f;
+  --brand-ink-muted: #9b9b9e;
+
   --bg: #0e0e0f;
   --surface: #1b1b1c;
   --surface-2: #2d2d2e;

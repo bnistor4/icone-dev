@@ -18,6 +18,10 @@
   "docs": "Public domain. Campari logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campari_-_logo_wordmark_(Italy,_2023-).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Campari logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campari_-_logo_wordmark_(Italy,_2023-).svg"
+    "attribution": "Campari logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campari_-_logo_wordmark_(Italy,_2023-).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Campari_-_logo_wordmark_(Italy,_2023-).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

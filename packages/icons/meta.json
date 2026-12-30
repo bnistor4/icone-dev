@@ -2851,15 +2851,6 @@
       "prossime corse"
     ]
   },
-  "contatore-luce": {
-    "title": "Contatore elettrico elettronico",
-    "category": "Energia & Utenze",
-    "tags": [
-      "elettricità",
-      "consumi",
-      "misuratore"
-    ]
-  },
   "contatore-gas": {
     "title": "Contatore del gas",
     "category": "Energia & Utenze",
@@ -2885,15 +2876,6 @@
       "auto elettrica",
       "batteria",
       "mobilità"
-    ]
-  },
-  "caldaia-domestica": {
-    "title": "Caldaia murale",
-    "category": "Energia & Utenze",
-    "tags": [
-      "riscaldamento",
-      "acqua calda",
-      "gas"
     ]
   },
   "pala-eolica": {
@@ -2932,15 +2914,6 @@
       "ecg"
     ]
   },
-  "cartella-clinica": {
-    "title": "Cartella clinica elettronica",
-    "category": "Sanità Digitale",
-    "tags": [
-      "ricovero",
-      "diagnosi",
-      "ospedale"
-    ]
-  },
   "defibrillatore": {
     "title": "Defibrillatore DAE",
     "category": "Sanità Digitale",
@@ -2948,15 +2921,6 @@
       "rianimazione",
       "emergenza",
       "cuore"
-    ]
-  },
-  "referto-mobile": {
-    "title": "Referto su smartphone",
-    "category": "Sanità Digitale",
-    "tags": [
-      "app salute",
-      "risultati",
-      "referti"
     ]
   },
   "casco-sicurezza": {
@@ -2984,15 +2948,6 @@
       "ufficio",
       "borsa",
       "professione"
-    ]
-  },
-  "orologio-presenze": {
-    "title": "Rilevazione presenze",
-    "category": "Lavoro & Previdenza",
-    "tags": [
-      "orario",
-      "turno",
-      "timbratura"
     ]
   },
   "sedia-a-rotelle": {
@@ -3047,42 +3002,6 @@
       "lettura",
       "tattile",
       "punti"
-    ]
-  },
-  "ritardo-trasporto": {
-    "title": "Ritardo del trasporto pubblico",
-    "category": "Stato Trasporto Pubblico",
-    "tags": [
-      "orario",
-      "attesa",
-      "avviso"
-    ]
-  },
-  "deviazione-linea": {
-    "title": "Deviazione di linea",
-    "category": "Stato Trasporto Pubblico",
-    "tags": [
-      "variazione",
-      "percorso",
-      "itinerario"
-    ]
-  },
-  "lavori-linea": {
-    "title": "Lavori sulla linea",
-    "category": "Stato Trasporto Pubblico",
-    "tags": [
-      "cantiere",
-      "segnaletica",
-      "manutenzione"
-    ]
-  },
-  "affollamento-mezzo": {
-    "title": "Affollamento passeggeri",
-    "category": "Stato Trasporto Pubblico",
-    "tags": [
-      "capienza",
-      "folla",
-      "mezzo pubblico"
     ]
   },
   "biblioteca": {

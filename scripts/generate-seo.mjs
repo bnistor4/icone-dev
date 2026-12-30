@@ -306,18 +306,24 @@ const document = (page, { lang, prefix, alternate = '', data, content }) => {
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${url}">
 ${alternate}
+<link rel="icon" href="${prefix}favicon.ico" sizes="48x48">
 <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}apple-touch-icon-180.png">
+<link rel="manifest" href="${prefix}site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Italia SVG">
+<meta property="og:site_name" content="icone.dev">
 <meta property="og:locale" content="${strings[lang].locale}">
 <meta property="og:title" content="${escape(page.title)}">
 <meta property="og:description" content="${escape(page.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${siteUrl}og-image.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${siteUrl}brand/social-avatar-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="${lang === 'it' ? 'Simbolo Tassello di icone.dev' : 'icone.dev Tassello symbol'}">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${escape(page.title)}">
 <meta name="twitter:description" content="${escape(page.description)}">
-<meta name="twitter:image" content="${siteUrl}og-image.png">
+<meta name="twitter:image" content="${siteUrl}brand/social-avatar-512.png">
 ${jsonLd({
     '@context': 'https://schema.org',
     name: page.heading,

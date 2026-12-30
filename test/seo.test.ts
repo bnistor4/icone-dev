@@ -92,7 +92,9 @@ describe('SEO build output', () => {
     const html = read('index.html')
     expect(html).not.toMatch(/__[A-Z_]+__/)
     expect(html).toContain(`<link rel="canonical" href="${site}"`)
-    expect(html).toContain(`content="${site}og-image.png"`)
+    expect(html).toContain(`content="${site}brand/social-avatar-512.png"`)
+    expect(html).toContain('<meta property="og:site_name" content="icone.dev"')
+    expect(html).toContain('<link rel="manifest" href="./site.webmanifest"')
     expect(jsonLd(html)['@graph'].map((node: { '@type': string }) => node['@type'])).toEqual(['SoftwareApplication', 'Dataset'])
     const title = 'Italia SVG: loghi, icone e mappe vettoriali italiane open source'
     const description = `${icons.length} icone MIT, ${brands.length} loghi di brand italiani e mappa SVG delle ${regions.length} regioni con dati ISTAT. Copia SVG, componenti React, registry shadcn e server MCP.`
@@ -110,6 +112,8 @@ describe('SEO build output', () => {
     expect(html).toMatch(/<title>[^<]+<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]{50,}">/)
     expect(html).toContain(`<link rel="canonical" href="${site}${slug}/">`)
+    expect(html).toContain('<meta property="og:site_name" content="icone.dev">')
+    expect(html).toContain('<link rel="manifest" href="../site.webmanifest">')
     const link = html.match(/href="\.\.\/#(all|brands|maps|icons)\?assets=([^"]+)"/)!
     expect(link).not.toBeNull()
     const items = jsonLd(html).mainEntity.itemListElement.map(({ url }: { url: string }) =>
@@ -193,6 +197,7 @@ describe('SEO build output', () => {
     expect(html).toContain(`<h1>Logo ${escape(brand.title)} in SVG</h1>`)
     expect(html).toContain(`<link rel="canonical" href="${url}">`)
     expect(html).toContain(`<meta property="og:url" content="${url}">`)
+    expect(html).toContain('<link rel="icon" href="../../favicon.svg" type="image/svg+xml">')
     expect(html).toContain('<meta name="twitter:title"')
     expect(html).toContain(colored(brand))
     expect(html).toContain(`href="../../${assetPath}" download`)

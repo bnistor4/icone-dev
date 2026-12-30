@@ -3,7 +3,7 @@
   "name": "brand-mamacrowd",
   "type": "registry:component",
   "title": "Mamacrowd",
-  "description": "Mamacrowd (Finanza): SVG React component. Official brand asset.",
+  "description": "Mamacrowd (Finanza): SVG React component. Proprietary (no open license).",
   "categories": [
     "brand",
     "Finanza"
@@ -12,12 +12,16 @@
     {
       "path": "registry/italia-svg/mamacrowd-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/\nexport function MamacrowdLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Mamacrowd</title>\n      <g transform=\"matrix(0.30263158 0 0 0.30263158 -3.13157895 -3.28289474)\">\n      <g fillRule=\"evenodd\">\n      <path d=\"M76.01 39.07L53.525 76.13h-7.05L26.68 44.836V83H12V18h12.94l25.301 40.393 16.585-28.396H56.358V18H88v28.86H76.01z\"/>\n      <path d=\"M75.628 52.726H88V83H75.628z\" fillRule=\"nonzero\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/_/chi-siamo\nexport function MamacrowdLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Mamacrowd</title>\n      <g transform=\"matrix(0.30263158 0 0 0.30263158 -3.13157895 -3.28289474)\">\n      <g fillRule=\"evenodd\">\n      <path d=\"M76.01 39.07L53.525 76.13h-7.05L26.68 44.836V83H12V18h12.94l25.301 40.393 16.585-28.396H56.358V18H88v28.86H76.01z\"/>\n      <path d=\"M75.628 52.726H88V83H75.628z\" fillRule=\"nonzero\"/>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "Official brand asset. Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/",
+  "docs": "Proprietary (no open license). Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/_/chi-siamo",
   "meta": {
-    "license": "Official brand asset",
-    "attribution": "Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/"
+    "license": "Proprietary (no open license)",
+    "attribution": "Mamacrowd logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://mamacrowd.com/_/chi-siamo",
+    "provider": "Official brand asset",
+    "source": "https://mamacrowd.com/_/chi-siamo",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

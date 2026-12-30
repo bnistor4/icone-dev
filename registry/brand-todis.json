@@ -18,6 +18,10 @@
   "docs": "Public domain. Todis logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:NEW_Logo_Todis.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Todis logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:NEW_Logo_Todis.svg"
+    "attribution": "Todis logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:NEW_Logo_Todis.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:NEW_Logo_Todis.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

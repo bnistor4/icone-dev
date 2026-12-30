@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-la7",
+  "type": "registry:component",
+  "title": "La7",
+  "description": "La7 (Media): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Media"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/la7-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). La7 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.la7play.it/assets/img/la7-logo.svg\nexport function La7Logo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>La7</title>\n      <g transform=\"translate(-0.0172166428 1.69583931) scale(0.0860832138)\">\n      <polygon points=\"279,27.5 172.9,212 124.1,183.7 181.7,84.2 66.1,84.2 66.1,27.4      \" />\n      <path d=\"M55,159.1H0.2l0.2-50.8h8.5l0,43.1H47l0,6.2l28.3-49.4h7.6l28.1,50.8h-9c-0.1-0.2-2.4-4.6-5.6-10.6H61.5   L55,159.1z M64.6,140.9 M78.6,116.5l-14,24.3h27.7L78.6,116.5z\" />\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). La7 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.la7play.it/assets/img/la7-logo.svg",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "La7 logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.la7play.it/assets/img/la7-logo.svg",
+    "provider": "Official brand asset",
+    "source": "https://www.la7play.it/assets/img/la7-logo.svg",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}

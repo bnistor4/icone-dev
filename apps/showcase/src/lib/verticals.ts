@@ -31,7 +31,6 @@ const iconCategories: Readonly<Record<string, Vertical>> = {
   'Sanità Digitale': 'Sanità',
   'Lavoro & Previdenza': 'Pagamenti & PA',
   'Accessibilità': 'Pagamenti & PA',
-  'Stato Trasporto Pubblico': 'Trasporti',
 }
 
 const brandCategories: Readonly<Record<string, Vertical>> = {

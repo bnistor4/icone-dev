@@ -18,6 +18,11 @@
   "docs": "Public domain. Banca Popolare di Sondrio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Banca Popolare di Sondrio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg"
+    "attribution": "Banca Popolare di Sondrio logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Banca_Popolare_di_Sondrio_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 52
   }
 }

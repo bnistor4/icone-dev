@@ -18,6 +18,10 @@
   "docs": "Public domain. Autostrade per l'Italia logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Autostrade per l'Italia logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg"
+    "attribution": "Autostrade per l'Italia logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Autostrade_per_l%27Italia_logo_2024.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

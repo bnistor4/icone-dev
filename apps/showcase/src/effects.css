@@ -11,9 +11,17 @@
   background-image: radial-gradient(720px 360px at 50% 0%, var(--png-soft), transparent 70%);
 }
 
-[data-fx-i='b'] .card:hover [pathLength], .preview-sizes[data-replay='true'] [pathLength] {
+[data-fx-i='b'] .card:hover [pathLength] {
   stroke-dasharray: 100;
   animation: cdLineDraw var(--dur-draw) var(--ease-out) both;
+}
+.preview-sizes[data-replay='true'] [pathLength] {
+  stroke-dasharray: 100;
+  animation: inspectorStrokeDraw 1.3s ease-in-out both !important;
+}
+@keyframes inspectorStrokeDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
 [data-fx-i='c'] .card:hover .glyph { animation: cdWiggle 380ms var(--ease-spring); }
 [data-fx-i='d'] .card:hover .title { opacity: 0; }

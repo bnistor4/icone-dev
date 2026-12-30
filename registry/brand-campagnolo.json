@@ -18,6 +18,10 @@
   "docs": "Public domain. Campagnolo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campagnolo_wordmark.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Campagnolo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campagnolo_wordmark.svg"
+    "attribution": "Campagnolo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Campagnolo_wordmark.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Campagnolo_wordmark.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

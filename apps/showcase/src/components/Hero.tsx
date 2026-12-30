@@ -9,13 +9,8 @@ const assetCount = iconAssets.length + brandSummaries.length
 
 export function Hero({ onOpen }: { onOpen: (asset: Asset) => void }) {
   const [paused, setPaused] = useState(false)
-  const [promo, setPromo] = useState(true)
   return (
     <>
-      {promo && <div className="promo">
-        <span>Open source · Icone, brand e mappe italiane</span>
-        <button className="button" type="button" aria-label="Chiudi annuncio" onClick={() => setPromo(false)}>×</button>
-      </div>}
       <section className="hero" aria-labelledby="hero-title">
         <div>
           <h1 id="hero-title">Italia SVG</h1>
