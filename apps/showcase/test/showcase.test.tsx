@@ -29,6 +29,21 @@ const renderColorCatalog = () => {
 }
 
 describe('Painted map posters', () => {
+  it('wraps and exports titles without Intl.Segmenter', async () => {
+    vi.resetModules()
+    vi.stubGlobal('Intl', new Proxy(Intl, {
+      has: (target, property) => property !== 'Segmenter' && Reflect.has(target, property),
+    }))
+    const { blankMap, paintPoster } = await import('../src/lib/mapShare')
+    const title = `${'地図'.repeat(24)}🗺`
+    const { svg } = paintPoster({ ...blankMap, title })
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    const lines = doc.querySelectorAll('text > tspan')
+    expect(doc.querySelector('parsererror')).toBeNull()
+    expect(lines.length).toBeGreaterThan(1)
+    expect(Array.from(lines, (line) => line.textContent).join('')).toBe(title)
+  })
+
   it.each([
     ['light', '#f4f4fa', '#1b1b1c'],
     ['dark', '#0e0e0f', '#f4f4fa'],

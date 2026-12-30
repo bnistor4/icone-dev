@@ -65,8 +65,10 @@ const posterPalettes = {
 }
 const sans = '"Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif'
 const mono = '"Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace'
-const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-const letters = (text: string) => Array.from(graphemes.segment(text), ({ segment }) => segment)
+const graphemes = typeof Intl !== 'undefined' && 'Segmenter' in Intl
+  ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null
+const letters = (text: string) => graphemes
+  ? Array.from(graphemes.segment(text), ({ segment }) => segment) : Array.from(text)
 
 function textMeasure(context: OffscreenCanvasRenderingContext2D | null, size: number, weight: number) {
   return (text: string) => {
