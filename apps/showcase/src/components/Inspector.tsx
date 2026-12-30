@@ -1,5 +1,5 @@
 import { brandProvenance, type BrandProvenance } from '@italia-svg/brands'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'
 import type { Asset } from '../lib/assets'
@@ -43,6 +43,7 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const previewRef = useRef<HTMLDivElement>(null)
   const [format, setFormat] = useState<Format>('SVG')
   const [replay, setReplay] = useState(0)
+  const [replaying, setReplaying] = useState(false)
   const [stage, setStage] = useState<(typeof stages)[number][0]>('light')
   const [sampleSize, setSampleSize] = useState<{ from: Appearance; size: number }>()
   const [exportingPng, setExportingPng] = useState(false)
@@ -50,6 +51,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const [monochrome, setMonochrome] = useState(false)
   const size = sampleSize?.from === appearance ? sampleSize.size : appearance.size
   const preview = { ...appearance, size }
+
+  useLayoutEffect(() => {
+    setReplaying(false)
+  }, [asset, appearance, size])
 
   useEffect(() => {
     const dialog = ref.current
@@ -146,7 +151,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
                 <button className="button" key={id} type="button" aria-pressed={stage === id} onClick={() => setStage(id)}>{label}</button>
               ))}
             </div>
-            <div className={`preview-sizes ${asset.kind}`} data-replay={replay > 0} key={replay}
+            <div className={`preview-sizes ${asset.kind}`} data-replay={replaying} key={replay}
+              onAnimationEnd={(event) => {
+                if (event.animationName === 'inspectorStrokeDraw') setReplaying(false)
+              }}
               data-actual-view-box={actualViewBox} data-monochrome={monochromePreview}
               style={{ '--preview-size': `${size}px` } as CSSProperties}>
               <Svg key={String(actualViewBox)} svg={ownIds(previewSvg)} className="glyph" crop={asset.kind === 'brand' && !actualViewBox} />
@@ -162,7 +170,10 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
               {official && <button className="button" type="button" aria-pressed={monochrome} onClick={() => setMonochrome(!monochrome)}>Anteprima monocromatica</button>}
             </div>}
             {asset.kind === 'icon' && (
-              <button className="button replay" type="button" onClick={() => setReplay((value) => value + 1)}>Riproduci stroke-draw</button>
+              <button className="button replay" type="button" onClick={() => {
+                setReplay((value) => value + 1)
+                setReplaying(true)
+              }}>Riproduci stroke-draw</button>
             )}
           </div>
           <div className="inspector-body">

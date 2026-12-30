@@ -1724,6 +1724,29 @@ describe('showcase', () => {
     expect(inspector.getByLabelText('Codice SVG').textContent).not.toContain('pathLength')
   })
 
+  it('clears stroke-draw when it ends or the preview size changes', async () => {
+    const u = user()
+    render(<App />)
+    await u.click(screen.getByRole('button', { name: 'Apri Inspector' }))
+    const dialog = screen.getByRole('dialog', { name: 'Moka' })
+    const inspector = within(dialog)
+    const replay = inspector.getByRole('button', { name: 'Riproduci stroke-draw' })
+    const preview = () => dialog.querySelector('.preview-sizes')!
+    await u.click(replay)
+    expect(preview().getAttribute('data-replay')).toBe('true')
+    const animationEnd = 'AnimationEvent' in window ? 'animationend' : 'webkitAnimationEnd'
+    fireEvent(preview().querySelector('[pathLength]')!, Object.assign(
+      new Event(animationEnd, { bubbles: true }), { animationName: 'inspectorStrokeDraw' },
+    ))
+    expect(preview().getAttribute('data-replay')).toBe('false')
+
+    await u.click(replay)
+    expect(preview().getAttribute('data-replay')).toBe('true')
+    await u.click(inspector.getByRole('button', { name: '48px' }))
+    expect(preview().querySelector('svg')?.getAttribute('width')).toBe('48')
+    expect(preview().getAttribute('data-replay')).toBe('false')
+  })
+
   it('opens the inspector at the globally selected size, even off the ruler', async () => {
     const u = user()
     render(<App />)
