@@ -428,7 +428,7 @@ describe('showcase', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
 
     fireEvent.change(search, { target: { value: 'ferrari' } })
-    await u.click(screen.getByRole('button', { name: /^Brand \d/ }))
+    await u.click(within(screen.getByRole('navigation', { name: 'Sezioni catalogo' })).getByRole('button', { name: /^Brand \d/ }))
     await u.click(screen.getByRole('button', { name: 'Seleziona Ferrari per ZIP' }))
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP brand' }))
     expect((await zipFiles(createObjectURL.mock.calls[1][0])).has('NOTICE.md')).toBe(true)
@@ -507,7 +507,7 @@ describe('showcase', () => {
     history.replaceState(null, '', '#icons')
     fireEvent(window, new HashChangeEvent('hashchange'))
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
+    expect(within(screen.getByRole('navigation', { name: 'Sezioni catalogo' })).getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
     history.replaceState(null, '', encodeAssetHash({ ...moka, name: 'non-esiste' }, first))
     fireEvent(window, new HashChangeEvent('hashchange'))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -606,7 +606,7 @@ describe('showcase', () => {
     await u.type(screen.getByLabelText('Cerca'), 'football')
     expect(screen.getByLabelText('Anteprima Juventus')).toBeDefined()
     expect(categories.getByRole('button', { name: 'Food & DOP 0' })).toBeDefined()
-    await u.click(screen.getByRole('button', { name: /^Brand / }))
+    await u.click(within(screen.getByRole('navigation', { name: 'Sezioni catalogo' })).getByRole('button', { name: /^Brand / }))
     expect(categories.getByRole('button', { name: /^Sport /, pressed: true })).toBeDefined()
     expect(screen.queryByRole('heading', { name: 'Icone' })).toBeNull()
     expect(screen.getByLabelText('Anteprima Juventus')).toBeDefined()
@@ -1164,15 +1164,29 @@ describe('showcase', () => {
     expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
   })
 
-  it('scrolls to the top from the logo without losing the selected section', async () => {
-    history.replaceState(null, '', '#icons')
+  it('returns to the top and restores the clean home view from the logo', async () => {
+    history.replaceState(null, '', '?tab=icons#icons?assets=icon:pizza')
+    localStorage.setItem('theme', 'graphite')
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     try {
       render(<App />)
+      const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+      const search = screen.getByRole('searchbox', { name: 'Cerca' })
+      fireEvent.click(screen.getByRole('button', { name: 'Seleziona Pizza per ZIP' }))
+      fireEvent.click(categories.getByRole('button', { name: /^Food & DOP / }))
+      fireEvent.change(search, { target: { value: 'no-such-catalog-asset' } })
+      expect(screen.getByRole('heading', { name: 'Nessun risultato' })).toBeDefined()
       await user().click(screen.getByRole('link', { name: 'icone.dev' }))
       expect(scroll).toHaveBeenCalledWith(0, 0)
-      expect(location.hash).toBe('#icons')
-      expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
+      expect(location.hash).toBe('#all')
+      expect(new URLSearchParams(location.search).has('tab')).toBe(false)
+      expect(search).toHaveProperty('value', '')
+      expect(categories.getByRole('button', { name: /^Tutto /, current: 'page' })).toBeDefined()
+      expect(categories.queryByRole('button', { pressed: true })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
+      expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
+      expect(screen.getByLabelText('Anteprima Moka')).toBeDefined()
+      expect(document.documentElement.dataset.theme).toBe('graphite')
     } finally {
       scroll.mockRestore()
     }
@@ -1198,6 +1212,20 @@ describe('showcase', () => {
       window.removeEventListener('click', record)
       scroll.mockRestore()
     }
+  })
+
+  it('resets the map explorer when returning home with the logo', () => {
+    history.replaceState(null, '', '#maps')
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    onTestFinished(() => { scroll.mockRestore() })
+    render(<App />)
+    const map = within(screen.getByRole('region', { name: 'Mappa delle regioni' }))
+    fireEvent.click(map.getByRole('button', { name: 'Nord-Ovest' }))
+    fireEvent.click(map.getByRole('button', { name: 'Province' }))
+    expect(map.getByRole('heading', { name: 'Mappa delle province' })).toBeDefined()
+    fireEvent.click(screen.getByRole('link', { name: 'icone.dev' }))
+    const reset = within(screen.getByRole('region', { name: 'Mappa delle regioni' }))
+    expect(reset.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
   })
 
   it('copies SVG and JSX in one click', async () => {
@@ -1262,7 +1290,7 @@ describe('showcase', () => {
     render(<App />)
     const preview = screen.getByLabelText('Anteprima Moka')
     const grid = preview.closest('.grid')
-    fireEvent.click(screen.getByRole('button', { name: /^Icone / }))
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Sezioni catalogo' })).getByRole('button', { name: /^Icone / }))
     expect(screen.getByLabelText('Anteprima Moka')).toBe(preview)
     fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'moka' } })
     expect(screen.getByLabelText('Anteprima Moka')).toBe(preview)
@@ -1521,13 +1549,13 @@ describe('showcase', () => {
     render(<App />)
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
     const map = within(screen.getByRole('region', { name: 'Mappa delle regioni' }))
-    expect(categories.getByRole('button', { name: /^Territorio /, pressed: true })).toBeDefined()
+    expect(categories.queryByRole('group', { name: 'Per caso d’uso' })).toBeNull()
     const search = screen.getByRole('searchbox', { name: 'Cerca' })
     fireEvent.change(search, { target: { value: 'Ferrari' } })
     await u.click(map.getByRole('button', { name: 'Azzera raccolta' }))
     expect(location.hash).toBe('#maps')
     expect(search).toHaveProperty('value', 'Ferrari')
-    expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+    expect(categories.queryByRole('group', { name: 'Per caso d’uso' })).toBeNull()
     const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
     await u.click(tabs.getByRole('button', { name: /^Brand / }))
     expect(screen.getByRole('button', { name: 'Anteprima Ferrari' })).toBeDefined()
@@ -1557,9 +1585,9 @@ describe('showcase', () => {
   it.each([
     ['#maps?assets=map:piemonte', 'Sezioni catalogo', 'Icone 0', '#icons'],
     ['#maps?assets=map:piemonte', 'Sezioni catalogo', 'Brand 0', '#brands'],
-    ['#maps?assets=map:piemonte', 'Link rapidi', 'Icone', '#icons'],
-    ['#maps?assets=map:piemonte', 'Link rapidi', 'Brand', '#brands'],
-    ['#all?assets=icon:moka,brand:ac-milan', 'Link rapidi', 'Brand', '#brands'],
+    ['#maps?assets=map:piemonte', 'Sezioni', /^Icone /, '#icons'],
+    ['#maps?assets=map:piemonte', 'Sezioni', /^Brand /, '#brands'],
+    ['#all?assets=icon:moka,brand:ac-milan', 'Sezioni', /^Brand /, '#brands'],
   ])('clears the collection at %s when choosing %s → %s', (url, navigation, label, hash) => {
     history.replaceState(null, '', url)
     render(<App />)
@@ -2045,25 +2073,107 @@ describe('showcase', () => {
     expect(container.querySelector('.showcase')?.getAttribute('data-fx-i')).toBe('b')
   })
 
-  it('jumps from the sidebar quick links to each section without closing it on desktop', async () => {
+  it('jumps from the sidebar to each section without closing it on desktop', async () => {
     const u = user()
     render(<App />)
-    const links = within(screen.getByRole('navigation', { name: 'Link rapidi' }))
+    const links = within(screen.getByRole('navigation', { name: 'Sezioni' }))
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    expect(links.getAllByRole('button').map((button) => button.textContent?.replace(/ \d+$/, ''))).toEqual([
+      'Tutto', 'Icone', 'Brand', 'Mappa d’Italia', 'Kit pronti',
+    ])
+    expect(links.getByRole('button', { name: /^Tutto /, current: 'page' })).toBeDefined()
+    for (const [view, tab] of [[/^Tutto /, /^Tutto /], [/^Icone /, /^Icone /], [/^Brand /, /^Brand /], [/^Mappa d’Italia /, /^Mappe /]]) {
+      expect(links.getByRole('button', { name: view }).querySelector('.count')?.textContent)
+        .toBe(tabs.getByRole('button', { name: tab }).querySelector('.count')?.textContent)
+    }
+    await u.click(categories.getByRole('button', { name: /^Territorio / }))
     for (const [link, heading, hash] of [
-      ['Mappa d’Italia', 'Mappa delle regioni', '#maps'], ['Icone', 'Icone', '#icons'],
-      ['Brand', 'Brand', '#brands'], ['Kit pronti', 'Kits', '#kits'],
+      [/^Mappa d’Italia /, 'Mappa delle regioni', '#maps'], [/^Icone /, 'Icone', '#icons'],
+      [/^Brand /, 'Brand', '#brands'], ['Kit pronti', 'Kits', '#kits'],
     ]) {
-      await u.click(categories.getByRole('button', { name: /^Territorio / }))
       await u.click(links.getByRole('button', { name: link }))
       expect(location.hash).toBe(hash)
       expect(document.activeElement).toBe(screen.getByRole('heading', { name: heading }))
       expect(links.getAllByRole('button', { current: 'page' })).toEqual([links.getByRole('button', { name: link })])
-      if (hash !== '#kits') expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+      if (hash === '#maps' || hash === '#kits') {
+        expect(categories.queryByRole('group', { name: 'Per caso d’uso' })).toBeNull()
+      } else {
+        expect(categories.getByRole('group', { name: 'Per caso d’uso' })).toBeDefined()
+        expect(categories.queryByRole('button', { pressed: true })).toBeNull()
+      }
     }
     expect(categories.queryByText('Per caso d’uso')).toBeNull()
     expect(within(document.getElementById('results')!).getAllByRole('region')).toEqual([screen.getByRole('region', { name: 'Kits' })])
   })
+
+  it('toggles use-case filters without changing the sidebar destination counts', async () => {
+    const u = user()
+    render(<App />)
+    const views = within(screen.getByRole('navigation', { name: 'Sezioni' }))
+    const filters = within(screen.getByRole('group', { name: 'Per caso d’uso' }))
+    const payments = filters.getByRole('button', { name: /^Pagamenti & PA /, pressed: false })
+    const all = views.getByRole('button', { name: /^Tutto /, current: 'page' })
+    const maps = views.getByRole('button', { name: 'Mappa d’Italia 147' })
+    const viewLabels = () => views.getAllByRole('button').map((button) => button.textContent)
+    const defaultLabels = viewLabels()
+    expect(filters.queryByRole('button', { name: /^Tutte\b/ })).toBeNull()
+    expect(filters.queryByRole('button', { pressed: true })).toBeNull()
+    await u.click(payments)
+    expect(filters.getByRole('button', { name: /^Pagamenti & PA /, pressed: true })).toBe(payments)
+    expect(views.queryByRole('button', { current: 'page' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Mappa delle regioni' })).toBeNull()
+    expect(viewLabels()).toEqual(defaultLabels)
+    await u.click(payments)
+    expect(filters.queryByRole('button', { pressed: true })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
+
+    fireEvent.click(payments)
+    fireEvent.click(all)
+    expect(views.getByRole('button', { name: /^Tutto /, current: 'page' })).toBe(all)
+    expect(filters.queryByRole('button', { pressed: true })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
+
+    await u.click(payments)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'no-such-catalog-asset' } })
+    expect(screen.getByRole('heading', { name: 'Nessun risultato' })).toBeDefined()
+    expect(viewLabels()).toEqual(defaultLabels)
+    await u.click(maps)
+    expect(views.getByRole('button', { name: 'Mappa d’Italia 147', current: 'page' })).toBe(maps)
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
+  })
+
+  it.each(['#icons', '#brands', '#maps', '#kits', '#all?assets=icon:pizza,brand:ac-milan'])(
+    'restores the full catalog from %s with the sidebar Tutto control', (hash) => {
+      const scroll = vi.fn()
+      Element.prototype.scrollIntoView = scroll
+      onTestFinished(() => { delete (Element.prototype as Partial<Element>).scrollIntoView })
+      history.replaceState(null, '', hash)
+      render(<App />)
+      const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+      const links = within(categories.getByRole('navigation', { name: 'Sezioni' }))
+      const search = screen.getByRole('searchbox', { name: 'Cerca' })
+      if (hash === '#maps') fireEvent.click(screen.getByRole('button', { name: 'Nord-Ovest' }))
+      if (hash.startsWith('#all')) {
+        fireEvent.click(categories.getByRole('button', { name: /^Food & DOP / }))
+        expect(categories.getByRole('button', { name: /^Food & DOP /, pressed: true })).toBeDefined()
+      }
+      if (hash !== '#kits') fireEvent.change(search, { target: { value: 'no-such-catalog-asset' } })
+      if (hash.startsWith('#all')) expect(screen.getByRole('heading', { name: 'Nessun risultato' })).toBeDefined()
+      scroll.mockClear()
+      fireEvent.click(links.getByRole('button', { name: /^Tutto / }))
+      expect(location.hash).toBe('#all')
+      expect(search).toHaveProperty('value', '')
+      expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
+      expect(links.getByRole('button', { name: /^Tutto /, current: 'page' })).toBeDefined()
+      expect(categories.queryByRole('button', { pressed: true })).toBeNull()
+      expect(screen.getByLabelText('Anteprima Moka')).toBeDefined()
+      expect(screen.getByLabelText('Anteprima Ferrari')).toBeDefined()
+      expect(screen.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
+      expect(scroll.mock.contexts).toEqual([document.getElementById('results')])
+      expect(document.activeElement).toBe(document.getElementById('results'))
+    },
+  )
 
   it('supports a Kits deep link and switches back to asset results when searching', async () => {
     const u = user()
@@ -2083,7 +2193,7 @@ describe('showcase', () => {
     expect(screen.getByRole('region', { name: 'Kits' })).toBeDefined()
     history.replaceState(null, '', '#icons')
     fireEvent(window, new HashChangeEvent('hashchange'))
-    expect(screen.getByRole('button', { name: 'Icone', current: 'page' })).toBeDefined()
+    expect(within(screen.getByRole('navigation', { name: 'Sezioni' })).getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
     expect(screen.queryByRole('region', { name: 'Kits' })).toBeNull()
     history.replaceState(null, '', '#kits')
     fireEvent(window, new HashChangeEvent('hashchange'))
@@ -2094,7 +2204,7 @@ describe('showcase', () => {
   it('allows for a heading still rising when it jumps to it', async () => {
     const u = user()
     render(<App />)
-    const link = within(screen.getByRole('navigation', { name: 'Link rapidi' })).getByRole('button', { name: 'Brand' })
+    const link = within(screen.getByRole('navigation', { name: 'Sezioni' })).getByRole('button', { name: /^Brand / })
     await u.click(link)
     const heading = screen.getByRole('heading', { name: 'Brand' })
     expect(heading.style.scrollMarginTop).toContain('18px')

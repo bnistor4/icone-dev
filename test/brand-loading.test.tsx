@@ -38,7 +38,7 @@ it('loads the brand assets for Kits and offers a retry if they fail to load', as
   vi.mocked(loadBrandCatalog).mockRejectedValueOnce(new Error('Unavailable'))
   history.replaceState(null, '', '#maps')
   render(<App />)
-  const links = within(screen.getByRole('navigation', { name: 'Link rapidi' }))
+  const links = within(screen.getByRole('navigation', { name: 'Sezioni' }))
   fireEvent.click(links.getByRole('button', { name: 'Kit pronti' }))
   const kits = within(screen.getByRole('region', { name: 'Kits' }))
   expect(document.activeElement).toBe(kits.getByRole('heading', { name: 'Kits' }))

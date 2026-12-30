@@ -106,20 +106,25 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   border-right: 1px solid var(--line); background: var(--surface-sidebar); padding: 20px 12px;
 }
 .categories .eyebrow { margin: 0 10px 8px; }
-.quick-links { display: grid; gap: 4px; margin-bottom: 18px; }
-.categories .quick-links button { border: 1px solid var(--line); background: var(--surface); font-weight: 700; }
-.categories .quick-links button:hover { background: var(--hover-fill); border-color: var(--line-strong); }
-.categories .quick-links button[aria-current='page'] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-.categories .quick-links button[aria-current='page']:hover { background: var(--accent-hover); }
-.categories button .glyph { flex: none; }
+.sidebar-section + .sidebar-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+.categories button .glyph { flex: 0 0 18px; }
 .categories button .glyph > svg { width: 18px; height: 18px; }
 .categories button .count { margin-inline-start: auto; }
 .categories button {
-  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+  width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; text-align: left;
   background: transparent; border: 0; border-radius: var(--radius-control); padding: 7px 10px; font-weight: 600;
 }
 .categories button:hover, .tabs button:hover, .format-tabs button:not([aria-pressed='true']):hover { background: var(--hover-fill); }
-.categories button[aria-pressed='true'] { background: var(--surface-2); color: var(--ink); font-weight: 800; }
+.categories button[aria-pressed='true'] { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']) {
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
+}
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']):hover {
+  background: var(--accent-hover);
+}
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']) .count {
+  background: var(--accent-ink); color: var(--accent);
+}
 .workspace { min-width: 0; padding: 20px 26px 0; }
 .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; }
 .hero h1 { font-size: var(--text-3xl); }
