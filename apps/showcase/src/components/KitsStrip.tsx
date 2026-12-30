@@ -1,18 +1,19 @@
+import { useMemo } from 'react'
+import type { Asset } from '../lib/assets'
 import { downloadBlob, svgBlob } from '../lib/download'
-import { kits, kitSprite } from '../lib/kits'
+import { createKits, kitSprite } from '../lib/kits'
 import { CopyButton } from './CopyButton'
 import { Svg } from './Svg'
 
-const preparedKits = kits.map((kit) => ({
-  kit,
-  sprite: kitSprite(kit),
-  previews: kit.assets.slice(0, 4).map(({ id, svg }) => ({
-    id,
-    svg: svg.replace(/(\bid="|\bhref="#|url\(#)([^")]+)/g, `$1preview-${kit.id}-${id}-$2`),
-  })),
-}))
-
-export function KitsStrip({ onFeedback }: { onFeedback: (message: string) => void }) {
+export function KitsStrip({ officialBrands, onFeedback }: { officialBrands: readonly Asset[]; onFeedback: (message: string) => void }) {
+  const preparedKits = useMemo(() => createKits(officialBrands).map((kit) => ({
+    kit,
+    sprite: kitSprite(kit),
+    previews: kit.assets.slice(0, 4).map(({ id, svg }) => ({
+      id,
+      svg: svg.replace(/(\bid="|\bhref="#|url\(#)([^")]+)/g, `$1preview-${kit.id}-${id}-$2`),
+    })),
+  })), [officialBrands])
   return (
     <section aria-labelledby="kits-title">
       <div className="section-head">

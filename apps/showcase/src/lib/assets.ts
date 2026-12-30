@@ -1,15 +1,20 @@
-import { brands, colored, type Brand } from '@italia-svg/brands'
+import type { Brand } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
+import brandMetadata from '../../../../packages/brands/meta.json'
+import type { BrandCatalog } from './brandGeometry'
 import { componentName } from './jsx'
 import { normalize } from './search'
 
-export interface Asset {
+export interface AssetSummary {
   kind: 'icon' | 'brand'
   name: string
   title: string
   category: string
   tags: readonly string[]
   aliases?: readonly string[]
+}
+
+export interface Asset extends AssetSummary {
   svg: string
   component: string
   importLine: string
@@ -29,15 +34,25 @@ export const iconAssets: Asset[] = [...icons].sort(byTitle).map((icon) => ({
   importLine: `import { ${camel(icon.name)} } from '@italia-svg/icons'`,
 }))
 
-export const brandAssets = (useBrandColor: boolean): Asset[] =>
-  brands.map((brand) => ({
-    ...brand,
-    kind: 'brand',
-    svg: useBrandColor ? colored(brand) : brand.svg,
-    component: componentName(brand.name, 'Logo'),
-    importLine: `import { ${camel(brand.name)} } from '@italia-svg/brands'`,
-    brand,
-  }))
+const brandEntries: Record<string, Omit<AssetSummary, 'kind' | 'name'>> = brandMetadata
+export const brandSummaries: readonly AssetSummary[] = Object.keys(brandEntries).sort().map((name) => {
+  const { title, category, tags, aliases } = brandEntries[name]
+  return { name, title, category, tags, aliases, kind: 'brand' }
+})
 
-const brandTitles = new Set(brands.map(({ title }) => normalize(title)))
+const brandTitles = new Set(brandSummaries.map(({ title }) => normalize(title)))
 export const collidingTitles = new Set(icons.map(({ title }) => normalize(title)).filter((title) => brandTitles.has(title)))
+
+let brandCatalog: BrandCatalog | undefined
+let brandRequest: Promise<BrandCatalog> | undefined
+
+export const readBrandCatalog = () => brandCatalog
+
+export function loadBrandCatalog() {
+  return brandRequest ??= import('./brandGeometry')
+    .then(({ brandAssets }) => brandCatalog = { official: brandAssets(true), monochrome: brandAssets(false) })
+    .catch((error: unknown) => {
+      brandRequest = undefined
+      throw error
+    })
+}

@@ -1,5 +1,6 @@
 import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
+import { useMapRovingFocus } from '@italia-svg/maps/react'
 import { useEffect, useRef, useState } from 'react'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
@@ -25,6 +26,7 @@ export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
   const provinces = map?.provinces ?? []
   const visible = filter ? provinces.filter((province) => province.type === filter) : provinces
   const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
+  const { tabStop, setActive, moveFocus } = useMapRovingFocus(visible.map(({ id }) => id), selected?.id)
 
   useEffect(() => {
     back.current?.focus()
@@ -71,16 +73,23 @@ export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
         {map ? (
           <svg className="map" viewBox={map.viewBox} role="group" aria-label={`Province: ${region.name}`}>
             {provinces.map((province) => visible.includes(province) ? (
-              <path key={province.id} d={province.path} role="button" tabIndex={0} aria-label={province.name}
+              <path key={province.id} d={province.path} role="button" tabIndex={tabStop === province.id ? 0 : -1} aria-label={province.name}
                 aria-pressed={selected === province} className={selected === province ? 'italy-region is-selected' : 'italy-region'}
-                onClick={() => setSelected(province)}
+                onClick={() => {
+                  setActive(province.id)
+                  setSelected(province)
+                }}
                 onKeyDown={(event) => {
+                  moveFocus(event)
                   if (event.key !== 'Enter' && event.key !== ' ') return
                   event.preventDefault()
                   setSelected(province)
                 }}
                 onMouseEnter={() => setHovered(province)} onMouseLeave={() => setHovered(null)}
-                onFocus={() => setHovered(province)} onBlur={() => setHovered(null)} />
+                onFocus={() => {
+                  setActive(province.id)
+                  setHovered(province)
+                }} onBlur={() => setHovered(null)} />
             ) : <path key={province.id} d={province.path} className="italy-region is-dimmed province-context" aria-hidden="true" />)}
           </svg>
         ) : <svg className="map" viewBox={viewBox} aria-hidden="true" />}

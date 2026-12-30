@@ -21,6 +21,11 @@ const attributedJsx = (svg: string, name: string) => `// ${attribution}\n${svgTo
 
 interface Props {
   matching: readonly Region[]
+  visibleRegions: readonly Region[]
+  area: MacroArea | null
+  onAreaChange: (area: MacroArea | null) => void
+  onClearSearch: () => void
+  onClearCollection?: () => void
   query: string
   selection: ReadonlySet<string>
   onToggleSelection: (key: string) => void
@@ -31,9 +36,8 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ matching, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
-  const [area, setArea] = useState<MacroArea | null>(null)
   const [variant, setVariant] = useState<'detailed' | 'small'>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
   const [showProvinces, setShowProvinces] = useState(false)
@@ -43,7 +47,7 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
   const [exportingPng, setExportingPng] = useState(false)
   const provinceTrigger = useRef<HTMLButtonElement>(null)
   const returningFromProvinces = useRef(false)
-  const filtered = matching.length < regions.length
+  const filtered = visibleRegions.length < regions.length
   const provinceRegion = !painting && showProvinces ? selected : null
   if (query !== previousQuery) {
     setPreviousQuery(query)
@@ -62,7 +66,6 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
     onPaintingChange(next)
   }
 
-  const visibleRegions = !painting && area ? matching.filter((region) => area.regionCodes.includes(region.istatCode)) : matching
   const options = variant === 'small' ? { variant } : undefined
   const shape = selected ? {
     title: selected.name, svg: regionSvg(selected, options), component: componentName(selected.slug, 'Map'), label: 'regione',
@@ -76,7 +79,7 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
   }
   const chooseArea = (next: MacroArea | null) => {
     if (next === area) return
-    setArea(next)
+    onAreaChange(next)
     setSelected(null)
     setHovered(null)
   }
@@ -248,7 +251,16 @@ export function MapExplorer({ matching, query, selection, onToggleSelection, pai
             <h3>Regioni</h3>
             <span className="meta" aria-live="polite">{visibleRegions.length} {visibleRegions.length === 1 ? 'regione' : 'regioni'}</span>
           </div>
-          {visibleRegions.length === 0 && <p className="meta map-list-empty">Nessuna regione corrisponde ai filtri.</p>}
+          {visibleRegions.length === 0 && (
+            <div className="map-list-empty">
+              <p className="meta">Nessuna regione corrisponde ai filtri.</p>
+              <div className="actions">
+                {query.trim() && <button className="button" type="button" onClick={onClearSearch}>Azzera ricerca</button>}
+                {!painting && area && <button className="button" type="button" onClick={() => chooseArea(null)}>Azzera macro-area</button>}
+                {onClearCollection && <button className="button" type="button" onClick={onClearCollection}>Azzera raccolta</button>}
+              </div>
+            </div>
+          )}
           <ul className="region-list" aria-label="Regioni italiane">
             {visibleRegions.map((region) => {
               const pressed = painting ? Boolean(state.fills[region.id]) : selected?.id === region.id

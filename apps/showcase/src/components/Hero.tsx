@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { brandAssets, iconAssets, type Asset } from '../lib/assets'
+import { brandSummaries, iconAssets, type Asset } from '../lib/assets'
 import { Svg } from './Svg'
 
 const picks = ['moka', 'pizza', 'colosseum', 'scooter']
 export const heroAssets = picks.map((name, index) => iconAssets.find((asset) => asset.name === name) ?? iconAssets[index])
 const marqueeAssets = [...heroAssets, ...iconAssets.filter((asset) => !heroAssets.includes(asset)).slice(0, 16)]
-const assetCount = iconAssets.length + brandAssets(false).length
+const assetCount = iconAssets.length + brandSummaries.length
 
 export function Hero({ onOpen }: { onOpen: (asset: Asset) => void }) {
   const [paused, setPaused] = useState(false)

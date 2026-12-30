@@ -1,4 +1,4 @@
-import { macroAreas, regions, type Region } from '@italia-svg/maps'
+import { macroAreas, regions, type MacroArea, type Region } from '@italia-svg/maps'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AssetGrid } from './components/AssetGrid'
 import { ColorPicker } from './components/ColorPicker'
@@ -13,7 +13,7 @@ import { ThemeSwitch } from './components/ThemeSwitch'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { decodeAssetHash } from './lib/assetShare'
-import { assetKey, brandAssets, iconAssets, type Asset } from './lib/assets'
+import { assetKey, brandSummaries, iconAssets, loadBrandCatalog, readBrandCatalog, type Asset, type AssetSummary } from './lib/assets'
 import { buildAssetZip, regionKey } from './lib/bulkExport'
 import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
@@ -25,7 +25,8 @@ const tabs = [['all', 'Tutto'], ['icons', 'Icone'], ['brands', 'Brand'], ['maps'
 type Tab = (typeof tabs)[number][0]
 const readCatalog = () => {
   const [hash, params] = location.hash.split('?')
-  const tab = tabs.find(([id]) => `#${id}` === hash)?.[0]
+  const requested = hash ? hash.slice(1) : new URLSearchParams(location.search).get('tab')
+  const tab = tabs.find(([id]) => id === requested)?.[0]
   const filters = new URLSearchParams(params)
   const keys = tab && filters.get('assets')?.split(',').filter((key) => /^(icon|brand|map):[a-z0-9-]+$/.test(key))
   return { tab, collection: keys && keys.length ? new Set(keys) : null }
@@ -33,22 +34,26 @@ const readCatalog = () => {
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"] .catalog-content .official .card .glyph {}'
 const repository = 'https://github.com/bnistor4/italia-svg'
-const officialBrands = brandAssets(true)
-const monochromeBrands = brandAssets(false)
+const noBrands: readonly Asset[] = []
 const featured = heroAssets.slice(0, 2)
-const readSharedAsset = () => {
-  const shared = decodeAssetHash(location.hash)
+const readSharedAsset = (hash = location.hash) => {
+  const shared = decodeAssetHash(hash)
   if (!shared) return null
-  const catalog = shared.kind === 'icon' ? iconAssets : shared.official ? officialBrands : monochromeBrands
-  const asset = catalog.find(({ name }) => name === shared.name)
-  return asset ? { ...shared, asset } : null
+  const catalog = readBrandCatalog()
+  const assets = shared.kind === 'icon' ? iconAssets : shared.official ? catalog?.official : catalog?.monochrome
+  const asset = assets?.find(({ name }) => name === shared.name)
+  return asset || (shared.kind === 'brand' && brandSummaries.some(({ name }) => name === shared.name)) ? { ...shared, asset } : null
 }
 const mobileQuery = '(max-width: 767px)'
 export function App() {
   const [query, setQuery] = useState('')
   const [initialCatalog] = useState(readCatalog)
   const [tab, setTab] = useState<Tab>(initialCatalog.tab ?? 'all')
+  const [brandCatalog, setBrandCatalog] = useState(readBrandCatalog)
+  const [brandFailed, setBrandFailed] = useState(false)
+  const [brandAttempt, setBrandAttempt] = useState(0)
   const [collection, setCollection] = useState(initialCatalog.collection)
+  const [area, setArea] = useState<MacroArea | null>(null)
   const [vertical, setVertical] = useState<Vertical | ''>(() => initialCatalog.tab === 'maps' && initialCatalog.collection ? mapVertical : '')
   const [sharedHash, setSharedHash] = useState(location.hash)
   const [initialMap] = useState(() => decodeMapHash(location.hash))
@@ -75,6 +80,25 @@ export function App() {
   const pendingColor = useRef('')
   const feedbackId = useRef(0)
   const sidebarToggle = useRef<HTMLButtonElement>(null)
+  const wantsBrands = tab === 'all' || tab === 'brands'
+  const kitsReady = Boolean(jump?.id === 'kits-title' && brandCatalog)
+
+  useEffect(() => {
+    if (!wantsBrands || brandCatalog) return
+    let active = true
+    void loadBrandCatalog().then((catalog) => {
+      if (active) setBrandCatalog(catalog)
+    }, () => {
+      if (active) setBrandFailed(true)
+    })
+    return () => { active = false }
+  }, [wantsBrands, brandCatalog, brandAttempt])
+
+  useEffect(() => {
+    if (!brandCatalog) return
+    const shared = readSharedAsset(sharedHash)
+    if (shared?.kind === 'brand' && shared.asset) setOpen(shared.asset)
+  }, [brandCatalog, sharedHash])
 
   useLayoutEffect(() => {
     document.documentElement.dataset.boot = 'ready'
@@ -154,7 +178,7 @@ export function App() {
     target.scrollIntoView?.({
       behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
-  }, [jump])
+  }, [jump, kitsReady])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -174,8 +198,8 @@ export function App() {
         setQuery('')
         setSharedHash(location.hash)
         setAppearance(sharedAsset.appearance)
-        if (sharedAsset.asset.kind === 'brand') setBrandColor(sharedAsset.official)
-        setOpen(sharedAsset.asset)
+        if (sharedAsset.kind === 'brand') setBrandColor(sharedAsset.official)
+        setOpen(sharedAsset.asset ?? null)
         return
       }
       const { tab: next, collection } = readCatalog()
@@ -220,6 +244,10 @@ export function App() {
     select(link === 'kits' ? 'all' : link, { clearCollection: true })
     setJump({ id: `${link}-title` })
   }
+  const clearCollection = () => {
+    setVertical('')
+    select(tab, { clearCollection: true })
+  }
   const closeSidebar = () => {
     setSidebarOpen(false)
     sidebarToggle.current?.focus()
@@ -249,11 +277,11 @@ export function App() {
     }
   }
 
-  const brands = brandColor ? officialBrands : monochromeBrands
+  const brands = (brandColor ? brandCatalog?.official : brandCatalog?.monochrome) ?? noBrands
   const collectionIcons = useMemo(() => collection ? iconAssets.filter((asset) => collection.has(assetKey(asset))) : iconAssets, [collection])
-  const collectionBrands = useMemo(() => collection ? brands.filter((asset) => collection.has(assetKey(asset))) : brands, [brands, collection])
+  const collectionBrands = useMemo(() => collection ? brandSummaries.filter((asset) => collection.has(assetKey(asset))) : brandSummaries, [collection])
   const { matchedIcons, matchedBrands, foundRegions } = useMemo(() => {
-    const describe = (asset: Asset) => ({ ...asset, tags: [...asset.tags, ...extraVerticals(asset)] })
+    const describe = (asset: AssetSummary) => ({ ...asset, tags: [...asset.tags, ...extraVerticals(asset)] })
     return {
       matchedIcons: rankSearch(query, collectionIcons, describe),
       matchedBrands: rankSearch(query, collectionBrands, describe),
@@ -277,24 +305,34 @@ export function App() {
     }
     return { scopedMatches, verticalCounts }
   }, [collectionBrands, collectionIcons, foundRegions, matchedBrands, matchedIcons, tab])
-  const { iconsShown, brandsShown } = useMemo(() => {
-    const inVertical = (asset: Asset) => !vertical || assetVerticals(asset).includes(vertical)
+  const { iconsShown, matchedBrandSummaries } = useMemo(() => {
+    const inVertical = (asset: AssetSummary) => !vertical || assetVerticals(asset).includes(vertical)
     return {
       iconsShown: (query.trim() ? matchedIcons
         : [...featured.filter((asset) => matchedIcons.includes(asset)), ...matchedIcons.filter((asset) => !featured.includes(asset))]).filter(inVertical),
-      brandsShown: matchedBrands.filter(inVertical),
+      matchedBrandSummaries: matchedBrands.filter(inVertical),
     }
   }, [matchedBrands, matchedIcons, query, vertical])
+  const brandsShown = useMemo(() => {
+    const byName = new Map(brands.map((brand) => [brand.name, brand]))
+    return matchedBrandSummaries.flatMap(({ name }) => {
+      const brand = byName.get(name)
+      return brand ? [brand] : []
+    })
+  }, [brands, matchedBrandSummaries])
   const mapCount = !vertical || vertical === mapVertical ? foundRegions.length : 0
+  const visibleRegions = useMemo(() => area && !painting
+    ? foundRegions.filter((region) => area.regionCodes.includes(region.istatCode)) : foundRegions, [area, foundRegions, painting])
   const counts = {
-    all: iconsShown.length + brandsShown.length + mapCount,
+    all: iconsShown.length + matchedBrandSummaries.length + mapCount,
     icons: iconsShown.length,
-    brands: brandsShown.length,
+    brands: matchedBrandSummaries.length,
     maps: mapCount,
   }
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
-  const showBrands = (tab === 'all' || tab === 'brands') && brandsShown.length > 0
-  const showMaps = (tab === 'maps' || tab === 'all') && mapCount > 0
+  const showBrands = wantsBrands && matchedBrandSummaries.length > 0
+  const mapSection = (tab === 'maps' || tab === 'all') && (!vertical || vertical === mapVertical)
+  const showMaps = mapSection && (tab === 'maps' || mapCount > 0 || painting || area !== null)
 
   return (
     <div className="showcase" data-fx-i={effects.i} data-fx-g={effects.g} data-fx-r={effects.r}
@@ -379,7 +417,7 @@ export function App() {
                   </button>
                 ))}
               </nav>
-              {collection && <button className="button" type="button" onClick={() => { setVertical(''); select(tab, { clearCollection: true }) }}>Rimuovi filtro raccolta</button>}
+              {collection && <button className="button" type="button" onClick={clearCollection}>Rimuovi filtro raccolta</button>}
             </div>
             {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
@@ -403,7 +441,8 @@ export function App() {
             '--preview-size': `${appearance.size}px`,
             '--preview-stroke': appearance.stroke,
           } as CSSProperties}>
-            {tab === 'all' && !query.trim() && !vertical && !collection && <KitsStrip onFeedback={feedback} />}
+            {tab === 'all' && !query.trim() && !vertical && !collection && brandCatalog &&
+              <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} />}
             {!showIcons && !showBrands && !showMaps && (
               <section className="empty">
                 <h2>Nessun risultato</h2>
@@ -427,26 +466,38 @@ export function App() {
             {showBrands && <section aria-labelledby="brands-title">
               <div className="section-head">
                 <h2 id="brands-title" tabIndex={-1}>Brand</h2><code>@italia-svg/brands</code>
-                <button className="button" type="button" aria-label="Scarica ZIP brand"
+                <button className="button" type="button" aria-label="Scarica ZIP brand" disabled={!brandCatalog}
                   onClick={() => downloadZip(brandsShown, [], 'italia-svg-brand')}>Scarica ZIP</button>
               </div>
               <p className="notice catalog-notice">
                 I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o
                 approvazione è implicita.
               </p>
-              <div className={brandColor ? 'official' : undefined}>
+              {brandCatalog ? <div className={brandColor ? 'official' : undefined}>
                 <AssetGrid effects={effects} assets={brandsShown} getAppearance={getAppearance} selected={open?.kind === 'brand' ? open.name : undefined}
                   selection={selection} onToggleSelection={toggleSelection}
                   onOpen={setOpen} onFeedback={feedback} />
-              </div>
+              </div> : (
+                <div className="actions">
+                  <p className="meta" role="status">{brandFailed ? 'Impossibile caricare i loghi.' : 'Caricamento loghi…'}</p>
+                  {brandFailed && <button className="button" type="button" onClick={() => {
+                    setBrandFailed(false)
+                    setBrandAttempt((attempt) => attempt + 1)
+                  }}>Riprova</button>}
+                </div>
+              )}
             </section>}
-            {showMaps && <section aria-labelledby="maps-title">
+            {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
               <div className="section-head">
                 <h2 id="maps-title" tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
-                <button className="button" type="button" aria-label="Scarica ZIP mappe"
-                  onClick={() => downloadZip([], foundRegions, 'italia-svg-mappe')}>Scarica ZIP</button>
+                <button className="button" type="button" aria-label={`Scarica ZIP mappe (${visibleRegions.length})`}
+                  disabled={visibleRegions.length === 0}
+                  onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
               </div>
-              <MapExplorer matching={foundRegions} query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
+              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} area={area} onAreaChange={setArea}
+                onClearSearch={() => { setQuery(''); focusSearch() }}
+                onClearCollection={collection ? clearCollection : undefined}
+                query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 selection={selection} onToggleSelection={toggleSelection}
                 state={mapState} onStateChange={setMapState} />
             </section>}
