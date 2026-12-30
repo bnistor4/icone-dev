@@ -1298,7 +1298,9 @@ describe('showcase', () => {
     render(<App />)
     Object.defineProperty(window, 'isSecureContext', { value: true, configurable: true })
     await u.click(screen.getByLabelText('Copia SVG Pizza'))
-    expect(await navigator.clipboard.readText()).toBe(icons.find((i) => i.name === 'pizza')!.svg)
+    expect(await navigator.clipboard.readText()).toBe(
+      icons.find((i) => i.name === 'pizza')!.svg.replace(/\b(width|height)="24"/g, '$1="40"'),
+    )
     await u.click(screen.getByLabelText('Copia JSX Pizza'))
     expect(await navigator.clipboard.readText()).toContain('export function PizzaIcon(props)')
     await u.click(screen.getByLabelText('Anteprima Pizza'))
@@ -1336,6 +1338,19 @@ describe('showcase', () => {
     expect(await navigator.clipboard.readText()).toBe(svgToJsx(svg, 'PizzaIcon'))
   })
 
+  it('starts at 40px and restores it when resetting the global preview size', () => {
+    render(<App />)
+    const size = screen.getByRole<HTMLInputElement>('slider', { name: 'Size' })
+    const preview = screen.getByLabelText('Anteprima Moka').closest<HTMLElement>('.catalog-content')!
+    expect(size.value).toBe('40')
+    expect(preview.style.getPropertyValue('--preview-size')).toBe('40px')
+    fireEvent.change(size, { target: { value: '32' } })
+    expect(preview.style.getPropertyValue('--preview-size')).toBe('32px')
+    fireEvent.click(screen.getByRole('button', { name: 'Reimposta anteprima' }))
+    expect(size.value).toBe('40')
+    expect(preview.style.getPropertyValue('--preview-size')).toBe('40px')
+  })
+
   it('keeps matching gallery nodes mounted when changing tabs and filters', () => {
     render(<App />)
     const preview = screen.getByLabelText('Anteprima Moka')
@@ -1353,8 +1368,8 @@ describe('showcase', () => {
     render(<App />)
     await u.click(screen.getByLabelText('Copia SVG Ferrari'))
     expect(await navigator.clipboard.readText()).toContain('fill="#D40000"')
-    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bwidth="24"/)
-    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bheight="24"/)
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bwidth="40"/)
+    expect(await navigator.clipboard.readText()).toMatch(/<svg\b[^>]*\bheight="40"/)
     await u.click(screen.getByLabelText('Colori ufficiali'))
     await u.click(screen.getByLabelText(/Copia SVG Ferrari/))
     expect(await navigator.clipboard.readText()).toContain('fill="currentColor"')
@@ -2052,12 +2067,12 @@ describe('showcase', () => {
   it('opens the inspector at the globally selected size, even off the ruler', async () => {
     const u = user()
     render(<App />)
-    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '40' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Size' }), { target: { value: '36' } })
     await u.click(screen.getByLabelText('Anteprima Moka'))
     const dialog = screen.getByRole('dialog', { name: 'Moka' })
-    expect(within(dialog).getByRole('button', { name: '40px', pressed: true })).toBeDefined()
-    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('40')
-    expect(within(dialog).getByRole('button', { name: 'Scarica .png' }).textContent).toContain('40 × 40 px')
+    expect(within(dialog).getByRole('button', { name: '36px', pressed: true })).toBeDefined()
+    expect(dialog.querySelector('.preview-sizes svg')?.getAttribute('width')).toBe('36')
+    expect(within(dialog).getByRole('button', { name: 'Scarica .png' }).textContent).toContain('36 × 36 px')
   })
 
   it('switches a dark official logo to monochrome and actual size only in its preview', async () => {
