@@ -1248,6 +1248,24 @@ describe('showcase', () => {
     expect(location.hash).toBe('#all')
   })
 
+  it('clears the map collection and its category without clearing the search', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps?assets=map:piemonte')
+    render(<App />)
+    const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    const map = within(screen.getByRole('region', { name: 'Mappa delle regioni' }))
+    expect(categories.getByRole('button', { name: /^Territorio /, pressed: true })).toBeDefined()
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Ferrari' } })
+    await u.click(map.getByRole('button', { name: 'Azzera raccolta' }))
+    expect(location.hash).toBe('#maps')
+    expect(search).toHaveProperty('value', 'Ferrari')
+    expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+    const tabs = within(screen.getByRole('navigation', { name: 'Sezioni catalogo' }))
+    await u.click(tabs.getByRole('button', { name: /^Brand / }))
+    expect(screen.getByRole('button', { name: 'Anteprima Ferrari' })).toBeDefined()
+  })
+
   it('keeps collection filters in the results and URL when switching graphic tabs', () => {
     const filter = '?assets=icon:moka,brand:ac-milan'
     history.replaceState(null, '', `#all${filter}`)

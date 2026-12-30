@@ -244,6 +244,10 @@ export function App() {
     select(link === 'kits' ? 'all' : link, { clearCollection: true })
     setJump({ id: `${link}-title` })
   }
+  const clearCollection = () => {
+    setVertical('')
+    select(tab, { clearCollection: true })
+  }
   const closeSidebar = () => {
     setSidebarOpen(false)
     sidebarToggle.current?.focus()
@@ -413,7 +417,7 @@ export function App() {
                   </button>
                 ))}
               </nav>
-              {collection && <button className="button" type="button" onClick={() => { setVertical(''); select(tab, { clearCollection: true }) }}>Rimuovi filtro raccolta</button>}
+              {collection && <button className="button" type="button" onClick={clearCollection}>Rimuovi filtro raccolta</button>}
             </div>
             {tab !== 'maps' && <div className="control-row" id="appearance-controls" data-expanded={filtersOpen}>
               {([['size', 'Size', 16, 64, 1], ['stroke', 'Stroke', 1, 2.5, 0.25]] as const).map(([key, label, min, max, step]) => (
@@ -492,7 +496,7 @@ export function App() {
               </div>
               <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
-                onClearCollection={collection ? () => select(tab, { clearCollection: true }) : undefined}
+                onClearCollection={collection ? clearCollection : undefined}
                 query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 selection={selection} onToggleSelection={toggleSelection}
                 state={mapState} onStateChange={setMapState} />
