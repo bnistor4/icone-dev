@@ -112,11 +112,13 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
   useEffect(() => {
     const element = svg.current!
     const scroll = (event: WheelEvent) => {
-      event.preventDefault()
       if (pointers.current.size) return
       const point = mapPoint(element, event.clientX, event.clientY)
       const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 300 : 1
-      const next = zoomViewport(wheel.current?.view ?? viewport, Math.exp(-event.deltaY * multiplier * .002), point)
+      const previous = wheel.current?.view ?? viewport
+      const next = zoomViewport(previous, Math.exp(-event.deltaY * multiplier * .002), point)
+      if (next.zoom === previous.zoom) return
+      event.preventDefault()
       if (wheel.current) clearTimeout(wheel.current.timer)
       setDraft(next)
       wheel.current = { view: next, timer: setTimeout(() => {
