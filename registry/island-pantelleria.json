@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-pantelleria",
+  "type": "registry:component",
+  "title": "Pantelleria",
+  "description": "Pantelleria (Sicilia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sicilia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/pantelleria-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function PantelleriaIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 586.4 596\" role=\"img\" aria-label=\"Pantelleria\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Pantelleria</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-pantelleria\" data-name=\"Pantelleria\" d=\"M576.9 470.2L577.4 468.9L575.2 467.8L575.1 469.8ZM571.9 233.8L573.2 231.5L572.8 229.8L569.9 232.1L569.9 233.6ZM131.2 4L122.6 4.7L86.5 21.4L81.4 26.7L84 36L81.5 45.8L75.8 51.8L53.6 47.9L45.9 44.4L44.5 39.8L45.2 37.9L40.2 42.2L13.2 83.1L8.5 112L4 194.5L5 208.1L7.1 215.6L11.1 221.8L72.6 271L115.6 317.9L119.1 323.1L134.9 358.8L138.9 380.8L138.1 383.8L166.5 404.7L189.3 410.2L195.3 413.7L210.4 430.7L238.6 491.5L256.7 538.9L291.5 562.1L301.1 575.8L304.4 578.8L351.1 589.6L381.6 594L399.2 589.7L441.8 596L459 588.3L468.6 581.7L476.5 572.3L519.5 536.6L527.1 531.8L549.7 509.2L571.1 470.5L584.9 434.1L586.4 364.4L583.8 332.3L576.2 278.8L560.3 239.4L544.1 218.1L527.4 209L513.3 207.9L505.7 203.7L448.7 143.4L396.5 84.2L387.1 80.7L363.5 87.6L353.9 103.6L312.7 103.3L288.1 97.4L273 92.6L245.7 76.8L233.2 45.5L216.2 29.4L181.9 17.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

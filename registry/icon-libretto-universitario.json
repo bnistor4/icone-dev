@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-libretto-universitario",
+  "type": "registry:component",
+  "title": "Libretto universitario",
+  "description": "Libretto universitario (Università & Scuola): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Università & Scuola"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/libretto-universitario-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function LibrettoUniversitarioIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M12 5H3v14h18V5Zm0 0v14m3.5-10.5h2m-2 3.5h2m-2 3.5h2M7.5 9h.01m-1.4 6a1.4 1.4 0 0 1 2.8 0\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

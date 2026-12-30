@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-isole-eolie-small",
+  "type": "registry:component",
+  "title": "Isole Eolie (small)",
+  "description": "Isole Eolie (small) (Sicilia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sicilia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isole-eolie-small-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function IsoleEolieSmallIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Isole Eolie\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Isole Eolie</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified. Small variant: simplified and rounded silhouettes with tiny islets omitted.</metadata>\n      <path id=\"island-isole-eolie\" data-name=\"Isole Eolie\" d=\"M67.9 50Q69.5 49.8 69.7 52.3L69.9 57.6Q70.1 60.1 71.2 60.7L73.5 62Q74.6 62.5 73.1 63.2L69.8 64.7Q68.2 65.4 68.2 66.8L68.1 70Q68.1 71.5 69.5 72.3L72.6 74.2Q74 75 74.5 76.8L75.5 80.5Q76 82.2 75.2 82.8L73.6 83.9Q72.8 84.5 70.7 83.3L66.1 80.8Q64 79.6 62.9 78.1L60.7 74.7Q59.6 73.2 60.1 72.3L61.1 70.5Q61.5 69.6 59.8 67.8L56 63.7Q54.3 61.8 54.5 61.1L55 59.6Q55.2 58.9 52.5 57.3L46.7 53.9Q44 52.3 44.6 50.6L46.1 47Q46.7 45.4 50.6 45.5L59 45.8Q62.8 46 62.8 47.1L62.7 49.6Q62.7 50.7 64.3 50.5ZM92.5 17.1Q94.6 15.5 95.9 16.2L98.7 17.8Q100 18.5 98.4 20.8L95.1 25.8Q93.5 28.2 91.7 26.8L87.9 23.7Q86.1 22.3 88.1 20.7ZM21.5 46.9Q22.3 46.3 23.7 46.7L26.8 47.6Q28.2 48 29.2 49.9L31.3 54Q32.2 55.9 29.9 55.6L24.8 54.8Q22.4 54.4 21.6 53.1L19.7 50.3Q18.8 48.9 19.7 48.3ZM4.4 51.8Q5.7 51.3 5.6 53L5.4 56.6Q5.3 58.2 4.3 58.3L2.3 58.4Q1.3 58.4 1.1 57.2L0.5 54.5Q0.3 53.3 1.6 52.8ZM78.4 39.5Q79.2 39.2 79.4 40.4L79.7 43Q79.8 44.1 78.7 44.6L76.3 45.7Q75.2 46.2 75.4 44.7L75.8 41.6Q76 40.2 76.8 40Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

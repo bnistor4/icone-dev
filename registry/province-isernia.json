@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-isernia",
+  "type": "registry:component",
+  "title": "Isernia",
+  "description": "Isernia (Molise): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Molise"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isernia-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function IserniaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 106.3 286.4 345\" role=\"img\" aria-label=\"Isernia\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Isernia</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-094\" data-name=\"Isernia\" data-istat-code=\"094\" d=\"M268.5 206.8L253.6 203.2L258.3 195.5L253.6 182.9L251.6 166.6L249.2 155.9L243.4 153.5L237.1 144.5L225.8 135L216 136.1L215.7 128.4L208.1 132.1L209.8 135.5L206.9 141L199.4 137L191 121.5L187.8 118.7L179.6 118.7L170.6 108.3L168.4 109.1L159.6 119.7L148.1 129.3L144.3 130.3L141.1 138.6L136.4 145.4L130.1 147.6L124.3 153.2L121.9 149.4L108.4 156.4L104.6 163.6L107.6 169.9L112.7 175.8L115.6 193.8L118.1 197.4L126.7 197.8L130.8 202L125 214.3L119.5 213.6L117.9 203.9L115.3 203.2L106.6 215.6L91.3 216.3L88.8 222.6L92.6 228.4L89.4 236L84 237.3L78.7 221.1L74.8 220.2L66 222.6L58.4 233.6L58.5 244.6L48.2 244.3L44.4 247.5L42 257.1L30.2 250.1L11.5 248.5L4 253.5L5.7 256.1L17.1 263.1L24.6 272.5L29.1 283.5L31 295L36.9 304.3L37.6 315.5L31.8 323.9L33.5 330.5L44.2 336.2L45.2 340L42.7 348.1L35.2 350.5L43.9 358.2L43.7 361.4L37.8 366L29.8 367.7L22.3 375L20.7 380.8L28.5 387.8L21.9 400L35.5 406.2L37.1 410.9L33.1 420.5L35.1 424.3L42 426.4L53.3 445.1L63 441.8L72.5 440.5L86.8 449.3L87.6 446.1L83.1 436.8L83.7 425.3L78.8 421.5L71.6 411.9L72.7 398L78.7 393.4L81.1 388.1L87 382.8L90.7 371.4L93.5 370.9L99.2 378.8L109.1 388.4L113.2 388.9L114 379.3L116.4 376.2L125.4 377.9L132.2 375.7L137.4 377.5L149.7 377.5L152.8 384.7L159.5 385.9L168.4 384.5L173.1 389.2L171.9 393.5L182.3 398.5L191.6 405.8L198.9 405.4L218.5 412.4L216.2 406.2L220.9 388.9L223.1 370.7L231 368.3L240.7 359.6L247.3 362.5L251.4 360.5L254.6 349.6L260.7 349.4L260.1 342.4L263.7 335.6L270 330.4L272.3 326L271.8 317L281.7 310.4L280.3 304.8L274.8 300.5L266.9 299.3L265.3 290L257.7 287.3L252.2 283.1L240.5 286.7L238.9 284.1L242.5 273.3L241.3 267L244 264.2L253.7 268.5L260.6 260L267.7 258.6L272.4 264L276.8 259.3L276.2 255L285.4 246.8L286.4 237.6L285.4 229.7L282.4 225.7L269.1 219L265 214.9Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

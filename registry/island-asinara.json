@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-asinara",
+  "type": "registry:component",
+  "title": "Asinara",
+  "description": "Asinara (Sardegna): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sardegna"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/asinara-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function AsinaraIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 406.9 596\" role=\"img\" aria-label=\"Asinara\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Asinara</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-asinara\" data-name=\"Asinara\" d=\"M51.3 595.8L52.9 594.3L52.6 593.4L49.7 592L47.4 592L50.2 596ZM16.7 575L13.2 574.4L12.7 576.2L13.8 577.5L17 575.6ZM23.2 535.4L19.7 534.3L13.5 542.9L12.9 546.8L14.8 555.5L18.8 584.9L27.1 591.5L39.3 589.3L50.2 582.9L49.2 552.7L33.9 538.9L30.7 536.7L25.5 534.7ZM20.8 522.6L15.7 522.5L14.9 523.2L15.8 523.8L18.6 523.8ZM12.5 523.9L13.7 521.9L11.6 521.3L10.5 523.3ZM132.1 354.5L131.1 353.4L127.7 355.4L126.5 359.1L129 363.7L130.5 363.8L132.5 359L132.8 356.2ZM322.1 4L315.6 4.8L314.6 12.9L301.3 28.3L298.6 50.3L282.2 59.3L275 62.7L269.1 64.1L238.3 65.8L212.2 65.6L203.1 64L199.1 64.4L197.3 66.1L189.3 81.8L187.9 87.8L189.8 96.5L194.2 102.7L199.8 106.7L201.1 108.3L209.2 119.9L214.4 130.5L224.4 157.7L225.7 169.8L222.5 179.1L215.5 175.9L209.6 174.7L204.6 174.3L192.4 175L167.4 193.1L156 209L148.7 222.5L143 234.5L143.3 244.9L125.7 273.4L109.1 286.5L51.9 299.3L41.4 305.7L37.8 310.2L38.4 313.8L45.1 324.5L46.6 336L39.6 354.5L35 358.3L49.3 372.6L66.2 378.6L46.8 410.1L31.6 429.3L18.6 440.5L11.6 453.4L17.9 473.9L27.8 486.8L29.7 494.6L23.5 499.9L21.9 500.2L20.6 497.5L20.3 493.1L9.9 495.2L4 506.5L8.3 514.7L12.2 516.4L43.5 512.5L67.1 515L94 519.8L116.4 522.9L138.1 524.2L147.2 511.6L156.1 495.5L163.4 464.1L140.4 423.1L127.1 419L119.2 399.7L117.7 382.4L118.2 374.1L116.6 364.1L105.6 366.3L98.3 369.5L97.8 371.7L98.2 372.8L88.5 377.3L83.3 377.8L81.7 377.3L79.5 375.2L89 361L91.1 358.8L100.8 351.3L115.6 344.2L135.6 327.9L140.8 322.7L168.3 290.1L148.6 270.7L166.6 255.7L179.9 256.1L185.8 257.3L190.6 255.3L195.6 251.5L211.6 230.3L210.9 224.2L213.2 216.6L215.7 215.4L243.5 227.5L254.6 235.9L300.5 248.3L342.6 260.9L361.8 256.4L381.1 234.2L384.6 208L378.6 189.3L374.7 180.2L370.6 162.8L381.2 145.6L384.8 141.6L401.5 133.8L406.9 123.1L401.6 107.8L391.7 92.6L373.9 87.3L364.4 85.1L355.7 80.6L344.9 72.6L334.2 60.8L346.2 51.6L343.5 31L326 7.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

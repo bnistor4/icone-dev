@@ -2,7 +2,7 @@ import { getRegion, italySvg, macroAreas, macroAreaSvg, regions, regionSvg, view
 import type { IslandMetadata } from '@italia-svg/maps/islands'
 import type { ProvinceMetadata } from '@italia-svg/maps/provinces'
 import { ItalyMap } from '@italia-svg/maps/react'
-import { useCallback, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
@@ -59,6 +59,7 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
   const [color, setColor] = useState(palette[0])
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
+  const titleId = useId()
   const provinceTrigger = useRef<HTMLButtonElement>(null)
   const provinceResults = useRef<HTMLUListElement>(null)
   const regionsLevel = useRef<HTMLButtonElement>(null)
@@ -300,18 +301,28 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
         <aside className="map-side">
           {painting ? (
             <section className="panel map-studio" aria-label="Personalizza la mappa">
-              <label className="map-field">
-                <span>Titolo della mappa</span>
-                <input value={state.title} maxLength={titleLimit} placeholder="Le mie regioni visitate"
+              <div className="map-field map-title-field">
+                <label htmlFor={titleId}>Titolo della mappa</label>
+                <p id={`${titleId}-hint`}>Facoltativo. Compare sopra la mappa e nei file SVG e PNG.</p>
+                <input id={titleId} aria-describedby={`${titleId}-hint`} value={state.title} maxLength={titleLimit} placeholder="Es. Le mie regioni visitate"
                   onChange={(event) => {
                     const title = event.target.value
                     onStateChange((previous) => ({ ...previous, title }))
                   }} />
-              </label>
-              <ColorPicker color={eraser ? '' : color} presets={palette} onPreviewColor={noColorPreview} onCommitColor={chooseColor} />
-              <div className="actions">
-                <button className="button" type="button" aria-pressed={eraser} onClick={() => setEraser(!eraser)}>Gomma</button>
-                <button className="button" type="button" onClick={() => onStateChange(blankMap)}>Reimposta mappa</button>
+              </div>
+              <div className="map-paint-tools">
+                <ColorPicker color={eraser ? '' : color} presets={palette} customLabel="Personalizza"
+                  defaultColor={palette[0]} onPreviewColor={noColorPreview} onCommitColor={chooseColor} />
+                <div className="actions map-paint-actions">
+                  <button className="button" type="button" aria-pressed={eraser} onClick={() => setEraser(!eraser)}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 13-3.5-3.5a1.4 1.4 0 0 1 0-2l4.8-4.8a1.4 1.4 0 0 1 2 0l4 4a1.4 1.4 0 0 1 0 2L9 13m-3 0h8M5 5.5l5.5 5.5" /></svg>
+                    Gomma
+                  </button>
+                  <button className="button map-reset" type="button" onClick={() => onStateChange(blankMap)}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7a5.5 5.5 0 1 1 1.2 4.5M2.5 3.5V7H6" /></svg>
+                    Reimposta mappa
+                  </button>
+                </div>
               </div>
               <fieldset className="map-legend">
                 <legend>Legenda</legend>

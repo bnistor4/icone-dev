@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-crotone",
+  "type": "registry:component",
+  "title": "Crotone",
+  "description": "Crotone (Calabria): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Calabria"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/crotone-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function CrotoneProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"205.7 178.1 126.1 158.8\" role=\"img\" aria-label=\"Crotone\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Crotone</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-101\" data-name=\"Crotone\" data-istat-code=\"101\" d=\"M265.2 328.4L280.2 325.5L285 326.1L287.1 327.6L289.1 331.6L292.5 334.2L294.1 331.8L297.7 330.7L304.9 332.3L308.6 334.9L310.9 333.2L319.5 323.5L323.2 320.5L321.1 316.8L321 314.7L322.1 310.4L326.9 303.9L329.6 303.6L329.8 301.8L323.7 300.4L318.2 296.5L315.6 293L314.9 289.5L316.1 287.8L311.7 284.9L310.7 282.9L310.4 278.5L311.2 274L313.4 267L318.2 256.3L318.5 254L315.1 250.3L310.2 242.1L309.7 237.4L311 232L310.7 226.7L311.3 223.4L315.4 213L316.1 208.8L319.7 203.8L319.9 201.7L317.2 201.7L312.9 200.8L304.5 196.2L298.2 191.1L295.6 186.9L294.4 182.7L292.8 180.1L286.4 186.7L283.4 188L278.2 194.5L278.8 198.2L278.3 200.3L278.9 202.9L275.8 203.3L271.3 199.8L268 198.7L267.5 200.9L270.3 203.3L269.9 206.7L267.1 208.1L262.9 209L260.6 213.5L258.2 213.2L256.1 214.1L254.1 217.3L246.3 215.4L241 216.1L239 212.5L237.3 213.4L233.5 212.6L231.8 215.5L229.6 214.4L226.7 214.3L227.5 219.6L227.5 223.4L232.4 225.2L234.9 228.4L238.4 231.2L236.6 232.8L237.9 237.7L235.4 243.7L236.2 246.2L239.5 250.8L240 253.6L241.5 256.2L235.3 258.5L231.5 257.8L229.7 256.4L225.3 257.6L224.7 255.2L221.6 254.2L215.9 256.2L212.7 255.5L207.7 257.3L210.1 262.6L210.9 265.7L215.3 268.3L218.3 267.1L219.6 270.9L219.1 273L216.8 273.9L215.9 275.8L220.5 282.2L221.5 284.3L225.3 285.1L232.7 293.4L235.1 291.6L238.3 291.4L241.8 292.3L243.9 293.7L250 295.4L252.6 297.4L254.8 297.9L259.9 304.2L261.5 304.2L264.3 307.9L266.1 308.4L265.4 312.1L265.4 316.2L271.4 321.9L268.7 323.7L267.9 326.3L265.7 326.6Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

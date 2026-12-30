@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-monza-e-della-brianza",
+  "type": "registry:component",
+  "title": "Monza e della Brianza",
+  "description": "Monza e della Brianza (Lombardia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Lombardia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/monza-e-della-brianza-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function MonzaEDellaBrianzaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"114.1 262.6 93.6 63.6\" role=\"img\" aria-label=\"Monza e della Brianza\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Monza e della Brianza</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-108\" data-name=\"Monza e della Brianza\" data-istat-code=\"108\" d=\"M201.8 285.9L199.5 287.1L195.9 291.3L194 291.3L191 289.3L189.2 284L184 286.6L181.1 289.8L179 287.4L174.4 285.8L172.1 286.9L170.3 289.6L169 288L168.9 285.1L165.1 280.2L165.8 274.5L162.1 266.1L160.4 264.8L158.1 265.5L155.4 264.6L152.4 271.8L148.7 272.6L146.1 275L144.9 279L144.4 286.4L141.4 287.4L138.5 284.8L135.7 279.5L133.7 278.5L130 280.3L126.4 277.7L124.2 280.7L118.7 281.6L118 287.6L116.9 289.2L116.7 292.5L116.9 295.6L116.1 299.2L125.2 299.5L127.4 300.4L125.1 305.2L125.5 309.2L130.6 310.4L135 309.7L139.9 308L142.5 311.1L146.5 312.8L149.5 312.1L151.3 315L159.6 319.4L161.5 321.9L167.1 324.2L171 323.5L170.5 318.4L171.5 316.9L174 317L176.6 318.4L183.5 318.3L184.9 315.4L187.1 313.4L193.3 310.6L195.3 308.4L202.2 307.1L202.9 300.9L205.6 297.5L205.7 294.5L205.5 291.8L204.1 289.8L203.5 286.4Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

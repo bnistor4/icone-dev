@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-procida-small",
+  "type": "registry:component",
+  "title": "Procida (small)",
+  "description": "Procida (small) (Campania): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Campania"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/procida-small-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function ProcidaSmallIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Procida\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Procida</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified. Small variant: simplified and rounded silhouettes with tiny islets omitted.</metadata>\n      <path id=\"island-procida\" data-name=\"Procida\" d=\"M60.9 11.6Q62.4 13.6 64.1 14.5L67.9 16.5Q69.6 17.4 75.4 17.3L87.9 17.1Q93.7 17 95.2 18.4L98.4 21.5Q99.8 22.9 99.9 24.4L100 27.6Q100 29 97.9 31.6L93.4 37.3Q91.4 39.9 90.8 37.6L89.7 32.7Q89.1 30.5 84.7 32.4L75 36.5Q70.5 38.4 69.1 40.3L66.1 44.6Q64.7 46.5 64.5 49.8L63.9 57Q63.6 60.4 60.3 62.1L53.1 65.9Q49.7 67.6 50 70.7L50.7 77.3Q51 80.4 53 83.6L57.4 90.7Q59.4 93.9 57.1 93.4L52.1 92.3Q49.7 91.7 48.2 90.5L45 87.7Q43.5 86.4 41.9 82L38.5 72.6Q36.9 68.3 33.7 69.3L26.8 71.6Q23.6 72.6 21.4 75.1L16.6 80.5Q14.4 83 14.9 85.1L15.9 89.8Q16.3 92 13.8 91.4L8.3 90.1Q5.8 89.5 4.4 88.1L1.4 85Q0 83.6 0.9 80.9L3 74.9Q3.9 72.2 5.4 70.7L8.5 67.5Q10 66.1 13.8 67.2L21.9 69.8Q25.6 70.9 29 64.3L36.3 49.9Q39.7 43.3 40.4 35.3L41.9 17.9Q42.6 9.9 45.9 8.8L53.1 6.5Q56.5 5.5 57.9 7.4Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

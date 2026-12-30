@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-san-pietro",
+  "type": "registry:component",
+  "title": "Isola di San Pietro",
+  "description": "Isola di San Pietro (Sardegna): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sardegna"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/san-pietro-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function SanPietroIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 544.4 596\" role=\"img\" aria-label=\"Isola di San Pietro\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Isola di San Pietro</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-san-pietro\" data-name=\"Isola di San Pietro\" d=\"M8.4 289.3L7.4 287.6L4 287.6L6.5 290.2ZM168.9 173.3L167.2 172.7L161.1 175.9L166.2 177.9L170.3 175.3L170.5 174.5ZM260.8 124.4L257.7 120.1L256.2 120.3L258 124L260.6 125.4ZM519.9 64.7L521.3 62.3L518.2 58L513.9 55.8L512.6 61.3L516.2 64.3ZM473.2 49.1L462.6 51.1L453.2 54.3L450.9 61.4L443.7 75.4L415.1 99.7L411.3 100.2L391 95.5L380.7 89.3L347 91.9L281 103.4L270.5 124.9L261.3 134.7L232.8 156.6L215.5 153.5L175.5 177.4L164.2 189.4L149.1 177.9L139.6 175.6L108.6 184.6L93 208.5L88.8 219.5L86.8 243.5L83.6 254.2L66.8 288.8L64.2 285.6L62.4 285L60.7 286.5L65.6 300.4L79.7 315.4L90.5 323.6L108.7 321L121 316.2L154.2 329L203.1 376.6L210.5 399.1L209.5 404.2L205.2 410.3L195.9 416.6L216.5 451.3L223.2 480.7L205.9 488.1L187.9 506.1L190.9 519.6L224.5 546.8L335.4 594.4L383.4 596L417.9 588L458.6 552.2L477 495.4L476.5 475.3L473.5 434.8L467.1 398.7L489.3 336.1L484.3 336L480.4 334.7L473.8 329L467.1 311.7L467.9 300.7L470.4 295.8L477.2 293.3L481.8 287.9L483 280.4L459.8 195.4L475.7 54.6L475.5 51.6ZM544.4 25.9L525.2 8.5L522.3 4.1L521.1 4L517.1 9.3L510.1 26.4L509.4 33.2L517.5 40.1L524.1 41.8L544.3 35Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-lucca",
+  "type": "registry:component",
+  "title": "Lucca",
+  "description": "Lucca (Toscana): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Toscana"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/lucca-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function LuccaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"93.1 53.9 122.4 151.9\" role=\"img\" aria-label=\"Lucca\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Lucca</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-046\" data-name=\"Lucca\" data-istat-code=\"046\" d=\"M160.3 72.4L159.5 71.4L152.4 72.2L149.4 70L147.9 66.3L143.3 63L141.7 60.9L138.4 59.7L133.7 59.7L129.2 57.7L128 56.2L125.6 55.9L117.1 60.5L117.3 62.9L114.7 66.8L112.9 71L108.6 75.2L107.3 75.3L103.7 77.9L104.4 82.6L106 87.8L105.9 91.1L104.7 92.4L103.4 96.2L103.7 100.5L106.6 102.2L109.3 102.6L112.4 104.7L114.8 111.8L114.3 115L112.1 116.6L110.9 118.9L111.2 120.9L107.3 124.6L107.5 128.5L103.2 131.9L101.1 135.6L101.1 138.7L99.8 140L95.1 141.9L102.7 151.2L109.1 161.2L114 170.4L114.9 173.7L114 175.2L117.9 186.2L124.8 184L127.5 182.6L130.4 184.1L134.1 184.3L135.9 186L142.5 186.8L151.7 181.4L153.3 187L156.7 189.3L156.4 192.2L154.1 194L154.5 196.6L156.7 199.7L160.4 200.2L166.9 203.2L171.4 201.2L176.8 203.8L184.1 201.5L188 202.8L190.7 202.5L193.4 197.7L195.5 191.6L198.4 188.9L204.6 190.3L208.3 194.3L211.7 186.6L210.1 181.5L205.2 175.8L204.1 175.6L202.3 170.2L200.3 172.1L196.6 171.8L196.2 168L197.7 164.9L195.7 160.3L197.7 158.4L200.7 146.7L200.1 140.7L202.7 138.1L206.1 132.3L208.3 130.3L212.8 129.5L213.5 128L212.8 124.3L209.9 122.9L209.8 121L211.1 117.5L210.6 112.1L208.4 110.2L203.8 107.9L202.6 106.2L198.8 104.8L194.5 105L191 101.8L184.8 103.1L182.5 100L178.5 96.1L171.2 91.6L170.1 88.6L170.9 86.8L168.8 83.9L164.9 80.9L163.6 78.9L164.6 74.7Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

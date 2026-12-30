@@ -2850,5 +2850,203 @@
       "stazione",
       "prossime corse"
     ]
+  },
+  "contatore-gas": {
+    "title": "Contatore del gas",
+    "category": "Energia & Utenze",
+    "tags": [
+      "metano",
+      "utenze",
+      "misuratore"
+    ]
+  },
+  "presa-italiana": {
+    "title": "Presa elettrica italiana Tipo L",
+    "category": "Energia & Utenze",
+    "tags": [
+      "elettricità",
+      "spina",
+      "tre poli"
+    ]
+  },
+  "colonnina-ricarica": {
+    "title": "Colonnina di ricarica EV",
+    "category": "Energia & Utenze",
+    "tags": [
+      "auto elettrica",
+      "batteria",
+      "mobilità"
+    ]
+  },
+  "pala-eolica": {
+    "title": "Pala eolica",
+    "category": "Energia & Utenze",
+    "tags": [
+      "vento",
+      "turbina",
+      "rinnovabili"
+    ]
+  },
+  "fascicolo-sanitario": {
+    "title": "Fascicolo Sanitario Elettronico",
+    "category": "Sanità Digitale",
+    "tags": [
+      "fse",
+      "documenti",
+      "salute"
+    ]
+  },
+  "prenotazione-cup": {
+    "title": "Prenotazione visita CUP",
+    "category": "Sanità Digitale",
+    "tags": [
+      "agenda",
+      "appuntamento",
+      "visite"
+    ]
+  },
+  "telemedicina": {
+    "title": "Televisita",
+    "category": "Sanità Digitale",
+    "tags": [
+      "telemedicina",
+      "consulto",
+      "ecg"
+    ]
+  },
+  "defibrillatore": {
+    "title": "Defibrillatore DAE",
+    "category": "Sanità Digitale",
+    "tags": [
+      "rianimazione",
+      "emergenza",
+      "cuore"
+    ]
+  },
+  "casco-sicurezza": {
+    "title": "Elmetto antinfortunistico DPI",
+    "category": "Lavoro & Previdenza",
+    "tags": [
+      "sicurezza",
+      "cantiere",
+      "protezione"
+    ]
+  },
+  "badge-aziendale": {
+    "title": "Badge aziendale",
+    "category": "Lavoro & Previdenza",
+    "tags": [
+      "tesserino",
+      "dipendente",
+      "identificazione"
+    ]
+  },
+  "valigetta-lavoro": {
+    "title": "Valigetta professionale",
+    "category": "Lavoro & Previdenza",
+    "tags": [
+      "ufficio",
+      "borsa",
+      "professione"
+    ]
+  },
+  "sedia-a-rotelle": {
+    "title": "Sedia a rotelle",
+    "category": "Accessibilità",
+    "tags": [
+      "carrozzina",
+      "mobilità",
+      "accesso"
+    ]
+  },
+  "ascensore-accessibile": {
+    "title": "Ascensore accessibile",
+    "category": "Accessibilità",
+    "tags": [
+      "cabina",
+      "piano",
+      "elevatore"
+    ]
+  },
+  "udito-accessibile": {
+    "title": "Accessibilità uditiva",
+    "category": "Accessibilità",
+    "tags": [
+      "orecchio",
+      "ascolto",
+      "suono"
+    ]
+  },
+  "bastone-bianco": {
+    "title": "Bastone bianco",
+    "category": "Accessibilità",
+    "tags": [
+      "cecità",
+      "orientamento",
+      "mobilità"
+    ]
+  },
+  "sottotitoli-cc": {
+    "title": "Sottotitoli",
+    "category": "Accessibilità",
+    "tags": [
+      "video",
+      "caption",
+      "testo"
+    ]
+  },
+  "braille": {
+    "title": "Scrittura Braille",
+    "category": "Accessibilità",
+    "tags": [
+      "lettura",
+      "tattile",
+      "punti"
+    ]
+  },
+  "biblioteca": {
+    "title": "Biblioteca",
+    "category": "Università & Scuola",
+    "tags": [
+      "libri",
+      "scaffale",
+      "lettura"
+    ]
+  },
+  "mappamondo": {
+    "title": "Mappamondo scolastico",
+    "category": "Università & Scuola",
+    "tags": [
+      "geografia",
+      "globo",
+      "aula"
+    ]
+  },
+  "compasso-scuola": {
+    "title": "Compasso da disegno",
+    "category": "Università & Scuola",
+    "tags": [
+      "geometria",
+      "disegno tecnico",
+      "misura"
+    ]
+  },
+  "libretto-universitario": {
+    "title": "Libretto universitario",
+    "category": "Università & Scuola",
+    "tags": [
+      "esami",
+      "studente",
+      "carriera"
+    ]
+  },
+  "calcolatrice": {
+    "title": "Calcolatrice",
+    "category": "Università & Scuola",
+    "tags": [
+      "matematica",
+      "calcolo",
+      "scuola"
+    ]
   }
 }

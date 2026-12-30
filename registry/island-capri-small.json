@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-capri-small",
+  "type": "registry:component",
+  "title": "Capri (small)",
+  "description": "Capri (small) (Campania): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Campania"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/capri-small-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function CapriSmallIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Capri\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Capri</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified. Small variant: simplified and rounded silhouettes with tiny islets omitted.</metadata>\n      <path id=\"island-capri\" data-name=\"Capri\" d=\"M50.2 62.3Q49.1 63.9 42.6 64.7L28.6 66.5Q22.1 67.3 16.8 69L5.3 72.8Q0 74.5 0.7 72.3L2.1 67.6Q2.8 65.4 2.6 56.8L2.2 38.1Q2.1 29.5 2.7 28.9L4 27.6Q4.7 27 9.4 26.7L19.6 26Q24.4 25.6 29.9 26.7L41.8 28.8Q47.3 29.8 51.4 31.6L60.3 35.4Q64.5 37.2 68.4 36.6L76.8 35.4Q80.7 34.8 83.2 32.8L88.7 28.4Q91.2 26.4 92.3 26.9L94.7 28Q95.8 28.5 96.8 30.2L99 33.9Q100 35.6 97.6 39.9L92.3 49.3Q89.8 53.7 87.8 55.5L83.3 59.3Q81.3 61.1 78.2 59.5L71.4 56.1Q68.3 54.5 64.8 55.2L57.2 56.7Q53.7 57.4 52.6 58.9ZM80.6 65.5Q80.5 64.7 80.9 65.2L81.8 66.2Q82.2 66.7 81.8 67L81 67.7Q80.6 68 80.6 67.2ZM85.9 61.1Q85.9 61.6 85.7 61.6L85.3 61.5Q85.1 61.4 85.3 61L85.7 60Q85.9 59.6 85.9 60.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

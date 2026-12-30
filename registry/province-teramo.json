@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-teramo",
+  "type": "registry:component",
+  "title": "Teramo",
+  "description": "Teramo (Abruzzo): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Abruzzo"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/teramo-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function TeramoProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"112.6 2 271.8 220.6\" role=\"img\" aria-label=\"Teramo\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Teramo</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-067\" data-name=\"Teramo\" data-istat-code=\"067\" d=\"M382.4 170.3L377.2 164.7L370 155.5L362.5 144.2L354.3 130.8L345.2 112.3L342 107.8L334.1 93.7L330.9 86.9L325 70L321.2 63.2L316.8 52L314 43.2L309.9 27.2L307.2 11.1L306.8 5L305.2 4L293.3 5.2L285.2 8.6L279 9.4L271.6 11.8L265.9 16.8L257.4 20.1L241.5 21.8L236 24.3L236.2 27.5L232.3 37L225.4 40.1L220.1 44.1L212.9 46L205.6 40.6L199 44.4L195.9 44.3L188.8 46.6L183.3 44.8L180.7 40L177.2 39.6L175.4 49.2L171.9 51.2L168.4 56.1L166.2 61.1L166.8 70L163.2 76.3L159.5 78.4L149.3 77.6L145.6 81.5L144.6 85L145.4 92.1L141 90.1L131.1 98.1L128.1 98.9L122.1 95.8L117.6 95.8L115.5 99.8L114.6 107.4L122.6 116.2L132.5 117.9L135 122.1L133.6 125.8L130 129.9L128.2 137.7L129.8 142.7L130.7 147.6L133.2 151.3L132.6 156.2L135.1 166.9L140.5 175.5L148.1 182.6L149.3 185.8L156 190.7L166.1 195.6L174 196.9L173.7 206.7L182.9 208L185.7 203.9L195.5 205.8L206.9 206.9L213.8 210.2L221.4 212.6L233.7 209.9L241.9 211.4L252.4 216.9L254.5 220.6L256.7 212.6L263 205.9L263.8 201L268.1 196.1L270.5 187.7L281.1 186.9L286.2 189.8L294.4 189.1L293.3 183.1L297.4 178.8L303.4 181.4L309.1 177.9L317.2 181.9L319.3 178.7L317.1 170.7L322.1 169.5L330.3 165.6L347.9 168.5L352.5 170L356.7 164.5L361 164.6L366.5 169.3L376.8 172Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-modena",
+  "type": "registry:component",
+  "title": "Modena",
+  "description": "Modena (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Emilia-Romagna"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/modena-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function ModenaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"213.8 43.8 153.5 201.8\" role=\"img\" aria-label=\"Modena\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Modena</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-036\" data-name=\"Modena\" data-istat-code=\"036\" d=\"M345.1 48.2L342.7 49.8L340.3 49.9L337.7 51L327.8 51.5L323.4 47.4L316.8 45.8L314.1 48.5L309.1 48.2L303.6 47.4L302.2 48.2L298.6 52.1L296.5 52.5L294.3 55.2L289.7 54.9L285.4 57L283.6 59.9L284.5 67L282.9 68.4L278.7 69L273.6 81.2L273.8 82.9L276.9 84.3L277.1 87.8L275.3 91.9L273.3 94.5L274 100.3L272.1 108.1L274.2 109.5L273.2 112.2L273.5 116.2L272.4 117.7L270.1 118.4L268 124.7L268.5 129.3L266.9 135.4L266.6 139.1L265 144.4L261.2 151.2L259.1 153.7L254.5 156.9L251.5 160.5L249.2 161.3L247 163.8L246.3 166.2L246.7 168.2L245.9 169.7L242.7 172.6L241 175.9L241.3 179.9L240.6 182.3L236.9 185.9L229.3 186.8L225.4 189.1L225 194.2L223.4 197.6L222.6 201.2L223.4 204.9L222.4 206.9L218.6 209.3L218.3 215.5L215.8 217.9L219.4 219.9L218.6 223.4L219.7 225.1L222.9 227.6L224.7 230L224 231.5L224.9 234L231 237.8L234.3 241L236.3 243.6L241.4 242.5L241.2 237.6L242.9 236.5L244.2 233.4L247.7 234.7L252.3 233.9L255.9 234.3L261 234.1L264.2 235.5L266.3 239.2L270.4 241.1L271.3 242.7L273.2 243.4L272.4 239.6L271.5 237.9L272 234.6L273.8 231.6L274 228.5L276.2 225.2L278.5 224L279.9 222.3L279.1 217.6L280.9 216.5L285.8 218.5L286.4 221.4L288.5 222.7L294.7 218L296.9 217.9L298.5 213L298.6 205.7L295.6 203.8L295.7 202.4L298.1 200.4L303.7 199.7L305.4 201.5L308.4 197.7L310.7 193.2L310 190L308 187.8L307.8 183.6L312.3 175.5L312.1 173.7L310.2 171.2L306.3 170.4L303.5 170.5L302.5 167.8L306.3 166.4L308.4 163.5L312 161.8L313.3 157L314.6 155.5L314.8 153.3L313.8 151.1L313.1 146.9L315.6 148.2L318.6 147.1L322.1 148.3L323.1 145.8L321.5 144.9L325.1 139.3L325.3 138L327.4 134.8L329 134.6L327.8 129.5L323.8 126.5L324.9 124.1L324.3 122.9L317.1 119.7L323.4 105.6L324.4 96.6L325.7 88L326.1 87.1L329 87.1L333.7 85.5L338.7 82.8L341.2 83.3L343.6 82.7L352.9 83.2L353.8 82.3L355.6 78L357.9 76.2L360.7 76.6L364.2 74.9L365.3 73.5L363.4 69.4L361.2 66.8L358.8 66.2L353.6 63.3L348.1 60.9L344.9 60.7L343.2 58.9L343.8 57L346.5 54.6L347.5 52.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

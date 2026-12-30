@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-firenze-small",
+  "type": "registry:component",
+  "title": "Firenze (small)",
+  "description": "Firenze (small) (Toscana): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Toscana"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/firenze-small-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function FirenzeSmallProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Firenze\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Firenze</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed. Small variant: outlines further simplified, rounded and compacted.</metadata>\n      <path id=\"province-048\" data-name=\"Firenze\" data-istat-code=\"048\" d=\"M74.7 7.8Q76.9 10.2 78.9 10.2L83.2 10.2Q85.1 10.2 84.6 11.6L83.5 14.5Q82.9 15.9 84.3 16.2L87.2 17.1Q88.6 17.5 90.8 16.9L95.6 15.6Q97.8 15 95.4 19L90.3 27.7Q88 31.7 89.5 33.8L92.9 38.3Q94.5 40.3 94.4 41.7L94 44.6Q93.9 46 92.1 47L88.2 49.1Q86.4 50.1 85.5 52.4L83.4 57.4Q82.4 59.7 82.9 62.3L84 67.9Q84.5 70.4 81.8 72.2L75.9 76Q73.2 77.8 74 79.2L75.8 82.2Q76.6 83.6 75.4 83.5L73 83.2Q71.8 83 69.6 84.8L64.7 88.6Q62.4 90.4 60.8 90.6L57.3 91.2Q55.7 91.5 55.2 90.8L53.9 89.2Q53.3 88.5 52.1 90.3L49.4 94.3Q48.1 96.1 47.5 94.9L46.1 92.3Q45.5 91.1 44.1 92.3L41.1 95.1Q39.7 96.4 37.7 94.5L33.2 90.3Q31.2 88.3 29.8 89.3L26.8 91.4Q25.5 92.4 25.2 94.2L24.6 98.2Q24.3 100 22.6 99.7L18.9 99.2Q17.2 98.9 16 94.2L13.6 84.1Q12.5 79.4 14.9 78.1L20.2 75.2Q22.6 73.9 21.3 72.1L18.4 68Q17.1 66.1 15.5 66.6L12.1 67.6Q10.5 68 8.6 65.9L4.5 61.1Q2.7 58.9 2.9 57.7L3.5 55.2Q3.8 54 7.4 54.6L15.3 55.8Q19 56.4 20.1 55.6L22.4 53.7Q23.5 52.9 26 54.8L31.5 59Q34 61 34.1 59.2L34.3 55.4Q34.4 53.6 36.3 52.3L40.3 49.4Q42.2 48.1 43.4 40.7L46.1 24.8Q47.3 17.5 48.7 17.4L51.6 17.1Q52.9 17 51.4 15.6L48.2 12.5Q46.7 11 48.5 10.9L52.4 10.6Q54.3 10.5 57.5 8L64.4 2.5Q67.6 0 69.8 2.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}
