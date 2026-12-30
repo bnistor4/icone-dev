@@ -7,10 +7,9 @@ interface Props {
   /** Accessible name, when the visible label is ambiguous */
   describe?: string
   onFeedback?: (message: string) => void
-  feedbackMessage?: string
 }
 
-export function CopyButton({ label, text, describe, onFeedback, feedbackMessage }: Props) {
+export function CopyButton({ label, text, describe, onFeedback }: Props) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
@@ -28,7 +27,7 @@ export function CopyButton({ label, text, describe, onFeedback, feedbackMessage 
       return
     }
     setStatus('copied')
-    onFeedback?.(feedbackMessage ?? 'Copiato negli appunti')
+    onFeedback?.('Copiato negli appunti')
   }
 
   return (

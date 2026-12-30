@@ -603,13 +603,10 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .showcase:has(> .selection-bar) .site-footer { padding-bottom: 72px; }
 .selection-bar ~ .toast-region { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px); }
-.toast-region {
-  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0;
-  width: max-content; max-width: calc(100% - var(--space-4) * 2); z-index: var(--z-toast); pointer-events: none;
-}
+.toast-region { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: var(--z-toast); pointer-events: none; }
 .toast {
-  position: relative; display: block; padding: 10px 14px; border-radius: var(--radius-control); background: var(--ink);
-  color: var(--bg); box-shadow: var(--shadow-panel); font-size: var(--text-xs); font-weight: 800; text-align: center; overflow-wrap: anywhere;
+  position: relative; display: block; padding: 10px 14px; border-radius: var(--radius-control); background: var(--promo-bg);
+  color: var(--promo-ink); box-shadow: var(--shadow-panel); font-size: var(--text-xs); font-weight: 800; text-align: center;
 }
 .toast-decoration { position: absolute; inset: 0; pointer-events: none; }
 .toast-decoration svg, .toast-decoration i { display: none; }
@@ -696,6 +693,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   .categories:not([hidden]) { animation: showcase-slide-in var(--dur-base) var(--ease-out) backwards; }
   .effects[open] .fx-panel,
   .selection-bar,
+  .toast,
   .map-studio,
   .region-shape,
   .empty,
