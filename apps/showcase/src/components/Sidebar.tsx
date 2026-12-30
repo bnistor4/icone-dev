@@ -1,3 +1,4 @@
+import devinOtter from '../assets/devin-otter.png'
 import { iconAssets } from '../lib/assets'
 import { verticals, type Vertical } from '../lib/verticals'
 import { Svg } from './Svg'
@@ -51,6 +52,25 @@ export function Sidebar({ open, tab, vertical, counts, viewCounts, onJump, onSel
           </button>
         ))}
       </div>}
+      <div className="sidebar-credits">
+        <section aria-labelledby="sidebar-credits-title">
+          <div className="sidebar-credits-art">
+            <div>
+              <h2 className="eyebrow" id="sidebar-credits-title">Crediti</h2>
+              <span className="sidebar-credits-logo" aria-hidden="true" />
+            </div>
+            <img className="sidebar-credits-mascot" src={devinOtter} alt="" width="72" height="72" />
+          </div>
+          <div className="sidebar-credits-copy">
+            <p>Costruito da <a href="https://bnistor.dev" target="_blank" rel="noopener noreferrer">Bogdan Nistor</a>, grazie a <a href="https://devin.ai" target="_blank" rel="noopener noreferrer">Devin AI</a>.</p>
+            <p className="sidebar-credits-badge">Devin Ambassador</p>
+            <p className="sidebar-credits-invite">Se vuoi provare Devin o costruire qualcosa insieme, parliamone!</p>
+            <a className="sidebar-credits-cta" href="https://bnistor.dev" target="_blank" rel="noopener noreferrer">
+              Contattami <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
     </aside>
   )
 }

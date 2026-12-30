@@ -105,8 +105,47 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   position: sticky; top: var(--header-h); align-self: start; height: calc(100dvh - var(--header-h)); overflow: auto;
   border-right: 1px solid var(--line); background: var(--surface-sidebar); padding: 20px 12px;
 }
-.categories .eyebrow { margin: 0 10px 8px; }
+.categories:not([hidden]) { display: flex; flex-direction: column; }
+.sidebar-section .eyebrow { margin: 0 10px 8px; }
 .sidebar-section + .sidebar-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+.sidebar-credits { margin-block-start: auto; padding-block-start: var(--space-4); }
+.sidebar-credits section {
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 30%, var(--line)); border-radius: var(--radius-tile);
+  background: var(--surface);
+  color: var(--ink-2); font-size: var(--text-xs);
+}
+.sidebar-credits-art {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
+  padding-inline: var(--space-3); border-radius: var(--radius-tile) var(--radius-tile) 0 0;
+  border-block-end: 1px solid var(--line);
+  background: radial-gradient(circle, color-mix(in srgb, var(--premium) 28%, transparent) 1px, transparent 1px)
+    0 0 / var(--space-3) var(--space-3) color-mix(in srgb, var(--premium) 12%, var(--surface));
+}
+.sidebar-credits-logo {
+  display: block; width: 6rem; height: var(--space-6); background: var(--ink);
+  mask: url('../../../packages/brands/svg/devin.svg') center / 100% auto no-repeat;
+}
+.sidebar-credits-mascot { display: block; width: 4.5rem; height: auto; min-width: 0; object-fit: contain; }
+.sidebar-credits-copy { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3) var(--space-3); }
+.sidebar-credits-badge {
+  justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+  color: var(--ink); font: 600 var(--text-xs-plus)/1.5 var(--font-mono);
+}
+.sidebar-credits p { margin: 0; }
+.sidebar-credits a { color: var(--ink); font-weight: 700; text-underline-offset: 0.15em; }
+.sidebar-credits .sidebar-credits-invite { margin-block-start: var(--space-1); }
+.sidebar-credits .sidebar-credits-cta {
+  display: inline-flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+  min-height: var(--space-8); margin-block-start: var(--space-1); padding-inline: var(--space-3);
+  border-radius: var(--radius-control); background: var(--brand-accent); color: var(--accent-ink); text-decoration: none;
+}
+.sidebar-credits-cta:hover {
+  background: color-mix(in srgb, var(--brand-accent) 82%, var(--ink));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-credits-cta { transition: background-color var(--dur-base) var(--ease-default); }
+}
 .categories button .glyph { flex: 0 0 18px; }
 .categories button .glyph > svg { width: 18px; height: 18px; }
 .categories button .count { margin-inline-start: auto; }
