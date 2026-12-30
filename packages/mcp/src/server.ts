@@ -51,7 +51,7 @@ export function handleMessage(message: unknown): JsonRpcResponse | undefined {
       return reply(id, {
         protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'italia-svg', version },
+        serverInfo: { name: 'icone-dev', version },
       })
     }
     case 'ping':

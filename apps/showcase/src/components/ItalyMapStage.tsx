@@ -1,4 +1,4 @@
-import { viewBox } from '@italia-svg/maps'
+import { viewBox } from '@icone-dev/maps'
 import { memo, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { boundedViewport, italyBox, regionTerritories, svgTransform, territoryShape, zoomViewport, type Level, type ProvinceLayer, type RegionLayer, type Territory, type Viewport } from './territoryData'
 

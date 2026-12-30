@@ -1,6 +1,6 @@
-import { regions, type Region } from '@italia-svg/maps'
-import { loadMunicipalities, type Municipality, type RegionMunicipalities } from '@italia-svg/maps/municipalities'
-import { loadProvinces, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
+import { regions, type Region } from '@icone-dev/maps'
+import { loadMunicipalities, type Municipality, type RegionMunicipalities } from '@icone-dev/maps/municipalities'
+import { loadProvinces, type Province, type ProvinceMap } from '@icone-dev/maps/provinces'
 import { useEffect, useState } from 'react'
 import { municipalityPlacements, provincePlacements, type Placement } from './territoryPlacements'
 

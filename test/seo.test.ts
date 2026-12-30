@@ -1,6 +1,6 @@
-import { brands, colored, rasterBrands } from '@italia-svg/brands'
-import { icons } from '@italia-svg/icons'
-import { macroAreas, regions, regionSvg } from '@italia-svg/maps'
+import { brands, colored, rasterBrands } from '@icone-dev/brands'
+import { icons } from '@icone-dev/icons'
+import { macroAreas, regions, regionSvg } from '@icone-dev/maps'
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -86,7 +86,7 @@ describe('SEO build output', () => {
 
   it('describes packages, counts and categories in llms.txt', () => {
     const llms = read('llms.txt')
-    for (const name of ['@italia-svg/icons', '@italia-svg/brands', '@italia-svg/maps']) {
+    for (const name of ['@icone-dev/icons', '@icone-dev/brands', '@icone-dev/maps']) {
       expect(llms).toContain(`npm install ${name}`)
       expect(llms).toContain(`from '${name}${name.endsWith('/maps') ? '/react' : ''}'`)
     }
@@ -132,7 +132,7 @@ describe('SEO build output', () => {
     expect(link[2].split(',')).toEqual([...new Set(items)])
     for (const item of new Set<string>(items)) {
       const kind = item.split(':')[0]
-      expect(html).toContain(`npm install @italia-svg/${kind}s`)
+      expect(html).toContain(`npm install @icone-dev/${kind}s`)
     }
     expect(html).not.toContain('undefined')
     expect(jsonLd(html).mainEntity.numberOfItems).toBeGreaterThan(0)
@@ -212,8 +212,8 @@ describe('SEO build output', () => {
     expect(html).toContain(colored(brand))
     expect(html).toContain(`href="../../${assetPath}" download`)
     expect(html).toContain(`<code>${brand.hex}</code>`)
-    expect(html).toContain('@italia-svg/brands')
-    expect(html).toContain('npm install @italia-svg/brands')
+    expect(html).toContain('@icone-dev/brands')
+    expect(html).toContain('npm install @icone-dev/brands')
     expect(html).toContain(`&lt;img src=&quot;${site}${assetPath}&quot;`)
     expect(html).toContain(`npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${registryItem}`)
     expect(existsSync(join(root, 'registry', registryItem))).toBe(true)
@@ -248,7 +248,7 @@ describe('SEO build output', () => {
     expect(html).toContain(`<dt>ISO 3166-2</dt><dd>${id}</dd>`)
     expect(html).toContain(`<dt>Macro-area</dt><dd>${macroAreas.find((area) => area.id === macroArea)!.name}</dd>`)
     expect(html).toContain(`&lt;ItalyMap selected=&quot;${id}&quot;`)
-    expect(html).toContain('npm install @italia-svg/maps')
+    expect(html).toContain('npm install @icone-dev/maps')
     expect(html).toContain(`fills={{ '${id}': '#1f4bff' }}`)
     expect(html).toContain('creativecommons.org/licenses/by/4.0/')
     expect(html).toContain('href="../">Mappa di tutte le regioni')

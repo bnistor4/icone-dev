@@ -1,4 +1,4 @@
-import { italySvg, regions, viewBox } from '@italia-svg/maps'
+import { italySvg, regions, viewBox } from '@icone-dev/maps'
 import lightLockup from '../../public/brand/icone-dev-lockup-orizzontale-colore.svg?raw'
 import darkLockup from '../../public/brand/icone-dev-lockup-orizzontale-dark.svg?raw'
 import { downloadSvgPng } from './download'

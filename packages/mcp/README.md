@@ -1,4 +1,4 @@
-# @italia-svg/mcp
+# @icone-dev/mcp
 
 [MCP](https://modelcontextprotocol.io) server (stdio) that gives AI agents the Italia SVG icons, brand logos and maps. It uses the three Italia SVG packages as runtime dependencies.
 
@@ -21,15 +21,15 @@ The server code is [MIT](./LICENSE). Brand logos are trademarks of their owners 
 Requires Node.js 22.12 or newer. Run the server over stdio without a global install:
 
 ```sh
-npx --yes @italia-svg/mcp
+npx --yes @icone-dev/mcp
 ```
 
-Alternatively, install it with `npm install -g @italia-svg/mcp` and run `italia-svg-mcp`.
+Alternatively, install it with `npm install -g @icone-dev/mcp` and run `icone-dev-mcp`.
 
 **Claude Code**
 
 ```sh
-claude mcp add italia-svg -- npx --yes @italia-svg/mcp
+claude mcp add icone-dev -- npx --yes @icone-dev/mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`.cursor/mcp.json` or `~/.cursor/mcp.json`)
@@ -37,15 +37,15 @@ claude mcp add italia-svg -- npx --yes @italia-svg/mcp
 ```json
 {
   "mcpServers": {
-    "italia-svg": {
+    "icone-dev": {
       "command": "npx",
-      "args": ["--yes", "@italia-svg/mcp"]
+      "args": ["--yes", "@icone-dev/mcp"]
     }
   }
 }
 ```
 
-**Devin**: add a custom MCP server with transport `STDIO`, command `npx` and arguments `--yes` and `@italia-svg/mcp`.
+**Devin**: add a custom MCP server with transport `STDIO`, command `npx` and arguments `--yes` and `@icone-dev/mcp`.
 
 To run from a clone before the package is published, run `npm ci && npm run build:packages` at the repository root, then use `node` with the absolute path to `packages/mcp/dist/cli.js` instead.
 

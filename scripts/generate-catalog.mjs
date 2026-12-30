@@ -3,10 +3,10 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { rasterBrands } from '@italia-svg/brands'
-import { getMacroArea, getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
-import { getIsland, islandSvg } from '@italia-svg/maps/islands'
-import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
+import { rasterBrands } from '@icone-dev/brands'
+import { getMacroArea, getRegion, italySvg, macroAreaSvg, regionSvg } from '@icone-dev/maps'
+import { getIsland, islandSvg } from '@icone-dev/maps/islands'
+import { loadProvinces, provinceSvg } from '@icone-dev/maps/provinces'
 import {
   brandAssets,
   componentName,

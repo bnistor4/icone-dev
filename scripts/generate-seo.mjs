@@ -1,9 +1,9 @@
 // Adds robots.txt, sitemap.xml, llms.txt, raw SVG files and static landing pages to the built showcase,
 // and fills the __PLACEHOLDERS__ of its index.html. Run after `vite build`.
 // Usage: node scripts/generate-seo.mjs [outDir]    SITE_URL sets the public base URL.
-import { brands, colored, rasterBrands } from '@italia-svg/brands'
-import { icons } from '@italia-svg/icons'
-import { italySvg, macroAreas, regions, regionSvg } from '@italia-svg/maps'
+import { brands, colored, rasterBrands } from '@icone-dev/brands'
+import { icons } from '@icone-dev/icons'
+import { italySvg, macroAreas, regions, regionSvg } from '@icone-dev/maps'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
@@ -101,11 +101,11 @@ const flagPalette = (labels) => flagColors.map(([hex, pantone], index) => `${lab
 const flagComponent = (label) => `export function ItalyFlag() {\n  return <img src="${siteUrl}${flagPath}" alt="${label}" />\n}`
 
 const usage = {
-  brands: `import { intesaSanpaolo, colored } from '@italia-svg/brands'\nelement.innerHTML = colored(intesaSanpaolo)`,
-  maps: `import { ItalyMap } from '@italia-svg/maps/react'\n\n<ItalyMap selected={id} onSelect={(region) => setId(region.id)} />`,
-  icons: `import { spidAccess, cie, pagopa } from '@italia-svg/icons'\nelement.innerHTML = pagopa.svg`,
+  brands: `import { intesaSanpaolo, colored } from '@icone-dev/brands'\nelement.innerHTML = colored(intesaSanpaolo)`,
+  maps: `import { ItalyMap } from '@icone-dev/maps/react'\n\n<ItalyMap selected={id} onSelect={(region) => setId(region.id)} />`,
+  icons: `import { spidAccess, cie, pagopa } from '@icone-dev/icons'\nelement.innerHTML = pagopa.svg`,
 }
-const npmInstall = (pkg) => `npm install @italia-svg/${pkg}`
+const npmInstall = (pkg) => `npm install @icone-dev/${pkg}`
 
 const topics = [
   {
@@ -416,7 +416,7 @@ const brandPages = featuredBrands.map((brand) => {
   })
   const relatedBrands = featuredBrands.filter((other) => other !== brand && other.category === category).slice(0, 5)
   const exportName = brand.name.replace(/-([a-z0-9])/g, (_, char) => char.toUpperCase())
-  const react = `import { ${exportName}, colored } from '@italia-svg/brands'\n\n<span role="img" aria-label={${JSON.stringify(name)}} dangerouslySetInnerHTML={{ __html: colored(${exportName}) }} />`
+  const react = `import { ${exportName}, colored } from '@icone-dev/brands'\n\n<span role="img" aria-label={${JSON.stringify(name)}} dangerouslySetInnerHTML={{ __html: colored(${exportName}) }} />`
   const html = `<img src="${siteUrl}${path}" alt="${escape(name)}" />`
   const data = {
     '@type': 'WebPage',
@@ -457,7 +457,7 @@ const regionPages = regions.map((region) => {
   }
   const relatedRegions = regions.filter((other) => other !== region && other.macroArea === macroArea)
   const otherRegions = relatedRegions.length ? relatedRegions : regions.filter((other) => other !== region)
-  const code = `import { ItalyMap } from '@italia-svg/maps/react'\n\n<ItalyMap selected="${id}" fill="#d1d5db" fills={{ '${id}': '#1f4bff' }} />`
+  const code = `import { ItalyMap } from '@icone-dev/maps/react'\n\n<ItalyMap selected="${id}" fill="#d1d5db" fills={{ '${id}': '#1f4bff' }} />`
   const license = 'https://creativecommons.org/licenses/by/4.0/'
   const data = {
     '@type': 'WebPage',

@@ -1,4 +1,4 @@
-import { brandProvenance, type BrandProvenance } from '@italia-svg/brands'
+import { brandProvenance, type BrandProvenance } from '@icone-dev/brands'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { assetSvg, drawableSvg, type Appearance } from '../lib/appearance'
 import { encodeAssetHash } from '../lib/assetShare'

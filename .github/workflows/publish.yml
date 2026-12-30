@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Preview package contents
-        run: npm pack --dry-run -w @italia-svg/icons -w @italia-svg/brands -w @italia-svg/maps -w @italia-svg/mcp
+        run: npm pack --dry-run -w @icone-dev/icons -w @icone-dev/brands -w @icone-dev/maps -w @icone-dev/mcp
       - name: Publish packages
         if: ${{ github.event_name == 'release' || !inputs.dry_run }}
         env:
