@@ -24,13 +24,12 @@ interface Props {
   vertical: Vertical | ''
   counts: ReadonlyMap<Vertical, number>
   viewCounts: Readonly<Record<Exclude<CatalogView, 'kits'>, number>>
-  total: number
   onJump: (view: CatalogView) => void
-  onSelect: (vertical: Vertical | '') => void
+  onSelect: (vertical: Vertical) => void
   onClose: () => void
 }
 
-export function Sidebar({ open, tab, vertical, counts, viewCounts, total, onJump, onSelect, onClose }: Props) {
+export function Sidebar({ open, tab, vertical, counts, viewCounts, onJump, onSelect, onClose }: Props) {
   return (
     <aside id="catalog-categories" className="categories" aria-label="Categorie" hidden={!open}
       onKeyDown={(event) => {
@@ -46,9 +45,6 @@ export function Sidebar({ open, tab, vertical, counts, viewCounts, total, onJump
       </nav>
       {tab !== 'kits' && tab !== 'maps' && <div className="sidebar-section" role="group" aria-labelledby="sidebar-use-cases">
         <div className="eyebrow" id="sidebar-use-cases">Per caso d’uso</div>
-        <button type="button" aria-pressed={!vertical} onClick={() => onSelect('')}>
-          {glyph('tombola-cartella')}Tutte <span className="count">{total}</span>
-        </button>
         {verticals.filter((name) => counts.has(name) || name === vertical).map((name) => (
           <button key={name} type="button" aria-pressed={vertical === name} onClick={() => onSelect(name)}>
             {glyph(verticalIcons[name])}{name} <span className="count">{counts.get(name) ?? 0}</span>

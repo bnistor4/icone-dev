@@ -1181,7 +1181,7 @@ describe('showcase', () => {
       expect(new URLSearchParams(location.search).has('tab')).toBe(false)
       expect(search).toHaveProperty('value', '')
       expect(categories.getByRole('button', { name: /^Tutto /, current: 'page' })).toBeDefined()
-      expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+      expect(categories.queryByRole('button', { pressed: true })).toBeNull()
       expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
       expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
       expect(screen.getByLabelText('Anteprima Moka')).toBeDefined()
@@ -2098,11 +2098,40 @@ describe('showcase', () => {
       if (hash === '#maps' || hash === '#kits') {
         expect(categories.queryByRole('group', { name: 'Per caso d’uso' })).toBeNull()
       } else {
-        expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+        expect(categories.getByRole('group', { name: 'Per caso d’uso' })).toBeDefined()
+        expect(categories.queryByRole('button', { pressed: true })).toBeNull()
       }
     }
     expect(categories.queryByText('Per caso d’uso')).toBeNull()
     expect(within(document.getElementById('results')!).getAllByRole('region')).toEqual([screen.getByRole('region', { name: 'Kits' })])
+  })
+
+  it('toggles use-case filters without changing the sidebar destination counts', async () => {
+    const u = user()
+    render(<App />)
+    const views = within(screen.getByRole('navigation', { name: 'Sezioni' }))
+    const filters = within(screen.getByRole('group', { name: 'Per caso d’uso' }))
+    const payments = filters.getByRole('button', { name: /^Pagamenti & PA /, pressed: false })
+    const maps = views.getByRole('button', { name: 'Mappa d’Italia 147' })
+    const viewLabels = () => views.getAllByRole('button').map((button) => button.textContent)
+    const defaultLabels = viewLabels()
+    expect(filters.queryByRole('button', { name: /^Tutte\b/ })).toBeNull()
+    expect(filters.queryByRole('button', { pressed: true })).toBeNull()
+    await u.click(payments)
+    expect(filters.getByRole('button', { name: /^Pagamenti & PA /, pressed: true })).toBe(payments)
+    expect(screen.queryByRole('heading', { name: 'Mappa delle regioni' })).toBeNull()
+    expect(viewLabels()).toEqual(defaultLabels)
+    await u.click(payments)
+    expect(filters.queryByRole('button', { pressed: true })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
+
+    await u.click(payments)
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'no-such-catalog-asset' } })
+    expect(screen.getByRole('heading', { name: 'Nessun risultato' })).toBeDefined()
+    expect(viewLabels()).toEqual(defaultLabels)
+    await u.click(maps)
+    expect(views.getByRole('button', { name: 'Mappa d’Italia 147', current: 'page' })).toBe(maps)
+    expect(screen.getByRole('heading', { name: 'Mappa delle regioni' })).toBeDefined()
   })
 
   it.each(['#icons', '#brands', '#maps', '#kits', '#all?assets=icon:pizza,brand:ac-milan'])(
@@ -2128,7 +2157,7 @@ describe('showcase', () => {
       expect(search).toHaveProperty('value', '')
       expect(screen.queryByRole('button', { name: 'Rimuovi filtro raccolta' })).toBeNull()
       expect(links.getByRole('button', { name: /^Tutto /, current: 'page' })).toBeDefined()
-      expect(categories.getByRole('button', { name: /^Tutte /, pressed: true })).toBeDefined()
+      expect(categories.queryByRole('button', { pressed: true })).toBeNull()
       expect(screen.getByLabelText('Anteprima Moka')).toBeDefined()
       expect(screen.getByLabelText('Anteprima Ferrari')).toBeDefined()
       expect(screen.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()

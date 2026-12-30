@@ -37,6 +37,7 @@ const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"]
 const repository = 'https://github.com/bnistor4/italia-svg'
 const noBrands: readonly Asset[] = []
 const featured = heroAssets.slice(0, 2)
+const catalogMapCount = regions.length + provinceAssets.length + islandAssets.length
 const readSharedAsset = (hash = location.hash) => {
   const shared = decodeAssetHash(hash)
   if (!shared) return null
@@ -282,8 +283,8 @@ export function App() {
     setSidebarOpen(false)
     sidebarToggle.current?.focus()
   }
-  const selectVertical = (next: Vertical | '') => {
-    setVertical(next)
+  const selectVertical = (next: Vertical) => {
+    setVertical((previous) => previous === next ? '' : next)
     if (window.matchMedia?.(mobileQuery).matches) closeSidebar()
     setJump({ id: 'results' })
   }
@@ -335,7 +336,7 @@ export function App() {
     }
   }, [area, foundRegions, foundProvinces, foundIslands, painting])
   const matchingMapCount = visibleRegions.length + visibleProvinces.length + visibleIslands.length
-  const { scopedMatches, verticalCounts } = useMemo(() => {
+  const verticalCounts = useMemo(() => {
     const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
       : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
@@ -344,7 +345,7 @@ export function App() {
     for (const group of scopedMatches.flatMap(assetVerticals)) {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
-    return { scopedMatches, verticalCounts }
+    return verticalCounts
   }, [collectionBrands, collectionIcons, matchingMapCount, matchedBrands, matchedIcons, tab])
   const { iconsShown, matchedBrandSummaries } = useMemo(() => {
     const inVertical = (asset: AssetSummary) => !vertical || assetVerticals(asset).includes(vertical)
@@ -367,6 +368,14 @@ export function App() {
     icons: iconsShown.length,
     brands: matchedBrandSummaries.length,
     maps: mapCount,
+  }
+  const viewCounts = {
+    all: iconAssets.length + brandSummaries.length + catalogMapCount,
+    icons: iconAssets.length,
+    brands: brandSummaries.length,
+    maps: area && !painting ? regions.filter(({ istatCode }) => area.regionCodes.includes(istatCode)).length
+      + provinceAssets.filter(({ metadata }) => area.regionCodes.includes(metadata.regionCode)).length
+      + islandAssets.filter(({ metadata }) => area.regionCodes.includes(metadata.regionCode)).length : catalogMapCount,
   }
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
   const showBrands = (tab === 'all' || tab === 'brands') && matchedBrandSummaries.length > 0
@@ -450,8 +459,7 @@ export function App() {
       <main className="shell" id="top" data-sidebar={sidebarOpen}>
         {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
           aria-label="Chiudi categorie" onClick={closeSidebar} />}
-        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts} viewCounts={counts}
-          total={scopedMatches.length + (tab === 'all' ? matchingMapCount : 0)}
+        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts} viewCounts={viewCounts}
           onJump={jumpTo} onSelect={selectVertical} onClose={closeSidebar} />
         <div className="workspace">
           <Hero onOpen={setOpen} />
