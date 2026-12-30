@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-terni",
+  "type": "registry:component",
+  "title": "Terni",
+  "description": "Terni (Umbria): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Umbria"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/terni-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function TerniProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 322.8 351.1 275.2\" role=\"img\" aria-label=\"Terni\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Terni</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-055\" data-name=\"Terni\" data-istat-code=\"055\" d=\"M27.1 356.4L32.6 349.1L35.5 348.5L40.8 339.9L29.8 338.6L26.9 336.7L24.8 343.9L27.1 348.3ZM351.1 477.8L347.8 476.2L347.4 472.2L350.3 469.5L348.8 466.3L344.2 462.9L339 454.9L327.5 452.2L320.6 458.8L315 456.4L313.2 458.1L312.8 463.5L309.2 468.6L301.2 469.5L295 474.2L295.8 480.2L290 486.7L288.3 477.6L282.6 468.1L279.9 465.8L274.8 464.9L269.2 457L262.5 453L262.5 450.5L256.4 451L254.4 447.4L253.3 441.2L243 443.9L241.8 435.9L247.3 433.3L254.5 435L258.1 429.3L253.1 428.6L250.1 423.1L250 419.1L243.4 415.4L240.6 420.3L242 429.5L239.5 432.1L229.4 431.2L225.2 433.2L219.5 429.7L219.4 424.8L212.7 422.5L201.2 436.3L197.3 437.6L187.7 446L185 447.6L184.4 440L180.2 438.8L178.3 449.5L173.5 448.1L168.8 444.7L168.9 438.1L170.8 433.6L165.7 429.5L161.9 422.1L156.3 414.6L150.4 419.3L144.1 415.5L142.2 407.1L141.8 400.3L145 400.4L145.8 391.8L150.1 375.3L152.7 373.2L154.5 367.7L153 361.5L155.2 357.7L155.5 349.4L147.7 350.1L146.5 347.3L151.3 341.4L150.9 337.1L142.4 337L133.6 332.6L130.7 336.3L128.1 334L121.9 334.2L119.1 330.8L114.8 333L111.2 327.3L106.1 326.2L101.4 328.3L95.1 327.2L89.7 327.6L86.5 325L72.3 324.8L62.6 328.2L58.6 326.7L50.9 333L46.7 340.1L43 340.9L46.2 345.3L44.8 347.9L48 350.9L46.5 353.8L37.2 358L27 361.6L19.6 361.9L18.3 358.8L15.8 359.8L13.7 364.7L10 368.3L4 371.3L5.1 375.1L8.2 376.3L9.5 383.5L13.5 391.9L15.6 399.1L18.3 401.8L24 402.7L30.4 407.2L34.3 408.4L35.1 412.7L27.7 425.3L22.5 426.6L17.2 432.4L15.9 436.3L23.7 440.4L21.1 446.4L33.8 450L44 456.4L53.3 464.1L65.7 460L72.5 459.4L78.2 455.1L81.9 461.6L84.2 462.4L86.3 457.4L90.3 458.7L97 449.5L102.2 451.3L105.6 454.4L109.5 455.5L119.8 465.1L119.7 468.4L125.3 472.5L120.9 479.2L126.1 483.4L126 487.1L123.2 494.3L123.8 498.2L127.2 500.7L136.4 504.3L137.4 512.6L133.4 515.4L136.2 521.2L136.4 528.2L144.1 529.5L147.6 533.7L145 538.3L150.7 537.9L154 535L159.2 538.6L162.7 544.8L165.7 543.7L174.5 537.5L174.9 534L180.2 532.9L186.6 534.5L188.7 538L184.3 542.2L184 547.8L189.1 548.7L184 554.6L186.2 563.2L185.5 568.8L201.8 566L203 569L200.5 571.6L199.9 576.2L195 579.8L202.5 581.7L207.4 577.4L210 579.9L218 577.6L219 589.7L220.7 594.5L224.5 596L227.3 591.3L232.2 587.8L240.1 585.1L250.8 576.3L253.8 572.4L252.7 562.9L255.4 555.3L256.1 547.1L261.1 547L263.4 549.2L263.3 554.1L265.9 559.1L271.5 560.1L280 556.1L284.2 550.8L291.8 551L297.6 546.2L290.3 539.2L287.2 532.3L292.7 528.2L308.7 526.3L308.6 517.8L319 515.8L324.9 515.6L331.4 511.1L334.4 507.7L342.1 504L349.6 502.6L350.4 496L345.2 485.1L345.7 481.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

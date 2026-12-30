@@ -13266,6 +13266,4102 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "province-torino",
+      "type": "registry:component",
+      "title": "Torino",
+      "description": "Torino (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/torino-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-torino-small",
+      "type": "registry:component",
+      "title": "Torino (small)",
+      "description": "Torino (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/torino-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vercelli",
+      "type": "registry:component",
+      "title": "Vercelli",
+      "description": "Vercelli (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vercelli-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vercelli-small",
+      "type": "registry:component",
+      "title": "Vercelli (small)",
+      "description": "Vercelli (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vercelli-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-novara",
+      "type": "registry:component",
+      "title": "Novara",
+      "description": "Novara (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/novara-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-novara-small",
+      "type": "registry:component",
+      "title": "Novara (small)",
+      "description": "Novara (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/novara-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cuneo",
+      "type": "registry:component",
+      "title": "Cuneo",
+      "description": "Cuneo (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cuneo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cuneo-small",
+      "type": "registry:component",
+      "title": "Cuneo (small)",
+      "description": "Cuneo (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cuneo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-asti",
+      "type": "registry:component",
+      "title": "Asti",
+      "description": "Asti (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/asti-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-asti-small",
+      "type": "registry:component",
+      "title": "Asti (small)",
+      "description": "Asti (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/asti-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-alessandria",
+      "type": "registry:component",
+      "title": "Alessandria",
+      "description": "Alessandria (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/alessandria-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-alessandria-small",
+      "type": "registry:component",
+      "title": "Alessandria (small)",
+      "description": "Alessandria (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/alessandria-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-valle-d-aosta-vallee-d-aoste",
+      "type": "registry:component",
+      "title": "Valle d'Aosta/Vallée d'Aoste",
+      "description": "Valle d'Aosta/Vallée d'Aoste (Valle d'Aosta): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Valle d'Aosta"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/valle-d-aosta-vallee-d-aoste-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-valle-d-aosta-vallee-d-aoste-small",
+      "type": "registry:component",
+      "title": "Valle d'Aosta/Vallée d'Aoste (small)",
+      "description": "Valle d'Aosta/Vallée d'Aoste (small) (Valle d'Aosta): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Valle d'Aosta"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/valle-d-aosta-vallee-d-aoste-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-imperia",
+      "type": "registry:component",
+      "title": "Imperia",
+      "description": "Imperia (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/imperia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-imperia-small",
+      "type": "registry:component",
+      "title": "Imperia (small)",
+      "description": "Imperia (small) (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/imperia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-savona",
+      "type": "registry:component",
+      "title": "Savona",
+      "description": "Savona (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/savona-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-savona-small",
+      "type": "registry:component",
+      "title": "Savona (small)",
+      "description": "Savona (small) (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/savona-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-genova",
+      "type": "registry:component",
+      "title": "Genova",
+      "description": "Genova (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/genova-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-genova-small",
+      "type": "registry:component",
+      "title": "Genova (small)",
+      "description": "Genova (small) (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/genova-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-la-spezia",
+      "type": "registry:component",
+      "title": "La Spezia",
+      "description": "La Spezia (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/la-spezia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-la-spezia-small",
+      "type": "registry:component",
+      "title": "La Spezia (small)",
+      "description": "La Spezia (small) (Liguria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Liguria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/la-spezia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-varese",
+      "type": "registry:component",
+      "title": "Varese",
+      "description": "Varese (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/varese-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-varese-small",
+      "type": "registry:component",
+      "title": "Varese (small)",
+      "description": "Varese (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/varese-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-como",
+      "type": "registry:component",
+      "title": "Como",
+      "description": "Como (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/como-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-como-small",
+      "type": "registry:component",
+      "title": "Como (small)",
+      "description": "Como (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/como-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sondrio",
+      "type": "registry:component",
+      "title": "Sondrio",
+      "description": "Sondrio (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sondrio-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sondrio-small",
+      "type": "registry:component",
+      "title": "Sondrio (small)",
+      "description": "Sondrio (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sondrio-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-milano",
+      "type": "registry:component",
+      "title": "Milano",
+      "description": "Milano (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/milano-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-milano-small",
+      "type": "registry:component",
+      "title": "Milano (small)",
+      "description": "Milano (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/milano-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bergamo",
+      "type": "registry:component",
+      "title": "Bergamo",
+      "description": "Bergamo (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bergamo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bergamo-small",
+      "type": "registry:component",
+      "title": "Bergamo (small)",
+      "description": "Bergamo (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bergamo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-brescia",
+      "type": "registry:component",
+      "title": "Brescia",
+      "description": "Brescia (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brescia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-brescia-small",
+      "type": "registry:component",
+      "title": "Brescia (small)",
+      "description": "Brescia (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brescia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pavia",
+      "type": "registry:component",
+      "title": "Pavia",
+      "description": "Pavia (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pavia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pavia-small",
+      "type": "registry:component",
+      "title": "Pavia (small)",
+      "description": "Pavia (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pavia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cremona",
+      "type": "registry:component",
+      "title": "Cremona",
+      "description": "Cremona (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cremona-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cremona-small",
+      "type": "registry:component",
+      "title": "Cremona (small)",
+      "description": "Cremona (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cremona-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-mantova",
+      "type": "registry:component",
+      "title": "Mantova",
+      "description": "Mantova (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mantova-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-mantova-small",
+      "type": "registry:component",
+      "title": "Mantova (small)",
+      "description": "Mantova (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mantova-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bolzano-bozen",
+      "type": "registry:component",
+      "title": "Bolzano/Bozen",
+      "description": "Bolzano/Bozen (Trentino-Alto Adige): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Trentino-Alto Adige"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bolzano-bozen-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bolzano-bozen-small",
+      "type": "registry:component",
+      "title": "Bolzano/Bozen (small)",
+      "description": "Bolzano/Bozen (small) (Trentino-Alto Adige): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Trentino-Alto Adige"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bolzano-bozen-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trento",
+      "type": "registry:component",
+      "title": "Trento",
+      "description": "Trento (Trentino-Alto Adige): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Trentino-Alto Adige"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trento-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trento-small",
+      "type": "registry:component",
+      "title": "Trento (small)",
+      "description": "Trento (small) (Trentino-Alto Adige): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Trentino-Alto Adige"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trento-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-verona",
+      "type": "registry:component",
+      "title": "Verona",
+      "description": "Verona (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/verona-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-verona-small",
+      "type": "registry:component",
+      "title": "Verona (small)",
+      "description": "Verona (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/verona-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vicenza",
+      "type": "registry:component",
+      "title": "Vicenza",
+      "description": "Vicenza (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vicenza-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vicenza-small",
+      "type": "registry:component",
+      "title": "Vicenza (small)",
+      "description": "Vicenza (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vicenza-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-belluno",
+      "type": "registry:component",
+      "title": "Belluno",
+      "description": "Belluno (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/belluno-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-belluno-small",
+      "type": "registry:component",
+      "title": "Belluno (small)",
+      "description": "Belluno (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/belluno-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-treviso",
+      "type": "registry:component",
+      "title": "Treviso",
+      "description": "Treviso (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/treviso-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-treviso-small",
+      "type": "registry:component",
+      "title": "Treviso (small)",
+      "description": "Treviso (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/treviso-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-venezia",
+      "type": "registry:component",
+      "title": "Venezia",
+      "description": "Venezia (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/venezia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-venezia-small",
+      "type": "registry:component",
+      "title": "Venezia (small)",
+      "description": "Venezia (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/venezia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-padova",
+      "type": "registry:component",
+      "title": "Padova",
+      "description": "Padova (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/padova-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-padova-small",
+      "type": "registry:component",
+      "title": "Padova (small)",
+      "description": "Padova (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/padova-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rovigo",
+      "type": "registry:component",
+      "title": "Rovigo",
+      "description": "Rovigo (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rovigo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rovigo-small",
+      "type": "registry:component",
+      "title": "Rovigo (small)",
+      "description": "Rovigo (small) (Veneto): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Veneto"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rovigo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-udine",
+      "type": "registry:component",
+      "title": "Udine",
+      "description": "Udine (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/udine-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-udine-small",
+      "type": "registry:component",
+      "title": "Udine (small)",
+      "description": "Udine (small) (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/udine-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-gorizia",
+      "type": "registry:component",
+      "title": "Gorizia",
+      "description": "Gorizia (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/gorizia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-gorizia-small",
+      "type": "registry:component",
+      "title": "Gorizia (small)",
+      "description": "Gorizia (small) (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/gorizia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trieste",
+      "type": "registry:component",
+      "title": "Trieste",
+      "description": "Trieste (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trieste-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trieste-small",
+      "type": "registry:component",
+      "title": "Trieste (small)",
+      "description": "Trieste (small) (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trieste-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-piacenza",
+      "type": "registry:component",
+      "title": "Piacenza",
+      "description": "Piacenza (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/piacenza-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-piacenza-small",
+      "type": "registry:component",
+      "title": "Piacenza (small)",
+      "description": "Piacenza (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/piacenza-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-parma",
+      "type": "registry:component",
+      "title": "Parma",
+      "description": "Parma (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/parma-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-parma-small",
+      "type": "registry:component",
+      "title": "Parma (small)",
+      "description": "Parma (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/parma-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-reggio-nell-emilia",
+      "type": "registry:component",
+      "title": "Reggio nell'Emilia",
+      "description": "Reggio nell'Emilia (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/reggio-nell-emilia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-reggio-nell-emilia-small",
+      "type": "registry:component",
+      "title": "Reggio nell'Emilia (small)",
+      "description": "Reggio nell'Emilia (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/reggio-nell-emilia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-modena",
+      "type": "registry:component",
+      "title": "Modena",
+      "description": "Modena (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/modena-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-modena-small",
+      "type": "registry:component",
+      "title": "Modena (small)",
+      "description": "Modena (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/modena-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bologna",
+      "type": "registry:component",
+      "title": "Bologna",
+      "description": "Bologna (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bologna-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bologna-small",
+      "type": "registry:component",
+      "title": "Bologna (small)",
+      "description": "Bologna (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bologna-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ferrara",
+      "type": "registry:component",
+      "title": "Ferrara",
+      "description": "Ferrara (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ferrara-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ferrara-small",
+      "type": "registry:component",
+      "title": "Ferrara (small)",
+      "description": "Ferrara (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ferrara-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ravenna",
+      "type": "registry:component",
+      "title": "Ravenna",
+      "description": "Ravenna (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ravenna-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ravenna-small",
+      "type": "registry:component",
+      "title": "Ravenna (small)",
+      "description": "Ravenna (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ravenna-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-forli-cesena",
+      "type": "registry:component",
+      "title": "Forlì-Cesena",
+      "description": "Forlì-Cesena (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/forli-cesena-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-forli-cesena-small",
+      "type": "registry:component",
+      "title": "Forlì-Cesena (small)",
+      "description": "Forlì-Cesena (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/forli-cesena-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pesaro-e-urbino",
+      "type": "registry:component",
+      "title": "Pesaro e Urbino",
+      "description": "Pesaro e Urbino (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pesaro-e-urbino-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pesaro-e-urbino-small",
+      "type": "registry:component",
+      "title": "Pesaro e Urbino (small)",
+      "description": "Pesaro e Urbino (small) (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pesaro-e-urbino-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ancona",
+      "type": "registry:component",
+      "title": "Ancona",
+      "description": "Ancona (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ancona-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ancona-small",
+      "type": "registry:component",
+      "title": "Ancona (small)",
+      "description": "Ancona (small) (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ancona-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-macerata",
+      "type": "registry:component",
+      "title": "Macerata",
+      "description": "Macerata (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/macerata-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-macerata-small",
+      "type": "registry:component",
+      "title": "Macerata (small)",
+      "description": "Macerata (small) (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/macerata-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ascoli-piceno",
+      "type": "registry:component",
+      "title": "Ascoli Piceno",
+      "description": "Ascoli Piceno (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ascoli-piceno-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ascoli-piceno-small",
+      "type": "registry:component",
+      "title": "Ascoli Piceno (small)",
+      "description": "Ascoli Piceno (small) (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ascoli-piceno-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-massa-carrara",
+      "type": "registry:component",
+      "title": "Massa-Carrara",
+      "description": "Massa-Carrara (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/massa-carrara-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-massa-carrara-small",
+      "type": "registry:component",
+      "title": "Massa-Carrara (small)",
+      "description": "Massa-Carrara (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/massa-carrara-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lucca",
+      "type": "registry:component",
+      "title": "Lucca",
+      "description": "Lucca (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lucca-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lucca-small",
+      "type": "registry:component",
+      "title": "Lucca (small)",
+      "description": "Lucca (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lucca-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pistoia",
+      "type": "registry:component",
+      "title": "Pistoia",
+      "description": "Pistoia (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pistoia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pistoia-small",
+      "type": "registry:component",
+      "title": "Pistoia (small)",
+      "description": "Pistoia (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pistoia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-firenze",
+      "type": "registry:component",
+      "title": "Firenze",
+      "description": "Firenze (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/firenze-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-firenze-small",
+      "type": "registry:component",
+      "title": "Firenze (small)",
+      "description": "Firenze (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/firenze-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-livorno",
+      "type": "registry:component",
+      "title": "Livorno",
+      "description": "Livorno (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/livorno-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-livorno-small",
+      "type": "registry:component",
+      "title": "Livorno (small)",
+      "description": "Livorno (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/livorno-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pisa",
+      "type": "registry:component",
+      "title": "Pisa",
+      "description": "Pisa (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pisa-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pisa-small",
+      "type": "registry:component",
+      "title": "Pisa (small)",
+      "description": "Pisa (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pisa-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-arezzo",
+      "type": "registry:component",
+      "title": "Arezzo",
+      "description": "Arezzo (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/arezzo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-arezzo-small",
+      "type": "registry:component",
+      "title": "Arezzo (small)",
+      "description": "Arezzo (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/arezzo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-siena",
+      "type": "registry:component",
+      "title": "Siena",
+      "description": "Siena (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/siena-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-siena-small",
+      "type": "registry:component",
+      "title": "Siena (small)",
+      "description": "Siena (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/siena-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-grosseto",
+      "type": "registry:component",
+      "title": "Grosseto",
+      "description": "Grosseto (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/grosseto-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-grosseto-small",
+      "type": "registry:component",
+      "title": "Grosseto (small)",
+      "description": "Grosseto (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/grosseto-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-perugia",
+      "type": "registry:component",
+      "title": "Perugia",
+      "description": "Perugia (Umbria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Umbria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/perugia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-perugia-small",
+      "type": "registry:component",
+      "title": "Perugia (small)",
+      "description": "Perugia (small) (Umbria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Umbria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/perugia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-terni",
+      "type": "registry:component",
+      "title": "Terni",
+      "description": "Terni (Umbria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Umbria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/terni-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-terni-small",
+      "type": "registry:component",
+      "title": "Terni (small)",
+      "description": "Terni (small) (Umbria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Umbria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/terni-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-viterbo",
+      "type": "registry:component",
+      "title": "Viterbo",
+      "description": "Viterbo (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/viterbo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-viterbo-small",
+      "type": "registry:component",
+      "title": "Viterbo (small)",
+      "description": "Viterbo (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/viterbo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rieti",
+      "type": "registry:component",
+      "title": "Rieti",
+      "description": "Rieti (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rieti-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rieti-small",
+      "type": "registry:component",
+      "title": "Rieti (small)",
+      "description": "Rieti (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rieti-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-roma",
+      "type": "registry:component",
+      "title": "Roma",
+      "description": "Roma (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/roma-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-roma-small",
+      "type": "registry:component",
+      "title": "Roma (small)",
+      "description": "Roma (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/roma-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-latina",
+      "type": "registry:component",
+      "title": "Latina",
+      "description": "Latina (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/latina-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-latina-small",
+      "type": "registry:component",
+      "title": "Latina (small)",
+      "description": "Latina (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/latina-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-frosinone",
+      "type": "registry:component",
+      "title": "Frosinone",
+      "description": "Frosinone (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/frosinone-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-frosinone-small",
+      "type": "registry:component",
+      "title": "Frosinone (small)",
+      "description": "Frosinone (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/frosinone-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-caserta",
+      "type": "registry:component",
+      "title": "Caserta",
+      "description": "Caserta (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/caserta-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-caserta-small",
+      "type": "registry:component",
+      "title": "Caserta (small)",
+      "description": "Caserta (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/caserta-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-benevento",
+      "type": "registry:component",
+      "title": "Benevento",
+      "description": "Benevento (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/benevento-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-benevento-small",
+      "type": "registry:component",
+      "title": "Benevento (small)",
+      "description": "Benevento (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/benevento-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-napoli",
+      "type": "registry:component",
+      "title": "Napoli",
+      "description": "Napoli (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/napoli-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-napoli-small",
+      "type": "registry:component",
+      "title": "Napoli (small)",
+      "description": "Napoli (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/napoli-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-avellino",
+      "type": "registry:component",
+      "title": "Avellino",
+      "description": "Avellino (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/avellino-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-avellino-small",
+      "type": "registry:component",
+      "title": "Avellino (small)",
+      "description": "Avellino (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/avellino-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-salerno",
+      "type": "registry:component",
+      "title": "Salerno",
+      "description": "Salerno (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/salerno-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-salerno-small",
+      "type": "registry:component",
+      "title": "Salerno (small)",
+      "description": "Salerno (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/salerno-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-l-aquila",
+      "type": "registry:component",
+      "title": "L'Aquila",
+      "description": "L'Aquila (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/l-aquila-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-l-aquila-small",
+      "type": "registry:component",
+      "title": "L'Aquila (small)",
+      "description": "L'Aquila (small) (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/l-aquila-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-teramo",
+      "type": "registry:component",
+      "title": "Teramo",
+      "description": "Teramo (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/teramo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-teramo-small",
+      "type": "registry:component",
+      "title": "Teramo (small)",
+      "description": "Teramo (small) (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/teramo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pescara",
+      "type": "registry:component",
+      "title": "Pescara",
+      "description": "Pescara (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pescara-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pescara-small",
+      "type": "registry:component",
+      "title": "Pescara (small)",
+      "description": "Pescara (small) (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pescara-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-chieti",
+      "type": "registry:component",
+      "title": "Chieti",
+      "description": "Chieti (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/chieti-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-chieti-small",
+      "type": "registry:component",
+      "title": "Chieti (small)",
+      "description": "Chieti (small) (Abruzzo): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Abruzzo"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/chieti-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-campobasso",
+      "type": "registry:component",
+      "title": "Campobasso",
+      "description": "Campobasso (Molise): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Molise"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/campobasso-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-campobasso-small",
+      "type": "registry:component",
+      "title": "Campobasso (small)",
+      "description": "Campobasso (small) (Molise): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Molise"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/campobasso-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-foggia",
+      "type": "registry:component",
+      "title": "Foggia",
+      "description": "Foggia (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/foggia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-foggia-small",
+      "type": "registry:component",
+      "title": "Foggia (small)",
+      "description": "Foggia (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/foggia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bari",
+      "type": "registry:component",
+      "title": "Bari",
+      "description": "Bari (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bari-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-bari-small",
+      "type": "registry:component",
+      "title": "Bari (small)",
+      "description": "Bari (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bari-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-taranto",
+      "type": "registry:component",
+      "title": "Taranto",
+      "description": "Taranto (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/taranto-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-taranto-small",
+      "type": "registry:component",
+      "title": "Taranto (small)",
+      "description": "Taranto (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/taranto-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-brindisi",
+      "type": "registry:component",
+      "title": "Brindisi",
+      "description": "Brindisi (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brindisi-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-brindisi-small",
+      "type": "registry:component",
+      "title": "Brindisi (small)",
+      "description": "Brindisi (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brindisi-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lecce",
+      "type": "registry:component",
+      "title": "Lecce",
+      "description": "Lecce (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lecce-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lecce-small",
+      "type": "registry:component",
+      "title": "Lecce (small)",
+      "description": "Lecce (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lecce-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-potenza",
+      "type": "registry:component",
+      "title": "Potenza",
+      "description": "Potenza (Basilicata): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Basilicata"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/potenza-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-potenza-small",
+      "type": "registry:component",
+      "title": "Potenza (small)",
+      "description": "Potenza (small) (Basilicata): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Basilicata"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/potenza-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-matera",
+      "type": "registry:component",
+      "title": "Matera",
+      "description": "Matera (Basilicata): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Basilicata"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/matera-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-matera-small",
+      "type": "registry:component",
+      "title": "Matera (small)",
+      "description": "Matera (small) (Basilicata): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Basilicata"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/matera-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cosenza",
+      "type": "registry:component",
+      "title": "Cosenza",
+      "description": "Cosenza (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cosenza-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cosenza-small",
+      "type": "registry:component",
+      "title": "Cosenza (small)",
+      "description": "Cosenza (small) (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cosenza-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-catanzaro",
+      "type": "registry:component",
+      "title": "Catanzaro",
+      "description": "Catanzaro (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/catanzaro-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-catanzaro-small",
+      "type": "registry:component",
+      "title": "Catanzaro (small)",
+      "description": "Catanzaro (small) (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/catanzaro-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-reggio-calabria",
+      "type": "registry:component",
+      "title": "Reggio Calabria",
+      "description": "Reggio Calabria (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/reggio-calabria-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-reggio-calabria-small",
+      "type": "registry:component",
+      "title": "Reggio Calabria (small)",
+      "description": "Reggio Calabria (small) (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/reggio-calabria-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trapani",
+      "type": "registry:component",
+      "title": "Trapani",
+      "description": "Trapani (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trapani-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-trapani-small",
+      "type": "registry:component",
+      "title": "Trapani (small)",
+      "description": "Trapani (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trapani-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-palermo",
+      "type": "registry:component",
+      "title": "Palermo",
+      "description": "Palermo (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/palermo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-palermo-small",
+      "type": "registry:component",
+      "title": "Palermo (small)",
+      "description": "Palermo (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/palermo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-messina",
+      "type": "registry:component",
+      "title": "Messina",
+      "description": "Messina (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/messina-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-messina-small",
+      "type": "registry:component",
+      "title": "Messina (small)",
+      "description": "Messina (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/messina-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-agrigento",
+      "type": "registry:component",
+      "title": "Agrigento",
+      "description": "Agrigento (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/agrigento-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-agrigento-small",
+      "type": "registry:component",
+      "title": "Agrigento (small)",
+      "description": "Agrigento (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/agrigento-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-caltanissetta",
+      "type": "registry:component",
+      "title": "Caltanissetta",
+      "description": "Caltanissetta (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/caltanissetta-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-caltanissetta-small",
+      "type": "registry:component",
+      "title": "Caltanissetta (small)",
+      "description": "Caltanissetta (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/caltanissetta-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-enna",
+      "type": "registry:component",
+      "title": "Enna",
+      "description": "Enna (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/enna-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-enna-small",
+      "type": "registry:component",
+      "title": "Enna (small)",
+      "description": "Enna (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/enna-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-catania",
+      "type": "registry:component",
+      "title": "Catania",
+      "description": "Catania (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/catania-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-catania-small",
+      "type": "registry:component",
+      "title": "Catania (small)",
+      "description": "Catania (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/catania-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ragusa",
+      "type": "registry:component",
+      "title": "Ragusa",
+      "description": "Ragusa (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ragusa-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ragusa-small",
+      "type": "registry:component",
+      "title": "Ragusa (small)",
+      "description": "Ragusa (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ragusa-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-siracusa",
+      "type": "registry:component",
+      "title": "Siracusa",
+      "description": "Siracusa (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/siracusa-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-siracusa-small",
+      "type": "registry:component",
+      "title": "Siracusa (small)",
+      "description": "Siracusa (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/siracusa-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pordenone",
+      "type": "registry:component",
+      "title": "Pordenone",
+      "description": "Pordenone (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pordenone-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-pordenone-small",
+      "type": "registry:component",
+      "title": "Pordenone (small)",
+      "description": "Pordenone (small) (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Friuli-Venezia Giulia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pordenone-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-isernia",
+      "type": "registry:component",
+      "title": "Isernia",
+      "description": "Isernia (Molise): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Molise"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isernia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-isernia-small",
+      "type": "registry:component",
+      "title": "Isernia (small)",
+      "description": "Isernia (small) (Molise): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Molise"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isernia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-biella",
+      "type": "registry:component",
+      "title": "Biella",
+      "description": "Biella (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/biella-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-biella-small",
+      "type": "registry:component",
+      "title": "Biella (small)",
+      "description": "Biella (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/biella-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lecco",
+      "type": "registry:component",
+      "title": "Lecco",
+      "description": "Lecco (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lecco-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lecco-small",
+      "type": "registry:component",
+      "title": "Lecco (small)",
+      "description": "Lecco (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lecco-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lodi",
+      "type": "registry:component",
+      "title": "Lodi",
+      "description": "Lodi (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lodi-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-lodi-small",
+      "type": "registry:component",
+      "title": "Lodi (small)",
+      "description": "Lodi (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/lodi-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rimini",
+      "type": "registry:component",
+      "title": "Rimini",
+      "description": "Rimini (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rimini-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-rimini-small",
+      "type": "registry:component",
+      "title": "Rimini (small)",
+      "description": "Rimini (small) (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Emilia-Romagna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/rimini-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-prato",
+      "type": "registry:component",
+      "title": "Prato",
+      "description": "Prato (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/prato-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-prato-small",
+      "type": "registry:component",
+      "title": "Prato (small)",
+      "description": "Prato (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/prato-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-crotone",
+      "type": "registry:component",
+      "title": "Crotone",
+      "description": "Crotone (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/crotone-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-crotone-small",
+      "type": "registry:component",
+      "title": "Crotone (small)",
+      "description": "Crotone (small) (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/crotone-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vibo-valentia",
+      "type": "registry:component",
+      "title": "Vibo Valentia",
+      "description": "Vibo Valentia (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vibo-valentia-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-vibo-valentia-small",
+      "type": "registry:component",
+      "title": "Vibo Valentia (small)",
+      "description": "Vibo Valentia (small) (Calabria): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Calabria"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/vibo-valentia-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-verbano-cusio-ossola",
+      "type": "registry:component",
+      "title": "Verbano-Cusio-Ossola",
+      "description": "Verbano-Cusio-Ossola (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/verbano-cusio-ossola-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-verbano-cusio-ossola-small",
+      "type": "registry:component",
+      "title": "Verbano-Cusio-Ossola (small)",
+      "description": "Verbano-Cusio-Ossola (small) (Piemonte): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Piemonte"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/verbano-cusio-ossola-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-monza-e-della-brianza",
+      "type": "registry:component",
+      "title": "Monza e della Brianza",
+      "description": "Monza e della Brianza (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/monza-e-della-brianza-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-monza-e-della-brianza-small",
+      "type": "registry:component",
+      "title": "Monza e della Brianza (small)",
+      "description": "Monza e della Brianza (small) (Lombardia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Lombardia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/monza-e-della-brianza-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-fermo",
+      "type": "registry:component",
+      "title": "Fermo",
+      "description": "Fermo (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fermo-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-fermo-small",
+      "type": "registry:component",
+      "title": "Fermo (small)",
+      "description": "Fermo (small) (Marche): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Marche"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fermo-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-barletta-andria-trani",
+      "type": "registry:component",
+      "title": "Barletta-Andria-Trani",
+      "description": "Barletta-Andria-Trani (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/barletta-andria-trani-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-barletta-andria-trani-small",
+      "type": "registry:component",
+      "title": "Barletta-Andria-Trani (small)",
+      "description": "Barletta-Andria-Trani (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/barletta-andria-trani-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sassari",
+      "type": "registry:component",
+      "title": "Sassari",
+      "description": "Sassari (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sassari-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sassari-small",
+      "type": "registry:component",
+      "title": "Sassari (small)",
+      "description": "Sassari (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sassari-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-gallura-nord-est-sardegna",
+      "type": "registry:component",
+      "title": "Gallura Nord-Est Sardegna",
+      "description": "Gallura Nord-Est Sardegna (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/gallura-nord-est-sardegna-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-gallura-nord-est-sardegna-small",
+      "type": "registry:component",
+      "title": "Gallura Nord-Est Sardegna (small)",
+      "description": "Gallura Nord-Est Sardegna (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/gallura-nord-est-sardegna-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-nuoro",
+      "type": "registry:component",
+      "title": "Nuoro",
+      "description": "Nuoro (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nuoro-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-nuoro-small",
+      "type": "registry:component",
+      "title": "Nuoro (small)",
+      "description": "Nuoro (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/nuoro-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-oristano",
+      "type": "registry:component",
+      "title": "Oristano",
+      "description": "Oristano (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/oristano-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-oristano-small",
+      "type": "registry:component",
+      "title": "Oristano (small)",
+      "description": "Oristano (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/oristano-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ogliastra",
+      "type": "registry:component",
+      "title": "Ogliastra",
+      "description": "Ogliastra (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ogliastra-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-ogliastra-small",
+      "type": "registry:component",
+      "title": "Ogliastra (small)",
+      "description": "Ogliastra (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ogliastra-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-medio-campidano",
+      "type": "registry:component",
+      "title": "Medio Campidano",
+      "description": "Medio Campidano (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/medio-campidano-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-medio-campidano-small",
+      "type": "registry:component",
+      "title": "Medio Campidano (small)",
+      "description": "Medio Campidano (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/medio-campidano-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cagliari",
+      "type": "registry:component",
+      "title": "Cagliari",
+      "description": "Cagliari (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cagliari-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-cagliari-small",
+      "type": "registry:component",
+      "title": "Cagliari (small)",
+      "description": "Cagliari (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/cagliari-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sulcis-iglesiente",
+      "type": "registry:component",
+      "title": "Sulcis Iglesiente",
+      "description": "Sulcis Iglesiente (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sulcis-iglesiente-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "province-sulcis-iglesiente-small",
+      "type": "registry:component",
+      "title": "Sulcis Iglesiente (small)",
+      "description": "Sulcis Iglesiente (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "province",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sulcis-iglesiente-small-province.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-elba",
+      "type": "registry:component",
+      "title": "Isola d'Elba",
+      "description": "Isola d'Elba (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/elba-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-elba-small",
+      "type": "registry:component",
+      "title": "Isola d'Elba (small)",
+      "description": "Isola d'Elba (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/elba-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-arcipelago-toscano",
+      "type": "registry:component",
+      "title": "Arcipelago Toscano",
+      "description": "Arcipelago Toscano (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/arcipelago-toscano-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-arcipelago-toscano-small",
+      "type": "registry:component",
+      "title": "Arcipelago Toscano (small)",
+      "description": "Arcipelago Toscano (small) (Toscana): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Toscana"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/arcipelago-toscano-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-ischia",
+      "type": "registry:component",
+      "title": "Ischia",
+      "description": "Ischia (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ischia-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-ischia-small",
+      "type": "registry:component",
+      "title": "Ischia (small)",
+      "description": "Ischia (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ischia-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-capri",
+      "type": "registry:component",
+      "title": "Capri",
+      "description": "Capri (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/capri-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-capri-small",
+      "type": "registry:component",
+      "title": "Capri (small)",
+      "description": "Capri (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/capri-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-procida",
+      "type": "registry:component",
+      "title": "Procida",
+      "description": "Procida (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/procida-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-procida-small",
+      "type": "registry:component",
+      "title": "Procida (small)",
+      "description": "Procida (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/procida-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-flegree",
+      "type": "registry:component",
+      "title": "Isole Flegree",
+      "description": "Isole Flegree (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-flegree-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-flegree-small",
+      "type": "registry:component",
+      "title": "Isole Flegree (small)",
+      "description": "Isole Flegree (small) (Campania): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Campania"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-flegree-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-eolie",
+      "type": "registry:component",
+      "title": "Isole Eolie",
+      "description": "Isole Eolie (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-eolie-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-eolie-small",
+      "type": "registry:component",
+      "title": "Isole Eolie (small)",
+      "description": "Isole Eolie (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-eolie-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-egadi",
+      "type": "registry:component",
+      "title": "Isole Egadi",
+      "description": "Isole Egadi (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-egadi-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-egadi-small",
+      "type": "registry:component",
+      "title": "Isole Egadi (small)",
+      "description": "Isole Egadi (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-egadi-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-pelagie",
+      "type": "registry:component",
+      "title": "Isole Pelagie",
+      "description": "Isole Pelagie (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-pelagie-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-pelagie-small",
+      "type": "registry:component",
+      "title": "Isole Pelagie (small)",
+      "description": "Isole Pelagie (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-pelagie-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-pantelleria",
+      "type": "registry:component",
+      "title": "Pantelleria",
+      "description": "Pantelleria (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pantelleria-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-pantelleria-small",
+      "type": "registry:component",
+      "title": "Pantelleria (small)",
+      "description": "Pantelleria (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pantelleria-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-ustica",
+      "type": "registry:component",
+      "title": "Ustica",
+      "description": "Ustica (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ustica-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-ustica-small",
+      "type": "registry:component",
+      "title": "Ustica (small)",
+      "description": "Ustica (small) (Sicilia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sicilia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ustica-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-pontine",
+      "type": "registry:component",
+      "title": "Isole Pontine",
+      "description": "Isole Pontine (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-pontine-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-pontine-small",
+      "type": "registry:component",
+      "title": "Isole Pontine (small)",
+      "description": "Isole Pontine (small) (Lazio): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Lazio"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-pontine-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-tremiti",
+      "type": "registry:component",
+      "title": "Isole Tremiti",
+      "description": "Isole Tremiti (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-tremiti-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-isole-tremiti-small",
+      "type": "registry:component",
+      "title": "Isole Tremiti (small)",
+      "description": "Isole Tremiti (small) (Puglia): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Puglia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/isole-tremiti-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-la-maddalena",
+      "type": "registry:component",
+      "title": "Arcipelago della Maddalena",
+      "description": "Arcipelago della Maddalena (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/la-maddalena-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-la-maddalena-small",
+      "type": "registry:component",
+      "title": "Arcipelago della Maddalena (small)",
+      "description": "Arcipelago della Maddalena (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/la-maddalena-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-sant-antioco",
+      "type": "registry:component",
+      "title": "Sant'Antioco",
+      "description": "Sant'Antioco (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sant-antioco-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-sant-antioco-small",
+      "type": "registry:component",
+      "title": "Sant'Antioco (small)",
+      "description": "Sant'Antioco (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sant-antioco-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-san-pietro",
+      "type": "registry:component",
+      "title": "Isola di San Pietro",
+      "description": "Isola di San Pietro (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/san-pietro-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-san-pietro-small",
+      "type": "registry:component",
+      "title": "Isola di San Pietro (small)",
+      "description": "Isola di San Pietro (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/san-pietro-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-asinara",
+      "type": "registry:component",
+      "title": "Asinara",
+      "description": "Asinara (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/asinara-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "island-asinara-small",
+      "type": "registry:component",
+      "title": "Asinara (small)",
+      "description": "Asinara (small) (Sardegna): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "island",
+        "Sardegna"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/asinara-small-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "italy",
+      "type": "registry:component",
+      "title": "Italia",
+      "description": "Italia (Mappa nazionale): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "italy",
+        "Mappa nazionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/italy-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "italy-small",
+      "type": "registry:component",
+      "title": "Italia (small)",
+      "description": "Italia (small) (Mappa nazionale): SVG React component. CC-BY-4.0.",
+      "categories": [
+        "italy",
+        "Mappa nazionale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/italy-small-map.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

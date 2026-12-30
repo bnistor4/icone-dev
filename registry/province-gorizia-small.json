@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-gorizia-small",
+  "type": "registry:component",
+  "title": "Gorizia (small)",
+  "description": "Gorizia (small) (Friuli-Venezia Giulia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Friuli-Venezia Giulia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/gorizia-small-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function GoriziaSmallProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Gorizia\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Gorizia</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed. Small variant: outlines further simplified, rounded and compacted.</metadata>\n      <path id=\"province-031\" data-name=\"Gorizia\" data-istat-code=\"031\" d=\"M77.9 61.5Q78.7 64.7 77.8 65.5L75.9 67.3Q75 68.2 75.1 69.3L75.5 71.8Q75.7 72.9 74.3 72L71.3 69.9Q69.9 68.9 69.1 69.3L67.6 70.2Q66.8 70.6 66.2 73.3L64.7 79.1Q64.1 81.8 65.6 83.1L68.8 85.9Q70.3 87.2 66.6 88.5L58.6 91.3Q55 92.6 53 94.3L48.8 97.8Q46.9 99.5 43.7 99.3L36.7 99Q33.5 98.9 28.8 96.3L18.6 90.7Q13.9 88.2 14.1 85.8L14.5 80.7Q14.7 78.4 20.6 80.4L33.5 84.7Q39.5 86.7 42.6 85.2L49.2 82.2Q52.3 80.7 50.8 80.1L47.5 78.7Q46 78.1 47 76.3L48.9 72.4Q49.9 70.6 48.5 66.1L45.7 56.3Q44.4 51.7 44.9 50.8L46.1 48.8Q46.7 47.9 45.3 45.2L42.4 39.4Q41.1 36.7 43.3 33.9L48 27.9Q50.2 25.1 50 24.1L49.5 21.9Q49.2 21 50.5 19.7L53.4 16.9Q54.7 15.6 54.4 14.9L53.8 13.2Q53.6 12.4 55.2 9.4L58.7 3Q60.3 0 60.8 1.2L61.7 3.9Q62.1 5.1 60.8 6.8L57.8 10.4Q56.5 12 58.8 14.5L63.7 19.9Q66 22.4 67.9 22.3L71.8 22Q73.6 21.9 74.7 20.6L77.1 17.8Q78.2 16.5 80.3 16.9L85 17.9Q87.2 18.4 86.9 21.5L86.4 28.1Q86.1 31.2 83.5 36.1L77.8 46.6Q75.2 51.5 76 54.6Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-ascoli-piceno",
+  "type": "registry:component",
+  "title": "Ascoli Piceno",
+  "description": "Ascoli Piceno (Marche): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Marche"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ascoli-piceno-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function AscoliPicenoProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"339.2 414.3 248.3 183.7\" role=\"img\" aria-label=\"Ascoli Piceno\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Ascoli Piceno</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-044\" data-name=\"Ascoli Piceno\" data-istat-code=\"044\" d=\"M563.2 422L559.3 423.2L544.2 423.4L541.5 416.3L519.8 425.2L512.3 430.7L505.1 433.5L498.4 433.3L498.8 437.4L493.8 435.5L489.6 437.8L486.3 442.3L479.1 448L472.4 448L467.8 456.4L463 458L451.9 456.1L446.6 458.5L438.6 459.9L433.5 466L428.2 468.5L417.5 463.6L414.5 466.6L409.5 467.9L410.4 473.5L409.7 479.4L415.6 485.3L411.8 492.8L405.3 496.7L406.7 501.2L401.8 500L398.3 492.4L389.6 490.8L387.1 488.8L375.3 487.2L372.1 493.2L365 494.9L364.5 498.7L358.9 502.3L356.4 509.2L356.7 513.4L361 522L363.4 534.1L366.3 540.9L361.9 549.6L360.2 559.2L354.9 557.1L350.3 557.6L347.7 561L343.3 561.8L344.5 568.2L341.2 574.8L358 578.2L362.9 580.3L366.5 571.8L374.4 572.6L377.3 576.6L384.6 579.5L392.5 589.5L397.9 592.9L402.3 592.9L408.3 596L411.3 595.2L421.3 587.3L425.6 589.2L424.8 582.2L425.8 578.6L429.6 574.7L439.7 575.5L443.5 573.4L447 567.1L446.5 558.2L448.6 553.2L452.1 548.3L455.7 546.3L457.4 536.7L461 537.1L463.6 541.9L469.1 543.7L476.2 541.4L479.3 541.5L485.9 537.7L493.2 543.1L500.4 541.2L505.7 537.2L512.6 534.1L516.5 524.6L516.3 521.3L521.8 518.9L537.8 517.2L546.3 513.8L551.9 508.9L559.3 506.4L565.5 505.7L573.7 502.3L585.5 501.1L577.8 481.5L576.1 474L573.9 469.1L567.5 443.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

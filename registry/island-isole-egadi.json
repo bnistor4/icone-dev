@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-isole-egadi",
+  "type": "registry:component",
+  "title": "Isole Egadi",
+  "description": "Isole Egadi (Sicilia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sicilia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isole-egadi-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function IsoleEgadiIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 596 219.6\" role=\"img\" aria-label=\"Isole Egadi\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Isole Egadi</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-isole-egadi\" data-name=\"Isole Egadi\" d=\"M405.4 209.4L406.5 209.1L406.5 208.2L405.2 207L404.7 207.6L404.6 208.6L404.6 209.1ZM393.5 203.2L392.9 202.8L391.4 204.5L391.2 205.7L391.6 205.9L393.8 204.3L393.8 203.4ZM410.6 200.6L409.9 201L408.3 202.9L408.4 204.2L408.8 204.8L410.7 205.6L411.7 205.4L413.7 203.5L411.2 200.8ZM419.7 126.4L419.5 126L418.5 126.7L410.2 135.9L401.6 144.6L392.5 150.3L387.2 150.6L387 148.6L385.7 147.1L379.8 144.9L377.9 144.9L375.4 146.2L374.8 146.8L368 161.1L368.4 164.7L377 175.1L377.1 186.4L378.5 190.7L380.1 194.3L387.4 201.3L389.3 202.3L420.8 194.8L438.3 195L440.1 197.2L445.4 193.9L463 193.9L470.2 202L483 217.4L493.7 219.3L505.3 219.6L507.2 216.3L512.4 196.4L510.3 189L507.6 186.8L506 186.1L498.7 188.4L490.5 183.1L486.2 179.2L481.6 172.8L481.2 171.6L481.3 168.4L480.6 166.3L473.5 162.2L463.5 163.4L450.7 167.5L446.9 171.6L441.7 172.4L433 163L431 158.3L424 137.7L422.2 136.1L420.1 132.2L419.6 129ZM55.9 55.5L54.3 55.7L53 60.5L52 61.2L37.7 59.6L29.9 57.8L18.8 56L6.3 55.9L4 59.7L5 65.3L5.5 66.1L6.5 66.6L7.4 66.3L8.6 64.5L10.6 62.4L11.5 62.8L12.2 64.3L18.1 81.4L24.6 99.1L29 118.2L36.1 127L43.4 131.2L74.4 138.1L85.4 145.2L91.7 144L97.9 141.5L98.3 139.1L97.4 138.3L91.9 138.6L88.7 137.9L85.9 136.8L83.7 135.1L83.2 134.3L77.6 115.1L67.2 98L58 81.5L53.6 65.3L56.6 61.4L57.5 61L58.4 59L58.3 56.5ZM448.8 67.1L448.6 67.5L449.1 68.6L450.5 69L451.6 68.6L450.3 67.5ZM592.7 61.7L591.2 61.6L591 64.1L593.3 65.6L594.7 65.9L596 62.8L595.5 62.4ZM581.4 65.9L577.6 61L573.8 57.5L572.9 57.3L576.1 61.9L579 64.9L580.1 65.9ZM460.6 4.5L460.1 4.1L457.3 4L456.7 4.8L451.7 23.9L450.4 26L446.5 26.9L444.4 26.3L440.5 28.9L437.6 40.6L438.3 44L442.5 54.3L448.2 63.6L452.1 67.6L464.4 71.5L466.4 70.3L484 63.8L485.6 56.9L484.1 51.7L480.8 48.4L470.1 35Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

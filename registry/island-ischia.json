@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-ischia",
+  "type": "registry:component",
+  "title": "Ischia",
+  "description": "Ischia (Campania): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Campania"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/ischia-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function IschiaIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 596 452.9\" role=\"img\" aria-label=\"Ischia\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Ischia</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-ischia\" data-name=\"Ischia\" d=\"M538 377.4L541 365L560.3 351.6L575.2 355.6L578.9 357.8L585.2 354.6L593.1 344.4L596 309.5L591.4 291.5L579.1 274L573.2 207.1L543.1 147.2L494.2 117.3L468.5 103.7L450.1 101.8L418.1 108.1L412 106.6L400.8 98.5L379.3 75.7L297.4 88.5L257.6 75.6L240.4 72.9L211.4 63.3L176.9 37.7L175.5 27.5L169.6 17.4L148 15.6L138 18.1L136.3 19.2L132.8 32.8L112.5 7.5L105.3 4L99.4 4.2L76.1 13.4L57.6 25.1L53.2 29.7L55.7 37L68.3 56.7L87.9 63L87.7 70.9L85.4 81.2L70.3 128.4L60.7 145L44.7 161.2L38.7 163.8L31.9 164L25.1 159.9L27.1 148.8L15.2 168.3L16 196.5L20 212.8L38 238.3L42.5 250.1L50.2 291.1L50.1 305.3L45.6 321.2L41.1 321.9L4 359.5L110.4 441.3L127.8 440.5L146.3 434L156.3 428.2L186.3 426.1L205 434.1L214.1 446.1L214.5 449.4L222.7 452.9L236.4 427.8L246.1 420.2L254 418.1L280.7 417.3L301.5 419.9L330.1 426.6L363 445.7L378.1 444.6L396.5 429.9L417.1 410.7L422 401.7L426.1 398.1L447.6 385.2L465.2 381.7L505.4 394.4L529.9 414.5L533.6 422.2L537.5 423.3L545.5 407.8L547.9 395.6L543.2 384.4Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

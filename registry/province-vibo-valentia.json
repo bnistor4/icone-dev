@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-vibo-valentia",
+  "type": "registry:component",
+  "title": "Vibo Valentia",
+  "description": "Vibo Valentia (Calabria): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Calabria"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/vibo-valentia-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function ViboValentiaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"42.7 354 129.3 108.4\" role=\"img\" aria-label=\"Vibo Valentia\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Vibo Valentia</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-102\" data-name=\"Vibo Valentia\" data-istat-code=\"102\" d=\"M167.7 427.7L170 423.7L169.3 419.9L166.8 418.7L167.2 417.2L165.2 415.7L160.2 415.3L158.2 413.8L157.6 412L158.6 409.9L154.7 407.3L150.9 406.8L148.9 404.8L152.3 400.1L152.1 397.4L148.3 394.9L150.6 392.2L150.8 389L153 387.1L151.2 383.3L153.1 379.9L156.2 379.1L157.3 376.5L155.7 371L154.4 368L155.2 366.5L150.2 363.1L148 362.9L146.7 360.9L142 356.8L138.8 356L137.5 358.4L138.4 364.6L135.8 363.6L133 360.4L128.5 359.4L124.8 359.6L122.5 367L119.7 374.1L118.2 376.5L113.3 379.7L111.7 381.8L107.7 384.7L105.4 384.2L102.7 385.8L98.3 384.8L91.4 382.3L87.3 381.6L83 382.7L77.8 382.9L75 385L72.6 388.9L69.8 391.4L65.4 392.3L62.1 394L58.8 394.3L53.1 397.1L49.3 399.7L46.6 403.6L44.7 409.4L45.3 410.9L48.3 412L52.7 416.9L58.7 421.9L60 424.4L62.9 427.4L65.9 428.8L66 433.5L63.8 440.3L69.6 438.4L71.2 435.8L72.6 435.3L81.6 437.6L84.8 434.3L88.5 433.4L91.1 430L94.7 428.7L96 425.8L97.4 425.8L100.9 429.3L101.7 431.3L103.8 430.8L105.5 432.3L108.3 432.6L113.7 437.6L117.9 439.4L120.7 442.6L124.4 442.9L129 441.8L133.2 446.2L135.8 451.4L136.4 454.1L135.8 456.4L138.4 457.9L141.3 458.3L142.5 460L148.5 459.9L153.8 460.4L157.2 459.5L159.1 457L161.8 456.9L159.8 451L161 448.4L157.7 446.5L154.5 443.3L152.3 437.8L153.2 435.9L152.9 432.8L155.2 430.6L155.2 427.7L156.9 425.2L159.6 424.4L162 422.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-procida",
+  "type": "registry:component",
+  "title": "Procida",
+  "description": "Procida (Campania): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Campania"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/procida-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function ProcidaIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"2 2 596 531\" role=\"img\" aria-label=\"Procida\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Procida</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified.</metadata>\n      <path id=\"island-procida\" data-name=\"Procida\" d=\"M373.1 51.9L348.4 10.1L338.4 4L256 30.1L236.5 162.8L249.9 184.4L251.2 193.6L239.1 227.8L200.3 309.1L155.8 391.5L147.7 391.1L63.2 362.6L51.8 369.1L27.3 398.7L4 466.4L38.1 501.4L79.2 513.6L100.7 516L96.4 485.6L89.3 462.8L143.6 401.6L222.4 375.9L248.5 457.9L261.4 482.8L286.7 507.6L298.4 514.6L344.1 530.7L351.6 531L355.9 527.6L336.8 490.6L315.5 468.4L305.7 447.4L295.9 401.7L298.5 371.9L318.1 355.7L336.1 345.1L380.6 328.9L387.1 246.8L397.2 227.3L421.3 198.8L476.7 162.6L502.7 153.9L531.7 151.8L536.4 157.4L541.1 206.6L544.8 207.8L585.9 165.7L596 143.3L595 107.2L583.4 93.3L558.9 72.3L516 77.6L416 74.5L393.9 68.1Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}
