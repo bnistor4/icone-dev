@@ -227,6 +227,7 @@ export function ColorPicker({ color, presets, compact = false, defaultColor = ''
       <div className="picker-presets">{presets.map(swatch)}</div>
       <button className="picker-trigger" ref={trigger} type="button" aria-label="Colore personalizzato"
         aria-expanded={open} aria-haspopup="dialog" aria-controls={open ? id : undefined}
+        data-custom-selected={compact && !presets.includes(color) ? '' : undefined}
         onClick={() => open ? close() : setOpen(true)}>
         <span className="picker-indicator" aria-hidden="true" />
         {!compact && <>
