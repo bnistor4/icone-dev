@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/dnaswitch-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). DNAswitch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://wwwassets.unipd.it/sites/default/files/images/DNAswitch_0_0.png\nexport function DnaswitchLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/dnaswitch.png\"} alt={\"DNAswitch\"} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). DNAswitch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://wwwassets.unipd.it/sites/default/files/images/DNAswitch_0_0.png\nexport function DnaswitchLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/dnaswitch.png\"} alt={\"DNAswitch\"} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). DNAswitch logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://wwwassets.unipd.it/sites/default/files/images/DNAswitch_0_0.png",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/dnaswitch.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/dnaswitch.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/dnaswitch.png"
   }
 }

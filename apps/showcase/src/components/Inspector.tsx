@@ -134,7 +134,7 @@ function VectorInspector({ asset, appearance, official, toast, onFeedback, onClo
   const geometryLicense = provenance && geometryLicenses[provenance.geometryLicense]
   const guidelines = brand?.guidelines
   const minWidthNote = brand?.minWidth === undefined ? null : `Larghezza minima consigliata: ${brand.minWidth}px`
-  const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${asset.kind}-${asset.name}.json`
+  const command = `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/${asset.kind}-${asset.name}.json`
   const prompt = [
     `Integra «${asset.title}» (${brand ? 'brand' : 'icona'}) nel progetto con le impostazioni seguenti.`,
     `Registry shadcn: ${command}`,

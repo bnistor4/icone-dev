@@ -21,7 +21,7 @@ describe('request URLs', () => {
       kind: 'icon', name: ' Caffè & città? ', category: 'Food & DOP', description: 'Prima riga\nSeconda riga',
       reference: 'https://example.org/?a=1&b=2',
     }))
-    expect(link.origin + link.pathname).toBe('https://github.com/bnistor4/italia-svg/issues/new')
+    expect(link.origin + link.pathname).toBe('https://github.com/bnistor4/icone-dev/issues/new')
     expect(Object.fromEntries(link.searchParams)).toEqual({
       template: 'new-icon.yml', title: '[Icona] Caffè & città?', name: 'Caffè & città?', category: 'Food & DOP',
       description: 'Prima riga\nSeconda riga', reference: 'https://example.org/?a=1&b=2',
@@ -129,7 +129,7 @@ describe('showcase requests', () => {
     fireEvent.change(dialog.getByLabelText(/^Icone di esempio/), { target: { value: 'Vetraio' } })
     await user.click(submit)
     expect(open).toHaveBeenCalledExactlyOnceWith(
-      'https://github.com/bnistor4/italia-svg/issues/new?template=new-category.yml&title=%5BCategoria%5D+Mestieri&name=Mestieri&examples=Vetraio',
+      'https://github.com/bnistor4/icone-dev/issues/new?template=new-category.yml&title=%5BCategoria%5D+Mestieri&name=Mestieri&examples=Vetraio',
       '_blank', 'noopener,noreferrer',
     )
     expect(dialog.getByRole('status').textContent).toBe('Continua su GitHub per inviare la richiesta.')

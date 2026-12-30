@@ -21,8 +21,8 @@ import {
   regionLicense,
 } from '../packages/mcp/dist/index.js'
 
-const HOMEPAGE = 'https://github.com/bnistor4/italia-svg'
-const RAW = 'https://raw.githubusercontent.com/bnistor4/italia-svg/main'
+const HOMEPAGE = 'https://github.com/bnistor4/icone-dev'
+const RAW = 'https://raw.githubusercontent.com/bnistor4/icone-dev/main'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const out = resolve(process.argv[2] ?? root)
