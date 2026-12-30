@@ -174,7 +174,7 @@ describe('SEO build output', () => {
       expect(html).toContain('href="../svg/icons/flag.svg"')
       expect(html).toContain('Pantone 17-6153 TCX')
       expect(html).toContain('registry/icon-flag.json')
-      expect(html).toMatch(/<p>[^<]*icon-flag[^<]*24×24[^<]*currentColor[^<]*3:2[^<]*<\/p>\s*<div class="snippet"><pre><code>npx shadcn/)
+      expect(html).toMatch(/<p>[^<]*icon-flag[^<]*24×24[^<]*currentColor[^<]*3:2[^<]*<\/p>\s*<div class="snippet"><pre tabindex="0"><code>npx shadcn/)
     }
   })
 
@@ -286,6 +286,7 @@ describe('Collection page design and controls', () => {
       expect(snippets.length).toBeGreaterThan(0)
       expect(page.querySelectorAll('.snippet button.copy')).toHaveLength(snippets.length)
       for (const code of snippets) {
+        expect(code.parentElement?.tabIndex).toBe(0)
         expect(code.closest('.snippet')?.querySelector('.copy')?.textContent).toBe(page.documentElement.lang === 'en' ? 'Copy' : 'Copia')
       }
     }

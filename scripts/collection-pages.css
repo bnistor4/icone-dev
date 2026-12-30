@@ -115,6 +115,5 @@ section > p { color: var(--ink-2); }
   .hero-split { grid-template-columns: minmax(0, 1fr); }
   .button, .theme-switch { min-height: 40px; }
   .theme-switch span { height: 32px; }
-  .snippet pre, .snippet .copy { grid-column: 1 / -1; }
-  .snippet .copy { justify-self: end; }
+  .snippet pre { align-self: stretch; overflow-x: auto; white-space: pre; }
 }

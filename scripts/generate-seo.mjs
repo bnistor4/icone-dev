@@ -286,7 +286,7 @@ const strings = {
 }
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
-const snippet = (code, { copy, copied, failed }) => `<div class="snippet"><pre><code>${escape(code)}</code></pre><button type="button" class="button copy" data-copied="${copied}" data-failed="${failed}" hidden>${copy}</button><span class="copy-status" role="status"></span></div>`
+const snippet = (code, { copy, copied, failed }) => `<div class="snippet"><pre tabindex="0"><code>${escape(code)}</code></pre><button type="button" class="button copy" data-copied="${copied}" data-failed="${failed}" hidden>${copy}</button><span class="copy-status" role="status"></span></div>`
 const action = (href, label, { primary = false, download = false } = {}) => `<a class="button${primary ? ' primary' : ''}" href="${href}"${download ? ' download' : ''}>${escape(label)}</a>`
 const actions = (...links) => `<div class="actions">${links.join('')}</div>`
 const related = (heading, links) => `<section><h2>${escape(heading)}</h2>\n<nav class="actions" aria-label="${escape(heading)}">${links.join('')}</nav></section>`
