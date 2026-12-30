@@ -38,7 +38,7 @@ export function Sidebar({ open, tab, vertical, counts, viewCounts, onJump, onSel
       <nav className="sidebar-section" aria-label="Sezioni">
         <div className="eyebrow">Vista</div>
         {views.map(([id, label, icon]) => (
-          <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => onJump(id)}>
+          <button key={id} type="button" aria-current={tab === id && (id !== 'all' || !vertical) ? 'page' : undefined} onClick={() => onJump(id)}>
             {glyph(icon)}{label}{id !== 'kits' && <> <span className="count">{viewCounts[id]}</span></>}
           </button>
         ))}

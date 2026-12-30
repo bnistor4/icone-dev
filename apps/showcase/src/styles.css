@@ -115,10 +115,16 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   background: transparent; border: 0; border-radius: var(--radius-control); padding: 7px 10px; font-weight: 600;
 }
 .categories button:hover, .tabs button:hover, .format-tabs button:not([aria-pressed='true']):hover { background: var(--hover-fill); }
-.categories button[aria-current='page'] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
-.categories button[aria-current='page']:hover { background: var(--accent-hover); }
-.categories button[aria-current='page'] .count { background: var(--accent-ink); color: var(--accent); }
 .categories button[aria-pressed='true'] { background: var(--surface-2); color: var(--ink); font-weight: 700; }
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']) {
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
+}
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']):hover {
+  background: var(--accent-hover);
+}
+:is(.categories button[aria-current='page'], .categories:not(:has([aria-current='page'])) button[aria-pressed='true']) .count {
+  background: var(--accent-ink); color: var(--accent);
+}
 .workspace { min-width: 0; padding: 20px 26px 0; }
 .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; }
 .hero h1 { font-size: var(--text-3xl); }
