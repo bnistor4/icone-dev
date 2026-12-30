@@ -18,6 +18,10 @@
   "docs": "Public domain. TEP Parma logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TEP_Trasporti_Pubblici_Parma_-_logo_blue_(Italy).svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "TEP Parma logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TEP_Trasporti_Pubblici_Parma_-_logo_blue_(Italy).svg"
+    "attribution": "TEP Parma logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:TEP_Trasporti_Pubblici_Parma_-_logo_blue_(Italy).svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:TEP_Trasporti_Pubblici_Parma_-_logo_blue_(Italy).svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

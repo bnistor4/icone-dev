@@ -18,6 +18,10 @@
   "docs": "Public domain. Bianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bianchi_wordmark.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Bianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bianchi_wordmark.svg"
+    "attribution": "Bianchi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Bianchi_wordmark.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Bianchi_wordmark.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

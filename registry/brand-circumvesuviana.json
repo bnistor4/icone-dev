@@ -18,6 +18,10 @@
   "docs": "Public domain. Circumvesuviana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Circumvesuviana.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Circumvesuviana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Circumvesuviana.svg"
+    "attribution": "Circumvesuviana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Logo_Circumvesuviana.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Circumvesuviana.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

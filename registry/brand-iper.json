@@ -18,6 +18,10 @@
   "docs": "Public domain. Iper La grande i logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Iper_La_grande_I_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Iper La grande i logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Iper_La_grande_I_Logo.svg"
+    "attribution": "Iper La grande i logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Iper_La_grande_I_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Iper_La_grande_I_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

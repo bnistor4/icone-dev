@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-teamsystem",
+  "type": "registry:component",
+  "title": "TeamSystem",
+  "description": "TeamSystem (Tech): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/teamsystem-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). TeamSystem logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.teamsystem.com/il-gruppo/#logo-mobile\nexport function TeamsystemLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>TeamSystem</title>\n      <g transform=\"translate(0 0.363636364) scale(0.727272727)\">\n      <path d=\"M20.382 25.032s.017-.037.093-.405c.064-.307.094-.561.094-.561l9.495 2.9s-.09.15-.262.388a8.045 8.045 0 0 1-.438.549l-8.982-2.87Z\" />\n      <path d=\"M0 7.635 11.075 9.13v1.09L0 9.008V7.635Z\" />\n      <path d=\"m0 17.85 11.075-.95v-.846L0 16.901v.95Z\" />\n      <path d=\"m1.278 26.285 9.941-4.158s.066.435.16.81c.087.343.178.594.178.594l-9.506 3.9s-.115-.138-.314-.42c-.318-.454-.46-.726-.46-.726Z\" />\n      <path d=\"M20.112 18.017s.092.449.143.737c.05.288 10.115-1.425 10.115-1.425l-.17-.826c-.053-.255-10.088 1.514-10.088 1.514Z\" />\n      <path d=\"M18.743 9.242s.074-.395.233-.83c.165-.452.312-.726.312-.726L29.61 11.23s-.04.117-.068.23c-.079.326-.088.61-.088.61l-10.71-2.828Z\" />\n      <path d=\"M14.115 9.644V4.147h-3.04V0h-2.12C3.038 0 0 2.283 0 7.234v1.012l11.431 1.398h2.684Z\" />\n      <path d=\"M11.075 9.692v-.048h.356L0 8.246V17.3l11.075-.781V9.692Z\" />\n      <path d=\"M17.796 26.283c-.401.064-1.237.143-1.736.143-2.904 0-4.172-1.453-4.68-3.488L1.737 27.01c1.71 2.44 4.548 3.975 7.909 4.543 0 0 6.19-1.43 8.15-5.271Z\" />\n      <path d=\"M11.075 19.95v-3.431L0 17.3v3.888c0 2.307.637 4.252 1.737 5.823l9.643-4.073c-.227-.904-.305-1.93-.305-2.988Z\" />\n      <path d=\"M32.923 9.644V4.147h-7.106c-3.45 0-5.937 1.72-6.841 4.265l10.565 3.049c.344-1.397 1.588-1.84 3.382-1.817Z\" />\n      <path d=\"M29.514 13.196c-.101-.697-.087-1.27.027-1.735L18.976 8.412c-.416 1.169-.499 2.506-.183 3.932.503 2.324 1.022 4.145 1.38 5.979l10.11-1.422c-.364-1.775-.711-3.297-.77-3.705Z\" />\n      <path d=\"M20.475 24.627c-.604 2.984-2.891 5.372-7.067 6.892l.095.396c.354.017 1.367.049 3.52.049 4.818 0 10.278-1.159 12.78-4.61l-9.328-2.727Z\" />\n      <path d=\"M31.184 22.859c0-1.32-.461-3.823-.902-5.958l-10.109 1.422c.283 1.44.469 2.901.469 4.615 0 .584-.055 1.143-.167 1.69l9.327 2.727c.87-1.205 1.382-2.684 1.382-4.496Z\" />\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). TeamSystem logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.teamsystem.com/il-gruppo/#logo-mobile",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "TeamSystem logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.teamsystem.com/il-gruppo/#logo-mobile",
+    "provider": "Official brand asset",
+    "source": "https://www.teamsystem.com/il-gruppo/#logo-mobile",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}

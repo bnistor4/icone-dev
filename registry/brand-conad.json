@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-conad",
+  "type": "registry:component",
+  "title": "Conad",
+  "description": "Conad (GDO): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "GDO"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/conad-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Conad logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.conad.it/assets/logos/conad_logo_rosso.svg\nexport function ConadLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Conad</title>\n      <g transform=\"translate(0 7.91666667) scale(0.166666667)\">\n      <g>\n      <g>\n      <g>\n      <path d=\"M12.1,24.5c0,2.7,2.1,4.9,4.8,4.9c2.6,0,4.8-2.2,4.8-4.9c0-2.7-2.1-4.9-4.8-4.9     C14.2,19.6,12.1,21.8,12.1,24.5z M12.1,34.2c0-0.9,0.1-1.5,0.6-2.4c-1.3,2.3-4.2,3-6.5,1.7c-2.3-1.3-3.1-4.3-1.7-6.7     c0.8-1.4,1.9-2.3,3.6-2.5c-0.8-0.1-1.3-0.3-1.9-0.6c-2.3-1.3-3.1-4.3-1.7-6.7c1.3-2.3,4.2-3.1,6.5-1.8c0.7,0.4,1.2,0.9,1.7,1.6     c-0.4-0.8-0.6-1.5-0.6-2.3c0-2.7,2.1-4.9,4.8-4.9c2.6,0,4.8,2.2,4.8,4.9c0,0.8-0.1,1.4-0.5,2.2c0.5-0.8,0.9-1.2,1.6-1.6     c2.3-1.3,5.2-0.5,6.5,1.8c1.3,2.3,0.5,5.3-1.7,6.6c-0.6,0.4-1.2,0.6-2,0.6c0.8,0.1,1.4,0.3,2,0.7c2.3,1.3,3.1,4.3,1.7,6.6     c-1.3,2.3-4.2,3.1-6.5,1.8c-0.7-0.4-1.2-0.9-1.7-1.6c0.4,0.8,0.6,1.5,0.6,2.3c0,2.7-2.1,4.9-4.8,4.9     C14.2,39.1,12.1,36.9,12.1,34.2\" />\n      <path d=\"M58.9,24.4c0,2.9,1.6,5.3,4.5,5.3c2.9,0,4.3-2.4,4.3-5.3c0-2.9-1.4-5.3-4.3-5.3     C60.6,19.1,58.9,21.4,58.9,24.4z M52.9,24.5c0-5.9,4.7-10.8,10.5-10.8c5.8,0,10.5,4.8,10.5,10.8c0,5.9-4.7,10.8-10.5,10.8     C57.6,35.2,52.9,30.4,52.9,24.5\" />\n      <path d=\"M88.5,35.2l-7.4-10.8v5.9c1.8,0,1.8,0.9,1.8,0.9v4H74c0,0,0-3.2,0-4c0-0.9,1.8-0.9,1.8-0.9V18.4H74v-3.9     c0,0,0.1-0.9,1.8-0.9c1.7,0,5.3,0,5.3,0l7.4,11.1v-6.4h-1.8v-3.9c0,0,0-0.9,1.8-0.9c1.8,0,5.3,0,5.3,0s1.7,0,1.8,0.9     c0,0.9,0,3.9,0,3.9h-1.8v16.8H88.5\" />\n      <path d=\"M104.6,24.8h4.7l-2.3-5.7L104.6,24.8z M111.1,30.4l-0.5-1.1h-7.2c0,0-0.5,1.1-0.5,1.1c1.5,0,1.5,0.9,1.5,0.9     v4h-8.8v-4c0,0,0-0.9,1.5-0.9l5.3-11.9h-1.5v-3.8c0,0,0-0.9,1.8-0.9h7.4l7.1,16.7c0,0,1.5,0,1.5,0.9v4h-8.9v-4     C109.6,31.3,109.6,30.4,111.1,30.4\" fillRule=\"evenodd\" clipRule=\"evenodd\" />\n      <path d=\"M127,29.7h3.5c2.9,0,4.3-2.4,4.3-5.3c0-2.9-1.4-5.3-4.3-5.3H127V29.7z M120,35.3v-4c0-0.9,1.8-0.9,1.8-0.9     V18.4H120v-3.8c0-0.9,1.8-0.9,1.8-0.9h8.8c5.8,0,9.6,4.8,9.6,10.8c0,5.9-3.8,10.7-9.6,10.8H120\" fillRule=\"evenodd\" clipRule=\"evenodd\" />\n      <path d=\"M48.3,26.7c-0.8,1.7-2,3.1-4.2,3.1c-3.8,0-5.4-2.5-5.4-5.4c0-2.9,2-5.4,5.1-5.3c0,0,3,0,3.2,2.3h5.1     c0,0-0.1-5.5-0.1-6.4c0-0.8-0.8-0.8-0.8-0.8H47v0.7c-0.9-0.9-2.4-1-3.2-1c-5.8,0-10.5,4.7-10.5,10.7c0,6.4,4.7,10.9,10.5,10.9     c3.6,0,7.3-2.3,9.2-5.7L48.3,26.7\" />\n      </g>\n      </g>\n      </g>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). Conad logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.conad.it/assets/logos/conad_logo_rosso.svg",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "Conad logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.conad.it/assets/logos/conad_logo_rosso.svg",
+    "provider": "Official brand asset",
+    "source": "https://www.conad.it/assets/logos/conad_logo_rosso.svg",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}

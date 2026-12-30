@@ -18,6 +18,11 @@
   "docs": "Public domain. Nordica logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Nordica logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg"
+    "attribution": "Nordica logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Nordica_Logo_2017.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 56
   }
 }
