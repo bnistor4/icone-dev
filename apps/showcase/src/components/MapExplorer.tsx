@@ -1,7 +1,7 @@
-import { macroAreas, type MacroArea, type Region } from '@italia-svg/maps'
-import type { IslandMetadata } from '@italia-svg/maps/islands'
-import type { ProvinceMetadata } from '@italia-svg/maps/provinces'
-import { ItalyMap } from '@italia-svg/maps/react'
+import { macroAreas, type MacroArea, type Region } from '@icone-dev/maps'
+import type { IslandMetadata } from '@icone-dev/maps/islands'
+import type { ProvinceMetadata } from '@icone-dev/maps/provinces'
+import { ItalyMap } from '@icone-dev/maps/react'
 import { useId, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
@@ -123,7 +123,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
   return (
     <>
       <div className="section-head">
-        <h2 id="maps-title" tabIndex={-1}>{title}</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+        <h2 id="maps-title" tabIndex={-1}>{title}</h2><code>@icone-dev/maps</code><span className="meta">Componente React interattivo</span>
         {exploring && view.level === 'regions' && (
           <button className="button" type="button" aria-label={`Scarica ZIP mappe (${visibleRegions.length})`}
             disabled={visibleRegions.length === 0} onClick={onDownloadRegions}>Scarica ZIP ({visibleRegions.length})</button>

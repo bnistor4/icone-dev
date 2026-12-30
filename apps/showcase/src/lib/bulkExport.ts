@@ -1,5 +1,5 @@
-import { brandProvenance } from '@italia-svg/brands'
-import { regionSvg, type Region } from '@italia-svg/maps'
+import { brandProvenance } from '@icone-dev/brands'
+import { regionSvg, type Region } from '@icone-dev/maps'
 import brandNotice from '../../../../packages/brands/NOTICE.md?raw'
 import iconLicense from '../../../../packages/icons/LICENSE?raw'
 import mapNotice from '../../../../packages/maps/NOTICE.md?raw'

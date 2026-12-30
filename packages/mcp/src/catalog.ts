@@ -1,6 +1,6 @@
-import { brandProvenance, brands, rasterBrands, type BrandProvenance } from '@italia-svg/brands'
-import { icons } from '@italia-svg/icons'
-import { getRegion, macroAreas, regions, type EnrichedRegion } from '@italia-svg/maps'
+import { brandProvenance, brands, rasterBrands, type BrandProvenance } from '@icone-dev/brands'
+import { icons } from '@icone-dev/icons'
+import { getRegion, macroAreas, regions, type EnrichedRegion } from '@icone-dev/maps'
 import { islandAssets, provinceAssets } from './map-assets.js'
 import { normalize, rankSearch } from './search.js'
 

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { brands, rasterBrands } from '@italia-svg/brands'
-import { icons } from '@italia-svg/icons'
-import { getRegion, italySvg, macroAreaSvg, regions, regionSvg } from '@italia-svg/maps'
-import * as municipalityMaps from '@italia-svg/maps/municipalities'
-import * as provinceMaps from '@italia-svg/maps/provinces'
+import { brands, rasterBrands } from '@icone-dev/brands'
+import { icons } from '@icone-dev/icons'
+import { getRegion, italySvg, macroAreaSvg, regions, regionSvg } from '@icone-dev/maps'
+import * as municipalityMaps from '@icone-dev/maps/municipalities'
+import * as provinceMaps from '@icone-dev/maps/provinces'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
@@ -575,7 +575,7 @@ describe('showcase', () => {
     await u.click(inspector.getByRole('button', { name: '48px' }))
     await u.click(inspector.getByRole('button', { name: 'Copia prompt per agenti AI' }))
     const prompt = await navigator.clipboard.readText()
-    for (const text of ['Moka', command, "import { moka } from '@italia-svg/icons'", '48px', '1.5', '#1F4BFF', '<svg']) {
+    for (const text of ['Moka', command, "import { moka } from '@icone-dev/icons'", '48px', '1.5', '#1F4BFF', '<svg']) {
       expect(prompt).toContain(text)
     }
     await u.click(inspector.getByRole('button', { name: 'Copia link' }))

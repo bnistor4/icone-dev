@@ -1,4 +1,4 @@
-import { macroAreas, regions, type MacroArea, type Region } from '@italia-svg/maps'
+import { macroAreas, regions, type MacroArea, type Region } from '@icone-dev/maps'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { islandAssets, provinceAssets } from '../../../packages/mcp/src/map-assets'
 import { AssetGrid } from './components/AssetGrid'
@@ -531,7 +531,7 @@ export function App() {
             )}
             {showIcons && <section aria-labelledby="icons-title">
               <div className="section-head">
-                <h2 id="icons-title" tabIndex={-1}>Icone</h2><code>@italia-svg/icons</code><span className="meta">Originali, licenza MIT</span>
+                <h2 id="icons-title" tabIndex={-1}>Icone</h2><code>@icone-dev/icons</code><span className="meta">Originali, licenza MIT</span>
                 <button className="button" type="button" aria-label="Scarica ZIP icone"
                   onClick={() => downloadZip(iconsShown, [], 'icone.dev-icone')}>Scarica ZIP</button>
               </div>
@@ -541,7 +541,7 @@ export function App() {
             </section>}
             {showBrands && <section aria-labelledby="brands-title">
               <div className="section-head">
-                <h2 id="brands-title" tabIndex={-1}>Brand</h2><code>@italia-svg/brands</code>
+                <h2 id="brands-title" tabIndex={-1}>Brand</h2><code>@icone-dev/brands</code>
                 <button className="button" type="button" aria-label="Scarica ZIP brand" disabled={!brandCatalog}
                   onClick={() => downloadZip(brandsShown, [], 'icone.dev-brand')}>Scarica ZIP</button>
               </div>

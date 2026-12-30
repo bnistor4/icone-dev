@@ -1,4 +1,4 @@
-import { italySvg } from '@italia-svg/maps'
+import { italySvg } from '@icone-dev/maps'
 import { iconAssets, type Asset } from './assets'
 
 interface KitAsset {

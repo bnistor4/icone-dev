@@ -57,7 +57,7 @@ function cropToInk(host: Element, svg: string) {
   }
 }
 
-/** Renders a trusted SVG string shipped by one of the @italia-svg packages */
+/** Renders a trusted SVG string shipped by one of the @icone-dev packages */
 export function Svg({ svg, className, crop = false }: { svg: string; className?: string; crop?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null)
 

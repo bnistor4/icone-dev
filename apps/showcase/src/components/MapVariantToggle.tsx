@@ -1,4 +1,4 @@
-import type { MapVariantOptions } from '@italia-svg/maps'
+import type { MapVariantOptions } from '@icone-dev/maps'
 
 export type MapVariant = NonNullable<MapVariantOptions['variant']>
 const variants = [['detailed', 'Dettagliata'], ['small', 'Silhouette piccola']] as const

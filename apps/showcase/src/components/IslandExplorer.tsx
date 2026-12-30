@@ -1,5 +1,5 @@
-import { getRegion, viewBox } from '@italia-svg/maps'
-import { getIsland, islandLicense, islandSource, islandSvg, type IslandMetadata } from '@italia-svg/maps/islands'
+import { getRegion, viewBox } from '@icone-dev/maps'
+import { getIsland, islandLicense, islandSource, islandSvg, type IslandMetadata } from '@icone-dev/maps/islands'
 import { componentName } from '../lib/jsx'
 import { MapSvgActions } from './MapSvgActions'
 import { MapVariantToggle, type MapVariant } from './MapVariantToggle'

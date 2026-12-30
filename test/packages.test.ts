@@ -2,12 +2,12 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import * as brandsPkg from '@italia-svg/brands'
-import * as iconsPkg from '@italia-svg/icons'
-import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@italia-svg/maps'
-import { getIsland, islandLicense, islandMetadata, islands, islandSource, islandSvg } from '@italia-svg/maps/islands'
-import { loadMunicipalities, loadProvinceMunicipalities, municipalityAttribution, municipalitySvg } from '@italia-svg/maps/municipalities'
-import { getProvince, loadProvinces, provinceMetadata, provinceSvg } from '@italia-svg/maps/provinces'
+import * as brandsPkg from '@icone-dev/brands'
+import * as iconsPkg from '@icone-dev/icons'
+import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@icone-dev/maps'
+import { getIsland, islandLicense, islandMetadata, islands, islandSource, islandSvg } from '@icone-dev/maps/islands'
+import { loadMunicipalities, loadProvinceMunicipalities, municipalityAttribution, municipalitySvg } from '@icone-dev/maps/municipalities'
+import { getProvince, loadProvinces, provinceMetadata, provinceSvg } from '@icone-dev/maps/provinces'
 import { describe, expect, it } from 'vitest'
 
 const parse = (svg: string) => {
@@ -25,7 +25,7 @@ const files = (pkg: string) =>
     .map((f) => f.slice(0, -4))
     .sort()
 
-describe('@italia-svg/brands official PNGs', () => {
+describe('@icone-dev/brands official PNGs', () => {
   const require = createRequire(import.meta.url)
   const { PNG } = require('pngjs') as { PNG: { sync: { read: (bytes: Buffer) => { width: number; height: number } } } }
 
@@ -41,7 +41,7 @@ describe('@italia-svg/brands official PNGs', () => {
 
   it.each(brandsPkg.rasterBrands)('$name is a decodable official PNG with trademark attribution', (brand) => {
     const path = inPackage('brands', brand.pngPath)
-    expect(require.resolve(`@italia-svg/brands/${brand.pngPath}`)).toBe(path)
+    expect(require.resolve(`@icone-dev/brands/${brand.pngPath}`)).toBe(path)
     const image = PNG.sync.read(readFileSync(path))
     expect(image.width).toBeGreaterThan(0)
     expect(image.height).toBeGreaterThan(0)
@@ -58,7 +58,7 @@ describe('@italia-svg/brands official PNGs', () => {
   })
 })
 
-describe('@italia-svg/icons', () => {
+describe('@icone-dev/icons', () => {
   it('exports every SVG file', () => {
     expect(iconsPkg.icons.map((i) => i.name).sort()).toEqual(files('icons'))
   })
@@ -76,7 +76,7 @@ describe('@italia-svg/icons', () => {
   })
 })
 
-describe('@italia-svg/brands', () => {
+describe('@icone-dev/brands', () => {
   it('exports every SVG file', () => {
     expect(brandsPkg.brands.map((b) => b.name).sort()).toEqual(files('brands'))
   })
@@ -89,7 +89,7 @@ describe('@italia-svg/brands', () => {
   })
 })
 
-describe('@italia-svg/brands catalogue', () => {
+describe('@icone-dev/brands catalogue', () => {
   const { brands } = brandsPkg
 
   it('exports recommended minimum widths as numbers on wide marks only', () => {
@@ -165,11 +165,11 @@ describe('@italia-svg/brands catalogue', () => {
 describe('package separation', () => {
   it.each(['icons', 'maps'])('%s does not depend on brands', (pkg) => {
     const manifest = readFileSync(inPackage(pkg, 'package.json'), 'utf8')
-    expect(manifest).not.toContain('@italia-svg/brands')
+    expect(manifest).not.toContain('@icone-dev/brands')
     const source = readdirSync(inPackage(pkg, 'src'), { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
       .map((entry) => readFileSync(join(entry.parentPath, entry.name), 'utf8'))
-    expect(source.join('')).not.toContain('@italia-svg/brands')
+    expect(source.join('')).not.toContain('@icone-dev/brands')
   })
 
   it('icons and brands share no asset names', () => {
@@ -178,7 +178,7 @@ describe('package separation', () => {
   })
 })
 
-describe('@italia-svg/maps/provinces', () => {
+describe('@icone-dev/maps/provinces', () => {
   it('finds each province by official identifiers, abbreviation and capital', () => {
     expect(provinceMetadata).toHaveLength(110)
     expect(new Set(provinceMetadata.map(({ istatCode }) => istatCode)).size).toBe(110)
@@ -266,7 +266,7 @@ describe('@italia-svg/maps/provinces', () => {
   })
 })
 
-describe('@italia-svg/maps/islands', () => {
+describe('@icone-dev/maps/islands', () => {
   it('looks up standalone islands and archipelago members without conflating metadata and geometry', () => {
     expect(islandMetadata).toHaveLength(17)
     expect(new Set(islandMetadata.map(({ id }) => id)).size).toBe(17)
@@ -314,7 +314,7 @@ describe('@italia-svg/maps/islands', () => {
   })
 })
 
-describe('@italia-svg/maps/municipalities', () => {
+describe('@icone-dev/maps/municipalities', () => {
   it('covers all 7,896 ISTAT municipalities in the same 110 provinces and 20 regions', async () => {
     const codes = new Set<string>()
     let provinceCount = 0
@@ -377,7 +377,7 @@ describe('@italia-svg/maps/municipalities', () => {
   })
 })
 
-describe('@italia-svg/maps', () => {
+describe('@icone-dev/maps', () => {
   it('has the 20 regions with unique ISO and ISTAT codes', () => {
     expect(regions).toHaveLength(20)
     expect(new Set(regions.map((r) => r.id)).size).toBe(20)

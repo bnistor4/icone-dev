@@ -1,4 +1,4 @@
-import { brands, colored, rasterBrands } from '@italia-svg/brands'
+import { brands, colored, rasterBrands } from '@icone-dev/brands'
 import type { Asset, RasterAsset, VectorAsset } from './assets'
 import { componentName } from './jsx'
 
@@ -13,7 +13,7 @@ export const brandAssets = (useBrandColor: boolean): VectorAsset[] =>
     kind: 'brand',
     svg: useBrandColor ? colored(brand) : brand.svg,
     component: componentName(brand.name, 'Logo'),
-    importLine: `import { ${brand.name.replace(/-([a-z0-9])/g, (_, character: string) => character.toUpperCase())} } from '@italia-svg/brands'`,
+    importLine: `import { ${brand.name.replace(/-([a-z0-9])/g, (_, character: string) => character.toUpperCase())} } from '@icone-dev/brands'`,
     brand,
   }))
 

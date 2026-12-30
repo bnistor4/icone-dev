@@ -3,8 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, rasterBrandAssets, reactSnippet, searchAssets } from '@italia-svg/mcp'
-import { italySvg } from '@italia-svg/maps'
+import { brandAssets, findGraphic, handleLine, handleMessage, iconAssets, rasterBrandAssets, reactSnippet, searchAssets } from '@icone-dev/mcp'
+import { italySvg } from '@icone-dev/maps'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 // jsdom replaces the global URL, so paths are built with node:path
@@ -25,12 +25,12 @@ const parse = (svg: string) => {
   return doc.documentElement
 }
 
-describe('@italia-svg/mcp protocol', () => {
+describe('@icone-dev/mcp protocol', () => {
   it('negotiates the protocol version', () => {
     expect(request('initialize', { protocolVersion: '2025-06-18' }).result).toMatchObject({
       protocolVersion: '2025-06-18',
       capabilities: { tools: {} },
-      serverInfo: { name: 'italia-svg' },
+      serverInfo: { name: 'icone-dev' },
     })
     expect(request('initialize', { protocolVersion: '1999-01-01' }).result.protocolVersion).toBe('2025-11-25')
   })
@@ -66,6 +66,11 @@ describe('@italia-svg/mcp protocol', () => {
     expect(JSON.parse(handleLine(JSON.stringify(batch))!)).toEqual([{ jsonrpc: '2.0', id: 1, result: {} }])
   })
 
+  it('declares the icone-dev-mcp executable', () => {
+    const { bin } = JSON.parse(readFileSync(join(root, 'packages/mcp/package.json'), 'utf8'))
+    expect(bin).toEqual({ 'icone-dev-mcp': './dist/cli.js' })
+  })
+
   it('speaks newline-delimited JSON over stdio', () => {
     const input = [
       { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25' } },
@@ -80,7 +85,7 @@ describe('@italia-svg/mcp protocol', () => {
   })
 })
 
-describe('@italia-svg/mcp tools', () => {
+describe('@icone-dev/mcp tools', () => {
   it('prefers an icon title over a normalized brand slug while preserving explicit slug and type lookups', () => {
     expect(findGraphic('Parmigiano Reggiano')).toMatchObject({ type: 'icon', name: 'parmigiano' })
     expect(findGraphic('Parmigiano Reggiano', 'brand')).toMatchObject({ type: 'brand', name: 'parmigiano-reggiano' })

@@ -1,6 +1,6 @@
-import { getRegion } from '@italia-svg/maps'
-import { islandLicense as islandLicenseUrl, islandMetadata, islandSource } from '@italia-svg/maps/islands'
-import { provinceLicense as provinceLicenseUrl, provinceMetadata, provinceSource } from '@italia-svg/maps/provinces'
+import { getRegion } from '@icone-dev/maps'
+import { islandLicense as islandLicenseUrl, islandMetadata, islandSource } from '@icone-dev/maps/islands'
+import { provinceLicense as provinceLicenseUrl, provinceMetadata, provinceSource } from '@icone-dev/maps/provinces'
 import type { Asset, License } from './catalog.js'
 
 export const provinceLicense: License = {

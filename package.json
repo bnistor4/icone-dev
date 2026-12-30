@@ -1,5 +1,5 @@
 {
-  "name": "italia-svg-monorepo",
+  "name": "icone-dev-monorepo",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,15 +11,15 @@
     "apps/*"
   ],
   "scripts": {
-    "build:packages": "npm run build -w @italia-svg/icons -w @italia-svg/brands -w @italia-svg/maps -w @italia-svg/mcp",
-    "build": "npm run build:packages && npm run build -w @italia-svg/showcase",
+    "build:packages": "npm run build -w @icone-dev/icons -w @icone-dev/brands -w @icone-dev/maps -w @icone-dev/mcp",
+    "build": "npm run build:packages && npm run build -w @icone-dev/showcase",
     "predev": "npm run build:packages",
-    "dev": "npm run dev -w @italia-svg/showcase",
-    "preview": "npm run preview -w @italia-svg/showcase",
+    "dev": "npm run dev -w @icone-dev/showcase",
+    "preview": "npm run preview -w @icone-dev/showcase",
     "typecheck": "npm run build:packages && tsc -p tsconfig.json",
     "test": "npm run build:packages && vitest run",
     "check:optical": "node scripts/check-icons-optical.mjs",
-    "check": "npm run typecheck && npm run check:optical && vitest run && npm run build -w @italia-svg/showcase",
+    "check": "npm run typecheck && npm run check:optical && vitest run && npm run build -w @icone-dev/showcase",
     "generate:catalog": "npm run build:packages && node scripts/generate-catalog.mjs",
     "sync:brands": "node scripts/sync-brands.mjs",
     "sync:maps": "node --experimental-strip-types scripts/build-maps.mjs"

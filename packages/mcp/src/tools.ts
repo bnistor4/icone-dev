@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { getMacroArea, italySvg, macroAreaSvg, regionGeometry, regionSvg } from '@italia-svg/maps'
-import { getIsland, islandSvg } from '@italia-svg/maps/islands'
-import { getProvince } from '@italia-svg/maps/provinces'
+import { getMacroArea, italySvg, macroAreaSvg, regionGeometry, regionSvg } from '@icone-dev/maps'
+import { getIsland, islandSvg } from '@icone-dev/maps/islands'
+import { getProvince } from '@icone-dev/maps/provinces'
 import {
   assetTypes,
   findGraphic,
@@ -192,7 +192,7 @@ export const tools: readonly Tool[] = [
       const province = getProvince(key)
       if (!province) throw new Error(`No province "${key}". Use search_assets with type "province" to list them.`)
       const folder = mapVariant(args) === 'small' ? 'small/provinces' : 'provinces'
-      const svg = readFileSync(resolve(`@italia-svg/maps/svg/${folder}/${province.istatCode}.svg`), 'utf8')
+      const svg = readFileSync(resolve(`@icone-dev/maps/svg/${folder}/${province.istatCode}.svg`), 'utf8')
       return { ...province, svg, ...provinceLicense }
     },
   },

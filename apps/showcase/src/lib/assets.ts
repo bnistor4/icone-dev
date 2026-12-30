@@ -1,5 +1,5 @@
-import type { Brand, RasterBrand } from '@italia-svg/brands'
-import { icons } from '@italia-svg/icons'
+import type { Brand, RasterBrand } from '@icone-dev/brands'
+import { icons } from '@icone-dev/icons'
 import brandMetadata from '../../../../packages/brands/meta.json'
 import type { BrandCatalog } from './brandGeometry'
 import { componentName } from './jsx'
@@ -43,7 +43,7 @@ export const iconAssets: VectorAsset[] = [...icons].sort(byTitle).map((icon) => 
   ...icon,
   kind: 'icon',
   component: componentName(icon.name, 'Icon'),
-  importLine: `import { ${camel(icon.name)} } from '@italia-svg/icons'`,
+  importLine: `import { ${camel(icon.name)} } from '@icone-dev/icons'`,
 }))
 
 const brandEntries: Record<string, Omit<AssetSummary, 'kind' | 'name' | 'format'> & { format?: string }> = brandMetadata
