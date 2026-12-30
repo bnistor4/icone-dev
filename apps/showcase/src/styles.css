@@ -304,7 +304,8 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   border: 1px solid var(--tile-border); border-radius: var(--tile-radius); background: var(--tile-bg); box-shadow: var(--tile-shadow);
 }
 .kit p { margin: 0; color: var(--ink-2); font-size: var(--text-xs); }
-.kit .kit-example, .kit .meta { overflow-wrap: anywhere; }
+.kit-intro { margin: 0 0 var(--space-3); color: var(--ink-2); }
+.kit .kit-meta { overflow-wrap: anywhere; }
 .kit-previews { display: flex; flex-wrap: wrap; gap: 4px; }
 .kit-previews span {
   display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line);
@@ -312,6 +313,18 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .kit-previews svg { width: 24px; height: 24px; }
 .kit .actions { margin-top: 6px; }
+.kit .actions .button {
+  user-select: none; -webkit-tap-highlight-color: transparent; transition: none;
+}
+.kit .button:is(.copied, .failed) > span { animation: none; }
+.kit .toast-region {
+  position: static; translate: none; min-block-size: calc(2lh + var(--space-2));
+  font-size: var(--text-xs);
+}
+.kit .toast {
+  background: var(--ink); color: var(--bg); padding: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere; animation: none;
+}
 
 .map-layout {
   display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); overflow: hidden;

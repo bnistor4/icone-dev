@@ -475,9 +475,10 @@ export function App() {
           } as CSSProperties}>
             {showKits && <section aria-labelledby="kits-title">
               <div className="section-head">
-                <h2 id="kits-title" tabIndex={-1}>Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
+                <h2 id="kits-title" tabIndex={-1}>Kits</h2>
               </div>
-              {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} /> : brandLoading}
+              <p className="kit-intro">Copia tutte le icone del kit o scaricale in un unico file SVG.</p>
+              {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} /> : brandLoading}
             </section>}
             {!showKits && !showIcons && !showBrands && !showMaps && (
               <section className="empty">

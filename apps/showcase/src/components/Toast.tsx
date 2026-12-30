@@ -7,10 +7,10 @@ export interface Feedback {
 
 const burst = [[-90, -34], [-60, -48], [-20, -54], [24, -54], [60, -47], [94, -34], [-106, -15], [104, -12]]
 
-export function Toast({ feedback }: { feedback: Feedback | null }) {
+export function Toast({ feedback, inline = false }: { feedback: Feedback | null; inline?: boolean }) {
   const copied = feedback?.message.startsWith('Copiato') ?? false
   return (
-    <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">
+    <div className="toast-region" role={!inline || feedback ? 'status' : undefined} aria-live="polite" aria-atomic="true">
       {feedback && <span className="toast" key={feedback.id} data-copied={copied}>
         {copied && <span className="toast-decoration" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
