@@ -10,40 +10,37 @@ const assetCount = iconAssets.length + brandSummaries.length
 export function Hero({ onOpen }: { onOpen: (asset: Asset) => void }) {
   const [paused, setPaused] = useState(false)
   return (
-    <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">Italia SVG</h1>
-          <p>Personalizza e copia i tuoi asset in SVG, React JSX, Vue o CSS.</p>
-          <div className="actions">
-            <a href="#catalog" className="button primary" onClick={(event) => {
-              event.preventDefault()
-              document.querySelector<HTMLElement>('#catalog')?.focus({ preventScroll: true })
-              document.getElementById('catalog')?.scrollIntoView()
-            }}>Esplora catalogo ↓</a>
-            <button type="button" className="button" onClick={() => onOpen(heroAssets[0])}>Apri Inspector</button>
-            <span className="meta">{assetCount} asset</span>
-          </div>
+    <section className="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Italia SVG</h1>
+        <p>Personalizza e copia i tuoi asset in SVG, React JSX, Vue o CSS.</p>
+        <div className="actions">
+          <a href="#catalog" className="button primary" onClick={(event) => {
+            event.preventDefault()
+            document.querySelector<HTMLElement>('#catalog')?.focus({ preventScroll: true })
+            document.getElementById('catalog')?.scrollIntoView()
+          }}>Esplora catalogo ↓</a>
+          <button type="button" className="button" onClick={() => onOpen(heroAssets[0])}>Apri Inspector</button>
+          <span className="meta">{assetCount} asset</span>
         </div>
-        <div className="hero-tiles">
-          {heroAssets.map((asset) => (
-            <button key={asset.name} className="button" type="button" aria-label={`Apri Inspector: ${asset.title}`}
-              onClick={() => onOpen(asset)}>
-              <Svg svg={asset.svg} className="glyph" />
-            </button>
-          ))}
-        </div>
-      </section>
-      <div className="marquee" data-paused={paused}>
-        <div className="marquee-window" aria-hidden="true">
-          <div className="marquee-track">
-            {[...marqueeAssets, ...marqueeAssets].map((asset, index) => (
-              <span className="marquee-item" key={index}><Svg svg={asset.svg} className="glyph" />{asset.name}</span>
-            ))}
-          </div>
-        </div>
-        <button className="button" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>❚❚ Pausa</button>
       </div>
-    </>
+      <div className="hero-marquee" data-paused={paused}>
+        <div className="marquee-window">
+          <div className="marquee-track" onFocus={(event) => {
+            if (event.target.matches(':focus-visible')) event.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+          }}>
+            {[false, true].flatMap((duplicate) => marqueeAssets.map((asset) => (
+              <button key={`${asset.name}-${duplicate}`} className="button marquee-item" type="button"
+                aria-label={duplicate ? undefined : `Apri Inspector: ${asset.title}`}
+                aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : undefined}
+                onMouseDown={duplicate ? (event) => event.preventDefault() : undefined} onClick={() => onOpen(asset)}>
+                <Svg svg={asset.svg} className="glyph" />
+              </button>
+            )))}
+          </div>
+        </div>
+        <button className="button" type="button" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>❚❚ Pausa</button>
+      </div>
+    </section>
   )
 }
