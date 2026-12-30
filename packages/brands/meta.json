@@ -2752,6 +2752,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Iliad_logo.svg",
     "license": "Public domain"
   },
+  "illimity": {
+    "title": "illimity",
+    "category": "Finanza",
+    "tags": [
+      "banca digitale",
+      "credito"
+    ],
+    "hex": "#000000",
+    "source": "https://downloads.ctfassets.net/0ei02du1nnrl/hv1t6F56Q12cjlJDj77ml/ac4a71c5d2f6388cefb29575514ba236/Bilancio_illimity_2022_ENG.pdf",
+    "license": "Official brand asset"
+  },
   "illy": {
     "title": "illy",
     "category": "Alimentari",
@@ -3574,6 +3585,17 @@
     "license": "Official brand asset",
     "minWidth": 56
   },
+  "micthera": {
+    "title": "MicThera",
+    "category": "Sanità",
+    "tags": [
+      "biotecnologia",
+      "oncologia"
+    ],
+    "hex": "#446FA1",
+    "source": "https://www.switt.ch/system/files/case_study/documents/MICTHERA%20-%20MICROBIAL%20DERIVED%20THERAPEUTICS.pdf",
+    "license": "Official brand asset"
+  },
   "mila": {
     "title": "Mila",
     "category": "Alimentari",
@@ -3951,6 +3973,18 @@
     ],
     "hex": "#2F6FEB",
     "source": "https://www.netsec.it/about",
+    "license": "Official brand asset"
+  },
+  "newcleo": {
+    "title": "newcleo",
+    "category": "Energia",
+    "tags": [
+      "energia nucleare",
+      "reattori",
+      "startup italiana"
+    ],
+    "hex": "#0E9EA1",
+    "source": "https://cop-report.unglobalcompact.org/api/user-uploaded-files/download/CopViewer/Version2026/R_8DSDGKCA35B1c89/F_Z3KrVG4AwoknS0N",
     "license": "Official brand asset"
   },
   "nexi": {
@@ -4479,6 +4513,18 @@
     ],
     "hex": "#006BF4",
     "source": "https://cdn.prod.website-files.com/652ba4d84e7b1ba97dd3e42c/652ba8b2e4e95fb82f63d777_LOGO.svg",
+    "license": "Official brand asset"
+  },
+  "qsensato": {
+    "title": "QSENSATO",
+    "category": "Tech",
+    "tags": [
+      "sensori quantistici",
+      "fotonica",
+      "startup italiana"
+    ],
+    "hex": "#15203C",
+    "source": "https://www.quantonation.com/media/images/portfolio/logos/qsensato-logo.svg",
     "license": "Official brand asset"
   },
   "radio-deejay": {
@@ -6222,6 +6268,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Voiello_logo.svg",
     "license": "Public domain"
   },
+  "voismart": {
+    "title": "VoiSmart",
+    "category": "Telco",
+    "tags": [
+      "voip",
+      "comunicazioni aziendali"
+    ],
+    "hex": "#23366F",
+    "source": "https://www.seseisindaco.it/wp-content/uploads/2026/10/Flyer-Voicebot-per-i-Comuni-VoiSmart.pdf",
+    "license": "Official brand asset"
+  },
   "volley-lube": {
     "title": "Lube Volley",
     "category": "Sport",
@@ -6367,6 +6424,17 @@
     ],
     "hex": "#000000",
     "source": "https://yolo-insurance.com/site/chi-siamo/",
+    "license": "Official brand asset"
+  },
+  "yoox": {
+    "title": "YOOX",
+    "category": "Moda",
+    "tags": [
+      "e-commerce",
+      "abbigliamento"
+    ],
+    "hex": "#333333",
+    "source": "https://web.archive.org/web/20250630113008id_/https://www.yoox.com/media/yoox16/header/yoox-logo.svg",
     "license": "Official brand asset"
   },
   "young-platform": {

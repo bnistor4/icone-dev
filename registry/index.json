@@ -8356,6 +8356,22 @@
       ]
     },
     {
+      "name": "brand-illimity",
+      "type": "registry:component",
+      "title": "illimity",
+      "description": "illimity (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/illimity-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-illy",
       "type": "registry:component",
       "title": "illy",
@@ -9476,6 +9492,22 @@
       ]
     },
     {
+      "name": "brand-micthera",
+      "type": "registry:component",
+      "title": "MicThera",
+      "description": "MicThera (Sanità): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Sanità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/micthera-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-mila",
       "type": "registry:component",
       "title": "Mila",
@@ -9983,6 +10015,22 @@
       "files": [
         {
           "path": "registry/italia-svg/netsec-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-newcleo",
+      "type": "registry:component",
+      "title": "newcleo",
+      "description": "newcleo (Energia): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/newcleo-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -10687,6 +10735,22 @@
       "files": [
         {
           "path": "registry/italia-svg/qomodo-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-qsensato",
+      "type": "registry:component",
+      "title": "QSENSATO",
+      "description": "QSENSATO (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/qsensato-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -13060,6 +13124,22 @@
       ]
     },
     {
+      "name": "brand-voismart",
+      "type": "registry:component",
+      "title": "VoiSmart",
+      "description": "VoiSmart (Telco): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Telco"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/voismart-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-volley-lube",
       "type": "registry:component",
       "title": "Lube Volley",
@@ -13247,6 +13327,22 @@
       "files": [
         {
           "path": "registry/italia-svg/yolo-group-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-yoox",
+      "type": "registry:component",
+      "title": "YOOX",
+      "description": "YOOX (Moda): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Moda"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/yoox-logo.tsx",
           "type": "registry:component"
         }
       ]
