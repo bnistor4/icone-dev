@@ -153,6 +153,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | FIDAL | Federazione Italiana di Atletica Leggera |
 | FIGC | Federazione Italiana Giuoco Calcio |
 | Fiscozen | Fiscozen S.p.A. |
+| Flaskk | Flaskk S.r.l. |
 | Fratelli Carli | Fratelli Carli S.p.A. |
 | Gaggia | Koninklijke Philips N.V. |
 | Gallerie degli Uffizi | Gallerie degli Uffizi |

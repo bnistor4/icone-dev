@@ -7668,6 +7668,22 @@
       ]
     },
     {
+      "name": "brand-flaskk",
+      "type": "registry:component",
+      "title": "Flaskk",
+      "description": "Flaskk (Alimentari): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/flaskk-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-fratelli-carli",
       "type": "registry:component",
       "title": "Fratelli Carli",

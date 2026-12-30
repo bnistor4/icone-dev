@@ -2250,6 +2250,18 @@
     "license": "Official brand asset",
     "minWidth": 56
   },
+  "flaskk": {
+    "title": "Flaskk",
+    "category": "Alimentari",
+    "tags": [
+      "bevande",
+      "dispenser",
+      "startup italiana"
+    ],
+    "hex": "#141359",
+    "source": "https://cdn.prod.website-files.com/64cba3ab79893522f8e93a5b/64cba482923ec66dd94c66b2_logo.svg",
+    "license": "Official brand asset"
+  },
   "fratelli-carli": {
     "title": "Fratelli Carli",
     "category": "Alimentari",
