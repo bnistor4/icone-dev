@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/focaccia-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FocacciaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 9l8-5 10 4v8l-8 5-10-4zM3 9l10 4 8-5m-8 5v8M8 9h.01m3-2h.01m2 3h.01m3-2h.01\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function FocacciaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M7 5.500c2 .7 3.500-.5 6 0s4-.5 6.500 0c2 .5 1.800 1.500 1 3L18 14c-.8 1.400-1.800 1.200-3.500 1s-3 .700-5.500 0-3.500.5-5.500 0-1.500-1.700-.8-3L5.300 7C5.800 5.900 6 5.300 7 5.500Z\"/>\n      <path d=\"M2.500 14v2.500c0 1.500 1.200 2 2.700 1.800s4 .5 5.500.2 4 .3 5.300-.3c1.500-.2 2.200-1 2.700-2L21.500 11V8\"/>\n      <path d=\"M8 9l1 .500m5-.500 1 .500M6.500 12l1 .500m5-.500 1 .500\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",
