@@ -58,6 +58,7 @@ describe('request URLs', () => {
     const link = new URL(emailRequestUrl({ kind: 'category', name: '', examples: '', description: '' }))
     expect(link.protocol + link.pathname).toBe('mailto:bnistor4@gmail.com')
     expect(link.searchParams.get('subject')).toBe('[Categoria] Nuova categoria')
+    expect(link.searchParams.get('body')).toContain('Ciao, vorrei fare una proposta per icone.dev.')
     expect(link.searchParams.get('body')).toContain('Nome categoria:\r\nIcone di esempio:')
   })
 })
