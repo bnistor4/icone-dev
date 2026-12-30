@@ -2,8 +2,9 @@
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
+import * as municipalityMaps from '@italia-svg/maps/municipalities'
 import * as provinceMaps from '@italia-svg/maps/provinces'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,6 +14,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
+import { ExplorerErrorBoundary } from '../apps/showcase/src/components/ExplorerErrorBoundary'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
 import { brandSummaries, iconAssets, loadBrandCatalog } from '../apps/showcase/src/lib/assets'
@@ -687,6 +689,9 @@ describe('showcase', () => {
   })
 
   it('keeps the map canvas sized while province geometry loads', async () => {
+    const loaded = await provinceMaps.loadProvinces('12')
+    let finish: (map: typeof loaded) => void = () => {}
+    vi.spyOn(provinceMaps, 'loadProvinces').mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
     history.replaceState(null, '', '#maps')
     render(<App />)
     const map = screen.getByRole('group', { name: 'Mappa delle regioni italiane' })
@@ -694,10 +699,118 @@ describe('showcase', () => {
     fireEvent.click(within(map).getByRole('button', { name: 'Lazio' }))
     fireEvent.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
 
+    await waitFor(() => expect(screen.getByText('Caricamento province…').getAttribute('aria-live')).toBe('polite'))
     const canvas = screen.getByText('Caricamento province…').parentElement
     expect(canvas?.querySelector('svg.map[aria-hidden="true"]')?.getAttribute('viewBox')).toBe(regionViewBox)
+    finish(loaded)
     const provinces = await screen.findByRole('group', { name: 'Province: Lazio' })
     expect(canvas?.querySelector('svg.map')).toBe(provinces)
+  })
+
+  it('keeps the showcase mounted if a lazy explorer fails and retries with a fresh load', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const load = vi.fn(async () => ({ default: () => <p>Esploratore caricato</p> }))
+      .mockRejectedValueOnce(new Error('UI chunk unavailable'))
+    const onBack = vi.fn()
+    history.replaceState(null, '', '#maps')
+    render(<>
+      <App />
+      <ExplorerErrorBoundary load={load} explorerProps={{ onBack }} title="Lazio"
+        backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox="0 0 600 600" />
+    </>)
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    expect((await screen.findByRole('alert')).textContent).toBe('Impossibile caricare l’esploratore')
+    expect(screen.getByRole('searchbox', { name: 'Cerca' })).toBe(search)
+    expect(search).toHaveProperty('value', 'lazio')
+    fireEvent.click(screen.getByRole('button', { name: 'Torna alle regioni' }))
+    expect(onBack).toHaveBeenCalledOnce()
+    const retry = screen.getByRole('button', { name: 'Riprova' })
+    expect(document.activeElement).toBe(retry)
+    fireEvent.click(retry)
+    expect(await screen.findByText('Esploratore caricato')).toBeDefined()
+    expect(load).toHaveBeenCalledTimes(2)
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole('searchbox', { name: 'Cerca' })).toBe(search)
+  })
+
+  const openRomaMunicipalities = async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lazio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora province: Lazio' }))
+    const provinces = within(await screen.findByRole('group', { name: 'Province: Lazio' }))
+    fireEvent.click(provinces.getByRole('button', { name: 'Roma' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora comuni: Roma' }))
+  }
+
+  it('explores, filters and exports municipalities, then restores the selected province and focus', async () => {
+    const u = user()
+    const { files, createObjectURL } = downloads()
+    vi.stubGlobal('isSecureContext', true)
+    const load = vi.spyOn(municipalityMaps, 'loadProvinceMunicipalities')
+    await openRomaMunicipalities()
+    const mapElement = await screen.findByRole('group', { name: 'Comuni: Roma' })
+    const map = within(mapElement)
+    expect(load).toHaveBeenCalledWith('12', '058')
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Torna alle province' }))
+    expect(screen.getByText(/121 comuni/).getAttribute('aria-live')).toBe('polite')
+    const paths = map.getAllByRole('button')
+    expect(paths.filter((path) => path.getAttribute('tabindex') === '0')).toEqual([paths[0]])
+    paths[0].focus()
+    await u.keyboard('{End}{ArrowRight}')
+    expect(document.activeElement).toBe(paths[0])
+    await u.keyboard('{ArrowDown} ')
+    expect(paths[1].getAttribute('aria-pressed')).toBe('true')
+
+    const search = screen.getByRole('searchbox', { name: 'Cerca comune' })
+    fireEvent.change(search, { target: { value: 'zzzz' } })
+    expect(screen.getByText(/0 di 121 comuni/)).toBeDefined()
+    expect(screen.getByText('Nessun comune corrisponde alla ricerca.')).toBeDefined()
+    expect(map.queryAllByRole('button')).toHaveLength(0)
+    expect(mapElement.querySelectorAll('path.is-dimmed')).toHaveLength(121)
+    fireEvent.change(search, { target: { value: 'ROMA' } })
+    expect(map.getByRole('button', { name: 'Roma' })).toBeDefined()
+    fireEvent.change(search, { target: { value: '058091' } })
+    expect(screen.getByText(/1 di 121 comuni/)).toBeDefined()
+    expect(map.getAllByRole('button')).toEqual([map.getByRole('button', { name: 'Roma' })])
+    expect(map.getByRole('button', { name: 'Roma' }).getAttribute('tabindex')).toBe('0')
+    const list = within(screen.getByRole('list', { name: 'Elenco comuni: Roma' }))
+    await u.click(list.getByRole('button', { name: 'Roma' }))
+    expect(list.getByRole('button', { name: 'Roma', pressed: true })).toBeDefined()
+
+    const panel = within(screen.getByRole('region', { name: 'Comune selezionato' }))
+    expect(panel.getByText('Roma (RM) · ISTAT 058091')).toBeDefined()
+    await u.click(panel.getByRole('button', { name: 'SVG comune' }))
+    const svg = await navigator.clipboard.readText()
+    const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    expect(parsed.querySelector('path#municipality-058091')?.getAttribute('data-province-code')).toBe('058')
+    expect(parsed.querySelector('metadata')?.textContent).toContain('CC BY 4.0')
+    await u.click(panel.getByRole('button', { name: 'JSX comune' }))
+    const jsx = await navigator.clipboard.readText()
+    expect(jsx).toBe(svgToJsx(svg, 'Municipality058091Map'))
+    await u.click(panel.getByRole('button', { name: 'Scarica SVG' }))
+    expect(files).toEqual(['municipality-058091.svg'])
+    expect(new TextDecoder().decode(await blobBuffer(createObjectURL.mock.calls[0][0]))).toBe(svg)
+    createObjectURL.mockImplementationOnce(() => { throw new Error('Unavailable') })
+    await u.click(panel.getByRole('button', { name: 'Scarica SVG' }))
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare il comune')
+
+    await u.click(screen.getByRole('button', { name: 'Torna alle province' }))
+    expect(screen.queryByRole('group', { name: 'Comuni: Roma' })).toBeNull()
+    expect(within(screen.getByRole('group', { name: 'Province: Lazio' })).getByRole('button', { name: 'Roma', pressed: true })).toBeDefined()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Esplora comuni: Roma' }))
+  })
+
+  it('can retry a municipality geometry failure in the same province', async () => {
+    const load = vi.spyOn(municipalityMaps, 'loadProvinceMunicipalities').mockRejectedValueOnce(new Error('Unavailable'))
+    await openRomaMunicipalities()
+    const retry = await screen.findByRole('button', { name: 'Riprova' })
+    expect(screen.getByRole('heading', { name: 'Roma' })).toBeDefined()
+    expect(screen.getByText('Impossibile caricare i comuni')).toBeDefined()
+    fireEvent.click(retry)
+    expect(await screen.findByRole('group', { name: 'Comuni: Roma' })).toBeDefined()
+    expect(load.mock.calls).toEqual([['12', '058'], ['12', '058']])
   })
 
   it('can retry failed province geometry without losing the region context', async () => {

@@ -1,9 +1,10 @@
 import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
 import { useMapRovingFocus } from '@italia-svg/maps/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
+import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
 import { Svg } from './Svg'
 
 interface Props {
@@ -15,14 +16,17 @@ interface Props {
 const provinceTypes = [['', 'Tutte'], ['Provincia', 'Province'], ['Città metropolitana', 'Città metropolitane']] as const
 type ProvinceType = (typeof provinceTypes)[number][0]
 
-export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
+export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
   const [map, setMap] = useState<ProvinceMap | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [selected, setSelected] = useState<Province | null>(null)
   const [hovered, setHovered] = useState<Province | null>(null)
   const [filter, setFilter] = useState<ProvinceType>('')
+  const [showMunicipalities, setShowMunicipalities] = useState(false)
   const back = useRef<HTMLButtonElement>(null)
+  const municipalityTrigger = useRef<HTMLButtonElement>(null)
+  const returningFromMunicipalities = useRef(false)
   const provinces = map?.provinces ?? []
   const visible = filter ? provinces.filter((province) => province.type === filter) : provinces
   const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
@@ -31,6 +35,12 @@ export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
   useEffect(() => {
     back.current?.focus()
   }, [])
+
+  useLayoutEffect(() => {
+    if (showMunicipalities || !returningFromMunicipalities.current) return
+    returningFromMunicipalities.current = false
+    municipalityTrigger.current?.focus()
+  }, [showMunicipalities])
 
   useEffect(() => {
     let active = true
@@ -43,6 +53,19 @@ export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
     })
     return () => { active = false }
   }, [region.istatCode, attempt])
+
+  const backToProvinces = () => {
+    returningFromMunicipalities.current = true
+    setShowMunicipalities(false)
+  }
+
+  if (showMunicipalities && selected) {
+    return (
+      <ExplorerErrorBoundary key={selected.istatCode} load={() => import('./MunicipalityExplorer')}
+        explorerProps={{ region, province: selected, onFeedback, onBack: backToProvinces }}
+        title={selected.name} backLabel="Torna alle province" loadingLabel="Caricamento comuni…" viewBox={selected.viewBox} />
+    )
+  }
 
   return (
     <>
@@ -105,6 +128,13 @@ export function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
                 <CopyButton key={`${selected.id}-svg`} label="SVG provincia" text={() => provinceSvg(selected)} onFeedback={onFeedback} />
                 <CopyButton key={`${selected.id}-jsx`} label="JSX provincia"
                   text={() => svgToJsx(provinceSvg(selected), componentName(selected.id, 'Map'))} onFeedback={onFeedback} />
+              </div>
+              <div className="actions">
+                <button type="button" className="button primary map-drill" ref={municipalityTrigger}
+                  aria-label={`Esplora comuni: ${selected.name}`} onClick={() => {
+                    setHovered(null)
+                    setShowMunicipalities(true)
+                  }}>Esplora comuni <span aria-hidden="true">→</span></button>
               </div>
             </>
           ) : failed ? (

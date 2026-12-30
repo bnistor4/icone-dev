@@ -1,4 +1,4 @@
-import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, type MacroArea, type Region } from '@italia-svg/maps'
+import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
 import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
@@ -8,7 +8,7 @@ import { componentName, svgToJsx } from '../lib/jsx'
 import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
 import { ColorPicker } from './ColorPicker'
 import { CopyButton } from './CopyButton'
-import { ProvinceExplorer } from './ProvinceExplorer'
+import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
 import { Svg } from './Svg'
 
 const palette = ['#1F4BFF', '#E8382C', '#FF8F2B', '#F9CE54', '#19966D', '#00A1BB', '#854FCE', '#334155']
@@ -64,6 +64,11 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
     setShowProvinces(false)
     setHovered(null)
     onPaintingChange(next)
+  }
+
+  const backToRegions = () => {
+    returningFromProvinces.current = true
+    setShowProvinces(false)
   }
 
   const options = variant === 'small' ? { variant } : undefined
@@ -144,11 +149,11 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
           </div>
         )}
       </div>
-      {provinceRegion ? <ProvinceExplorer key={provinceRegion.istatCode} region={provinceRegion} onFeedback={onFeedback}
-        onBack={() => {
-          returningFromProvinces.current = true
-          setShowProvinces(false)
-        }} /> :
+      {provinceRegion ? (
+        <ExplorerErrorBoundary key={provinceRegion.istatCode} load={() => import('./ProvinceExplorer')}
+          explorerProps={{ region: provinceRegion, onFeedback, onBack: backToRegions }}
+          title={provinceRegion.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />
+      ) :
       <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
         <div className="map-canvas dots">
           {painting && state.title.trim() && <h3 className="map-preview-title">{state.title}</h3>}
