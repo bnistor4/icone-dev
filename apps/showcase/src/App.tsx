@@ -9,7 +9,7 @@ import { Inspector } from './components/Inspector'
 import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
 import { RequestModal } from './components/RequestModal'
-import { Sidebar, type QuickLink } from './components/Sidebar'
+import { Sidebar, type CatalogView } from './components/Sidebar'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
@@ -37,6 +37,7 @@ const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"]
 const repository = 'https://github.com/bnistor4/italia-svg'
 const noBrands: readonly Asset[] = []
 const featured = heroAssets.slice(0, 2)
+const catalogMapCount = regions.length + provinceAssets.length + islandAssets.length
 const readSharedAsset = (hash = location.hash) => {
   const shared = decodeAssetHash(hash)
   if (!shared) return null
@@ -61,6 +62,7 @@ export function App() {
   const [initialAsset] = useState(readSharedAsset)
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
+  const [mapReset, setMapReset] = useState(0)
   const [theme, setTheme] = useState(readTheme)
   const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileQuery).matches)
   const [jump, setJump] = useState<{ id: string } | null>(null)
@@ -239,12 +241,39 @@ export function App() {
     setSharedHash('')
     history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
-  const jumpTo = (link: QuickLink) => {
+  const jumpTo = (view: CatalogView) => {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link, { clearCollection: true })
-    setJump({ id: `${link}-title` })
+    if (view === 'all') setArea(null)
+    select(view, { clearCollection: true })
+    setJump({ id: view === 'all' ? 'results' : `${view}-title` })
+  }
+  const returnHome = () => {
+    setTab('all')
+    setQuery('')
+    setVertical('')
+    setCollection(null)
+    setArea(null)
+    setPainting(false)
+    setMapState(blankMap)
+    setMapReset((previous) => previous + 1)
+    setOpen(null)
+    setRequestName(null)
+    setSelection(new Set())
+    setSharedHash('')
+    setToast(null)
+    setJump(null)
+    setFiltersOpen(false)
+    setSidebarOpen(!window.matchMedia?.(mobileQuery).matches)
+    syncCatalogColor(defaultAppearance.color)
+    setAppearance(defaultAppearance)
+    setBrandColor(true)
+    const url = new URL(location.href)
+    url.searchParams.delete('tab')
+    url.hash = 'all'
+    history.replaceState(null, '', url)
+    window.scrollTo(0, 0)
   }
   const clearCollection = () => {
     setVertical('')
@@ -254,8 +283,8 @@ export function App() {
     setSidebarOpen(false)
     sidebarToggle.current?.focus()
   }
-  const selectVertical = (next: Vertical | '') => {
-    setVertical(next)
+  const selectVertical = (next: Vertical) => {
+    setVertical((previous) => previous === next ? '' : next)
     if (window.matchMedia?.(mobileQuery).matches) closeSidebar()
     setJump({ id: 'results' })
   }
@@ -307,7 +336,7 @@ export function App() {
     }
   }, [area, foundRegions, foundProvinces, foundIslands, painting])
   const matchingMapCount = visibleRegions.length + visibleProvinces.length + visibleIslands.length
-  const { scopedMatches, verticalCounts } = useMemo(() => {
+  const verticalCounts = useMemo(() => {
     const scopedAssets = tab === 'all' ? [...collectionIcons, ...collectionBrands]
       : tab === 'icons' ? collectionIcons : tab === 'brands' ? collectionBrands : []
     const scopedMatches = tab === 'all' ? [...matchedIcons, ...matchedBrands] : tab === 'icons' ? matchedIcons : tab === 'brands' ? matchedBrands : []
@@ -316,7 +345,7 @@ export function App() {
     for (const group of scopedMatches.flatMap(assetVerticals)) {
       verticalCounts.set(group, (verticalCounts.get(group) ?? 0) + 1)
     }
-    return { scopedMatches, verticalCounts }
+    return verticalCounts
   }, [collectionBrands, collectionIcons, matchingMapCount, matchedBrands, matchedIcons, tab])
   const { iconsShown, matchedBrandSummaries } = useMemo(() => {
     const inVertical = (asset: AssetSummary) => !vertical || assetVerticals(asset).includes(vertical)
@@ -339,6 +368,14 @@ export function App() {
     icons: iconsShown.length,
     brands: matchedBrandSummaries.length,
     maps: mapCount,
+  }
+  const viewCounts = {
+    all: iconAssets.length + brandSummaries.length + catalogMapCount,
+    icons: iconAssets.length,
+    brands: brandSummaries.length,
+    maps: area && !painting ? regions.filter(({ istatCode }) => area.regionCodes.includes(istatCode)).length
+      + provinceAssets.filter(({ metadata }) => area.regionCodes.includes(metadata.regionCode)).length
+      + islandAssets.filter(({ metadata }) => area.regionCodes.includes(metadata.regionCode)).length : catalogMapCount,
   }
   const showIcons = (tab === 'all' || tab === 'icons') && iconsShown.length > 0
   const showBrands = (tab === 'all' || tab === 'brands') && matchedBrandSummaries.length > 0
@@ -377,10 +414,10 @@ export function App() {
               <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />
             </svg>
           </button>
-          <a className="logo" href="#top" aria-label="icone.dev" onClick={(event) => {
+          <a className="logo" href="./" aria-label="icone.dev" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
-            window.scrollTo(0, 0)
+            returnHome()
           }}>
             <picture>
               <source media="(max-width: 640px)"
@@ -422,8 +459,7 @@ export function App() {
       <main className="shell" id="top" data-sidebar={sidebarOpen}>
         {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
           aria-label="Chiudi categorie" onClick={closeSidebar} />}
-        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts}
-          total={scopedMatches.length + (tab === 'all' || tab === 'maps' ? matchingMapCount : 0)}
+        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts} viewCounts={viewCounts}
           onJump={jumpTo} onSelect={selectVertical} onClose={closeSidebar} />
         <div className="workspace">
           <Hero onOpen={setOpen} />
@@ -475,8 +511,9 @@ export function App() {
           } as CSSProperties}>
             {showKits && <section aria-labelledby="kits-title">
               <div className="section-head">
-                <h2 id="kits-title" tabIndex={-1}>Kits</h2><span className="meta">Raccolte pronte da usare · sprite SVG</span>
+                <h2 id="kits-title" tabIndex={-1}>Kits</h2>
               </div>
+              <p className="kit-intro">Copia tutte le icone del kit o scaricale in un unico file SVG.</p>
               {brandCatalog ? <KitsStrip officialBrands={brandCatalog.official} onFeedback={feedback} /> : brandLoading}
             </section>}
             {!showKits && !showIcons && !showBrands && !showMaps && (
@@ -516,19 +553,14 @@ export function App() {
               </div> : brandLoading}
             </section>}
             {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
-              <div className="section-head">
-                <h2 id="maps-title" tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
-                <button className="button" type="button" aria-label={`Scarica ZIP mappe (${visibleRegions.length})`}
-                  disabled={visibleRegions.length === 0}
-                  onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
-              </div>
-              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+              <MapExplorer key={mapReset} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+                onDownloadRegions={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}
                 query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 selection={selection} onToggleSelection={toggleSelection}
-                state={mapState} onStateChange={setMapState} />
+                theme={theme} state={mapState} onStateChange={setMapState} />
             </section>}
           </div>
           <footer className="site-footer">

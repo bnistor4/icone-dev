@@ -24,6 +24,12 @@ Mulino Bianco and Mutti use vector paths from the owners' cited PDF reports. La7
 
 Generative Bionics uses vector paths from the primary logo in its [official brand guidelines](https://gbionics.ai/downloads/GB_Brand_Guidelines.pdf).
 
+Alfa Romeo uses the badge paths from the cited Quadrifoglio brochure. MPS uses the seal and wordmark from the 2018 non-financial report cover, without the campaign tagline. Mediaset uses the emblem and wordmark from the 2011 group annual report cover, not the current raster logo. Pagani uses the oval wordmark from the footer of its Code of Ethics, without the adjoining text. Moto Guzzi uses the eagle and wordmark from the archived official 2025 range brochure.
+
+Bialetti uses the archived official standalone SVG. Bulgari and Zegna use inline vectors from archived official homepages. Abarth uses the standalone scorpion, not the shield, and Artemide uses the wordmark; both were extracted from official website icon fonts.
+
+AS Roma uses the complete crest layer from the official SVG, without the separate emblem layer. Bauli uses the foreground wordmark paths from the official site, without the decorative outlines.
+
 ## Trademark owners / Titolari dei marchi
 
 Each logo and name below is a trademark, registered or not, of the listed owner or of its affiliates. The list is given for attribution and may be out of date; corrections are welcome.
@@ -32,6 +38,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | --- | --- |
 | 3Bee | 3Bee S.r.l. |
 | A2A | A2A S.p.A. |
+| Abarth | FCA Group Marketing S.p.A. |
 | AC Milan | A.C. Milan S.p.A. |
 | AC Monza | AC Monza S.p.A. |
 | Acea | Acea S.p.A. |
@@ -56,6 +63,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Aindo | Aindo S.p.A. |
 | Air Dolomiti | Air Dolomiti S.p.A. |
 | Airtable | Formagrid Inc. |
+| Alessi | Alessi S.p.A. Società Benefit |
+| Alfa Romeo | Stellantis Europe S.p.A. |
 | Algida | The Magnum Ice Cream Company |
 | Almaviva | Almaviva S.p.A. |
 | Alpinestars | Alpinestars S.p.A. |
@@ -166,6 +175,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Giorgio Armani | Giorgio Armani S.p.A. |
 | Arriva Udine | Arriva Italia S.r.l. |
 | ARST | ARST S.p.A. |
+| Artemide | Artemide S.p.A. |
+| AS Roma | ASR Media and Sponsorship S.p.A. |
 | ATAC | ATAC S.p.A. |
 | ATM Messina | ATM S.p.A. Messina |
 | ATM Milano (1972) | Azienda Trasporti Milanesi S.p.A. |
@@ -179,9 +190,11 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Banca Sistema | Banca Sistema S.p.A. |
 | BANCOMAT | Bancomat S.p.A. |
 | Barilla | Barilla G. e R. Fratelli S.p.A. |
+| Bauli | Bauli S.p.A. |
 | Bending Spoons | Bending Spoons S.p.A. |
 | Beta | Betamotor S.p.A. |
 | BFF Bank | BFF Bank S.p.A. |
+| Bialetti | Bialetti Industrie S.p.A. |
 | Bianchi | F.I.V. Edoardo Bianchi S.p.A. |
 | BNL | Banca Nazionale del Lavoro S.p.A. |
 | Borsalino | Borsalino |
@@ -190,6 +203,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Brembo | Brembo N.V. |
 | Brioni | Brioni S.p.A. |
 | BRT | BRT S.p.A. |
+| Bulgari | Bulgari S.p.A. |
 | Busitalia | Busitalia - Sita Nord S.r.l. |
 | Calzedonia | Calzedonia S.p.A. |
 | Campari | Davide Campari-Milano N.V. |
@@ -211,6 +225,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | De'Longhi | De'Longhi S.p.A. |
 | Despar | Despar Italia |
 | Diadora | Diadora S.p.A. |
+| Diesel | Diesel S.p.A. |
+| Dolce & Gabbana | Dolce & Gabbana Trademarks S.r.l. |
 | Dolomiti Bus | Dolomiti Bus S.p.A. |
 | Ducati | Ducati Motor Holding S.p.A. |
 | Eataly | Eataly S.p.A. |
@@ -233,6 +249,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Fideuram | Fideuram - Intesa Sanpaolo Private Banking S.p.A. |
 | Fila | Fila Holdings Corp. |
 | Fincantieri | Fincantieri S.p.A. |
+| Flos | Flos S.p.A. |
 | Fineco | FinecoBank S.p.A. |
 | Frecciarossa | Trenitalia S.p.A. |
 | Ferrovie dello Stato Italiane | Ferrovie dello Stato Italiane S.p.A. |
@@ -365,7 +382,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Manfrotto | Videndum Media Solutions S.p.A. |
 | Maserati | Maserati S.p.A. |
 | Max Mara | Max Mara S.r.l. |
+| Mediaset | Mediaset S.p.A. |
 | Mediaset Infinity | RTI - Mediaset |
+| Mediobanca | Mediobanca – Banca di Credito Finanziario S.p.A. |
 | Mercitalia Rail | Ferrovie dello Stato Italiane S.p.A. |
 | Milano Serravalle | Milano Serravalle - Milano Tangenziali S.p.A. |
 | Missoni | Missoni S.p.A. |
@@ -375,6 +394,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Mooney | Mooney Group S.p.A. |
 | MooneyGo | Mooney Group S.p.A. |
 | Moschino | Moschino S.p.A. |
+| Moto Guzzi | Piaggio & C. S.p.A. |
+| MPS | Banca Monte dei Paschi di Siena S.p.A. |
 | Musixmatch | Musixmatch S.p.A. |
 | MutuiOnline | Moltiply Group S.p.A. |
 | Namirial | Namirial S.p.A. |
@@ -389,6 +410,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | OpenClaw | Amantus Machina GmbH |
 | Oversonic Robotics | Oversonic Robotics S.r.l. |
 | OVS | OVS S.p.A. |
+| Pagani | Pagani S.p.A. |
 | Parma Calcio 1913 | Parma Calcio 1913 S.r.l. |
 | Parmalat | Parmalat S.p.A. |
 | Parmigiano Reggiano | Consorzio del Formaggio Parmigiano-Reggiano |
@@ -407,6 +429,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Pisa Sporting Club | Pisa Sporting Club S.r.l. |
 | Planckian | Planckian S.r.l. |
 | Planky | Friendly Score UK Ltd. |
+| Politecnico di Milano | Politecnico di Milano |
 | Politecnico di Torino | Politecnico di Torino |
 | Poste Italiane | Poste Italiane S.p.A. |
 | Postepay | Poste Italiane S.p.A. |
@@ -538,6 +561,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Udinese Calcio | Udinese Calcio S.p.A. |
 | Underdogs Group | Underdogs Group S.r.l. |
 | UniCredit | UniCredit S.p.A. |
+| Unieuro | Unieuro S.p.A. |
 | Unipol | Unipol Assicurazioni S.p.A. |
 | UnipolMove | Unipol Assicurazioni S.p.A. |
 | UnipolSai | Unipol Assicurazioni S.p.A. |
@@ -578,4 +602,6 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | YOOX | YOOX NET-A-PORTER GROUP S.p.A. |
 | Young Platform | Young Platform S.p.A. |
 | Zapier | Zapier, Inc. |
+| Zegna | Consitex S.A. |
 | ZNEXT | ZNEXT S.r.l. |
+| Zucchetti | Zucchetti S.p.A. |

@@ -70,5 +70,17 @@ export function kitSprite(kit: Kit): string {
       `<symbol id="${id}"${attributes.replace(/ (?:xmlns|width|height|role)="[^"]*"/g, '')}>`)
     .replace(/<\/svg>$/, '</symbol>'))
   const attribution = kit.assets.some(({ id }) => id.startsWith('map-')) ? `<!-- ${mapAttribution} -->` : ''
-  return `<svg xmlns="http://www.w3.org/2000/svg">${attribution}<defs>${symbols.join('')}</defs></svg>`
+  const columns = Math.min(4, Math.max(1, kit.assets.length))
+  const rows = Math.max(1, Math.ceil(kit.assets.length / columns))
+  const cell = 96
+  const inset = 16
+  const size = cell - 2 * inset
+  const width = columns * cell
+  const height = rows * cell
+  const preview = kit.assets.map(({ id }, index) => {
+    const x = (index % columns) * cell + inset
+    const y = Math.floor(index / columns) * cell + inset
+    return `<use href="#${id}" x="${x}" y="${y}" width="${size}" height="${size}" color="#1b1b1c"/>`
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${attribution}<defs>${symbols.join('')}</defs><rect width="100%" height="100%" fill="#fff"/>${preview.join('')}</svg>`
 }

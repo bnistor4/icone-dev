@@ -2,13 +2,14 @@ import { iconAssets } from '../lib/assets'
 import { verticals, type Vertical } from '../lib/verticals'
 import { Svg } from './Svg'
 
-const quickLinks = [
-  ['maps', 'Mappa d’Italia', 'flag'],
+const views = [
+  ['all', 'Tutto', 'tombola-cartella'],
   ['icons', 'Icone', 'moka'],
   ['brands', 'Brand', 'borsa-moda'],
+  ['maps', 'Mappa d’Italia', 'flag'],
   ['kits', 'Kit pronti', 'pacco-spedizione'],
 ] as const
-export type QuickLink = (typeof quickLinks)[number][0]
+export type CatalogView = (typeof views)[number][0]
 
 const verticalIcons: Readonly<Record<Vertical, string>> = {
   'Pagamenti & PA': 'pagopa', Trasporti: 'tram', 'Food & DOP': 'pizza', Sport: 'trofeo-coppa', Territorio: 'colosseum',
@@ -19,40 +20,37 @@ const glyph = (name: string) => <Svg svg={iconAssets.find((asset) => asset.name 
 
 interface Props {
   open: boolean
-  tab: string
+  tab: CatalogView
   vertical: Vertical | ''
   counts: ReadonlyMap<Vertical, number>
-  total: number
-  onJump: (link: QuickLink) => void
-  onSelect: (vertical: Vertical | '') => void
+  viewCounts: Readonly<Record<Exclude<CatalogView, 'kits'>, number>>
+  onJump: (view: CatalogView) => void
+  onSelect: (vertical: Vertical) => void
   onClose: () => void
 }
 
-export function Sidebar({ open, tab, vertical, counts, total, onJump, onSelect, onClose }: Props) {
+export function Sidebar({ open, tab, vertical, counts, viewCounts, onJump, onSelect, onClose }: Props) {
   return (
     <aside id="catalog-categories" className="categories" aria-label="Categorie" hidden={!open}
       onKeyDown={(event) => {
         if (event.key === 'Escape') onClose()
       }}>
-      <div className="eyebrow">Vai a</div>
-      <nav className="quick-links" aria-label="Link rapidi">
-        {quickLinks.map(([id, label, icon]) => (
-          <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => onJump(id)}>
-            {glyph(icon)}{label}
+      <nav className="sidebar-section" aria-label="Sezioni">
+        <div className="eyebrow">Vista</div>
+        {views.map(([id, label, icon]) => (
+          <button key={id} type="button" aria-current={tab === id && (id !== 'all' || !vertical) ? 'page' : undefined} onClick={() => onJump(id)}>
+            {glyph(icon)}{label}{id !== 'kits' && <> <span className="count">{viewCounts[id]}</span></>}
           </button>
         ))}
       </nav>
-      {tab !== 'kits' && <>
-        <div className="eyebrow">Per caso d’uso</div>
-        <button type="button" aria-pressed={!vertical} onClick={() => onSelect('')}>
-          Tutte <span className="count">{total}</span>
-        </button>
+      {tab !== 'kits' && tab !== 'maps' && <div className="sidebar-section" role="group" aria-labelledby="sidebar-use-cases">
+        <div className="eyebrow" id="sidebar-use-cases">Per caso d’uso</div>
         {verticals.filter((name) => counts.has(name) || name === vertical).map((name) => (
           <button key={name} type="button" aria-pressed={vertical === name} onClick={() => onSelect(name)}>
             {glyph(verticalIcons[name])}{name} <span className="count">{counts.get(name) ?? 0}</span>
           </button>
         ))}
-      </>}
+      </div>}
     </aside>
   )
 }

@@ -112,9 +112,9 @@ export function Inspector({ asset, appearance, official, toast, onFeedback, onCl
   const downloadPng = async () => {
     setExportingPng(true)
     try {
-      const checkerInk = stage === 'checker' && previewRef.current
+      const previewInk = previewRef.current
         ? getComputedStyle(previewRef.current).color : ''
-      const color = appearance.color || checkerInk || (stage === 'dark' ? '#FFFFFF' : '#07080F')
+      const color = appearance.color || previewInk || (stage === 'dark' ? '#FFFFFF' : '#07080F')
       await downloadSvgPng(assetSvg(asset, { ...preview, color }), size, size, `${asset.name}.png`)
       onFeedback('Download PNG avviato')
     } catch {

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-bauli",
+  "type": "registry:component",
+  "title": "Bauli",
+  "description": "Bauli (Alimentari): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Alimentari"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/bauli-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Bauli logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.bauli.it/it\nexport function BauliLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" role=\"img\" {...props}>\n      <title>Bauli</title>\n      <g transform=\"translate(-0.761884368 8.29467695) scale(0.142755175)\">\n      <path d=\"M171.301 41.765c-2.474 1.374-5.153 1.409-6.751 0-.721-.63-2.216-2.479-.424-6.035l4.214-8.354h-6.39l-4.661 9.259c-2.714 5.388-8.016 7.249-11.269 5.617-1.752-.888-3.189-3.121-1.483-6.5l10.92-21.627h-6.4l-11.35 22.51c-2.176 4.329-5.726 6.024-8.314 6.173a5.041 5.041 0 0 1-4.581-1.964c-.9-1.34-.847-3.172.126-5.1l4.22-8.371h-6.39l-4.661 9.245c-2.72 5.388-8.016 7.249-11.275 5.617-1.746-.888-3.184-3.121-1.477-6.5l4.209-8.354h-6.39l-4.667 9.237c-2.182 4.323-5.726 6.024-8.36 6.173a5.046 5.046 0 0 1-4.615-1.981c-.888-1.351-.847-3.167.115-5.079l4.684-9.23c-12.557-1.26-24.359 1.523-29.037 6.923a8.2 8.2 0 0 0-1.8 7.936 7.444 7.444 0 0 0 4.581 5.257c3.172 1.208 7.341.452 11.16-2.027l.641-.418.573.527c4.512 4.2 9.5 4.157 17.791-.155l.613-.321.51.475c4.461 4.157 9.94 4.111 17.751-.143l.618-.338.521.481c4.518 4.209 10.628 4.169 18.673-.132l.618-.332.515.481c4.34 4.054 9.5 4.008 17.8-.16l.607-.3.5.464c4.9 4.581 11.893 3.94 19.28-1.718Zm-93.759-3.017c-1.386 2.388-3.167 3.229-4.713 3.229a4.232 4.232 0 0 1-1.369-.229 4.5 4.5 0 0 1-2.983-4.758 8.881 8.881 0 0 1 3.619-5.463 13.989 13.989 0 0 1 8.915-2.617l1.563.04Zm91.5-24.4c-2.525 0-4.415 1.145-4.415 2.164s1.89 2.164 4.415 2.164 4.415-1.145 4.415-2.164-1.89-2.164-4.415-2.164M57.919 18.214c-.332-5.156-5.112-10.056-10.438-10.656l-1.774-.223 2.61-3.247h-2.92c-.452.384-1.483 1.494-2.342 2.428l-.321.349-.47-.034C23.368 5.468 12.712 10.908 9.807 23.436h13.252a13.949 13.949 0 0 1 4.581-9.339 14.808 14.808 0 0 1 11.229-3.9l1.552.132-.784 1.346c-.338.573-8.2 14-10.416 17.213s-6.4 7.129-11.137 8.016a10.954 10.954 0 0 1-7.677-1.409l-5.07 9.863a14.891 14.891 0 0 0 11.882 1.821c6.23-1.775 11.819-7.873 16.606-18.129l.269-.573h.63c5.955.052 7.673 2.411 8.177 3.808a4.718 4.718 0 0 1-1.632 5.108 5.491 5.491 0 0 1-5.589.865 40.93 40.93 0 0 1-5.022 6.986 20.041 20.041 0 0 0 18.947.195c3.5-1.935 5.594-4.81 5.612-7.673.034-3.075-2.256-5.989-6.539-8.44l-2.142-1.22 2.4-.573c8.205-2.021 9.179-6.717 8.984-9.316m-19.44 6.488h-1.237l-1.506-.074.676-1.374c1.877-3.772 5.972-11.499 6.916-12.299l.292-.252h.386c2.811.132 5.022 1.34 6.047 3.333a5.869 5.869 0 0 1-.458 5.909c-.945 1.466-3.865 4.741-11.12 4.741\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). Bauli logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.bauli.it/it",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "Bauli logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.bauli.it/it",
+    "provider": "Official brand asset",
+    "source": "https://www.bauli.it/it",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}
