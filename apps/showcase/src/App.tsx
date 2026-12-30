@@ -516,13 +516,8 @@ export function App() {
               </div> : brandLoading}
             </section>}
             {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
-              <div className="section-head">
-                <h2 id="maps-title" tabIndex={-1}>Mappa delle regioni</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
-                <button className="button" type="button" aria-label={`Scarica ZIP mappe (${visibleRegions.length})`}
-                  disabled={visibleRegions.length === 0}
-                  onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
-              </div>
-              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+              <MapExplorer visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+                onDownloadRegions={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}
