@@ -461,14 +461,14 @@ const smallSilhouettes = async (entries) => {
       geometry: { type: 'Polygon', coordinates: [ring.map(([px, py]) => [px + x, py + y])] },
     }))
   })
-  const simplified = await simplify('-simplify planar dp interval=2 keep-shapes', JSON.stringify({
+  const simplified = await simplify('-simplify planar dp interval=2 keep-shapes -dissolve id copy-fields=x,y', JSON.stringify({
     type: 'FeatureCollection',
     features: input,
   }))
   const ringsById = Map.groupBy(simplified, ({ properties: { id } }) => id)
   return new Map(entries.map(({ id }) => {
     const paths = ringsById.get(id)?.flatMap(({ properties: { x, y }, geometry }) => (
-      geometry ? polygons(geometry).map(([ring]) => roundedPath(ring.map(([px, py]) => [px - x, py - y]))) : []
+      geometry ? polygons(geometry).flatMap((polygon) => polygon.map((ring) => roundedPath(ring.map(([px, py]) => [px - x, py - y])))) : []
     ))
     if (!paths?.length) throw new Error(`No small geometry for ${id}`)
     return [id, { viewBox: smallViewBox, path: paths.join('') }]

@@ -273,7 +273,7 @@ describe('@italia-svg/maps/islands', () => {
     expect(pelagie.path.match(/M/g)!.length).toBeGreaterThanOrEqual(3)
     expect(pelagie.small.path.match(/M/g)).toHaveLength(3)
     expect(getIsland('Nisida')?.small.path.match(/M/g)).toHaveLength(3)
-    expect(getIsland('Gorgona')?.small.path.match(/M/g)!.length).toBeGreaterThanOrEqual(7)
+    expect(getIsland('Gorgona')?.path.match(/M/g)!.length).toBeGreaterThanOrEqual(7)
     const custom = parse(islandSvg(pelagie, { fill: '#123', stroke: '#456', idPrefix: 'preview' }))
     expect(custom.getAttribute('fill')).toBe('#123')
     expect(custom.getAttribute('stroke')).toBe('#456')
@@ -584,6 +584,19 @@ describe('@italia-svg/maps', () => {
     expect(customized.getAttribute('fill')).toBe('#123')
     expect(customized.getAttribute('stroke')).toBe('#456')
     expect(customized.querySelector('path')?.id).toBe('preview-italy')
+  })
+
+  it('unions enlarged components in compact silhouettes without merging separate islands', () => {
+    for (const [file, components] of [
+      ['provinces/049.svg', 3],
+      ['islands/arcipelago-toscano.svg', 6],
+      ['islands/isole-eolie.svg', 5],
+      ['islands/isole-tremiti.svg', 4],
+    ] as const) {
+      const svg = parse(readFileSync(inPackage('maps', 'svg', 'small', file), 'utf8'))
+      expect(svg.getAttribute('fill-rule')).toBe('evenodd')
+      expect(svg.querySelector('path')?.getAttribute('d')?.match(/M/g), file).toHaveLength(components)
+    }
   })
 
   it('supports silhouette colors and keeps per-region fills on small regions only', () => {
