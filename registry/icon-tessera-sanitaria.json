@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/tessera-sanitaria-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function TesseraSanitariaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>\n      <path d=\"M5.5 9h5M8 9v6m10-6h-3.5a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H13\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function TesseraSanitariaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"2\" y=\"3\" width=\"20\" height=\"18\" rx=\"2\"/>\n      <path d=\"M5 7h4M7 7v5m8-5h-2.5v2.5h2V12H12M6 16.5h2l1.5-1.5 2 3 1.5-1.5h5\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",
