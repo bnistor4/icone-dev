@@ -1,6 +1,6 @@
 # @italia-svg/maps
 
-The 20 Italian regions and 110 province-level units as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
+The 20 Italian regions, 110 province-level units, and 7,896 municipalities as SVG, with ISTAT codes, regional capitals and the five ISTAT geographical divisions (*ripartizioni*). The code is [MIT](./LICENSE); ISTAT geometry and territorial data are CC BY 4.0. Keep the attribution in [NOTICE.md](./NOTICE.md) when redistributing the maps or data.
 
 ```sh
 npm install @italia-svg/maps
@@ -79,3 +79,19 @@ if (roma) console.log(provinceSvg(roma))
 Standalone files are available at `@italia-svg/maps/svg/provinces/<code>.svg`, e.g. `@italia-svg/maps/svg/provinces/058.svg` for Roma.
 
 Style the React map through the `italy-region`, `is-selected` and `is-dimmed` classes.
+
+## Municipalities
+
+Municipality boundaries cover 7,896 comuni from the generalized ISTAT Com edition of 1 January 2026, licensed CC BY 4.0. Geometry is simplified and loaded only when requested, one region at a time.
+
+```ts
+import { loadProvinceMunicipalities, municipalitySvg } from '@italia-svg/maps/municipalities'
+
+const province = await loadProvinceMunicipalities('12', '058')
+const roma = province?.municipalities.find(({ istatCode }) => istatCode === '058091')
+if (roma) console.log(municipalitySvg(roma))
+```
+
+`loadMunicipalities(regionCode)` gives you all province groups for a two-digit ISTAT region code; `loadProvinceMunicipalities(regionCode, provinceCode)` selects one group from that same regional module. Both return `undefined` for unknown codes or a province outside the given region. Province codes are three-digit `COD_PROV` values and municipality codes are six-digit `PRO_COM_T` values.
+
+Use the province group's `viewBox` to draw its municipality paths together. For a single municipality, `municipalitySvg` crops the SVG to its own view box and includes the ISTAT attribution. Individual municipality SVG files are not shipped.

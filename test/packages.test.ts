@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import * as brandsPkg from '@italia-svg/brands'
 import * as iconsPkg from '@italia-svg/icons'
 import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@italia-svg/maps'
+import { loadMunicipalities, loadProvinceMunicipalities, municipalityAttribution, municipalitySvg } from '@italia-svg/maps/municipalities'
 import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
 import { describe, expect, it } from 'vitest'
 
@@ -179,6 +180,69 @@ describe('@italia-svg/maps/provinces', () => {
       '112', '113', '114', '115', '116', '117', '118', '119',
     ])
     expect(await loadProvinces('99')).toBeUndefined()
+  })
+})
+
+describe('@italia-svg/maps/municipalities', () => {
+  it('covers all 7,896 ISTAT municipalities in the same 110 provinces and 20 regions', async () => {
+    const codes = new Set<string>()
+    let provinceCount = 0
+    expect(regions).toHaveLength(20)
+    for (const region of regions) {
+      const map = (await loadMunicipalities(region.istatCode))!
+      const provinceMap = (await loadProvinces(region.istatCode))!
+      expect(map.regionCode).toBe(region.istatCode)
+      expect(Object.keys(map.provinces).sort()).toEqual(provinceMap.provinces.map(({ istatCode }) => istatCode))
+      for (const [code, province] of Object.entries(map.provinces)) {
+        provinceCount++
+        expect(province.provinceCode).toBe(code)
+        expect(province.viewBox).toMatch(/^0 0 [1-9]\d* [1-9]\d*$/)
+        expect(province.municipalities.length).toBeGreaterThan(0)
+        const provinceCodes = province.municipalities.map(({ istatCode }) => istatCode)
+        expect(provinceCodes).toEqual([...provinceCodes].sort())
+        for (const municipality of province.municipalities) {
+          expect(municipality.istatCode).toMatch(/^\d{6}$/)
+          expect(codes.has(municipality.istatCode)).toBe(false)
+          codes.add(municipality.istatCode)
+          expect(municipality.id).toBe(`municipality-${municipality.istatCode}`)
+          expect(municipality.provinceCode).toBe(code)
+          expect(municipality.name).not.toBe('')
+          expect(municipality.path).toMatch(/^M[^M]+L[^M]+L[^M]+Z/)
+        }
+      }
+    }
+    expect(provinceCount).toBe(110)
+    expect(codes.size).toBe(7896)
+  })
+
+  it('finds a province by its three-digit code and returns undefined for unknown codes', async () => {
+    expect(await loadProvinceMunicipalities('12', '058')).toBe((await loadMunicipalities('12'))?.provinces['058'])
+    expect((await loadProvinceMunicipalities('12', '058'))?.municipalities).toContainEqual(expect.objectContaining({
+      name: 'Roma', istatCode: '058091', provinceCode: '058',
+    }))
+    expect(await loadMunicipalities('99')).toBeUndefined()
+    expect(await loadMunicipalities('constructor')).toBeUndefined()
+    expect(await loadProvinceMunicipalities('99', '058')).toBeUndefined()
+    expect(await loadProvinceMunicipalities('03', '058')).toBeUndefined()
+    expect(await loadProvinceMunicipalities('12', 'constructor')).toBeUndefined()
+  })
+
+  it('exports a cropped SVG with municipality and province codes and ISTAT attribution', async () => {
+    const roma = (await loadProvinceMunicipalities('12', '058'))!.municipalities.find((m) => m.istatCode === '058091')!
+    const name = 'Roma & <test> "name"'
+    const svg = parse(municipalitySvg({ ...roma, name }))
+    expect(svg.getAttribute('viewBox')).toBe(roma.viewBox)
+    expect(svg.getAttribute('aria-label')).toBe(name)
+    expect(svg.getAttribute('fill-rule')).toBe('evenodd')
+    expect(svg.querySelector('title')?.textContent).toBe(name)
+    const path = svg.querySelector('path')
+    expect(path?.getAttribute('id')).toBe('municipality-058091')
+    expect(path?.getAttribute('data-name')).toBe(name)
+    expect(path?.getAttribute('data-istat-code')).toBe('058091')
+    expect(path?.getAttribute('data-province-code')).toBe('058')
+    expect(path?.getAttribute('d')).toBe(roma.path)
+    expect(svg.querySelector('metadata')?.textContent).toBe(municipalityAttribution)
+    expect(municipalityAttribution).toContain('CC BY 4.0')
   })
 })
 
