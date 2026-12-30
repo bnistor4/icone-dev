@@ -1028,6 +1028,7 @@ describe('showcase', () => {
     expect(title.getAttribute('aria-describedby')).toBe(screen.getByText('Facoltativo. Compare sopra la mappa e nei file SVG e PNG.').id)
     const customColor = studio.getByRole('button', { name: 'Colore personalizzato', expanded: false })
     expect(customColor.textContent).toBe('')
+    expect(customColor.querySelector('svg')).toBeNull()
     expect(customColor.previousElementSibling?.lastElementChild).toBe(studio.getByRole('button', { name: '#334155' }))
     await u.click(customColor)
     expect(studio.getByRole('button', { name: 'Colore personalizzato', expanded: true })).toBe(customColor)
