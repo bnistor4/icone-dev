@@ -4,7 +4,7 @@ import { icons } from '@italia-svg/icons'
 import { getRegion, italySvg, macroAreaSvg, regions, regionSvg } from '@italia-svg/maps'
 import * as municipalityMaps from '@italia-svg/maps/municipalities'
 import * as provinceMaps from '@italia-svg/maps/provinces'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -661,6 +661,7 @@ describe('showcase', () => {
 
     fireEvent.click(levelButton('Comuni'))
     expect(national.getAttribute('aria-label')).toBe('Mappa dei comuni italiani')
+    expect(national.querySelector('path[tabindex="0"]')).toBeNull()
     expect(await screen.findByText('Impossibile caricare alcuni confini.')).toBeDefined()
     fireEvent.click(screen.getByRole('button', { name: 'Riprova' }))
     await waitFor(() => expect(national.querySelectorAll('path[data-level="municipalities"]')).toHaveLength(7896))
@@ -726,6 +727,16 @@ describe('showcase', () => {
     fireEvent.click(levelButton('Comuni'))
     const mapElement = screen.getByRole('group', { name: 'Mappa dei comuni italiani' })
     await waitFor(() => expect(mapElement.querySelectorAll('path[data-level="municipalities"]')).toHaveLength(7896))
+    const municipalityPaths = mapElement.querySelectorAll<SVGPathElement>('path[role="button"]')
+    expect(municipalityPaths).toHaveLength(7896)
+    expect(Array.from(mapElement.querySelectorAll('path[tabindex="0"]'))).toEqual([municipalityPaths[0]])
+    act(() => municipalityPaths[0].focus())
+    fireEvent.keyDown(municipalityPaths[0], { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(municipalityPaths[1])
+    expect(Array.from(mapElement.querySelectorAll('path[tabindex="0"]'))).toEqual([municipalityPaths[1]])
+    fireEvent.keyDown(municipalityPaths[1], { key: 'Enter' })
+    expect(municipalityPaths[1].getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Deseleziona comune' }))
     expect(screen.getByText('7896 comuni').getAttribute('aria-live')).toBe('polite')
     const list = within(screen.getByRole('list', { name: 'Comuni italiani' }))
     expect(list.getAllByRole('listitem')).toHaveLength(120)

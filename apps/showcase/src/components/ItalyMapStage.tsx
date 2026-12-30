@@ -16,7 +16,8 @@ const ProvincePaths = memo(function ProvincePaths({ layer, region, level, select
       {municipalities.map(({ id, name, path }) => (
         <path key={id} d={path} className={id === selected ? 'italy-region is-selected' : 'italy-region'}
           vectorEffect="non-scaling-stroke" data-level={level} data-id={id} data-name={name}
-          data-region-code={region} data-province-code={province.istatCode} aria-hidden="true" />
+          data-region-code={region} data-province-code={province.istatCode} role="button" aria-label={name}
+          aria-pressed={id === selected} tabIndex={Number(id === tabStop) - 1} />
       ))}
     </g>
   }
@@ -29,15 +30,15 @@ const ProvincePaths = memo(function ProvincePaths({ layer, region, level, select
     tabIndex={interactive ? Number(tabStop === province.id) - 1 : undefined} />
 })
 
-const RegionPaths = memo(function RegionPaths({ layer, region, level, selected, tabStop, dimmed, selectedProvince }: LayerProps & {
-  layer?: RegionLayer; region: Territory['region']; level: Level; selectedProvince?: string
+const RegionPaths = memo(function RegionPaths({ layer, region, level, selected, tabStop, dimmed, selectedProvince, tabProvince }: LayerProps & {
+  layer?: RegionLayer; region: Territory['region']; level: Level; selectedProvince?: string; tabProvince?: string
 }) {
   if (layer?.provinces.length) return (
     <g transform={svgTransform(layer.transform)}>
       {layer.provinces.map((entry) => (
         <ProvincePaths key={entry.province.id} layer={entry} region={region.istatCode} level={level}
           dimmed={level === 'provinces' && dimmed} selected={entry.province.istatCode === selectedProvince ? selected : undefined}
-          tabStop={entry.province.id === tabStop ? tabStop : undefined} />
+          tabStop={entry.province.istatCode === tabProvince ? tabStop : undefined} />
       ))}
     </g>
   )
@@ -100,10 +101,13 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
   const current = draft ?? viewport
   const selectedId = selected && territoryShape(selected).id
   const firstTabStop = level === 'regions' ? regionTerritories[0].region.id
-    : level === 'provinces' ? regionTerritories.map(({ region }) => layers[region.istatCode]?.provinces[0])
-      .find(Boolean)?.province.id : undefined
+    : regionTerritories.map(({ region }) => {
+      const provinces = layers[region.istatCode]?.provinces
+      return level === 'provinces' ? provinces?.[0]?.province.id
+        : provinces?.find((entry) => entry.transform && entry.municipalities.length)?.municipalities[0].id
+    }).find(Boolean)
   const tabStop = territories.has(active) ? active : selectedId ?? firstTabStop
-  const tabRegion = tabStop && territories.get(tabStop)?.region.id
+  const tabTerritory = tabStop ? territories.get(tabStop) : undefined
 
   useEffect(() => {
     const element = svg.current!
@@ -246,7 +250,9 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
             <RegionPaths key={region.id} region={region} level={level} layer={layers[region.istatCode]}
               dimmed={!highlighted.has(region.id)} selected={selected?.region.id === region.id ? selectedId : undefined}
               selectedProvince={selected?.region.id === region.id && selected.level !== 'regions' ? selected.province.istatCode : undefined}
-              tabStop={tabRegion === region.id ? tabStop : undefined} />
+              tabStop={tabTerritory?.region.id === region.id ? tabStop : undefined}
+              tabProvince={tabTerritory?.region.id === region.id && tabTerritory.level !== 'regions'
+                ? tabTerritory.province.istatCode : undefined} />
           ))}
         </g>
       </svg>
