@@ -11,6 +11,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:A2A_(Unternehmen).svg",
     "license": "Public domain"
   },
+  "abarth": {
+    "title": "Abarth",
+    "category": "Motori",
+    "tags": [
+      "automobili",
+      "scorpione",
+      "stellantis"
+    ],
+    "hex": "#D52B1E",
+    "source": "https://www.abarth.it/etc.clientlibs/stellantis-d2-core/clientlibs/stellantis-global-styles/resources/fonts/abarth.svg",
+    "license": "Official brand asset"
+  },
   "ac-milan": {
     "title": "AC Milan",
     "category": "Sport",
@@ -200,6 +212,30 @@
     ],
     "hex": "#18BFFF",
     "source": "https://airtable.com/newsroom"
+  },
+  "alessi": {
+    "title": "Alessi",
+    "category": "Design",
+    "tags": [
+      "design industriale",
+      "casa",
+      "cucina"
+    ],
+    "hex": "#FE3B1F",
+    "source": "https://alessi.com/cdn/shop/t/388/assets/logo-red.svg?v=60672653202144791891753285824",
+    "license": "Official brand asset"
+  },
+  "alfa-romeo": {
+    "title": "Alfa Romeo",
+    "category": "Motori",
+    "tags": [
+      "automobili",
+      "milano",
+      "stellantis"
+    ],
+    "hex": "#231F20",
+    "source": "https://www.alfaromeo.com/content/dam/alfa/uk/brochure/quadrifoglio-giulia-stelvio.pdf#page=65",
+    "license": "Official brand asset"
   },
   "algida": {
     "title": "Algida",
@@ -410,6 +446,18 @@
     "source": "https://getartcraft.com/artcraft-icon.svg",
     "license": "Official brand asset"
   },
+  "artemide": {
+    "title": "Artemide",
+    "category": "Design",
+    "tags": [
+      "illuminazione",
+      "lampade",
+      "design industriale"
+    ],
+    "hex": "#000000",
+    "source": "https://www.artemide.com/res-2107/css/artemide-icons/fonts/artemide-icons.svg?dagr0c",
+    "license": "Official brand asset"
+  },
   "aruba": {
     "title": "Aruba",
     "category": "Tech",
@@ -421,6 +469,19 @@
     ],
     "hex": "#EB5B25",
     "source": "https://www.aruba.it/images/banner/2026/09/aruba-logo.aspx",
+    "license": "Official brand asset"
+  },
+  "as-roma": {
+    "title": "AS Roma",
+    "category": "Sport",
+    "aliases": ["Roma"],
+    "tags": [
+      "calcio",
+      "serie a",
+      "roma"
+    ],
+    "hex": "#990A2C",
+    "source": "https://assets.asroma.com/prod/assets/romalogo.a3468a14c24c646533aa6388117cbbcd.svg",
     "license": "Official brand asset"
   },
   "asi": {
@@ -661,6 +722,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Barilla_logo.svg",
     "license": "Public domain"
   },
+  "bauli": {
+    "title": "Bauli",
+    "category": "Alimentari",
+    "tags": [
+      "dolci",
+      "pandoro",
+      "verona"
+    ],
+    "hex": "#773DBD",
+    "source": "https://www.bauli.it/it",
+    "license": "Official brand asset"
+  },
   "beehiiv": {
     "title": "beehiiv",
     "category": "Media",
@@ -721,6 +794,18 @@
     "hex": "#00569D",
     "source": "https://commons.wikimedia.org/wiki/File:BFF_Bank.svg",
     "license": "Public domain"
+  },
+  "bialetti": {
+    "title": "Bialetti",
+    "category": "Design",
+    "tags": [
+      "moka",
+      "caffè",
+      "cucina"
+    ],
+    "hex": "#000000",
+    "source": "https://web.archive.org/web/20260627113721id_/https://www.bialetti.com/static/version1780998540/frontend/bialetti/bialetti_italia/it_IT/images/logo.svg",
+    "license": "Official brand asset"
   },
   "bianchi": {
     "title": "Bianchi",
@@ -937,6 +1022,19 @@
     ],
     "hex": "#000000",
     "source": "https://cdn.prod.website-files.com/61a75cef0d91e852b584a127/61d48e429342e8b0a7605cdb_buddyfit.svg",
+    "license": "Official brand asset"
+  },
+  "bulgari": {
+    "title": "Bulgari",
+    "category": "Moda",
+    "aliases": ["BVLGARI"],
+    "tags": [
+      "gioielli",
+      "lusso",
+      "roma"
+    ],
+    "hex": "#000000",
+    "source": "https://web.archive.org/web/20250303234523id_/https://www.bulgari.com/en-us/",
     "license": "Official brand asset"
   },
   "busitalia": {
@@ -1664,6 +1762,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Diasorin_-_logo_(Italy,_2023).svg",
     "license": "Public domain"
   },
+  "diesel": {
+    "title": "Diesel",
+    "category": "Moda",
+    "tags": [
+      "denim",
+      "abbigliamento",
+      "otb"
+    ],
+    "hex": "#D80019",
+    "source": "https://otb-strapi-prod-assets.otb-frame.com/diesel_logo_a24e81c329.svg",
+    "license": "Official brand asset"
+  },
   "docebo": {
     "title": "Docebo",
     "category": "Tech",
@@ -1686,6 +1796,19 @@
     ],
     "hex": "#4FC5DF",
     "source": "https://www.doctronic.ai/logos/wordmark.svg",
+    "license": "Official brand asset"
+  },
+  "dolce-gabbana": {
+    "title": "Dolce & Gabbana",
+    "category": "Moda",
+    "aliases": ["D&G"],
+    "tags": [
+      "abbigliamento",
+      "lusso",
+      "milano"
+    ],
+    "hex": "#000000",
+    "source": "https://assets.contentsvc.com/dolcegabbana/sha256/af1bfb9582779cf6fa3d368ae1d0882b3947887c0a217c80d390456ffc9324ed/footerlogowhite.svg?w=0&h=0",
     "license": "Official brand asset"
   },
   "dolomiti-bus": {
@@ -2249,6 +2372,18 @@
     "source": "https://www.fiscozen.it/cdn/images/fiscozen-logo-black.svg",
     "license": "Official brand asset",
     "minWidth": 56
+  },
+  "flos": {
+    "title": "Flos",
+    "category": "Design",
+    "tags": [
+      "illuminazione",
+      "lampade",
+      "design industriale"
+    ],
+    "hex": "#000000",
+    "source": "https://flos.com/it/it/",
+    "license": "Official brand asset"
   },
   "fratelli-carli": {
     "title": "Fratelli Carli",
@@ -3503,6 +3638,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Max_Mara_logo.svg",
     "license": "Public domain"
   },
+  "mediaset": {
+    "title": "Mediaset",
+    "category": "Media",
+    "tags": [
+      "televisione",
+      "broadcasting",
+      "mfe"
+    ],
+    "hex": "#007AC2",
+    "source": "https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+    "license": "Official brand asset"
+  },
   "mediaset-infinity": {
     "title": "Mediaset Infinity",
     "category": "Media",
@@ -3513,6 +3660,18 @@
     "hex": "#8520DA",
     "source": "https://commons.wikimedia.org/wiki/File:Mediaset_Infinity_logo_(2023).svg",
     "license": "Public domain"
+  },
+  "mediobanca": {
+    "title": "Mediobanca",
+    "category": "Finanza",
+    "tags": [
+      "banca",
+      "investimenti",
+      "milano"
+    ],
+    "hex": "#173F72",
+    "source": "https://www.mediobanca.com/includes/img/logo-mediobanca.svg",
+    "license": "Official brand asset"
   },
   "melegatti": {
     "title": "Melegatti",
@@ -3774,6 +3933,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Moschino_logo.svg",
     "license": "Public domain"
   },
+  "moto-guzzi": {
+    "title": "Moto Guzzi",
+    "category": "Motori",
+    "tags": [
+      "motociclette",
+      "piaggio",
+      "mandello del lario"
+    ],
+    "hex": "#000000",
+    "source": "https://web.archive.org/web/20241201113831id_/https://www.motoguzzi.com/wlassets/moto-guzzi/it/brochure/Range/IT_MG_Range/original/IT_MG_Range.pdf#page=1",
+    "license": "Official brand asset"
+  },
   "motork": {
     "title": "MotorK",
     "category": "Motori",
@@ -3785,6 +3956,19 @@
     ],
     "hex": "#F90032",
     "source": "https://framerusercontent.com/images/dt2qoBLvKQ2bzlVvH2GBzLvDoI.svg?width=308&height=88",
+    "license": "Official brand asset"
+  },
+  "mps": {
+    "title": "MPS",
+    "category": "Finanza",
+    "aliases": ["Monte dei Paschi", "Banca MPS", "Monte dei Paschi di Siena"],
+    "tags": [
+      "banca",
+      "credito",
+      "siena"
+    ],
+    "hex": "#8A2432",
+    "source": "https://www.gruppomps.it/static/upload/dic/dichiarazione_non_finanziaria_consolidata_2018.pdf#page=1",
     "license": "Official brand asset"
   },
   "mulino-bianco": {
@@ -4129,6 +4313,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:OVS_logo_2014.svg",
     "license": "Public domain"
   },
+  "pagani": {
+    "title": "Pagani",
+    "category": "Motori",
+    "tags": [
+      "automobili",
+      "supercar",
+      "modena"
+    ],
+    "hex": "#66666B",
+    "source": "https://www.pagani.com/app/uploads/2023/12/Code-of-Ethics-of-the-Group.pdf#page=2",
+    "license": "Official brand asset"
+  },
   "parma-calcio": {
     "title": "Parma Calcio 1913",
     "category": "Sport",
@@ -4328,6 +4524,19 @@
     "hex": "#3B365F",
     "source": "https://commons.wikimedia.org/wiki/File:Be_Charge_logo.svg",
     "license": "Public domain"
+  },
+  "polimi": {
+    "title": "Politecnico di Milano",
+    "category": "Università",
+    "aliases": ["PoliMi"],
+    "tags": [
+      "ateneo",
+      "ingegneria",
+      "milano"
+    ],
+    "hex": "#102C53",
+    "source": "https://www.polimi.it/_assets/4b51f00386267395f41e0940abbcd656/Images/logo.svg",
+    "license": "Official brand asset"
   },
   "polito": {
     "title": "Politecnico di Torino",
@@ -5954,6 +6163,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Unicredit_logo.svg",
     "license": "Public domain"
   },
+  "unieuro": {
+    "title": "Unieuro",
+    "category": "GDO",
+    "tags": [
+      "elettronica",
+      "elettrodomestici",
+      "retail"
+    ],
+    "hex": "#F57B00",
+    "source": "https://www.unieuro.it/online/assets/images/brand.svg",
+    "license": "Official brand asset"
+  },
   "unipol": {
     "title": "Unipol",
     "category": "Finanza",
@@ -6394,6 +6615,18 @@
     "source": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design",
     "guidelines": "https://www.figma.com/file/NQFxTCE5pGR3dHZt0DkOyy/Zapier-Brand-Guidelines-%5BExternal%5D?type=design&node-id=101-9701&mode=design"
   },
+  "zegna": {
+    "title": "Zegna",
+    "category": "Moda",
+    "tags": [
+      "abbigliamento",
+      "lusso",
+      "tessile"
+    ],
+    "hex": "#000000",
+    "source": "https://arquivo.pt/noFrame/replay/20220125185819id_/https://www.zegna.com/be-en/",
+    "license": "Official brand asset"
+  },
   "znext": {
     "title": "ZNEXT",
     "category": "Tech",
@@ -6405,6 +6638,18 @@
     ],
     "hex": "#CB403F",
     "source": "https://cdn.prod.website-files.com/68407c12d3198ac4d66b0200/684e8c5e3ba68b4bb196460a_Logo.svg",
+    "license": "Official brand asset"
+  },
+  "zucchetti": {
+    "title": "Zucchetti",
+    "category": "Tech",
+    "tags": [
+      "software gestionale",
+      "risorse umane",
+      "lodi"
+    ],
+    "hex": "#0058A7",
+    "source": "https://www.zucchetti.it/it/templates/zportal/blocks/img/zucchetti-logo.svg",
     "license": "Official brand asset"
   }
 }
