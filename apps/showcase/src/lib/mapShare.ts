@@ -1,4 +1,4 @@
-import { italySvg, regions } from '@italia-svg/maps'
+import { italySvg, regions, viewBox } from '@italia-svg/maps'
 import { downloadSvgPng } from './download'
 
 export interface MapState {
@@ -57,44 +57,137 @@ export function decodeMapHash(hash: string): MapState | null {
 
 const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-export function paintPoster({ title, fills, legend }: MapState) {
-  const width = 720
+type PosterTheme = 'light' | 'dark'
+
+const posterPalettes = {
+  light: { bg: '#f4f4fa', ink: '#1b1b1c', muted: '#575759', divider: '#dfdfe3', land: '#dfdfe3', outline: '#cacacd' },
+  dark: { bg: '#0e0e0f', ink: '#f4f4fa', muted: '#9b9b9e', divider: '#2d2d2e', land: '#373738', outline: '#7b7b7d' },
+}
+const sans = '"Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif'
+const mono = '"Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace'
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+const letters = (text: string) => Array.from(graphemes.segment(text), ({ segment }) => segment)
+
+function textMeasure(context: OffscreenCanvasRenderingContext2D | null, size: number, weight: number) {
+  return (text: string) => {
+    if (context) {
+      context.font = `${weight} ${size}px ${sans}`
+      const preferred = context.measureText(text).width
+      context.font = `${weight} ${size}px system-ui, sans-serif`
+      return Math.max(preferred, context.measureText(text).width)
+    }
+    return letters(text).reduce((width, letter) => width + size * (
+      /^[ ilI.,'’!:;]$/u.test(letter) ? 0.35 : /^[MW@]$/u.test(letter) ? 1 : /^[\x20-\x7e]$/u.test(letter) ? 0.67 : 1.1
+    ), 0)
+  }
+}
+
+function wrapWords(text: string, width: number, measure: (text: string) => number) {
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.split(/\s+/u)) {
+    const next = line ? `${line} ${word}` : word
+    if (measure(next) <= width) {
+      line = next
+      continue
+    }
+    if (line) lines.push(line)
+    line = ''
+    for (const letter of letters(word)) {
+      if (line && measure(line + letter) > width) {
+        lines.push(line)
+        line = ''
+      }
+      line += letter
+    }
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+const textLines = (lines: string[], x: number, y: number, leading: number) => lines
+  .map((line, index) => `<tspan x="${x}" y="${y + index * leading}">${escapeXml(line)}</tspan>`).join('')
+
+export function paintPoster({ title, fills, legend }: MapState, theme: PosterTheme = 'light') {
+  const { bg, ink, muted, divider, land, outline } = posterPalettes[theme]
+  const context = typeof OffscreenCanvas === 'undefined' ? null : new OffscreenCanvas(1, 1).getContext('2d')
+  const width = 672
+  const margin = 32
+  const contentWidth = width - margin * 2
   const safeFills = Object.fromEntries(regions.flatMap(({ id }) => isColor(fills[id]) ? [[id, fills[id]]] : []))
   const colors = usedColors(safeFills)
-  const height = 686 + Math.ceil(colors.length / 2) * 28
   const safeTitle = cleanText(title, titleLimit).trim() || 'La mia mappa d’Italia'
-  const headingSize = 34
-  const headingWidth = width - 72
-  const estimatedWidth = Array.from(safeTitle).reduce((total, char) =>
-    total + (/^[\x20-\x7e]$/.test(char) ? headingSize : headingSize * 1.25), 0)
-  const fitHeading = estimatedWidth > headingWidth ? ` textLength="${headingWidth}" lengthAdjust="spacingAndGlyphs"` : ''
-  const map = italySvg({ fill: '#dee2ed', stroke: '#ffffff', fills: safeFills })
-    .replace('<svg ', '<svg x="36" y="80" width="648" height="536" ')
-  const rows = colors.map((color, index) => {
-    const x = index % 2 ? 376 : 36
-    const y = 624 + Math.floor(index / 2) * 28
+  let headingSize = 28
+  let measureHeading = textMeasure(context, headingSize, 800)
+  let titleLines = wrapWords(safeTitle, contentWidth, measureHeading)
+  if (titleLines.length === 3) {
+    const smallerHeading = textMeasure(context, headingSize - 2, 800)
+    const compactLines = wrapWords(safeTitle, contentWidth, smallerHeading)
+    if (compactLines.length === 2) {
+      headingSize -= 2
+      titleLines = compactLines
+    }
+  }
+  while (titleLines.length > 3 && headingSize > 20) {
+    headingSize -= 2
+    measureHeading = textMeasure(context, headingSize, 800)
+    titleLines = wrapWords(safeTitle, contentWidth, measureHeading)
+  }
+  if (titleLines.length > 3) {
+    const last = letters(titleLines[2])
+    while (measureHeading(last.join('').trimEnd() + '…') > contentWidth) last.pop()
+    titleLines = [...titleLines.slice(0, 2), last.join('').trimEnd() + '…']
+  }
+  const titleY = margin + headingSize
+  const titleLeading = Math.ceil(headingSize * 1.25)
+  const mapY = titleY + (titleLines.length - 1) * titleLeading + 24
+  const mapWidth = 468
+  const [, , geographicWidth, geographicHeight] = viewBox.split(' ').map(Number)
+  const mapHeight = mapWidth * geographicHeight / geographicWidth
+  const map = italySvg({ fill: land, stroke: bg, fills: safeFills })
+    .replace('<svg ', `<svg x="${(width - mapWidth) / 2}" y="${mapY}" width="${mapWidth}" height="${mapHeight}" `)
+    .replace('stroke-width="0.35"', 'stroke-width="0.9"')
+
+  const legendSize = 14
+  const legendLeading = 19
+  const columnGap = 24
+  const columnWidth = (contentWidth - columnGap) / 2
+  const measureLabel = textMeasure(context, legendSize, 400)
+  const entries = colors.map((color) => {
     const label = cleanText(legend[color] ?? '', labelLimit).trim() || color
-    return `<rect x="${x}" y="${y}" width="16" height="16" rx="2" fill="${color}" stroke="#9aa4b8"/>`
-      + `<text x="${x + 24}" y="${y + 13}" font-size="${Math.min(14, 280 / label.length)}">${escapeXml(label)}</text>`
-  }).join('')
+    return { color, lines: wrapWords(label, columnWidth - 24, measureLabel) }
+  })
+  const rows = []
+  let legendY = Math.ceil(mapY + mapHeight) + (entries.length ? 24 : 0)
+  for (let i = 0; i < entries.length; i += 2) {
+    const row = entries.slice(i, i + 2)
+    rows.push(row.map(({ color, lines }, column) => {
+      const x = margin + column * (columnWidth + columnGap)
+      return `<rect x="${x + 0.5}" y="${legendY + 1.5}" width="15" height="15" rx="4" fill="${color}" stroke="${outline}"/>`
+        + `<text font-size="${legendSize}">${textLines(lines, x + 24, legendY + 14, legendLeading)}</text>`
+    }).join(''))
+    legendY += Math.max(...row.map(({ lines }) => lines.length)) * legendLeading + 8
+  }
+  const dividerY = legendY + (entries.length ? 12 : 24)
+  const height = dividerY + 50
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
   <title>${escapeXml(safeTitle)}</title>
-  <rect width="100%" height="100%" fill="#faf8f3"/>
-  <g font-family="system-ui, sans-serif" fill="#17233b">
-    <text x="360" y="54" text-anchor="middle" font-size="${headingSize}" font-weight="700"${fitHeading}>${escapeXml(safeTitle)}</text>
+  <rect width="100%" height="100%" fill="${bg}"/>
+  <g font-family='${sans}' fill="${ink}">
+    <text text-anchor="middle" font-size="${headingSize}" font-weight="800">${textLines(titleLines, width / 2, titleY, titleLeading)}</text>
     ${map}
-    ${rows}
-    <path d="M36 ${height - 48}h648" stroke="#d5dbe6"/>
-    <g font-size="12" fill="#53617a">
-      <a href="https://github.com/bnistor4/italia-svg"><text x="36" y="${height - 26}">italia-svg</text></a>
-      <a href="https://creativecommons.org/licenses/by/4.0/"><text x="684" y="${height - 26}" text-anchor="end">Confini: ISTAT / openpolis · CC BY 4.0</text></a>
+    ${rows.join('\n    ')}
+    <path d="M${margin} ${dividerY + 0.5}h${contentWidth}" stroke="${divider}"/>
+    <g font-family='${mono}' font-size="12" fill="${muted}">
+      <a href="https://github.com/bnistor4/italia-svg"><text x="${margin}" y="${dividerY + 28}">italia-svg</text></a>
+      <a href="https://creativecommons.org/licenses/by/4.0/"><text x="${width - margin}" y="${dividerY + 28}" text-anchor="end">Confini: ISTAT / openpolis · CC BY 4.0</text></a>
     </g>
   </g>
 </svg>`
   return { svg, width, height }
 }
 
-export function downloadPaintPng(state: MapState) {
-  const { svg, width, height } = paintPoster(state)
+export function downloadPaintPng(state: MapState, theme?: PosterTheme) {
+  const { svg, width, height } = paintPoster(state, theme)
   return downloadSvgPng(svg, width * 2, height * 2, 'mappa-italia.png')
 }

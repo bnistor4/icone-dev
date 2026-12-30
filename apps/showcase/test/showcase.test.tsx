@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { App } from '../src/App'
 import { ColorPicker } from '../src/components/ColorPicker'
+import { blankMap, paintPoster } from '../src/lib/mapShare'
 
 afterEach(() => {
   cleanup()
@@ -26,6 +27,45 @@ const renderColorCatalog = () => {
   onTestFinished(() => history.replaceState(state, '', url))
   return render(<App />)
 }
+
+describe('Painted map posters', () => {
+  it.each([
+    ['light', '#f4f4fa', '#1b1b1c'],
+    ['dark', '#0e0e0f', '#f4f4fa'],
+  ] as const)('lays out an unwarped title and readable legend in the %s theme', (theme, background, ink) => {
+    const title = 'Regioni che abbiamo visitato durante il nostro viaggio attraverso tutta Italia'
+    const label = 'W'.repeat(36)
+    const { svg } = paintPoster({
+      title,
+      fills: { 'IT-62': '#123456', 'IT-52': '#abc123', 'IT-72': 'invalid' },
+      legend: { '#123456': label },
+    }, theme)
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    expect(doc.querySelector('parsererror')).toBeNull()
+    expect(doc.documentElement.querySelector('rect')?.getAttribute('fill')).toBe(background)
+    expect(doc.documentElement.querySelector('g')?.getAttribute('fill')).toBe(ink)
+    expect(doc.querySelector('[textLength], [lengthAdjust]')).toBeNull()
+    const [heading, ...legend] = doc.querySelectorAll('svg > g > text')
+    const lines = Array.from(heading.children)
+    expect(lines.length).toBeGreaterThan(1)
+    expect(lines.length).toBeLessThanOrEqual(3)
+    expect(lines.map((line) => line.textContent).join(' ')).toBe(title)
+    expect(legend.map((entry) => entry.textContent)).toEqual(['#abc123', label])
+    expect(legend.every((entry) => Number(entry.getAttribute('font-size')) >= 12)).toBe(true)
+    expect(legend[1].children.length).toBeGreaterThan(1)
+    expect(doc.getElementById('IT-72')?.hasAttribute('fill')).toBe(false)
+    expect(doc.querySelector('a:last-child')?.textContent).toBe('Confini: ISTAT / openpolis · CC BY 4.0')
+  })
+
+  it('keeps the empty poster in light mode with a natural single-line title and no legend', () => {
+    const { svg } = paintPoster(blankMap)
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    expect(doc.documentElement.querySelector('rect')?.getAttribute('fill')).toBe('#f4f4fa')
+    expect(doc.querySelectorAll('svg > g > text')).toHaveLength(1)
+    expect(doc.querySelector('text')?.children).toHaveLength(1)
+    expect(doc.querySelector('text')?.textContent).toBe('La mia mappa d’Italia')
+  })
+})
 
 describe('National map gestures', () => {
   it('treats a two-finger pinch as one history entry without selecting a territory', () => {

@@ -523,7 +523,7 @@ export function App() {
                 onClearCollection={collection ? clearCollection : undefined}
                 query={query} onFeedback={feedback} painting={painting} onPaintingChange={setPainting}
                 selection={selection} onToggleSelection={toggleSelection}
-                state={mapState} onStateChange={setMapState} />
+                theme={theme} state={mapState} onStateChange={setMapState} />
             </section>}
           </div>
           <footer className="site-footer">
