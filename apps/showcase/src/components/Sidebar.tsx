@@ -51,6 +51,14 @@ export function Sidebar({ open, tab, vertical, counts, viewCounts, onJump, onSel
           </button>
         ))}
       </div>}
+      <div className="sidebar-credits">
+        <section aria-labelledby="sidebar-credits-title">
+          <h2 className="eyebrow" id="sidebar-credits-title">Crediti</h2>
+          <p>Creato da <a href="https://bnistor.dev" target="_blank" rel="noopener noreferrer">Bogdan Nistor</a>, Devin Ambassador.</p>
+          <p>Grazie a <a href="https://devin.ai" target="_blank" rel="noopener noreferrer">Devin AI</a> per il supporto.</p>
+          <p>Vuoi provare Devin o creare qualcosa insieme? <a href="https://bnistor.dev" target="_blank" rel="noopener noreferrer">Contattami</a>.</p>
+        </section>
+      </div>
     </aside>
   )
 }

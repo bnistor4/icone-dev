@@ -2283,6 +2283,28 @@ describe('showcase', () => {
     expect(within(document.getElementById('results')!).getAllByRole('region')).toEqual([screen.getByRole('region', { name: 'Kits' })])
   })
 
+  it('keeps creator credits and safe external links in the sidebar even without use-case filters', async () => {
+    const u = user()
+    render(<App />)
+    const sidebar = within(screen.getByRole('complementary', { name: 'Categorie' }))
+    const credits = sidebar.getByRole('region', { name: 'Crediti' })
+    expect(credits.textContent).toContain('Devin Ambassador')
+    for (const [name, href] of [
+      ['Bogdan Nistor', 'https://bnistor.dev'], ['Devin AI', 'https://devin.ai'], ['Contattami', 'https://bnistor.dev'],
+    ]) {
+      const link = within(credits).getByRole('link', { name })
+      expect(link.getAttribute('href')).toBe(href)
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+    }
+
+    await u.click(sidebar.getByRole('button', { name: 'Kit pronti' }))
+    expect(sidebar.queryByRole('group', { name: 'Per caso d’uso' })).toBeNull()
+    expect(sidebar.getByRole('region', { name: 'Crediti' })).toBe(credits)
+    await u.click(screen.getByRole('button', { name: 'Mostra o nascondi categorie' }))
+    expect(screen.queryByRole('region', { name: 'Crediti' })).toBeNull()
+  })
+
   it('toggles use-case filters without changing the sidebar destination counts', async () => {
     const u = user()
     render(<App />)
