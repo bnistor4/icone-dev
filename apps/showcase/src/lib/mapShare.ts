@@ -1,5 +1,11 @@
 import { italySvg, regions, viewBox } from '@italia-svg/maps'
+import lightLockup from '../../public/brand/icone-dev-lockup-orizzontale-colore.svg?raw'
+import darkLockup from '../../public/brand/icone-dev-lockup-orizzontale-dark.svg?raw'
 import { downloadSvgPng } from './download'
+import geistMonoLicense from './poster-fonts/GeistMono-OFL.txt?raw'
+import geistMonoUrl from './poster-fonts/GeistMono-Latin.woff2?inline'
+import manropeLicense from './poster-fonts/Manrope-OFL.txt?raw'
+import manropeUrl from './poster-fonts/Manrope.woff2?inline'
 
 export interface MapState {
   title: string
@@ -63,20 +69,39 @@ const posterPalettes = {
   light: { bg: '#f4f4fa', ink: '#1b1b1c', muted: '#575759', divider: '#dfdfe3', land: '#dfdfe3', outline: '#cacacd' },
   dark: { bg: '#0e0e0f', ink: '#f4f4fa', muted: '#9b9b9e', divider: '#2d2d2e', land: '#373738', outline: '#7b7b7d' },
 }
-const sans = '"Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif'
-const mono = '"Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace'
+const manrope = 'Poster Manrope'
+const geistMono = 'Poster Geist Mono'
+const sans = `"${manrope}", sans-serif`
+const mono = `"${geistMono}", monospace`
+const fontSource = (url: string) => `url("${url}") format("woff2")`
+const fontCss = `
+  @font-face { font-family: "${manrope}"; src: ${fontSource(manropeUrl)}; font-weight: 400 800; }
+  @font-face { font-family: "${geistMono}"; src: ${fontSource(geistMonoUrl)}; font-weight: 400; }
+`
+const fontLicenses = escapeXml(`${manropeLicense.trim()}\n\n${geistMonoLicense.trim()}`)
+let posterManrope: Promise<void> | undefined
+let hasPosterManrope = false
+
+function loadPosterManrope() {
+  if (typeof FontFace === 'undefined' || typeof document === 'undefined' || !document.fonts) return
+  return posterManrope ??= new FontFace(manrope, fontSource(manropeUrl), { weight: '400 800' }).load()
+    .then((font) => {
+      document.fonts.add(font)
+      hasPosterManrope = true
+    })
+    .catch(() => {})
+}
+
 const graphemes = typeof Intl !== 'undefined' && 'Segmenter' in Intl
   ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null
 const letters = (text: string) => graphemes
   ? Array.from(graphemes.segment(text), ({ segment }) => segment) : Array.from(text)
 
-function textMeasure(context: OffscreenCanvasRenderingContext2D | null, size: number, weight: number) {
+function textMeasure(context: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null, size: number, weight: number) {
   return (text: string) => {
     if (context) {
       context.font = `${weight} ${size}px ${sans}`
-      const preferred = context.measureText(text).width
-      context.font = `${weight} ${size}px system-ui, sans-serif`
-      return Math.max(preferred, context.measureText(text).width)
+      return context.measureText(text).width
     }
     return letters(text).reduce((width, letter) => width + size * (
       /^[ ilI.,'’!:;]$/u.test(letter) ? 0.35 : /^[MW@]$/u.test(letter) ? 1 : /^[\x20-\x7e]$/u.test(letter) ? 0.67 : 1.1
@@ -112,7 +137,9 @@ const textLines = (lines: string[], x: number, y: number, leading: number) => li
 
 export function paintPoster({ title, fills, legend }: MapState, theme: PosterTheme = 'light') {
   const { bg, ink, muted, divider, land, outline } = posterPalettes[theme]
-  const context = typeof OffscreenCanvas === 'undefined' ? null : new OffscreenCanvas(1, 1).getContext('2d')
+  const context = hasPosterManrope
+    ? (typeof OffscreenCanvas === 'undefined' ? document.createElement('canvas') : new OffscreenCanvas(1, 1)).getContext('2d')
+    : null
   const width = 672
   const margin = 32
   const contentWidth = width - margin * 2
@@ -165,8 +192,12 @@ export function paintPoster({ title, fills, legend }: MapState, theme: PosterThe
   }
   const dividerY = legendY + (entries.length ? 12 : 24)
   const height = dividerY + 50
+  const lockup = (theme === 'dark' ? darkLockup : lightLockup)
+    .trim().replace('<svg ', `<svg x="${margin}" y="${dividerY + 16}" width="86" height="18" `)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
   <title>${escapeXml(safeTitle)}</title>
+  <metadata>${fontLicenses}</metadata>
+  <defs><style>${fontCss}</style></defs>
   <rect width="100%" height="100%" fill="${bg}"/>
   <g font-family='${sans}' fill="${ink}">
     <text text-anchor="middle" font-size="${headingSize}" font-weight="800">${textLines(titleLines, width / 2, titleY, titleLeading)}</text>
@@ -174,7 +205,7 @@ export function paintPoster({ title, fills, legend }: MapState, theme: PosterThe
     ${rows.join('\n    ')}
     <path d="M${margin} ${dividerY + 0.5}h${contentWidth}" stroke="${divider}"/>
     <g font-family='${mono}' font-size="12" fill="${muted}">
-      <a href="https://github.com/bnistor4/italia-svg"><text x="${margin}" y="${dividerY + 28}">italia-svg</text></a>
+      <a href="https://icone.dev" aria-label="icone.dev">${lockup}</a>
       <a href="https://creativecommons.org/licenses/by/4.0/"><text x="${width - margin}" y="${dividerY + 28}" text-anchor="end">Confini: ISTAT / openpolis · CC BY 4.0</text></a>
     </g>
   </g>
@@ -182,7 +213,12 @@ export function paintPoster({ title, fills, legend }: MapState, theme: PosterThe
   return { svg, width, height }
 }
 
-export function downloadPaintPng(state: MapState, theme?: PosterTheme) {
-  const { svg, width, height } = paintPoster(state, theme)
+export async function preparePaintPoster(state: MapState, theme?: PosterTheme) {
+  await loadPosterManrope()
+  return paintPoster(state, theme)
+}
+
+export async function downloadPaintPng(state: MapState, theme?: PosterTheme) {
+  const { svg, width, height } = await preparePaintPoster(state, theme)
   return downloadSvgPng(svg, width * 2, height * 2, 'mappa-italia.png')
 }

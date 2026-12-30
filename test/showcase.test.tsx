@@ -366,8 +366,8 @@ describe('map sharing', () => {
     expect(doc.querySelector('title')?.textContent).toBe('<Italia & isole>')
     expect(doc.querySelector('[id="IT-62"]')?.getAttribute('fill')).toBe('#1f4bff')
     expect(svg).toContain('&lt;Visitate&gt;')
-    expect(doc.querySelector('a')?.textContent).toBe('italia-svg')
-    expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://github.com/bnistor4/italia-svg')
+    expect(doc.querySelector('a')?.getAttribute('aria-label')).toBe('icone.dev')
+    expect(doc.querySelector('a')?.getAttribute('href')).toBe('https://icone.dev')
   })
 
   it.each(['地図'.repeat(25), '🇮🇹'.repeat(20), 'W'.repeat(70)])('fits a wide poster title inside the canvas', (title) => {

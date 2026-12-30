@@ -45,9 +45,9 @@ describe('Painted map posters', () => {
   })
 
   it.each([
-    ['light', '#f4f4fa', '#1b1b1c'],
-    ['dark', '#0e0e0f', '#f4f4fa'],
-  ] as const)('lays out an unwarped title and readable legend in the %s theme', (theme, background, ink) => {
+    ['light', '#f4f4fa', '#1b1b1c', '#1650E0'],
+    ['dark', '#0e0e0f', '#f4f4fa', '#5B93FF'],
+  ] as const)('lays out an unwarped title and readable legend in the %s theme', (theme, background, ink, brandDot) => {
     const title = 'Regioni che abbiamo visitato durante il nostro viaggio attraverso tutta Italia'
     const label = 'W'.repeat(36)
     const { svg } = paintPoster({
@@ -69,7 +69,24 @@ describe('Painted map posters', () => {
     expect(legend.every((entry) => Number(entry.getAttribute('font-size')) >= 12)).toBe(true)
     expect(legend[1].children.length).toBeGreaterThan(1)
     expect(doc.getElementById('IT-72')?.hasAttribute('fill')).toBe(false)
+    const logo = doc.querySelector('a[href="https://icone.dev"]')
+    expect(logo?.getAttribute('aria-label')).toBe('icone.dev')
+    expect(logo?.querySelector('svg circle')?.getAttribute('fill')).toBe(brandDot)
+    expect(logo?.querySelectorAll('svg path').length).toBeGreaterThan(1)
     expect(doc.querySelector('a:last-child')?.textContent).toBe('Confini: ISTAT / openpolis · CC BY 4.0')
+  })
+
+  it('embeds the fonts used by the poster text as two standalone WOFF2 faces', () => {
+    const doc = new DOMParser().parseFromString(paintPoster(blankMap).svg, 'image/svg+xml')
+    const css = doc.querySelector('defs > style')?.textContent ?? ''
+    const faces = Array.from(css.matchAll(/@font-face\s*{\s*font-family: "([^"]+)"; src: url\("data:font\/woff2;base64,([A-Za-z0-9+/=]+)"\) format\("woff2"\); font-weight: ([\d ]+);/g))
+    expect(faces.map(([, family, , weights]) => [family, weights])).toEqual([
+      ['Poster Manrope', '400 800'],
+      ['Poster Geist Mono', '400'],
+    ])
+    expect(faces.map(([, , data]) => atob(data).slice(0, 4))).toEqual(['wOF2', 'wOF2'])
+    expect(doc.querySelector('svg > g')?.getAttribute('font-family')).toContain('"Poster Manrope"')
+    expect(doc.querySelector('a[href*="creativecommons"]')?.parentElement?.getAttribute('font-family')).toContain('"Poster Geist Mono"')
   })
 
   it('keeps the empty poster in light mode with a natural single-line title and no legend', () => {

@@ -6,7 +6,7 @@ import { useId, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
-import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
+import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, preparePaintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
 import type { Theme } from '../lib/settings'
 import { ColorPicker } from './ColorPicker'
 import { IslandExplorer } from './IslandExplorer'
@@ -44,6 +44,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
   const [browsingIslands, setBrowsingIslands] = useState(false)
   const [islandSlug, setIslandSlug] = useState<string | null>(null)
   const [color, setColor] = useState(palette[0])
+  const [exportingSvg, setExportingSvg] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const titleId = useId()
   const history = useMapHistory()
@@ -85,12 +86,16 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
       return { ...previous, fills }
     })
   }
-  const downloadSvg = () => {
+  const downloadSvg = async () => {
+    setExportingSvg(true)
     try {
-      downloadBlob(svgBlob(paintPoster(state, posterTheme).svg), 'mappa-italia.svg')
+      const { svg } = await preparePaintPoster(state, posterTheme)
+      downloadBlob(svgBlob(svg), 'mappa-italia.svg')
       onFeedback('Download SVG avviato')
     } catch {
       onFeedback('Impossibile scaricare la mappa SVG')
+    } finally {
+      setExportingSvg(false)
     }
   }
   const downloadPng = async () => {
@@ -222,7 +227,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
               ))}
             </fieldset>
             <div className="actions">
-              <button className="button" type="button" onClick={downloadSvg}>Scarica SVG</button>
+              <button className="button" type="button" disabled={exportingSvg} onClick={downloadSvg}>Scarica SVG</button>
               <button className="button" type="button" disabled={exportingPng} onClick={downloadPng}>Scarica PNG</button>
               <button className="button" type="button" onClick={share}>Copia link</button>
             </div>
