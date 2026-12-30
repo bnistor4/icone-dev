@@ -1,9 +1,10 @@
 import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
 import { useMapRovingFocus } from '@italia-svg/maps/react'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { componentName, svgToJsx } from '../lib/jsx'
 import { CopyButton } from './CopyButton'
+import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
 import { Svg } from './Svg'
 
 interface Props {
@@ -14,7 +15,6 @@ interface Props {
 
 const provinceTypes = [['', 'Tutte'], ['Provincia', 'Province'], ['Città metropolitana', 'Città metropolitane']] as const
 type ProvinceType = (typeof provinceTypes)[number][0]
-const MunicipalityExplorer = lazy(() => import('./MunicipalityExplorer'))
 
 export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
   const [map, setMap] = useState<ProvinceMap | null>(null)
@@ -61,24 +61,9 @@ export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) 
 
   if (showMunicipalities && selected) {
     return (
-      <Suspense fallback={
-        <>
-          <div className="map-province-head">
-            <button className="button" type="button" onClick={backToProvinces}>
-              <span aria-hidden="true">←</span> Torna alle province
-            </button>
-            <h3>{selected.name}</h3>
-          </div>
-          <div className="map-layout">
-            <div className="map-canvas dots">
-              <p className="map-label" role="status">Caricamento comuni…</p>
-              <svg className="map" viewBox={selected.viewBox} aria-hidden="true" />
-            </div>
-          </div>
-        </>
-      }>
-        <MunicipalityExplorer region={region} province={selected} onFeedback={onFeedback} onBack={backToProvinces} />
-      </Suspense>
+      <ExplorerErrorBoundary key={selected.istatCode} load={() => import('./MunicipalityExplorer')}
+        explorerProps={{ region, province: selected, onFeedback, onBack: backToProvinces }}
+        title={selected.name} backLabel="Torna alle province" loadingLabel="Caricamento comuni…" viewBox={selected.viewBox} />
     )
   }
 

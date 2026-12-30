@@ -1,6 +1,6 @@
 import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
-import { lazy, Suspense, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
@@ -8,12 +8,12 @@ import { componentName, svgToJsx } from '../lib/jsx'
 import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, titleLimit, usedColors, type MapState } from '../lib/mapShare'
 import { ColorPicker } from './ColorPicker'
 import { CopyButton } from './CopyButton'
+import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
 import { Svg } from './Svg'
 
 const palette = ['#1F4BFF', '#E8382C', '#FF8F2B', '#F9CE54', '#19966D', '#00A1BB', '#854FCE', '#334155']
 const variants = [['detailed', 'Dettagliata'], ['small', 'Silhouette piccola']] as const
 const noColorPreview = () => {}
-const ProvinceExplorer = lazy(() => import('./ProvinceExplorer'))
 const full = italySvg()
 const attribution = 'Confini © ISTAT via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometria modificata.'
 const attributedSvg = (svg: string) => svg.replace('>', `><!-- ${attribution} -->`)
@@ -150,24 +150,9 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
         )}
       </div>
       {provinceRegion ? (
-        <Suspense fallback={
-          <>
-            <div className="map-province-head">
-              <button className="button" type="button" onClick={backToRegions}>
-                <span aria-hidden="true">←</span> Torna alle regioni
-              </button>
-              <h3>{provinceRegion.name}</h3>
-            </div>
-            <div className="map-layout">
-              <div className="map-canvas dots">
-                <p className="map-label" role="status">Caricamento province…</p>
-                <svg className="map" viewBox={viewBox} aria-hidden="true" />
-              </div>
-            </div>
-          </>
-        }>
-          <ProvinceExplorer key={provinceRegion.istatCode} region={provinceRegion} onFeedback={onFeedback} onBack={backToRegions} />
-        </Suspense>
+        <ExplorerErrorBoundary key={provinceRegion.istatCode} load={() => import('./ProvinceExplorer')}
+          explorerProps={{ region: provinceRegion, onFeedback, onBack: backToRegions }}
+          title={provinceRegion.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />
       ) :
       <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
         <div className="map-canvas dots">
