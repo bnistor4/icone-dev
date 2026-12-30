@@ -803,6 +803,24 @@ describe('showcase', () => {
     expect(transform()).toBe(zoomed)
   })
 
+  it('reveals the roving tab stop when tabbing back into a zoomed map', async () => {
+    history.replaceState(null, '', '#maps')
+    const u = user()
+    render(<App />)
+    const map = screen.getByRole('group', { name: 'Mappa delle regioni italiane' })
+    const firstRegion = within(map).getAllByRole('button')[0]
+    const viewport = map.querySelector('.map-viewport')!
+    await u.click(screen.getByRole('button', { name: 'Zoom in' }))
+    await u.click(screen.getByRole('button', { name: 'Zoom in' }))
+    const zoomed = viewport.getAttribute('transform')
+    act(() => screen.getByRole('button', { name: 'Indietro' }).focus())
+    await u.tab({ shift: true })
+    expect(document.activeElement).toBe(firstRegion)
+    expect(viewport.getAttribute('transform')).not.toBe(zoomed)
+    expect(screen.getByText('225%')).toBeDefined()
+    expect(firstRegion.getAttribute('aria-pressed')).toBe('false')
+  })
+
   it('keeps viewport, level, and selection in navigable history', async () => {
     history.replaceState(null, '', '#maps')
     render(<App />)

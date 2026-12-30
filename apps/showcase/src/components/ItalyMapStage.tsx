@@ -210,11 +210,19 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
     const index = event.key === 'Home' ? 0 : event.key === 'End' ? paths.length - 1
       : (paths.indexOf(target) + offsets[event.key] + paths.length) % paths.length
     event.preventDefault()
-    const next = paths[index]
-    if (!next) return
-    next.focus({ preventScroll: true })
-    const territory = territories.get(next.dataset.id!)
-    if (!territory || current.zoom === 1) return
+    paths[index]?.focus({ preventScroll: true })
+  }
+  const stopWheel = () => {
+    if (wheel.current) clearTimeout(wheel.current.timer)
+    wheel.current = null
+    setDraft(null)
+  }
+  const revealFocusedTerritory = (target: EventTarget) => {
+    const id = pointerTarget(target)?.dataset.id
+    if (!id) return
+    setActive(id)
+    const territory = territories.get(id)
+    if (!territory || current.zoom === 1 || pointers.current.size) return
     const [x, y, width, height] = territory.box
     const viewWidth = italyBox[2] / current.zoom
     const viewHeight = italyBox[3] / current.zoom
@@ -226,11 +234,6 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
     if (revealed.x === current.x && revealed.y === current.y) return
     stopWheel()
     onViewport(revealed)
-  }
-  const stopWheel = () => {
-    if (wheel.current) clearTimeout(wheel.current.timer)
-    wheel.current = null
-    setDraft(null)
   }
   const zoom = (factor: number, point: readonly number[] = center) => {
     stopWheel()
@@ -251,10 +254,7 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
           setHovered(null)
           if (!dragged.current) finish(event)
         }}
-        onFocus={(event) => {
-          const target = pointerTarget(event.target)
-          if (target?.dataset.id) setActive(target.dataset.id)
-        }}
+        onFocus={(event) => revealFocusedTerritory(event.target)}
         onKeyDown={keyDown}
         onClick={(event) => {
           const target = pointerTarget(event.target)
