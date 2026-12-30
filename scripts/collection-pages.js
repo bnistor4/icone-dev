@@ -23,8 +23,10 @@ for (const snippet of document.querySelectorAll('.snippet')) {
 
   button.hidden = false
   button.addEventListener('click', async () => {
+    if (button.getAttribute('aria-disabled') === 'true') return
+
     clearTimeout(timer)
-    button.disabled = true
+    button.setAttribute('aria-disabled', 'true')
     button.classList.remove('copied', 'failed')
     status.textContent = ''
     let feedback
@@ -40,7 +42,7 @@ for (const snippet of document.querySelectorAll('.snippet')) {
 
     button.textContent = feedback
     status.textContent = feedback
-    button.disabled = false
+    button.removeAttribute('aria-disabled')
     timer = setTimeout(() => {
       button.textContent = label
       button.classList.remove('copied', 'failed')

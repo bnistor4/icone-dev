@@ -331,9 +331,17 @@ describe('Collection page design and controls', () => {
       const snippet = document.querySelector('.snippet')!
       const button = snippet.querySelector<HTMLButtonElement>('.copy')!
       expect(button.hidden).toBe(false)
+      button.focus()
       button.click()
+      expect(button.disabled).toBe(false)
+      expect(document.activeElement).toBe(button)
+      expect(button.getAttribute('aria-disabled')).toBe('true')
+      button.click()
+      expect(writeText).toHaveBeenCalledTimes(1)
       await Promise.resolve()
       expect(writeText).toHaveBeenCalledWith(snippet.querySelector('code')!.textContent)
+      expect(document.activeElement).toBe(button)
+      expect(button.hasAttribute('aria-disabled')).toBe(false)
       expect(button.textContent).toBe(feedback)
       expect(snippet.querySelector('[role="status"]')?.textContent).toBe(feedback)
       expect(button.classList.contains(success ? 'copied' : 'failed')).toBe(true)
