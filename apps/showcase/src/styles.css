@@ -649,7 +649,8 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
     flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr);
   }
   .catalog-content[data-tab='maps'] .map-canvas { display: flex; flex-direction: column; }
-  .catalog-content[data-tab='maps'] .map { flex: 1 1 0; min-height: 0; max-height: none; }
+  .catalog-content[data-tab='maps'] :is(.map, .map-silhouette) { flex: 1 1 0; min-height: 0; max-height: none; }
+  .catalog-content[data-tab='maps'] .map-silhouette > svg { height: 100%; max-height: none; }
   .catalog-content[data-tab='maps'] .map-side { overflow-y: auto; }
   .catalog-content[data-tab='maps'] .municipality-list { max-height: none; overflow: visible; }
 }
