@@ -176,7 +176,7 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
           </div>
         )}
       </div>
-      {!painting && !provinceRegion && searching && (matchingProvinces.length > 0 || !islandMode && matchingIslands.length > 0) && (
+      {!provinceRegion && searching && (matchingProvinces.length > 0 || !islandMode && matchingIslands.length > 0) && (
         <section aria-label="Risultati mappe" className="panel">
           {!!matchingProvinces.length && (
             <>
@@ -186,7 +186,10 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
                   const region = getRegion(province.regionCode)!
                   return <li key={province.id}>
                     <button type="button" data-province-code={province.istatCode}
-                      onClick={() => setProvinceView({ region, code: province.istatCode })}>{province.name} · {province.abbreviation}</button>
+                      onClick={() => {
+                        setProvinceView({ region, code: province.istatCode })
+                        onPaintingChange(false)
+                      }}>{province.name} · {province.abbreviation}</button>
                   </li>
                 })}
               </ul>

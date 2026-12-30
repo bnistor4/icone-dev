@@ -1492,6 +1492,20 @@ describe('showcase', () => {
     }
   })
 
+  it.each([
+    ['Lampedusa', 'Isole Pelagie', 'Isola selezionata', 'Isole e arcipelaghi'],
+    ['Bergamo', 'Bergamo · BG', 'Provincia selezionata', 'Esplora'],
+  ])('opens a %s search result from the paint studio', async (query, name, panel, mode) => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Colora la tua mappa d’Italia' }))
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: query } })
+    expect(screen.getByRole('button', { name: /^Mappe [1-9]/ })).toBeDefined()
+    fireEvent.click(within(screen.getByRole('region', { name: 'Risultati mappe' })).getByRole('button', { name }))
+    expect(await screen.findByRole('region', { name: panel })).toBeDefined()
+    expect(screen.getByRole('button', { name: mode, pressed: true })).toBeDefined()
+  })
+
   it('includes province searches in Mappe and opens and exports the selected silhouette', async () => {
     history.replaceState(null, '', '#maps')
     const u = user()
