@@ -314,7 +314,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   border: 1px solid var(--panel-border); border-radius: var(--panel-radius); background: var(--surface);
 }
 .map-toolbar {
-  display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
 .map-segment, .map-pills { display: flex; flex-wrap: wrap; gap: var(--space-1); }
@@ -331,7 +331,9 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 }
 .map-filters, .map-variant { display: grid; gap: var(--space-1); }
 .map-caption { color: var(--ink-2); font: 600 var(--text-xs)/1.5 var(--font-mono); }
-.map-toolbar .map-filters { margin-inline-start: auto; }
+.map-toolbar .map-segment { min-width: 0; gap: 2px; padding: 2px; }
+.map-toolbar .button { min-height: 30px; padding: 3px var(--space-2); line-height: 1.25; white-space: normal; }
+.map-toolbar .map-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .map-canvas, .panel { padding: var(--space-4); }
 .map-canvas { border-inline-end: 1px solid var(--line); }
 .map-side { min-width: 0; }
@@ -673,7 +675,12 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
     display: flex; flex-direction: column; height: calc(100dvh - var(--header-h));
   }
   .workspace:has(> .catalog-content[data-tab='maps']) > :is(.hero, .marquee) { display: none; }
-  .workspace:has(> .catalog-content[data-tab='maps']) > .site-footer > div:nth-child(2) { flex: 1 1 16rem; }
+  :where(.workspace:has(> .catalog-content[data-tab='maps'])) > .site-footer {
+    justify-content: flex-start; align-items: center; gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2); line-height: 1.3;
+  }
+  :where(.workspace:has(> .catalog-content[data-tab='maps'])) > .site-footer > div:not(:first-child) { display: contents; }
+  :where(.workspace:has(> .catalog-content[data-tab='maps'])) > .site-footer .button { min-height: 28px; padding-block: 2px; }
   .catalog-content[data-tab='maps'] {
     display: flex; flex: 1 1 0; min-height: 0; margin-block-end: var(--space-3);
   }
@@ -735,15 +742,15 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   .export-actions .button { min-height: 44px; }
   .map-canvas { border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .map { max-height: 48dvh; }
-  .map-toolbar .map-filters { margin-inline-start: 0; }
-  .map-toolbar .map-modes { width: 100%; }
-  .map-modes .button:last-child { flex: 1; }
+  .workspace:has(> .catalog-content[data-tab='maps']) > .controls { position: static; }
+  .catalog-content[data-tab='maps'] > [aria-labelledby='maps-title'] { min-width: 0; }
+  .map-toolbar .map-segment { width: 100%; }
+  .map-toolbar .map-segment > .button { flex: 1 1 auto; min-width: 0; }
   .map-modes:has(> .button:last-child[aria-pressed='true']) > .button {
     min-width: 0; padding-inline: var(--space-2); white-space: normal;
   }
-  .map-toolbar .map-levels { width: 100%; }
-  .map-levels .button { flex: 1; }
   :is(.map-segment, .map-pills, .map-province-head, .map-details) .button, .region-list button { min-height: 40px; }
+  .map-toolbar .map-pills .button { min-height: 36px; }
   .map-province-head .map-pills { margin-inline-start: 0; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .request-head, .request-content { padding: 14px; }
