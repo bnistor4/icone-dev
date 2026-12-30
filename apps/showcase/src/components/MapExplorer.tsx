@@ -141,7 +141,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
         )}
       </div>
       {searching && (matchingProvinces.length > 0 || !islandMode && matchingIslands.length > 0) && (
-        <section aria-label="Risultati mappe" className="panel">
+        <section aria-label="Risultati mappe" className="panel map-search-results">
           {!!matchingProvinces.length && (
             <>
               <h3>Province e città metropolitane</h3>
