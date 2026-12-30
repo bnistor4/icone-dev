@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-forli-cesena",
+  "type": "registry:component",
+  "title": "Forlì-Cesena",
+  "description": "Forlì-Cesena (Emilia-Romagna): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Emilia-Romagna"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/forli-cesena-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function ForliCesenaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"409.6 191.6 139 140.7\" role=\"img\" aria-label=\"Forlì-Cesena\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Forlì-Cesena</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-040\" data-name=\"Forlì-Cesena\" data-istat-code=\"040\" d=\"M534.6 218.3L528.9 226.1L517.4 216.3L511.8 216.8L510.6 219.1L508.4 220.8L506.6 220.1L504.4 218L505.7 215.1L505.5 211.1L501.6 211.9L499.2 213.9L498.4 212.9L494.1 210.8L487.9 207.2L488.7 203.4L485.2 200.6L483.4 201L480.8 200L479 198L478.9 195.1L476.6 193.6L471.6 200.8L469.5 205.6L467.2 210.1L461.9 215.6L458.3 214.7L458.9 219.6L456.3 222.1L455 225.3L453.8 226.5L452.2 230.6L448.1 228.6L442.7 224.6L438.5 224.1L434.1 228.5L433.3 228.1L432.6 224.4L430.1 225.2L428.2 228L425.3 231.2L424 234.1L424.2 238.5L423.3 242L424.1 242.4L428.2 241.2L429.4 242.5L429 244.8L426.3 250.8L422.8 254.3L420.8 257.5L419.5 262.6L417.3 265.5L414.5 265.7L413.5 266.6L414.7 268.9L412.4 269.7L411.6 272.8L412.9 276L414.1 276.3L419.5 281.2L417.9 284.4L419.3 286.4L423.5 288.5L422.1 296.3L422.4 298.7L424.3 299.4L426 302L434.8 305.6L436.3 307.8L439.7 311.1L440.8 312.9L444.1 314.6L446.7 313L448.5 312.8L450.3 314.2L453.6 314.7L455.7 313.5L456.1 316.7L457.3 318.1L461.5 318.7L462.9 322.1L468.4 325.4L471.7 324.4L474.2 325.7L478.1 327L480.7 327.3L481.4 329.8L483.6 330.3L488.6 327.3L486.7 324.6L487.9 320.8L487.8 318.4L489.7 317.5L490.8 313.4L492.7 310.4L494.9 309.9L495.8 308L493.7 305.6L494.3 302.5L496.1 300.7L498.5 294.5L497 291.2L497.2 288.5L499.1 287.4L500 288.8L507.7 291.5L507.7 290L510.7 289.8L512.5 291L513.3 288.7L516.4 286.4L517.7 287.3L522.4 284.5L523.2 281.4L524.9 278.6L528.6 275.7L529.1 274.1L532.2 272.8L532.9 270.5L534.7 268.4L536.1 263.1L534.4 262.2L530.6 258.7L531.2 255.9L533.4 254.9L536 255.6L537.4 255L538.6 252.6L541.2 249.9L545.1 250.3L546.6 249.8L545.9 243.5L543.9 240.8L544.2 238.3L542.1 236.2L544.2 233.3L545.7 232.8L541.9 228.4L538.6 223.4L536 220.9Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-padova-small",
+  "type": "registry:component",
+  "title": "Padova (small)",
+  "description": "Padova (small) (Veneto): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Veneto"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/padova-small-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function PadovaSmallProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Padova\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Padova</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed. Small variant: outlines further simplified, rounded and compacted.</metadata>\n      <path id=\"province-028\" data-name=\"Padova\" data-istat-code=\"028\" d=\"M83.6 13.2Q84.8 15.1 83.2 16.2L79.9 18.6Q78.4 19.7 78.2 21.2L77.8 24.4Q77.6 25.9 76.5 26.9L74.3 28.8Q73.3 29.7 72.9 32.2L72.2 37.4Q71.8 39.8 73 40L75.8 40.5Q77 40.7 75.5 42.8L72.3 47.2Q70.9 49.3 72.5 50.6L76 53.4Q77.6 54.7 77.1 55.5L76 57.4Q75.5 58.2 76.1 59.4L77.4 62Q77.9 63.2 79.2 62.4L81.9 60.9Q83.2 60.2 84.5 61.4L87.2 64.1Q88.5 65.3 90.3 65.3L94.1 65.2Q95.8 65.2 96.4 66.4L97.7 68.9Q98.3 70.1 97.9 71.7L97.1 75.1Q96.8 76.7 95.7 77.2L93.3 78.3Q92.2 78.8 92.7 79.7L93.7 81.7Q94.1 82.6 92.8 82.2L89.8 81.2Q88.4 80.7 84.3 81.6L75.3 83.7Q71.2 84.6 70.9 86.7L70.4 91.4Q70.1 93.5 66.9 93.6L60 93.8Q56.9 93.9 54.1 95.4L48.2 98.5Q45.5 100 40.1 98.8L28.4 96.4Q23.1 95.2 20.8 96.1L15.9 97.9Q13.6 98.7 11.5 97.7L6.8 95.4Q4.6 94.3 3.9 89.1L2.4 77.7Q1.7 72.4 8.1 72.4L21.9 72.4Q28.3 72.4 27.3 71.9L25.2 70.7Q24.3 70.2 24.2 69L24.1 66.5Q24 65.4 25 64.7L27.1 63.2Q28.1 62.5 28.1 59.7L28.2 53.5Q28.2 50.7 30.4 48.7L35.2 44.3Q37.4 42.3 37.8 40.8L38.6 37.7Q38.9 36.3 40 36.3L42.5 36.4Q43.6 36.5 43.3 34.6L42.6 30.5Q42.3 28.6 43 28.4L44.4 28Q45.1 27.8 44.3 26.3L42.5 23Q41.6 21.5 41.4 22.1L41.1 23.6Q40.9 24.2 39.2 24.5L35.4 25Q33.7 25.3 34 23.1L34.8 18.4Q35.1 16.2 34.2 15.9L32.3 15.3Q31.4 15 31.5 13.5L31.7 10.4Q31.9 9 33.6 7.2L37.3 3.3Q39 1.5 42.9 1.3L51.2 0.8Q55 0.7 56.2 1.6L58.8 3.6Q60 4.5 60.2 6.1L60.7 9.4Q61 11 63.1 11.5L67.6 12.6Q69.7 13.1 70.8 12.6L73.3 11.5Q74.4 11 74.5 10.2L74.7 8.4Q74.8 7.6 76 7.5L78.6 7.2Q79.7 7.1 80.9 9Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-isole-pelagie-small",
+  "type": "registry:component",
+  "title": "Isole Pelagie (small)",
+  "description": "Isole Pelagie (small) (Sicilia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Sicilia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isole-pelagie-small-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function IsolePelagieSmallIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Isole Pelagie\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Isole Pelagie</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified. Small variant: simplified and rounded silhouettes with tiny islets omitted.</metadata>\n      <path id=\"island-isole-pelagie\" data-name=\"Isole Pelagie\" d=\"M29.5 76.6Q31.8 75.5 40 76.5L57.9 78.7Q66.2 79.7 66.6 82.7L67.5 89.4Q67.9 92.4 65.6 92.5L60.7 92.6Q58.5 92.7 58.1 91.6L57.3 89.4Q56.9 88.3 55.9 88.8L53.7 89.9Q52.7 90.4 49.8 88.8L43.6 85.5Q40.7 83.9 36.3 83L26.8 80.8Q22.4 79.8 24.6 78.8ZM94.5 7.7Q96.9 7.2 97.4 9.6L98.7 14.8Q99.3 17.1 97.1 17.1L92.3 17.1Q90.2 17 89.4 15.1L87.7 11.1Q86.9 9.2 89.3 8.7ZM3.9 79Q2.9 80.2 2.2 79.6L0.7 78.5Q0 77.9 0.4 76.4L1.4 73.2Q1.8 71.7 3 72.6L5.6 74.5Q6.9 75.3 5.9 76.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}

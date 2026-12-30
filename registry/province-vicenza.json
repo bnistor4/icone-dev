@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-vicenza",
+  "type": "registry:component",
+  "title": "Vicenza",
+  "description": "Vicenza (Veneto): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Veneto"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/vicenza-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function VicenzaProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"113.8 213.9 156.7 240.8\" role=\"img\" aria-label=\"Vicenza\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Vicenza</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-024\" data-name=\"Vicenza\" data-istat-code=\"024\" d=\"M235.3 224.6L235.4 229.3L231.4 230.9L227.8 230.7L222.9 232L223.5 229.2L220 229.9L216.9 228.6L214.1 229.4L212.4 219.3L206.4 215.9L195.2 216.2L192.7 217.1L191.4 219.2L186.6 222.1L183.3 225.6L172.1 225.7L167.3 224.8L167 228L169.2 234.3L168.7 237.6L164.2 238.5L162.9 243.5L159.2 246.5L156.6 245.6L154 242.6L151.1 241.9L152 245.3L143.2 245.4L142.5 248.5L140.4 252.3L137.9 264.6L134.2 267.1L133.4 272.3L128.9 275.1L126.7 278.8L127.8 283.9L129.6 287.3L127.1 288.3L123.5 286.7L125 294.2L124 299L124.6 302.1L115.8 311L115.8 314.9L116.9 319.3L119.4 318.8L118.2 328.3L124.3 338.7L127.7 338.9L130.8 336.9L132.4 337.3L132.2 340.8L134.1 344.8L137 345L136.8 347.9L138.9 349.5L139.5 352.7L138.7 357L140.6 363.4L146.3 369.1L147.5 373.3L150.2 375.2L153.8 375.8L156.5 377.8L156.8 386.1L157.5 387.7L156.1 390.6L157.4 394.5L155.5 396.2L156.5 398.4L159 398.3L160.6 404L161.1 407.7L158.2 410.7L162.8 417.6L162.5 422.6L163.9 423.5L171.5 423.9L175.3 426.1L178.8 427.2L184.7 431.8L183.3 434L180 435.1L181.9 437.9L188.2 442.3L191.5 443.2L192.7 445L192.1 449.4L200.7 451.7L208.8 450.6L214.6 452.4L218.2 452.7L220.4 451.5L213 447.3L212.6 438.5L214.3 434.8L217.7 433.1L220 433.3L220.5 427.5L222.3 424.5L222.8 421.3L220.2 418.1L219.3 415.5L220.3 411.4L224.9 406.8L228.5 404.2L230.3 401L233 400.3L237.3 395.9L237.3 392.6L238.6 389.8L240.9 388.1L240 384.8L242.7 384.5L248.7 385.2L246.3 375.9L246.2 370.7L251.6 370.5L251.5 369.2L245 357.5L243.7 362.6L239.5 363.1L237.5 360.6L234 361L233.4 364.2L230.4 364.6L229.4 359.9L232.1 356.1L231.2 354.3L233.1 347.7L226.9 347L226.2 345.5L227.1 339.6L227 334.5L229.1 332.6L233.6 332.6L235.6 330.2L235.6 327.3L239.2 326.1L241.1 323.3L240.2 320.6L242.4 319.7L251.4 320.8L265.4 317.9L264 315.1L265.9 311.8L263.8 300.4L267.2 301.1L268.5 298.5L266.8 294.4L264.8 287L262.4 283.3L259.3 282.5L255.7 284.5L252.4 281L249.7 275.2L251.3 272L251.3 269.1L248.7 267.5L248.1 265.3L252.3 263.7L253.2 261.2L260.4 259.9L260.5 257.2L255.8 254.9L256.3 249L258.9 246L257.8 243.4L254.1 244.2L248.9 240L244.7 239.6L244.8 235.9L241 232.3L242.4 229.7L240.3 227.2L236.5 226.5Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

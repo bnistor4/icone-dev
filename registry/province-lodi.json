@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "province-lodi",
+  "type": "registry:component",
+  "title": "Lodi",
+  "description": "Lodi (Lombardia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "province",
+    "Lombardia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/lodi-province.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.\nexport function LodiProvince(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"166.3 341.5 123.2 123.5\" role=\"img\" aria-label=\"Lodi\" fill=\"currentColor\" fillRule=\"evenodd\" stroke=\"var(--italia-svg-map-stroke, #fff)\" strokeWidth=\"0.35\" strokeLinejoin=\"round\" {...props}>\n      <title>Lodi</title>\n      <metadata>Geometry and territorial data © ISTAT, ProvCM, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: reprojected to Web Mercator, simplified, and small islands removed.</metadata>\n      <path id=\"province-098\" data-name=\"Lodi\" data-istat-code=\"098\" d=\"M203.2 349.6L201 349.8L198.8 347.9L196.6 343.7L193.5 343.5L192.7 346.2L189.8 349.1L188.7 353.8L190.4 354.9L191.4 357.7L188.5 361.6L187.9 364.5L183.3 363.8L181.4 367.3L181.9 372.5L176.9 374.2L178.1 375.5L178.2 380.8L182.4 387L181.7 391.7L180 391.4L178.6 387.3L176.7 387L173.9 388.6L172.8 390.2L177.1 391.9L177.7 394.5L174.8 394.9L171.9 393L170.7 394.5L172.6 397L172.9 399.2L168.3 405.8L170.1 408.5L171.7 406.8L176.2 409.5L178 408L180.5 408.7L181.9 411.9L185.9 416.2L186.7 420.5L189.8 419.4L192.8 422.2L194.1 424.6L197.9 423.2L201.2 421L203.6 423.4L209.8 425.1L211.6 427.5L212.9 431L215.4 434.5L215.2 439.3L216.3 440.4L217.9 441.9L220.4 447.6L227.1 448.6L229.4 445.8L230.4 440.3L232.6 440.6L235 445L233.1 453.2L235.5 455.3L238.7 454.9L241.7 455.9L243.3 458L249.7 461.7L253 460.2L254.6 457.4L256.6 456.7L257.7 453.6L256.1 448.5L256.5 446L260.5 447.8L263 452.8L264.9 454.4L269.2 455.5L270.5 458.1L270.5 462.8L272.6 463L274.2 458.6L273.7 452.6L275.5 450.8L280 451.9L282.4 456.1L284.1 457L286.7 455.3L287.5 451L283.2 446.3L282.4 443.3L285.6 440.9L281.8 438L281.4 432.8L279.2 434.7L276.9 433.9L275.2 435.3L272.7 434.2L271.8 431.5L268.4 432.9L264 430.7L262 424.3L257.6 426.4L262.2 417.7L259.6 414.5L257 415.9L250.6 412.6L252.1 408.8L246.4 405.1L244.1 402.5L243.1 404.7L240.5 403.2L240.5 401.1L237.5 400L234.9 397.1L232.5 397.7L231.5 394.2L228.5 389.5L226.7 384.5L224.9 377.1L223.4 374.5L220 373.8L219.3 380.2L217 381L213.6 378.9L208.3 378.3L208.6 375L204.7 372.8L202.3 370.3L201.3 371.7L198.9 369.8L197.3 367.4L198.7 363.2L200.7 359.6L203.2 357.1L204 352.9Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, ProvCM and Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometry simplified and reprojected."
+  }
+}

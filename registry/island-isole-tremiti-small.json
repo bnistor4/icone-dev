@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "island-isole-tremiti-small",
+  "type": "registry:component",
+  "title": "Isole Tremiti (small)",
+  "description": "Isole Tremiti (small) (Puglia): SVG React component. CC-BY-4.0.",
+  "categories": [
+    "island",
+    "Puglia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/isole-tremiti-small-island.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.\nexport function IsoleTremitiSmallIsland(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -2 104 104\" role=\"img\" aria-label=\"Isole Tremiti\" fill=\"currentColor\" fillRule=\"evenodd\" {...props}>\n      <title>Isole Tremiti</title>\n      <metadata>Geometry © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: selected and dissolved island boundaries, clipped causeways, reprojected to Web Mercator and simplified. Small variant: simplified and rounded silhouettes with tiny islets omitted.</metadata>\n      <path id=\"island-isole-tremiti\" data-name=\"Isole Tremiti\" d=\"M25.6 80.6Q25.9 81.1 26.2 81.4L26.8 82.1Q27.1 82.5 28.3 82.1L31 81.4Q32.3 81.1 31.6 82.3L30.3 84.8Q29.7 86 29.4 85.8L28.6 85.4Q28.3 85.2 27.5 87.3L25.8 91.8Q25 93.8 23.1 95.3L18.9 98.4Q16.9 99.9 16.1 98.1L14.4 94.1Q13.6 92.3 15.6 89.5L20 83.4Q22.1 80.5 22.7 80.1L24.1 79.3Q24.8 78.9 25.1 79.4ZM37.7 68.8Q38.7 68.3 38.8 69.2L39 71.3Q39 72.2 37.6 73.8L34.6 77.2Q33.1 78.8 33.4 76.8L34.1 72.5Q34.4 70.5 35.4 70ZM35.8 82.7Q34.5 84.2 33.6 84.8L31.8 86Q31 86.5 32.5 84.3L35.8 79.7Q37.3 77.5 37.9 77.6L39.3 77.8Q40 77.9 38.6 79.4ZM79.4 1.1Q78.3 0 80.3 0.3L84.5 0.9Q86.4 1.1 85.5 2L83.5 3.8Q82.6 4.7 81.6 3.6Z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC-BY-4.0. © ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected.",
+  "meta": {
+    "license": "CC-BY-4.0",
+    "attribution": "© ISTAT, Com, 1 January 2026 (https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Boundaries selected, dissolved, clipped where needed, simplified and reprojected."
+  }
+}
