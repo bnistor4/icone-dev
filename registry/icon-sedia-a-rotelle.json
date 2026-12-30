@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-sedia-a-rotelle",
+  "type": "registry:component",
+  "title": "Sedia a rotelle",
+  "description": "Sedia a rotelle (Accessibilità): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Accessibilità"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/sedia-a-rotelle-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function SediaARotelleIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <circle cx=\"11\" cy=\"4.5\" r=\"1.5\"/>\n      <path d=\"m10 9 1 6h5.5l3 5m-9-8h5M7.5 11.5a5 5 0 1 0 6.5 6\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}

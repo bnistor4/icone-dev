@@ -27,6 +27,10 @@ const iconCategories: Readonly<Record<string, Vertical>> = {
   'Festività & Tradizioni': 'Media & Cultura',
   'Meteo & Ambiente': 'Territorio',
   'Pagamenti & E-commerce': 'Pagamenti & PA',
+  'Energia & Utenze': 'Territorio',
+  'Sanità Digitale': 'Sanità',
+  'Lavoro & Previdenza': 'Pagamenti & PA',
+  'Accessibilità': 'Pagamenti & PA',
 }
 
 const brandCategories: Readonly<Record<string, Vertical>> = {

@@ -180,6 +180,22 @@
       ]
     },
     {
+      "name": "icon-ascensore-accessibile",
+      "type": "registry:component",
+      "title": "Ascensore accessibile",
+      "description": "Ascensore accessibile (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/ascensore-accessibile-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-assegno",
       "type": "registry:component",
       "title": "Assegno",
@@ -260,6 +276,22 @@
       ]
     },
     {
+      "name": "icon-badge-aziendale",
+      "type": "registry:component",
+      "title": "Badge aziendale",
+      "description": "Badge aziendale (Lavoro & Previdenza): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Lavoro & Previdenza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/badge-aziendale-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-bandiera-scacchi",
       "type": "registry:component",
       "title": "Bandiera a scacchi",
@@ -303,6 +335,38 @@
       "files": [
         {
           "path": "registry/italia-svg/basilico-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bastone-bianco",
+      "type": "registry:component",
+      "title": "Bastone bianco",
+      "description": "Bastone bianco (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/bastone-bianco-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-biblioteca",
+      "type": "registry:component",
+      "title": "Biblioteca",
+      "description": "Biblioteca (Università & Scuola): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Università & Scuola"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/biblioteca-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -468,6 +532,22 @@
       ]
     },
     {
+      "name": "icon-braille",
+      "type": "registry:component",
+      "title": "Scrittura Braille",
+      "description": "Scrittura Braille (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/braille-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-bruschetta",
       "type": "registry:component",
       "title": "Bruschetta",
@@ -543,6 +623,22 @@
       "files": [
         {
           "path": "registry/italia-svg/cabina-balneare-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-calcolatrice",
+      "type": "registry:component",
+      "title": "Calcolatrice",
+      "description": "Calcolatrice (Università & Scuola): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Università & Scuola"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/calcolatrice-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -836,6 +932,22 @@
       ]
     },
     {
+      "name": "icon-casco-sicurezza",
+      "type": "registry:component",
+      "title": "Elmetto antinfortunistico DPI",
+      "description": "Elmetto antinfortunistico DPI (Lavoro & Previdenza): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Lavoro & Previdenza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/casco-sicurezza-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-casello",
       "type": "registry:component",
       "title": "Casello autostradale",
@@ -1060,6 +1172,22 @@
       ]
     },
     {
+      "name": "icon-colonnina-ricarica",
+      "type": "registry:component",
+      "title": "Colonnina di ricarica EV",
+      "description": "Colonnina di ricarica EV (Energia & Utenze): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Energia & Utenze"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/colonnina-ricarica-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-colosseum",
       "type": "registry:component",
       "title": "Colosseo",
@@ -1071,6 +1199,38 @@
       "files": [
         {
           "path": "registry/italia-svg/colosseum-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-compasso-scuola",
+      "type": "registry:component",
+      "title": "Compasso da disegno",
+      "description": "Compasso da disegno (Università & Scuola): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Università & Scuola"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/compasso-scuola-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-contatore-gas",
+      "type": "registry:component",
+      "title": "Contatore del gas",
+      "description": "Contatore del gas (Energia & Utenze): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Energia & Utenze"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/contatore-gas-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1151,6 +1311,22 @@
       "files": [
         {
           "path": "registry/italia-svg/dare-precedenza-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-defibrillatore",
+      "type": "registry:component",
+      "title": "Defibrillatore DAE",
+      "description": "Defibrillatore DAE (Sanità Digitale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità Digitale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/defibrillatore-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1327,6 +1503,22 @@
       "files": [
         {
           "path": "registry/italia-svg/faro-mediterraneo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-fascicolo-sanitario",
+      "type": "registry:component",
+      "title": "Fascicolo Sanitario Elettronico",
+      "description": "Fascicolo Sanitario Elettronico (Sanità Digitale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità Digitale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/fascicolo-sanitario-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -1876,6 +2068,22 @@
       ]
     },
     {
+      "name": "icon-libretto-universitario",
+      "type": "registry:component",
+      "title": "Libretto universitario",
+      "description": "Libretto universitario (Università & Scuola): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Università & Scuola"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/libretto-universitario-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-libro-antico",
       "type": "registry:component",
       "title": "Libro antico",
@@ -2015,6 +2223,22 @@
       "files": [
         {
           "path": "registry/italia-svg/manichino-sartoria-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-mappamondo",
+      "type": "registry:component",
+      "title": "Mappamondo scolastico",
+      "description": "Mappamondo scolastico (Università & Scuola): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Università & Scuola"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mappamondo-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2399,6 +2623,22 @@
       "files": [
         {
           "path": "registry/italia-svg/pagopa-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pala-eolica",
+      "type": "registry:component",
+      "title": "Pala eolica",
+      "description": "Pala eolica (Energia & Utenze): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Energia & Utenze"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/pala-eolica-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -2916,6 +3156,38 @@
       ]
     },
     {
+      "name": "icon-prenotazione-cup",
+      "type": "registry:component",
+      "title": "Prenotazione visita CUP",
+      "description": "Prenotazione visita CUP (Sanità Digitale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità Digitale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/prenotazione-cup-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-presa-italiana",
+      "type": "registry:component",
+      "title": "Presa elettrica italiana Tipo L",
+      "description": "Presa elettrica italiana Tipo L (Energia & Utenze): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Energia & Utenze"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/presa-italiana-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-proiettore-cinema",
       "type": "registry:component",
       "title": "Proiettore cinematografico",
@@ -3348,6 +3620,22 @@
       ]
     },
     {
+      "name": "icon-sedia-a-rotelle",
+      "type": "registry:component",
+      "title": "Sedia a rotelle",
+      "description": "Sedia a rotelle (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sedia-a-rotelle-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-segnale-ferroviario",
       "type": "registry:component",
       "title": "Segnale ferroviario",
@@ -3439,6 +3727,22 @@
       "files": [
         {
           "path": "registry/italia-svg/sole-mediterraneo-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-sottotitoli-cc",
+      "type": "registry:component",
+      "title": "Sottotitoli",
+      "description": "Sottotitoli (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/sottotitoli-cc-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3695,6 +3999,22 @@
       "files": [
         {
           "path": "registry/italia-svg/teatro-opera-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-telemedicina",
+      "type": "registry:component",
+      "title": "Televisita",
+      "description": "Televisita (Sanità Digitale): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Sanità Digitale"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/telemedicina-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3972,6 +4292,22 @@
       ]
     },
     {
+      "name": "icon-udito-accessibile",
+      "type": "registry:component",
+      "title": "Accessibilità uditiva",
+      "description": "Accessibilità uditiva (Accessibilità): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Accessibilità"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/udito-accessibile-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "icon-ulivo",
       "type": "registry:component",
       "title": "Ulivo",
@@ -4031,6 +4367,22 @@
       "files": [
         {
           "path": "registry/italia-svg/vaccino-siringa-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-valigetta-lavoro",
+      "type": "registry:component",
+      "title": "Valigetta professionale",
+      "description": "Valigetta professionale (Lavoro & Previdenza): SVG React component. MIT.",
+      "categories": [
+        "icon",
+        "Lavoro & Previdenza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/valigetta-lavoro-icon.tsx",
           "type": "registry:component"
         }
       ]

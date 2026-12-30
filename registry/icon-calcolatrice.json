@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-calcolatrice",
+  "type": "registry:component",
+  "title": "Calcolatrice",
+  "description": "Calcolatrice (Università & Scuola): SVG React component. MIT.",
+  "categories": [
+    "icon",
+    "Università & Scuola"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/calcolatrice-icon.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function CalcolatriceIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/>\n      <rect x=\"8\" y=\"6.5\" width=\"8\" height=\"4\" rx=\"1\"/>\n      <path d=\"M8 14.5h.01m4 0h.01m4 0h.01m-8 3.5h.01m4 0h.01m4 0h.01\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "MIT. © Italia SVG contributors, MIT License",
+  "meta": {
+    "license": "MIT",
+    "attribution": "© Italia SVG contributors, MIT License"
+  }
+}
