@@ -3,7 +3,7 @@
   "name": "brand-three-bee",
   "type": "registry:component",
   "title": "3Bee",
-  "description": "3Bee (Tech): SVG React component. Official brand asset.",
+  "description": "3Bee (Tech): SVG React component. Proprietary (no open license).",
   "categories": [
     "brand",
     "Tech"
@@ -12,12 +12,16 @@
     {
       "path": "registry/italia-svg/three-bee-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. 3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg\nexport function ThreeBeeLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>3Bee</title>\n      <g transform=\"matrix(0.13609467 0 0 0.13609467 0.36390533 0.36390533)\">\n      <mask id=\"three-bee-symbol\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"170.08\" height=\"170.08\">\n      <g fill=\"#fff\">\n      <circle cx=\"123.82\" cy=\"44.09\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"144.23\" cy=\"26.37\" r=\"24.84\"/>\n      <circle cx=\"29.92\" cy=\"76.61\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"50.33\" cy=\"58.89\" r=\"24.84\"/>\n      <circle cx=\"92.64\" cy=\"140.42\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"113.05\" cy=\"122.7\" r=\"24.84\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      </g>\n      </mask>\n      <rect x=\"0\" y=\"0\" width=\"170.08\" height=\"170.08\" mask=\"url(#three-bee-symbol)\"/>\n      </g>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). 3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg\nexport function ThreeBeeLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>3Bee</title>\n      <g transform=\"matrix(0.13609467 0 0 0.13609467 0.36390533 0.36390533)\">\n      <mask id=\"three-bee-symbol\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"170.08\" height=\"170.08\">\n      <g fill=\"#fff\">\n      <circle cx=\"123.82\" cy=\"44.09\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"144.23\" cy=\"26.37\" r=\"24.84\"/>\n      <circle cx=\"29.92\" cy=\"76.61\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"50.33\" cy=\"58.89\" r=\"24.84\"/>\n      <circle cx=\"92.64\" cy=\"140.42\" r=\"28.18\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      <circle cx=\"113.05\" cy=\"122.7\" r=\"24.84\" strokeMiterlimit=\"10\" stroke=\"#fff\"/>\n      </g>\n      </mask>\n      <rect x=\"0\" y=\"0\" width=\"170.08\" height=\"170.08\" mask=\"url(#three-bee-symbol)\"/>\n      </g>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "Official brand asset. 3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg",
+  "docs": "Proprietary (no open license). 3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg",
   "meta": {
-    "license": "Official brand asset",
-    "attribution": "3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg"
+    "license": "Proprietary (no open license)",
+    "attribution": "3Bee logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.3bee.com/favicon.svg",
+    "provider": "Official brand asset",
+    "source": "https://www.3bee.com/favicon.svg",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

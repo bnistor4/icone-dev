@@ -4343,7 +4343,7 @@
       "name": "brand-active-label",
       "type": "registry:component",
       "title": "Active Label",
-      "description": "Active Label (Tech): SVG React component. Official brand asset.",
+      "description": "Active Label (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4455,7 +4455,7 @@
       "name": "brand-agora-labs",
       "type": "registry:component",
       "title": "Agora Labs",
-      "description": "Agora Labs (Tech): SVG React component. Official brand asset.",
+      "description": "Agora Labs (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4487,7 +4487,7 @@
       "name": "brand-ahrefs",
       "type": "registry:component",
       "title": "Ahrefs",
-      "description": "Ahrefs (Tech): SVG React component. Official brand asset.",
+      "description": "Ahrefs (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4503,7 +4503,7 @@
       "name": "brand-aindo",
       "type": "registry:component",
       "title": "Aindo",
-      "description": "Aindo (Tech): SVG React component. Official brand asset.",
+      "description": "Aindo (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4548,6 +4548,22 @@
       ]
     },
     {
+      "name": "brand-almaviva",
+      "type": "registry:component",
+      "title": "Almaviva",
+      "description": "Almaviva (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/almaviva-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-alpinestars",
       "type": "registry:component",
       "title": "Alpinestars",
@@ -4583,7 +4599,7 @@
       "name": "brand-amca",
       "type": "registry:component",
       "title": "AMCA",
-      "description": "AMCA (Tech): SVG React component. Official brand asset.",
+      "description": "AMCA (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4647,7 +4663,7 @@
       "name": "brand-anote-music",
       "type": "registry:component",
       "title": "ANote Music",
-      "description": "ANote Music (Finanza): SVG React component. Official brand asset.",
+      "description": "ANote Music (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -4727,7 +4743,7 @@
       "name": "brand-arduino",
       "type": "registry:component",
       "title": "Arduino",
-      "description": "Arduino (Tech): SVG React component. CC0-1.0.",
+      "description": "Arduino (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -4783,6 +4799,22 @@
       "files": [
         {
           "path": "registry/italia-svg/arst-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-aruba",
+      "type": "registry:component",
+      "title": "Aruba",
+      "description": "Aruba (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/aruba-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -4855,7 +4887,7 @@
       "name": "brand-autobench",
       "type": "registry:component",
       "title": "Autobench",
-      "description": "Autobench (Tech): SVG React component. Official brand asset.",
+      "description": "Autobench (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4919,7 +4951,7 @@
       "name": "brand-avec",
       "type": "registry:component",
       "title": "Avec",
-      "description": "Avec (Tech): SVG React component. Official brand asset.",
+      "description": "Avec (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -4967,7 +4999,7 @@
       "name": "brand-babelscape",
       "type": "registry:component",
       "title": "Babelscape",
-      "description": "Babelscape (Tech): SVG React component. Official brand asset.",
+      "description": "Babelscape (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5060,6 +5092,22 @@
       ]
     },
     {
+      "name": "brand-banco-bpm",
+      "type": "registry:component",
+      "title": "Banco BPM",
+      "description": "Banco BPM (Finanza): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Finanza"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/banco-bpm-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-bancomat",
       "type": "registry:component",
       "title": "BANCOMAT",
@@ -5095,7 +5143,7 @@
       "name": "brand-beehiiv",
       "type": "registry:component",
       "title": "beehiiv",
-      "description": "beehiiv (Media): SVG React component. Official brand asset.",
+      "description": "beehiiv (Media): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Media"
@@ -5119,6 +5167,22 @@
       "files": [
         {
           "path": "registry/italia-svg/bending-spoons-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-benetton",
+      "type": "registry:component",
+      "title": "United Colors of Benetton",
+      "description": "United Colors of Benetton (Moda): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Moda"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/benetton-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5191,7 +5255,7 @@
       "name": "brand-billding",
       "type": "registry:component",
       "title": "Billding",
-      "description": "Billding (Finanza): SVG React component. Official brand asset.",
+      "description": "Billding (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -5255,7 +5319,7 @@
       "name": "brand-boolean",
       "type": "registry:component",
       "title": "Boolean",
-      "description": "Boolean (Tech): SVG React component. Official brand asset.",
+      "description": "Boolean (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5399,7 +5463,7 @@
       "name": "brand-brumbrum",
       "type": "registry:component",
       "title": "brumbrum",
-      "description": "brumbrum (Motori): SVG React component. Official brand asset.",
+      "description": "brumbrum (Motori): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Motori"
@@ -5412,10 +5476,26 @@
       ]
     },
     {
+      "name": "brand-brunello-cucinelli",
+      "type": "registry:component",
+      "title": "Brunello Cucinelli",
+      "description": "Brunello Cucinelli (Moda): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Moda"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/brunello-cucinelli-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-buddyfit",
       "type": "registry:component",
       "title": "Buddyfit",
-      "description": "Buddyfit (Sport): SVG React component. Official brand asset.",
+      "description": "Buddyfit (Sport): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sport"
@@ -5559,7 +5639,7 @@
       "name": "brand-casavo",
       "type": "registry:component",
       "title": "Casavo",
-      "description": "Casavo (Tech): SVG React component. Official brand asset.",
+      "description": "Casavo (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5607,7 +5687,7 @@
       "name": "brand-chartmogul",
       "type": "registry:component",
       "title": "ChartMogul",
-      "description": "ChartMogul (Tech): SVG React component. CC0-1.0.",
+      "description": "ChartMogul (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -5623,7 +5703,7 @@
       "name": "brand-chatprd",
       "type": "registry:component",
       "title": "ChatPRD",
-      "description": "ChatPRD (Tech): SVG React component. Official brand asset.",
+      "description": "ChatPRD (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5639,7 +5719,7 @@
       "name": "brand-checksig",
       "type": "registry:component",
       "title": "CheckSig",
-      "description": "CheckSig (Finanza): SVG React component. Official brand asset.",
+      "description": "CheckSig (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -5719,7 +5799,7 @@
       "name": "brand-circeus",
       "type": "registry:component",
       "title": "Circeus",
-      "description": "Circeus (Tech): SVG React component. Official brand asset.",
+      "description": "Circeus (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5767,7 +5847,7 @@
       "name": "brand-clay",
       "type": "registry:component",
       "title": "Clay",
-      "description": "Clay (Tech): SVG React component. Official brand asset.",
+      "description": "Clay (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5831,7 +5911,7 @@
       "name": "brand-complaion",
       "type": "registry:component",
       "title": "Complaion",
-      "description": "Complaion (Tech): SVG React component. Official brand asset.",
+      "description": "Complaion (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5847,7 +5927,7 @@
       "name": "brand-computis",
       "type": "registry:component",
       "title": "Computis",
-      "description": "Computis (Tech): SVG React component. Official brand asset.",
+      "description": "Computis (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5860,10 +5940,26 @@
       ]
     },
     {
+      "name": "brand-conad",
+      "type": "registry:component",
+      "title": "Conad",
+      "description": "Conad (GDO): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "GDO"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/conad-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-contents-com",
       "type": "registry:component",
       "title": "Contents.com",
-      "description": "Contents.com (Tech): SVG React component. Official brand asset.",
+      "description": "Contents.com (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5927,7 +6023,7 @@
       "name": "brand-cortilia",
       "type": "registry:component",
       "title": "Cortilia",
-      "description": "Cortilia (Alimentari): SVG React component. Official brand asset.",
+      "description": "Cortilia (Alimentari): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Alimentari"
@@ -5943,7 +6039,7 @@
       "name": "brand-cosmico",
       "type": "registry:component",
       "title": "Cosmico",
-      "description": "Cosmico (Tech): SVG React component. Official brand asset.",
+      "description": "Cosmico (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -5991,7 +6087,7 @@
       "name": "brand-coverzen",
       "type": "registry:component",
       "title": "Coverzen",
-      "description": "Coverzen (Finanza): SVG React component. Official brand asset.",
+      "description": "Coverzen (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -6039,7 +6135,7 @@
       "name": "brand-cursor",
       "type": "registry:component",
       "title": "Cursor",
-      "description": "Cursor (Tech): SVG React component. CC0-1.0.",
+      "description": "Cursor (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -6071,7 +6167,7 @@
       "name": "brand-d-orbit",
       "type": "registry:component",
       "title": "D-Orbit",
-      "description": "D-Orbit (Tech): SVG React component. Official brand asset.",
+      "description": "D-Orbit (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6119,7 +6215,7 @@
       "name": "brand-datapizza",
       "type": "registry:component",
       "title": "Datapizza",
-      "description": "Datapizza (Tech): SVG React component. Official brand asset.",
+      "description": "Datapizza (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6183,7 +6279,7 @@
       "name": "brand-deel",
       "type": "registry:component",
       "title": "Deel",
-      "description": "Deel (Tech): SVG React component. Official brand asset.",
+      "description": "Deel (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6199,7 +6295,7 @@
       "name": "brand-delonghi",
       "type": "registry:component",
       "title": "De'Longhi",
-      "description": "De'Longhi (Design): SVG React component. CC0-1.0.",
+      "description": "De'Longhi (Design): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Design"
@@ -6215,7 +6311,7 @@
       "name": "brand-deploiable",
       "type": "registry:component",
       "title": "Deploiable",
-      "description": "Deploiable (Tech): SVG React component. Official brand asset.",
+      "description": "Deploiable (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6263,7 +6359,7 @@
       "name": "brand-devin",
       "type": "registry:component",
       "title": "Devin",
-      "description": "Devin (Tech): SVG React component. Official brand asset.",
+      "description": "Devin (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6311,7 +6407,7 @@
       "name": "brand-doctronic",
       "type": "registry:component",
       "title": "Doctronic",
-      "description": "Doctronic (Sanità): SVG React component. Official brand asset.",
+      "description": "Doctronic (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -6359,7 +6455,7 @@
       "name": "brand-ducati",
       "type": "registry:component",
       "title": "Ducati",
-      "description": "Ducati (Motori): SVG React component. CC0-1.0.",
+      "description": "Ducati (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -6516,6 +6612,38 @@
       ]
     },
     {
+      "name": "brand-engineering",
+      "type": "registry:component",
+      "title": "Engineering",
+      "description": "Engineering (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/engineering-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-eni",
+      "type": "registry:component",
+      "title": "Eni",
+      "description": "Eni (Energia): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/eni-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-erg",
       "type": "registry:component",
       "title": "ERG",
@@ -6543,6 +6671,22 @@
       "files": [
         {
           "path": "registry/italia-svg/errea-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-esselunga",
+      "type": "registry:component",
+      "title": "Esselunga",
+      "description": "Esselunga (GDO): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "GDO"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/esselunga-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -6583,7 +6727,7 @@
       "name": "brand-exa",
       "type": "registry:component",
       "title": "Exa",
-      "description": "Exa (Tech): SVG React component. Official brand asset.",
+      "description": "Exa (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6599,7 +6743,7 @@
       "name": "brand-exein",
       "type": "registry:component",
       "title": "Exein",
-      "description": "Exein (Tech): SVG React component. Official brand asset.",
+      "description": "Exein (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6647,7 +6791,7 @@
       "name": "brand-faire",
       "type": "registry:component",
       "title": "Faire",
-      "description": "Faire (GDO): SVG React component. Official brand asset.",
+      "description": "Faire (GDO): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "GDO"
@@ -6727,7 +6871,7 @@
       "name": "brand-fatture-in-cloud",
       "type": "registry:component",
       "title": "Fatture in Cloud",
-      "description": "Fatture in Cloud (Tech): SVG React component. Official brand asset.",
+      "description": "Fatture in Cloud (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -6791,7 +6935,7 @@
       "name": "brand-ferrari",
       "type": "registry:component",
       "title": "Ferrari",
-      "description": "Ferrari (Motori): SVG React component. CC0-1.0.",
+      "description": "Ferrari (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -6855,7 +6999,7 @@
       "name": "brand-fiat",
       "type": "registry:component",
       "title": "Fiat",
-      "description": "Fiat (Motori): SVG React component. CC0-1.0.",
+      "description": "Fiat (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -6919,7 +7063,7 @@
       "name": "brand-fila",
       "type": "registry:component",
       "title": "Fila",
-      "description": "Fila (Moda): SVG React component. CC0-1.0.",
+      "description": "Fila (Moda): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Moda"
@@ -6951,7 +7095,7 @@
       "name": "brand-fineco",
       "type": "registry:component",
       "title": "Fineco",
-      "description": "Fineco (Finanza): SVG React component. CC0-1.0.",
+      "description": "Fineco (Finanza): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Finanza"
@@ -6999,7 +7143,7 @@
       "name": "brand-fiscozen",
       "type": "registry:component",
       "title": "Fiscozen",
-      "description": "Fiscozen (Finanza): SVG React component. Official brand asset.",
+      "description": "Fiscozen (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -7095,7 +7239,7 @@
       "name": "brand-gamma",
       "type": "registry:component",
       "title": "Gamma",
-      "description": "Gamma (Design): SVG React component. Official brand asset.",
+      "description": "Gamma (Design): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Design"
@@ -7191,7 +7335,7 @@
       "name": "brand-genesis-computing",
       "type": "registry:component",
       "title": "Genesis Computing",
-      "description": "Genesis Computing (Tech): SVG React component. Official brand asset.",
+      "description": "Genesis Computing (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7303,7 +7447,7 @@
       "name": "brand-gracex",
       "type": "registry:component",
       "title": "GraceX",
-      "description": "GraceX (Tech): SVG React component. Official brand asset.",
+      "description": "GraceX (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7351,7 +7495,7 @@
       "name": "brand-granola",
       "type": "registry:component",
       "title": "Granola",
-      "description": "Granola (Tech): SVG React component. Official brand asset.",
+      "description": "Granola (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7415,7 +7559,7 @@
       "name": "brand-gumloop",
       "type": "registry:component",
       "title": "Gumloop",
-      "description": "Gumloop (Tech): SVG React component. Official brand asset.",
+      "description": "Gumloop (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7447,7 +7591,7 @@
       "name": "brand-hercle",
       "type": "registry:component",
       "title": "Hercle",
-      "description": "Hercle (Pagamenti): SVG React component. Official brand asset.",
+      "description": "Hercle (Pagamenti): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Pagamenti"
@@ -7463,7 +7607,7 @@
       "name": "brand-hlpy",
       "type": "registry:component",
       "title": "hlpy",
-      "description": "hlpy (Motori): SVG React component. Official brand asset.",
+      "description": "hlpy (Motori): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Motori"
@@ -7479,7 +7623,7 @@
       "name": "brand-hoopsalytics",
       "type": "registry:component",
       "title": "Hoopsalytics",
-      "description": "Hoopsalytics (Sport): SVG React component. Official brand asset.",
+      "description": "Hoopsalytics (Sport): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sport"
@@ -7495,7 +7639,7 @@
       "name": "brand-huggingface",
       "type": "registry:component",
       "title": "Hugging Face",
-      "description": "Hugging Face (Tech): SVG React component. CC0-1.0.",
+      "description": "Hugging Face (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -7511,7 +7655,7 @@
       "name": "brand-hype",
       "type": "registry:component",
       "title": "HYPE",
-      "description": "HYPE (Finanza): SVG React component. Official brand asset.",
+      "description": "HYPE (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -7527,7 +7671,7 @@
       "name": "brand-iceye",
       "type": "registry:component",
       "title": "ICEYE",
-      "description": "ICEYE (Tech): SVG React component. Official brand asset.",
+      "description": "ICEYE (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7719,7 +7863,7 @@
       "name": "brand-incident-io",
       "type": "registry:component",
       "title": "incident.io",
-      "description": "incident.io (Tech): SVG React component. Official brand asset.",
+      "description": "incident.io (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7735,7 +7879,7 @@
       "name": "brand-indigo-ai",
       "type": "registry:component",
       "title": "indigo.ai",
-      "description": "indigo.ai (Tech): SVG React component. Official brand asset.",
+      "description": "indigo.ai (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -7767,7 +7911,7 @@
       "name": "brand-innovaccer",
       "type": "registry:component",
       "title": "Innovaccer",
-      "description": "Innovaccer (Sanità): SVG React component. Official brand asset.",
+      "description": "Innovaccer (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -7975,7 +8119,7 @@
       "name": "brand-iveco",
       "type": "registry:component",
       "title": "IVECO",
-      "description": "IVECO (Motori): SVG React component. CC0-1.0.",
+      "description": "IVECO (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -7991,7 +8135,7 @@
       "name": "brand-jet-hr",
       "type": "registry:component",
       "title": "Jet HR",
-      "description": "Jet HR (Tech): SVG React component. Official brand asset.",
+      "description": "Jet HR (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8007,7 +8151,7 @@
       "name": "brand-joivy",
       "type": "registry:component",
       "title": "Joivy",
-      "description": "Joivy (Tech): SVG React component. Official brand asset.",
+      "description": "Joivy (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8103,7 +8247,7 @@
       "name": "brand-kong",
       "type": "registry:component",
       "title": "Kong",
-      "description": "Kong (Tech): SVG React component. CC0-1.0.",
+      "description": "Kong (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -8180,10 +8324,26 @@
       ]
     },
     {
+      "name": "brand-la7",
+      "type": "registry:component",
+      "title": "La7",
+      "description": "La7 (Media): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Media"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/la7-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-lamborghini",
       "type": "registry:component",
       "title": "Lamborghini",
-      "description": "Lamborghini (Motori): SVG React component. CC0-1.0.",
+      "description": "Lamborghini (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -8215,7 +8375,7 @@
       "name": "brand-latentworlds",
       "type": "registry:component",
       "title": "LatentWorlds",
-      "description": "LatentWorlds (Tech): SVG React component. Official brand asset.",
+      "description": "LatentWorlds (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8247,7 +8407,7 @@
       "name": "brand-leaf-space",
       "type": "registry:component",
       "title": "Leaf Space",
-      "description": "Leaf Space (Tech): SVG React component. Official brand asset.",
+      "description": "Leaf Space (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8295,7 +8455,7 @@
       "name": "brand-levanto-labs",
       "type": "registry:component",
       "title": "Levanto Labs",
-      "description": "Levanto Labs (Tech): SVG React component. Official brand asset.",
+      "description": "Levanto Labs (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8327,7 +8487,7 @@
       "name": "brand-lexroom",
       "type": "registry:component",
       "title": "Lexroom",
-      "description": "Lexroom (Tech): SVG React component. Official brand asset.",
+      "description": "Lexroom (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8359,7 +8519,7 @@
       "name": "brand-linear",
       "type": "registry:component",
       "title": "Linear",
-      "description": "Linear (Tech): SVG React component. CC0-1.0.",
+      "description": "Linear (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -8439,7 +8599,7 @@
       "name": "brand-lovable",
       "type": "registry:component",
       "title": "Lovable",
-      "description": "Lovable (Tech): SVG React component. Official brand asset.",
+      "description": "Lovable (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8535,7 +8695,7 @@
       "name": "brand-magic-vision",
       "type": "registry:component",
       "title": "Magic Vision",
-      "description": "Magic Vision (Sanità): SVG React component. Official brand asset.",
+      "description": "Magic Vision (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -8567,7 +8727,7 @@
       "name": "brand-mama-health",
       "type": "registry:component",
       "title": "mama health",
-      "description": "mama health (Sanità): SVG React component. Official brand asset.",
+      "description": "mama health (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -8583,7 +8743,7 @@
       "name": "brand-mamacrowd",
       "type": "registry:component",
       "title": "Mamacrowd",
-      "description": "Mamacrowd (Finanza): SVG React component. Official brand asset.",
+      "description": "Mamacrowd (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -8631,7 +8791,7 @@
       "name": "brand-maserati",
       "type": "registry:component",
       "title": "Maserati",
-      "description": "Maserati (Motori): SVG React component. CC0-1.0.",
+      "description": "Maserati (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -8727,7 +8887,7 @@
       "name": "brand-metaview",
       "type": "registry:component",
       "title": "Metaview",
-      "description": "Metaview (Tech): SVG React component. Official brand asset.",
+      "description": "Metaview (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8743,7 +8903,7 @@
       "name": "brand-metriks-ai",
       "type": "registry:component",
       "title": "Metriks AI",
-      "description": "Metriks AI (Tech): SVG React component. Official brand asset.",
+      "description": "Metriks AI (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -8807,7 +8967,7 @@
       "name": "brand-miscusi",
       "type": "registry:component",
       "title": "Miscusi",
-      "description": "Miscusi (Alimentari): SVG React component. Official brand asset.",
+      "description": "Miscusi (Alimentari): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Alimentari"
@@ -8839,7 +8999,7 @@
       "name": "brand-mistralai",
       "type": "registry:component",
       "title": "Mistral AI",
-      "description": "Mistral AI (Tech): SVG React component. CC0-1.0.",
+      "description": "Mistral AI (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -8903,7 +9063,7 @@
       "name": "brand-moneyfarm",
       "type": "registry:component",
       "title": "Moneyfarm",
-      "description": "Moneyfarm (Finanza): SVG React component. Official brand asset.",
+      "description": "Moneyfarm (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -8967,7 +9127,7 @@
       "name": "brand-mosaic-intelligence-labs",
       "type": "registry:component",
       "title": "Mosaic Intelligence Labs",
-      "description": "Mosaic Intelligence Labs (Sanità): SVG React component. Official brand asset.",
+      "description": "Mosaic Intelligence Labs (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -8983,7 +9143,7 @@
       "name": "brand-mosaico",
       "type": "registry:component",
       "title": "Mosaico",
-      "description": "Mosaico (Tech): SVG React component. Official brand asset.",
+      "description": "Mosaico (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9015,7 +9175,7 @@
       "name": "brand-motork",
       "type": "registry:component",
       "title": "MotorK",
-      "description": "MotorK (Motori): SVG React component. Official brand asset.",
+      "description": "MotorK (Motori): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Motori"
@@ -9028,10 +9188,26 @@
       ]
     },
     {
+      "name": "brand-mulino-bianco",
+      "type": "registry:component",
+      "title": "Mulino Bianco",
+      "description": "Mulino Bianco (Alimentari): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mulino-bianco-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-musement",
       "type": "registry:component",
       "title": "TUI Musement",
-      "description": "TUI Musement (Turismo): SVG React component. Official brand asset.",
+      "description": "TUI Musement (Turismo): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Turismo"
@@ -9071,6 +9247,22 @@
       "files": [
         {
           "path": "registry/italia-svg/musixmatch-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-mutti",
+      "type": "registry:component",
+      "title": "Mutti",
+      "description": "Mutti (Alimentari): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Alimentari"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/mutti-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -9191,7 +9383,7 @@
       "name": "brand-netsec",
       "type": "registry:component",
       "title": "Netsec",
-      "description": "Netsec (Tech): SVG React component. Official brand asset.",
+      "description": "Netsec (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9255,7 +9447,7 @@
       "name": "brand-notion",
       "type": "registry:component",
       "title": "Notion",
-      "description": "Notion (Tech): SVG React component. CC0-1.0.",
+      "description": "Notion (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -9287,7 +9479,7 @@
       "name": "brand-now-vision",
       "type": "registry:component",
       "title": "Now Vision",
-      "description": "Now Vision (Tech): SVG React component. Official brand asset.",
+      "description": "Now Vision (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9319,7 +9511,7 @@
       "name": "brand-obsidian",
       "type": "registry:component",
       "title": "Obsidian",
-      "description": "Obsidian (Tech): SVG React component. CC0-1.0.",
+      "description": "Obsidian (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -9364,10 +9556,26 @@
       ]
     },
     {
+      "name": "brand-open-fiber",
+      "type": "registry:component",
+      "title": "Open Fiber",
+      "description": "Open Fiber (Telco): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Telco"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/open-fiber-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-oversonic-robotics",
       "type": "registry:component",
       "title": "Oversonic Robotics",
-      "description": "Oversonic Robotics (Tech): SVG React component. Official brand asset.",
+      "description": "Oversonic Robotics (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9447,7 +9655,7 @@
       "name": "brand-passionfroot",
       "type": "registry:component",
       "title": "Passionfroot",
-      "description": "Passionfroot (Media): SVG React component. Official brand asset.",
+      "description": "Passionfroot (Media): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Media"
@@ -9463,7 +9671,7 @@
       "name": "brand-pelomatto",
       "type": "registry:component",
       "title": "Pelomatto",
-      "description": "Pelomatto (Tech): SVG React component. Official brand asset.",
+      "description": "Pelomatto (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9479,7 +9687,7 @@
       "name": "brand-perplexity",
       "type": "registry:component",
       "title": "Perplexity",
-      "description": "Perplexity (Tech): SVG React component. CC0-1.0.",
+      "description": "Perplexity (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -9511,7 +9719,7 @@
       "name": "brand-phononic-vibes",
       "type": "registry:component",
       "title": "Phononic Vibes",
-      "description": "Phononic Vibes (Tech): SVG React component. Official brand asset.",
+      "description": "Phononic Vibes (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9623,7 +9831,7 @@
       "name": "brand-planky",
       "type": "registry:component",
       "title": "Planky",
-      "description": "Planky (Finanza): SVG React component. Official brand asset.",
+      "description": "Planky (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -9751,7 +9959,7 @@
       "name": "brand-profound",
       "type": "registry:component",
       "title": "Profound",
-      "description": "Profound (Tech): SVG React component. Official brand asset.",
+      "description": "Profound (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9767,7 +9975,7 @@
       "name": "brand-prontopro",
       "type": "registry:component",
       "title": "ProntoPro",
-      "description": "ProntoPro (Tech): SVG React component. Official brand asset.",
+      "description": "ProntoPro (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -9780,10 +9988,26 @@
       ]
     },
     {
+      "name": "brand-prysmian",
+      "type": "registry:component",
+      "title": "Prysmian",
+      "description": "Prysmian (Energia): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/prysmian-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-qomodo",
       "type": "registry:component",
       "title": "Qomodo",
-      "description": "Qomodo (Pagamenti): SVG React component. Official brand asset.",
+      "description": "Qomodo (Pagamenti): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Pagamenti"
@@ -10023,7 +10247,7 @@
       "name": "brand-replit",
       "type": "registry:component",
       "title": "Replit",
-      "description": "Replit (Tech): SVG React component. CC0-1.0.",
+      "description": "Replit (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -10119,7 +10343,7 @@
       "name": "brand-rogo",
       "type": "registry:component",
       "title": "Rogo",
-      "description": "Rogo (Finanza): SVG React component. Official brand asset.",
+      "description": "Rogo (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -10151,7 +10375,7 @@
       "name": "brand-rougetx",
       "type": "registry:component",
       "title": "RougeTx",
-      "description": "RougeTx (Sanità): SVG React component. Official brand asset.",
+      "description": "RougeTx (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -10295,7 +10519,7 @@
       "name": "brand-scalable-capital",
       "type": "registry:component",
       "title": "Scalable Capital",
-      "description": "Scalable Capital (Finanza): SVG React component. Official brand asset.",
+      "description": "Scalable Capital (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -10311,7 +10535,7 @@
       "name": "brand-scalapay",
       "type": "registry:component",
       "title": "Scalapay",
-      "description": "Scalapay (Pagamenti): SVG React component. Official brand asset.",
+      "description": "Scalapay (Pagamenti): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Pagamenti"
@@ -10327,7 +10551,7 @@
       "name": "brand-scalestack",
       "type": "registry:component",
       "title": "Scalestack",
-      "description": "Scalestack (Tech): SVG React component. Official brand asset.",
+      "description": "Scalestack (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10343,7 +10567,7 @@
       "name": "brand-scaleway",
       "type": "registry:component",
       "title": "Scaleway",
-      "description": "Scaleway (Tech): SVG React component. CC0-1.0.",
+      "description": "Scaleway (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -10359,7 +10583,7 @@
       "name": "brand-scialytics",
       "type": "registry:component",
       "title": "Scialytics",
-      "description": "Scialytics (Sanità): SVG React component. Official brand asset.",
+      "description": "Scialytics (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -10404,6 +10628,22 @@
       ]
     },
     {
+      "name": "brand-seeweb",
+      "type": "registry:component",
+      "title": "Seeweb",
+      "description": "Seeweb (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/seeweb-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-segafredo",
       "type": "registry:component",
       "title": "Segafredo Zanetti",
@@ -10423,7 +10663,7 @@
       "name": "brand-sensor-tower",
       "type": "registry:component",
       "title": "Sensor Tower",
-      "description": "Sensor Tower (Tech): SVG React component. Official brand asset.",
+      "description": "Sensor Tower (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10439,7 +10679,7 @@
       "name": "brand-serenis",
       "type": "registry:component",
       "title": "Serenis",
-      "description": "Serenis (Sanità): SVG React component. Official brand asset.",
+      "description": "Serenis (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -10487,7 +10727,7 @@
       "name": "brand-serval",
       "type": "registry:component",
       "title": "Serval",
-      "description": "Serval (Tech): SVG React component. Official brand asset.",
+      "description": "Serval (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10519,7 +10759,7 @@
       "name": "brand-sibill",
       "type": "registry:component",
       "title": "Sibill",
-      "description": "Sibill (Finanza): SVG React component. Official brand asset.",
+      "description": "Sibill (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -10535,7 +10775,7 @@
       "name": "brand-similarweb",
       "type": "registry:component",
       "title": "Similarweb",
-      "description": "Similarweb (Tech): SVG React component. CC0-1.0.",
+      "description": "Similarweb (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -10551,7 +10791,7 @@
       "name": "brand-simpl",
       "type": "registry:component",
       "title": "SimpL",
-      "description": "SimpL (Tech): SVG React component. Official brand asset.",
+      "description": "SimpL (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10631,7 +10871,7 @@
       "name": "brand-sivola",
       "type": "registry:component",
       "title": "SiVola",
-      "description": "SiVola (Turismo): SVG React component. Official brand asset.",
+      "description": "SiVola (Turismo): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Turismo"
@@ -10687,6 +10927,22 @@
       "files": [
         {
           "path": "registry/italia-svg/smeg-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-snam",
+      "type": "registry:component",
+      "title": "Snam",
+      "description": "Snam (Energia): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Energia"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/snam-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -10759,7 +11015,7 @@
       "name": "brand-spiko",
       "type": "registry:component",
       "title": "Spiko",
-      "description": "Spiko (Finanza): SVG React component. Official brand asset.",
+      "description": "Spiko (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -10775,7 +11031,7 @@
       "name": "brand-spreaker",
       "type": "registry:component",
       "title": "Spreaker",
-      "description": "Spreaker (Media): SVG React component. CC0-1.0.",
+      "description": "Spreaker (Media): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Media"
@@ -10791,7 +11047,7 @@
       "name": "brand-stacker",
       "type": "registry:component",
       "title": "Stacker",
-      "description": "Stacker (Media): SVG React component. Official brand asset.",
+      "description": "Stacker (Media): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Media"
@@ -10807,7 +11063,7 @@
       "name": "brand-start2impact",
       "type": "registry:component",
       "title": "start2impact",
-      "description": "start2impact (Tech): SVG React component. Official brand asset.",
+      "description": "start2impact (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10871,7 +11127,7 @@
       "name": "brand-subbyx",
       "type": "registry:component",
       "title": "Subbyx",
-      "description": "Subbyx (Tech): SVG React component. Official brand asset.",
+      "description": "Subbyx (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10887,7 +11143,7 @@
       "name": "brand-suno",
       "type": "registry:component",
       "title": "Suno",
-      "description": "Suno (Media): SVG React component. CC0-1.0.",
+      "description": "Suno (Media): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Media"
@@ -10919,7 +11175,7 @@
       "name": "brand-switcho",
       "type": "registry:component",
       "title": "Switcho",
-      "description": "Switcho (Finanza): SVG React component. Official brand asset.",
+      "description": "Switcho (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -10935,7 +11191,7 @@
       "name": "brand-talent-garden",
       "type": "registry:component",
       "title": "Talent Garden",
-      "description": "Talent Garden (Tech): SVG React component. Official brand asset.",
+      "description": "Talent Garden (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10951,7 +11207,7 @@
       "name": "brand-tally",
       "type": "registry:component",
       "title": "Tally",
-      "description": "Tally (Tech): SVG React component. Official brand asset.",
+      "description": "Tally (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -10967,7 +11223,7 @@
       "name": "brand-tannico",
       "type": "registry:component",
       "title": "Tannico",
-      "description": "Tannico (Alimentari): SVG React component. Official brand asset.",
+      "description": "Tannico (Alimentari): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Alimentari"
@@ -10975,6 +11231,22 @@
       "files": [
         {
           "path": "registry/italia-svg/tannico-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-teamsystem",
+      "type": "registry:component",
+      "title": "TeamSystem",
+      "description": "TeamSystem (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/teamsystem-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -11047,7 +11319,7 @@
       "name": "brand-temple",
       "type": "registry:component",
       "title": "Temple",
-      "description": "Temple (Sport): SVG React component. Official brand asset.",
+      "description": "Temple (Sport): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sport"
@@ -11063,7 +11335,7 @@
       "name": "brand-tender",
       "type": "registry:component",
       "title": "Tender",
-      "description": "Tender (Corrieri): SVG React component. Official brand asset.",
+      "description": "Tender (Corrieri): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Corrieri"
@@ -11111,7 +11383,7 @@
       "name": "brand-testbusters",
       "type": "registry:component",
       "title": "Testbusters",
-      "description": "Testbusters (Tech): SVG React component. Official brand asset.",
+      "description": "Testbusters (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11127,7 +11399,7 @@
       "name": "brand-textyess",
       "type": "registry:component",
       "title": "TextYess",
-      "description": "TextYess (Tech): SVG React component. Official brand asset.",
+      "description": "TextYess (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11143,7 +11415,7 @@
       "name": "brand-three-bee",
       "type": "registry:component",
       "title": "3Bee",
-      "description": "3Bee (Tech): SVG React component. Official brand asset.",
+      "description": "3Bee (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11351,7 +11623,7 @@
       "name": "brand-treedom",
       "type": "registry:component",
       "title": "Treedom",
-      "description": "Treedom (Tech): SVG React component. Official brand asset.",
+      "description": "Treedom (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11359,6 +11631,22 @@
       "files": [
         {
           "path": "registry/italia-svg/treedom-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "brand-trenitalia",
+      "type": "registry:component",
+      "title": "Trenitalia",
+      "description": "Trenitalia (Trasporti): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Trasporti"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/trenitalia-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -11431,7 +11719,7 @@
       "name": "brand-truelayer",
       "type": "registry:component",
       "title": "TrueLayer",
-      "description": "TrueLayer (Pagamenti): SVG React component. Official brand asset.",
+      "description": "TrueLayer (Pagamenti): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Pagamenti"
@@ -11463,7 +11751,7 @@
       "name": "brand-tundr",
       "type": "registry:component",
       "title": "Tundr",
-      "description": "Tundr (Finanza): SVG React component. Official brand asset.",
+      "description": "Tundr (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -11511,7 +11799,7 @@
       "name": "brand-uau",
       "type": "registry:component",
       "title": "UATTZY",
-      "description": "UATTZY (Energia): SVG React component. Official brand asset.",
+      "description": "UATTZY (Energia): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Energia"
@@ -11559,7 +11847,7 @@
       "name": "brand-underdogs-group",
       "type": "registry:component",
       "title": "Underdogs Group",
-      "description": "Underdogs Group (Tech): SVG React component. Official brand asset.",
+      "description": "Underdogs Group (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11703,7 +11991,7 @@
       "name": "brand-unobravo",
       "type": "registry:component",
       "title": "Unobravo",
-      "description": "Unobravo (Sanità): SVG React component. Official brand asset.",
+      "description": "Unobravo (Sanità): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Sanità"
@@ -11767,7 +12055,7 @@
       "name": "brand-vedrai",
       "type": "registry:component",
       "title": "Vedrai",
-      "description": "Vedrai (Tech): SVG React component. Official brand asset.",
+      "description": "Vedrai (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11783,7 +12071,7 @@
       "name": "brand-velasca",
       "type": "registry:component",
       "title": "Velasca",
-      "description": "Velasca (Moda): SVG React component. Official brand asset.",
+      "description": "Velasca (Moda): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Moda"
@@ -11799,7 +12087,7 @@
       "name": "brand-veliu",
       "type": "registry:component",
       "title": "Veliu",
-      "description": "Veliu (Tech): SVG React component. Official brand asset.",
+      "description": "Veliu (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -11847,7 +12135,7 @@
       "name": "brand-vercel",
       "type": "registry:component",
       "title": "Vercel",
-      "description": "Vercel (Tech): SVG React component. CC0-1.0.",
+      "description": "Vercel (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -11911,7 +12199,7 @@
       "name": "brand-vespa",
       "type": "registry:component",
       "title": "Vespa",
-      "description": "Vespa (Motori): SVG React component. CC0-1.0.",
+      "description": "Vespa (Motori): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Motori"
@@ -11991,7 +12279,7 @@
       "name": "brand-vouched",
       "type": "registry:component",
       "title": "Vouched",
-      "description": "Vouched (Tech): SVG React component. Official brand asset.",
+      "description": "Vouched (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -12007,7 +12295,7 @@
       "name": "brand-walliance",
       "type": "registry:component",
       "title": "Walliance",
-      "description": "Walliance (Finanza): SVG React component. Official brand asset.",
+      "description": "Walliance (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -12020,10 +12308,26 @@
       ]
     },
     {
+      "name": "brand-webuild",
+      "type": "registry:component",
+      "title": "Webuild",
+      "description": "Webuild (Tech): SVG React component. Proprietary (no open license).",
+      "categories": [
+        "brand",
+        "Tech"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/webuild-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-weroad",
       "type": "registry:component",
       "title": "WeRoad",
-      "description": "WeRoad (Turismo): SVG React component. Official brand asset.",
+      "description": "WeRoad (Turismo): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Turismo"
@@ -12039,7 +12343,7 @@
       "name": "brand-weschool",
       "type": "registry:component",
       "title": "WeSchool",
-      "description": "WeSchool (Tech): SVG React component. Official brand asset.",
+      "description": "WeSchool (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -12087,7 +12391,7 @@
       "name": "brand-xfarm",
       "type": "registry:component",
       "title": "xFarm",
-      "description": "xFarm (Tech): SVG React component. Official brand asset.",
+      "description": "xFarm (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"
@@ -12119,7 +12423,7 @@
       "name": "brand-young-platform",
       "type": "registry:component",
       "title": "Young Platform",
-      "description": "Young Platform (Finanza): SVG React component. Official brand asset.",
+      "description": "Young Platform (Finanza): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Finanza"
@@ -12135,7 +12439,7 @@
       "name": "brand-zapier",
       "type": "registry:component",
       "title": "Zapier",
-      "description": "Zapier (Tech): SVG React component. CC0-1.0.",
+      "description": "Zapier (Tech): SVG React component. CC0 1.0.",
       "categories": [
         "brand",
         "Tech"
@@ -12151,7 +12455,7 @@
       "name": "brand-znext",
       "type": "registry:component",
       "title": "ZNEXT",
-      "description": "ZNEXT (Tech): SVG React component. Official brand asset.",
+      "description": "ZNEXT (Tech): SVG React component. Proprietary (no open license).",
       "categories": [
         "brand",
         "Tech"

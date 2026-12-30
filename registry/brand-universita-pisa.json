@@ -18,6 +18,10 @@
   "docs": "Public domain. Università di Pisa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emblem_of_University_of_Pisa.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Università di Pisa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emblem_of_University_of_Pisa.svg"
+    "attribution": "Università di Pisa logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Emblem_of_University_of_Pisa.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_University_of_Pisa.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }

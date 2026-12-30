@@ -18,6 +18,11 @@
   "docs": "Public domain. Valpadana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Valpadana_Logo.svg",
   "meta": {
     "license": "Public domain",
-    "attribution": "Valpadana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Valpadana_Logo.svg"
+    "attribution": "Valpadana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Valpadana_Logo.svg",
+    "provider": "Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Valpadana_Logo.svg",
+    "geometryLicense": "Public domain",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "minWidth": 72
   }
 }

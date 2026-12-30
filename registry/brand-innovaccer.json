@@ -3,7 +3,7 @@
   "name": "brand-innovaccer",
   "type": "registry:component",
   "title": "Innovaccer",
-  "description": "Innovaccer (Sanità): SVG React component. Official brand asset.",
+  "description": "Innovaccer (Sanità): SVG React component. Proprietary (no open license).",
   "categories": [
     "brand",
     "Sanità"
@@ -12,12 +12,16 @@
     {
       "path": "registry/italia-svg/innovaccer-logo.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// Official brand asset. Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg\nexport function InnovaccerLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Innovaccer</title>\n      <g transform=\"matrix(0.7761256986 0 0 0.7761256986 -4.298639671 -1.8240402851)\">\n      <path d=\"M16.467 19.7395L9 32.5772L23.8499 32.6232L16.467 19.7395Z\"/>\n      <path d=\"M16.4822 15.8837L23.9492 3.0459L9.09937 3L16.4822 15.8837Z\"/>\n      <path d=\"M18.1501 16.8477L33 16.9013L25.6171 4.01759L18.1501 16.8477Z\"/>\n      <path d=\"M18.1427 18.7832L25.5255 31.6668L32.9925 18.8291L18.1427 18.7832Z\"/>\n      </g>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg\nexport function InnovaccerLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 24 24\" fill=\"currentColor\" {...props}>\n      <title>Innovaccer</title>\n      <g transform=\"matrix(0.7761256986 0 0 0.7761256986 -4.298639671 -1.8240402851)\">\n      <path d=\"M16.467 19.7395L9 32.5772L23.8499 32.6232L16.467 19.7395Z\"/>\n      <path d=\"M16.4822 15.8837L23.9492 3.0459L9.09937 3L16.4822 15.8837Z\"/>\n      <path d=\"M18.1501 16.8477L33 16.9013L25.6171 4.01759L18.1501 16.8477Z\"/>\n      <path d=\"M18.1427 18.7832L25.5255 31.6668L32.9925 18.8291L18.1427 18.7832Z\"/>\n      </g>\n    </svg>\n  )\n}\n"
     }
   ],
-  "docs": "Official brand asset. Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+  "docs": "Proprietary (no open license). Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
   "meta": {
-    "license": "Official brand asset",
-    "attribution": "Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg"
+    "license": "Proprietary (no open license)",
+    "attribution": "Innovaccer logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+    "provider": "Official brand asset",
+    "source": "https://cdn.prod.website-files.com/670e4ade75003c7364a3944d/670e5a8c26a4d429b1dc7393_innovaccer-logo.svg",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
   }
 }
