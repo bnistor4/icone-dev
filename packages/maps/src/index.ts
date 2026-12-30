@@ -1,8 +1,10 @@
 import { regionData, viewBox } from './data.js'
-import { smallMacroAreaData, smallRegionData } from './small-data.js'
+import { renderMapSvg as render, type MapVariantOptions } from './render.js'
+import { smallItalyData, smallMacroAreaData, smallRegionData } from './small-data.js'
 import { macroAreaData, territoryByRegionCode, type MacroAreaId, type RegionalCapital } from './territory.js'
 
 export { viewBox }
+export type { SvgOptions, MapVariantOptions } from './render.js'
 export type { MacroAreaId, RegionalCapital } from './territory.js'
 
 export interface Region {
@@ -61,25 +63,7 @@ export const getMacroArea = (key: string): MacroArea | undefined => {
   return macroAreas.find((area) => [area.id, area.istatCode, area.name].some((v) => v.toLowerCase() === k))
 }
 
-export interface SvgOptions {
-  fill?: string
-  stroke?: string
-  /** Unique prefix for path IDs when inlining multiple maps */
-  idPrefix?: string
-  /** Per-region fill, e.g. for choropleth maps */
-  fills?: Readonly<Record<string, string>>
-}
-
-export interface MapVariantOptions extends SvgOptions {
-  /** Use the simplified silhouette for small, standalone maps */
-  variant?: 'detailed' | 'small'
-}
-
-const escape = (value: string) =>
-  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
 type Geometry = Pick<Region, 'viewBox' | 'path'>
-type Shape = Omit<Region, 'slug' | 'viewBox'>
 
 const smallRegionsById = new Map<string, Geometry>(Object.entries(smallRegionData))
 
@@ -89,30 +73,15 @@ export const regionGeometry = (region: Region, variant?: MapVariantOptions['vari
   return geometry ?? { viewBox: region.viewBox, path: region.path }
 }
 
-const render = (
-  box: string,
-  name: string,
-  list: readonly Shape[],
-  { fill = 'currentColor', stroke, fills, idPrefix }: SvgOptions,
-  small = false,
-) => {
-  const paths = list.map((r) => {
-    const own = fills?.[r.id]
-    const attr = own ? ` fill="${escape(own)}"` : ''
-    const id = idPrefix ? `${idPrefix}-${r.id}` : r.id
-    const iso = r.id.startsWith('IT-') ? ` data-iso="${escape(r.id)}"` : ''
-    return `<path id="${escape(id)}" data-name="${escape(r.name)}" data-istat-code="${escape(r.istatCode)}"${iso}${attr} d="${escape(r.path)}"/>`
-  })
-  const outline = stroke === undefined && !small
-    ? ' stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)"'
-    : stroke === undefined ? '' : ` stroke="${escape(stroke)}"`
-  const border = outline ? `${outline} stroke-width="${small ? 1 : 0.35}" stroke-linejoin="round"` : ''
-  const title = escape(name)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(box)}" role="img" aria-label="${title}" fill="${escape(fill)}" fill-rule="evenodd"${border}><title>${title}</title>${paths.join('')}</svg>`
-}
-
 /** Static SVG of the whole country */
-export const italySvg = (options: SvgOptions = {}): string => render(viewBox, 'Mappa delle regioni italiane', regions, options)
+export const italySvg = (options: MapVariantOptions = {}): string => {
+  if (options.variant === 'small') {
+    const { viewBox, path } = smallItalyData
+    const { fill, stroke, idPrefix } = options
+    return render(viewBox, 'Italia', [{ id: 'italy', name: 'Italia', path }], { fill, stroke, idPrefix }, true)
+  }
+  return render(viewBox, 'Mappa delle regioni italiane', regions, options)
+}
 
 /** Static SVG of a single region, cropped to its bounding box */
 export const regionSvg = (region: Region, options: MapVariantOptions = {}): string => {

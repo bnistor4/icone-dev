@@ -1,4 +1,6 @@
-import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
+import { getRegion, italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
+import type { IslandMetadata } from '@italia-svg/maps/islands'
+import type { ProvinceMetadata } from '@italia-svg/maps/provinces'
 import { ItalyMap } from '@italia-svg/maps/react'
 import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
@@ -9,12 +11,14 @@ import { blankMap, downloadPaintPng, encodeMapHash, labelLimit, paintPoster, tit
 import { ColorPicker } from './ColorPicker'
 import { CopyButton } from './CopyButton'
 import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
+import { IslandExplorer } from './IslandExplorer'
+import { MapVariantToggle, type MapVariant } from './MapVariantToggle'
 import { Svg } from './Svg'
 
 const palette = ['#1F4BFF', '#E8382C', '#FF8F2B', '#F9CE54', '#19966D', '#00A1BB', '#854FCE', '#334155']
-const variants = [['detailed', 'Dettagliata'], ['small', 'Silhouette piccola']] as const
 const noColorPreview = () => {}
 const full = italySvg()
+const smallItaly = italySvg({ variant: 'small' })
 const attribution = 'Confini © ISTAT via openpolis/geojson-italy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Geometria modificata.'
 const attributedSvg = (svg: string) => svg.replace('>', `><!-- ${attribution} -->`)
 const attributedJsx = (svg: string, name: string) => `// ${attribution}\n${svgToJsx(svg, name)}`
@@ -22,6 +26,8 @@ const attributedJsx = (svg: string, name: string) => `// ${attribution}\n${svgTo
 interface Props {
   matching: readonly Region[]
   visibleRegions: readonly Region[]
+  matchingProvinces: readonly ProvinceMetadata[]
+  matchingIslands: readonly IslandMetadata[]
   area: MacroArea | null
   onAreaChange: (area: MacroArea | null) => void
   onClearSearch: () => void
@@ -36,42 +42,61 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ matching, visibleRegions, matchingProvinces, matchingIslands, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [selected, setSelected] = useState<Region | null>(null)
-  const [variant, setVariant] = useState<'detailed' | 'small'>('detailed')
+  const [variant, setVariant] = useState<MapVariant>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
-  const [showProvinces, setShowProvinces] = useState(false)
+  const [provinceView, setProvinceView] = useState<{ region: Region; code?: string } | null>(null)
+  const [browsingIslands, setBrowsingIslands] = useState(false)
+  const [islandSlug, setIslandSlug] = useState<string | null>(null)
   const [previousQuery, setPreviousQuery] = useState(query)
   const [color, setColor] = useState(palette[0])
   const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const provinceTrigger = useRef<HTMLButtonElement>(null)
-  const returningFromProvinces = useRef(false)
+  const provinceResults = useRef<HTMLUListElement>(null)
+  const returningFromProvinces = useRef<{ code?: string } | null>(null)
   const filtered = visibleRegions.length < regions.length
-  const provinceRegion = !painting && showProvinces ? selected : null
+  const provinceRegion = !painting ? provinceView?.region : undefined
+  const islandMode = browsingIslands && !onClearCollection && !painting
+  const searching = !!query.trim()
   if (query !== previousQuery) {
     setPreviousQuery(query)
-    if (provinceRegion && !matching.some((region) => region.id === provinceRegion.id)) setShowProvinces(false)
+    if (provinceView && !matching.some((region) => region.id === provinceView.region.id)
+      && !matchingProvinces.some(({ istatCode }) => istatCode === provinceView.code)) setProvinceView(null)
   }
 
   useLayoutEffect(() => {
-    if (provinceRegion || !returningFromProvinces.current) return
-    returningFromProvinces.current = false
-    provinceTrigger.current?.focus()
+    const back = returningFromProvinces.current
+    if (provinceRegion || !back) return
+    returningFromProvinces.current = null
+    const target = back.code
+      ? provinceResults.current?.querySelector<HTMLButtonElement>(`[data-province-code="${back.code}"]`)
+      : provinceTrigger.current
+    target?.focus()
   }, [provinceRegion])
 
   const chooseMode = (next: boolean) => {
-    setShowProvinces(false)
+    setProvinceView(null)
+    setBrowsingIslands(false)
     setHovered(null)
     onPaintingChange(next)
   }
 
   const backToRegions = () => {
-    returningFromProvinces.current = true
-    setShowProvinces(false)
+    returningFromProvinces.current = { code: provinceView?.code }
+    setProvinceView(null)
+  }
+  const chooseIsland = (slug: string | null) => {
+    setProvinceView(null)
+    setBrowsingIslands(true)
+    setIslandSlug(slug)
+    onPaintingChange(false)
   }
 
   const options = variant === 'small' ? { variant } : undefined
+  const nationalSvg = variant === 'small' ? smallItaly : full
+  const showSmallItaly = variant === 'small' && !painting && !selected && !area && !filtered
   const shape = selected ? {
     title: selected.name, svg: regionSvg(selected, options), component: componentName(selected.slug, 'Map'), label: 'regione',
   } : area ? {
@@ -133,10 +158,12 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
     <>
       <div className="map-toolbar">
         <div className="map-segment map-modes" role="group" aria-label="Modalità mappa">
-          <button className="button" type="button" aria-pressed={!painting} onClick={() => chooseMode(false)}>Esplora</button>
+          <button className="button" type="button" aria-pressed={!painting && !islandMode} onClick={() => chooseMode(false)}>Esplora</button>
+          {!onClearCollection && <button className="button" type="button" aria-pressed={islandMode}
+            onClick={() => chooseIsland(islandSlug)}>Isole e arcipelaghi</button>}
           <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
         </div>
-        {!painting && !provinceRegion && (
+        {!painting && !provinceRegion && !islandMode && (
           <div className="map-filters">
             <span className="map-caption">Macro-area ISTAT</span>
             <div className="map-pills" role="group" aria-label="Macro-area ISTAT">
@@ -149,26 +176,57 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
           </div>
         )}
       </div>
+      {!painting && !provinceRegion && searching && (matchingProvinces.length > 0 || !islandMode && matchingIslands.length > 0) && (
+        <section aria-label="Risultati mappe" className="panel">
+          {!!matchingProvinces.length && (
+            <>
+              <h3>Province e città metropolitane</h3>
+              <ul className="region-list" aria-label="Province trovate" ref={provinceResults}>
+                {matchingProvinces.map((province) => {
+                  const region = getRegion(province.regionCode)!
+                  return <li key={province.id}>
+                    <button type="button" data-province-code={province.istatCode}
+                      onClick={() => setProvinceView({ region, code: province.istatCode })}>{province.name} · {province.abbreviation}</button>
+                  </li>
+                })}
+              </ul>
+            </>
+          )}
+          {!islandMode && !!matchingIslands.length && (
+            <>
+              <h3>Isole e arcipelaghi</h3>
+              <ul className="region-list" aria-label="Isole e arcipelaghi trovati">
+                {matchingIslands.map(({ id, slug, name }) => (
+                  <li key={id}><button type="button" onClick={() => chooseIsland(slug)}>{name}</button></li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
       {provinceRegion ? (
-        <ExplorerErrorBoundary key={provinceRegion.istatCode} load={() => import('./ProvinceExplorer')}
-          explorerProps={{ region: provinceRegion, onFeedback, onBack: backToRegions }}
+        <ExplorerErrorBoundary key={`${provinceRegion.istatCode}:${provinceView?.code ?? ''}`} load={() => import('./ProvinceExplorer')}
+          explorerProps={{ region: provinceRegion, initialProvinceCode: provinceView?.code, onFeedback, onBack: backToRegions }}
           title={provinceRegion.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />
+      ) : islandMode ? (
+        <IslandExplorer islands={matchingIslands} selected={islandSlug} onSelect={setIslandSlug}
+          variant={variant} onVariantChange={setVariant} onClearSearch={searching ? onClearSearch : undefined} onFeedback={onFeedback} />
       ) :
       <div className={painting ? 'map-layout is-painting' : 'map-layout'}>
         <div className="map-canvas dots">
           {painting && state.title.trim() && <h3 className="map-preview-title">{state.title}</h3>}
           <p className="map-label" aria-live="polite">
             {(hovered ?? (painting ? null : selected ?? area))?.name
-              ?? (painting ? 'Seleziona una regione per colorarla' : 'Passa sopra o seleziona una regione')}
+              ?? (painting ? 'Seleziona una regione per colorarla' : showSmallItaly ? 'Italia · Silhouette piccola' : 'Passa sopra o seleziona una regione')}
           </p>
-          <ItalyMap
+          {showSmallItaly ? <Svg svg={smallItaly} className="map-silhouette" /> : <ItalyMap
             className="map"
             selected={painting ? undefined : selected?.id}
             highlighted={!painting && (filtered || area) ? visibleRegions.map((r) => r.id) : undefined}
             fills={painting ? state.fills : undefined}
             onSelect={chooseRegion}
             onHover={setHovered}
-          />
+          />}
         </div>
         <aside className="map-side">
           {painting ? (
@@ -218,15 +276,7 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
                     {selected && <button className="button map-clear" type="button" onClick={() => setSelected(null)}>Deseleziona regione</button>}
                   </div>
                 </div>
-                <div className="map-variant">
-                  <span className="map-caption">Variante mappa</span>
-                  <div className="map-segment" role="group" aria-label="Variante mappa">
-                    {variants.map(([value, label]) => (
-                      <button className="button" type="button" key={value} aria-pressed={variant === value}
-                        onClick={() => setVariant(value)}>{label}</button>
-                    ))}
-                  </div>
-                </div>
+                <MapVariantToggle value={variant} onChange={setVariant} />
                 <div className="actions map-shape-actions" key={`${shape.component}:${variant}`}>
                   <CopyButton label={`SVG ${shape.label}`} text={attributedSvg(shape.svg)} onFeedback={onFeedback} />
                   <CopyButton
@@ -239,17 +289,20 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
                   <button className="button primary map-drill" type="button" ref={provinceTrigger}
                     aria-label={`Esplora province: ${selected.name}`} onClick={() => {
                       setHovered(null)
-                      setShowProvinces(true)
+                      setProvinceView({ region: selected })
                     }}>Esplora province <span aria-hidden="true">→</span></button>
                 )}
               </div>
             ) : (
-              <p className="meta">Seleziona una regione sulla mappa o nell’elenco per copiarla o esplorarne le province.</p>
+              <>
+                <p className="meta">Seleziona una regione sulla mappa o nell’elenco per copiarla o esplorarne le province.</p>
+                <MapVariantToggle value={variant} onChange={setVariant} />
+              </>
             )}
-            <div className="actions map-export">
+            <div className="actions map-export" key={variant}>
               <span className="map-caption">Mappa nazionale</span>
-              <CopyButton label="SVG Italia" text={attributedSvg(full)} onFeedback={onFeedback} />
-              <CopyButton label="JSX Italia" text={attributedJsx(full, 'ItalyRegionsMap')} onFeedback={onFeedback} />
+              <CopyButton label="SVG Italia" text={attributedSvg(nationalSvg)} onFeedback={onFeedback} />
+              <CopyButton label="JSX Italia" text={attributedJsx(nationalSvg, variant === 'small' ? 'ItalyMap' : 'ItalyRegionsMap')} onFeedback={onFeedback} />
             </div>
           </section>}
           <div className="map-list-head">

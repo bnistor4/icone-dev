@@ -4,8 +4,9 @@ import { join } from 'node:path'
 import * as brandsPkg from '@italia-svg/brands'
 import * as iconsPkg from '@italia-svg/icons'
 import { getMacroArea, getRegion, italySvg, macroAreas, macroAreaSvg, regionMetadata, regions, regionSvg, viewBox } from '@italia-svg/maps'
+import { getIsland, islandLicense, islandMetadata, islands, islandSource, islandSvg } from '@italia-svg/maps/islands'
 import { loadMunicipalities, loadProvinceMunicipalities, municipalityAttribution, municipalitySvg } from '@italia-svg/maps/municipalities'
-import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
+import { getProvince, loadProvinces, provinceMetadata, provinceSvg } from '@italia-svg/maps/provinces'
 import { describe, expect, it } from 'vitest'
 
 const parse = (svg: string) => {
@@ -145,6 +146,55 @@ describe('package separation', () => {
 })
 
 describe('@italia-svg/maps/provinces', () => {
+  it('finds each province by official identifiers, abbreviation and capital', () => {
+    expect(provinceMetadata).toHaveLength(110)
+    expect(new Set(provinceMetadata.map(({ istatCode }) => istatCode)).size).toBe(110)
+    for (const province of provinceMetadata) {
+      expect(province.capitals.length).toBeGreaterThan(0)
+      for (const key of [province.id, province.istatCode, province.slug, province.name, province.abbreviation, ...province.capitals]) {
+        expect(getProvince(key)).toBe(province)
+      }
+    }
+    expect(getProvince(' verbania ')?.name).toBe('Verbano-Cusio-Ossola')
+    expect(getProvince('Monza')?.name).toBe('Monza e della Brianza')
+    expect(getProvince('Trani')?.capitals).toEqual(['Andria', 'Barletta', 'Trani'])
+    expect(getProvince('Tortoli')?.capitals).toEqual(['Lanusei', 'Tortolì'])
+    expect(getProvince('Villacidro')?.name).toBe('Medio Campidano')
+    expect(getProvince('Tempio Pausania')?.name).toBe('Gallura Nord-Est Sardegna')
+    expect(getProvince('Carbonia')?.name).toBe('Sulcis Iglesiente')
+    expect(getProvince('Sudtirol')?.istatCode).toBe('021')
+    expect(getProvince('Bozen')?.istatCode).toBe('021')
+    expect(getProvince('Vallée d’Aoste')?.capitals).toEqual(['Aosta'])
+    expect(getProvince('Città metropolitana di Roma Capitale')?.istatCode).toBe('058')
+    expect(getProvince('')).toBeUndefined()
+    expect(getProvince('001272')).toBeUndefined()
+  })
+
+  it('ships a themed detailed SVG and a rounded small silhouette for every province', async () => {
+    const files = readdirSync(inPackage('maps', 'svg', 'small', 'provinces')).sort()
+    expect(files).toEqual(provinceMetadata.map(({ istatCode }) => `${istatCode}.svg`))
+    for (const region of regions) {
+      for (const province of (await loadProvinces(region.istatCode))!.provinces) {
+        expect(getProvince(province.istatCode)).toMatchObject({
+          regionCode: region.istatCode, name: province.name, type: province.type,
+        })
+        const root = parse(provinceSvg(province, { variant: 'small' }))
+        const file = readFileSync(inPackage('maps', 'svg', 'small', 'provinces', `${province.istatCode}.svg`), 'utf8')
+        expect(root.getAttribute('viewBox')).toBe('-2 -2 104 104')
+        expect(root.getAttribute('stroke')).toBeNull()
+        expect(root.querySelector('path')?.getAttribute('d')).toMatch(/^M.+Q.+Z$/)
+        expect(root.innerHTML).toBe(parse(file).innerHTML.replace(/\n/g, ''))
+      }
+    }
+    const roma = (await loadProvinces('12'))!.provinces.find(({ istatCode }) => istatCode === '058')!
+    const custom = parse(provinceSvg(roma, { variant: 'small', fill: '#123', stroke: '#456', idPrefix: 'preview' }))
+    expect(custom.getAttribute('fill')).toBe('#123')
+    expect(custom.getAttribute('stroke')).toBe('#456')
+    expect(custom.querySelector('path')?.id).toBe('preview-province-058')
+    const unknown = { ...roma, istatCode: '000' }
+    expect(provinceSvg(unknown, { variant: 'small' })).toBe(provinceSvg(unknown))
+  })
+
   it('covers all 110 ISTAT units in their regions and ships the same geometry as standalone SVGs', async () => {
     const codes = new Set<string>()
     for (const region of regions) {
@@ -180,6 +230,54 @@ describe('@italia-svg/maps/provinces', () => {
       '112', '113', '114', '115', '116', '117', '118', '119',
     ])
     expect(await loadProvinces('99')).toBeUndefined()
+  })
+})
+
+describe('@italia-svg/maps/islands', () => {
+  it('looks up standalone islands and archipelago members without conflating metadata and geometry', () => {
+    expect(islandMetadata).toHaveLength(17)
+    expect(new Set(islandMetadata.map(({ id }) => id)).size).toBe(17)
+    expect(islandMetadata[0]).not.toHaveProperty('path')
+    const examples = {
+      Portoferraio: 'elba', Montecristo: 'arcipelago-toscano', Ischia: 'ischia', Vivara: 'procida',
+      Nisida: 'isole-flegree', Lipari: 'isole-eolie', Favignana: 'isole-egadi', Lampedusa: 'isole-pelagie',
+      Linosa: 'isole-pelagie', Ponza: 'isole-pontine', Caprera: 'la-maddalena', Carloforte: 'san-pietro',
+    }
+    for (const [key, slug] of Object.entries(examples)) {
+      expect(getIsland(key)?.slug).toBe(slug)
+      expect(getIsland(`island-${slug}`)).toBe(getIsland(key))
+    }
+    expect(getIsland('ARCIPELAGO TOSCANO')).toMatchObject({ regionCode: '09', provinceCode: '049', provinceCodes: ['049', '053'] })
+    expect(getIsland('Cala d\'Oliva')?.slug).toBe('asinara')
+    expect(getIsland('')).toBeUndefined()
+    expect(getIsland('Roma')).toBeUndefined()
+  })
+
+  it('ships both SVG variants with attribution and matching package geometry', () => {
+    expect(islandSource).toContain('istat.it/')
+    expect(islandLicense).toBe('https://creativecommons.org/licenses/by/4.0/')
+    for (const [variant, folder] of [['detailed', 'islands'], ['small', 'small/islands']] as const) {
+      expect(readdirSync(inPackage('maps', 'svg', folder)).sort()).toEqual(islands.map(({ slug }) => `${slug}.svg`).sort())
+      for (const island of islands) {
+        const root = parse(islandSvg(island, { variant }))
+        const file = readFileSync(inPackage('maps', 'svg', folder, `${island.slug}.svg`), 'utf8')
+        expect(root.innerHTML).toBe(parse(file).innerHTML.replace(/\n/g, ''))
+        expect(root.getAttribute('viewBox')).toBe(variant === 'small' ? '-2 -2 104 104' : island.viewBox)
+        expect(root.getAttribute('style')).toBe(variant === 'small' ? null : 'stroke:var(--italia-svg-map-stroke,#fff)')
+        expect(root.querySelector('metadata')?.textContent).toContain(islandSource)
+        expect(root.querySelector('path')?.id).toBe(island.id)
+        expect(root.querySelector('path')?.getAttribute('d')).toMatch(variant === 'small' ? /^M.+Q.+Z$/ : /^M.+L.+Z$/)
+      }
+    }
+    const pelagie = getIsland('Lampedusa')!
+    expect(pelagie.path.match(/M/g)!.length).toBeGreaterThanOrEqual(3)
+    expect(pelagie.small.path.match(/M/g)).toHaveLength(3)
+    expect(getIsland('Nisida')?.small.path.match(/M/g)).toHaveLength(3)
+    expect(getIsland('Gorgona')?.small.path.match(/M/g)!.length).toBeGreaterThanOrEqual(7)
+    const custom = parse(islandSvg(pelagie, { fill: '#123', stroke: '#456', idPrefix: 'preview' }))
+    expect(custom.getAttribute('fill')).toBe('#123')
+    expect(custom.getAttribute('stroke')).toBe('#456')
+    expect(custom.querySelector('path')?.id).toBe('preview-island-isole-pelagie')
   })
 })
 
@@ -475,6 +573,17 @@ describe('@italia-svg/maps', () => {
     expect(path.id).toBe(area.id)
     expect(path.getAttribute('data-istat-code')).toBe(area.istatCode)
     if (area.id === 'isole') expect(path.getAttribute('d')!.match(/M/g)).toHaveLength(2)
+  })
+
+  it('ships a small Italy silhouette with the mainland, Sicily and Sardinia', () => {
+    expect(italySvg({ variant: 'detailed' })).toBe(italySvg())
+    const path = expectSmallSvg(italySvg({ variant: 'small' }), 'italy.svg', regions.map(({ path }) => path).join(''))
+    expect(path.id).toBe('italy')
+    expect(path.getAttribute('d')?.match(/M/g)).toHaveLength(3)
+    const customized = parse(italySvg({ variant: 'small', fill: '#123', stroke: '#456', idPrefix: 'preview' }))
+    expect(customized.getAttribute('fill')).toBe('#123')
+    expect(customized.getAttribute('stroke')).toBe('#456')
+    expect(customized.querySelector('path')?.id).toBe('preview-italy')
   })
 
   it('supports silhouette colors and keeps per-region fills on small regions only', () => {

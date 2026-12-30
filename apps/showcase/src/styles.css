@@ -329,7 +329,8 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .map-side { min-width: 0; }
 .map-label { margin: 0 0 8px; text-align: center; color: var(--ink-3); font: var(--text-xs)/1.5 var(--font-mono); }
 .map-preview-title { margin: 0 0 8px; text-align: center; overflow-wrap: anywhere; }
-.map { display: block; width: 100%; max-height: 72vh; }
+.map, .map-silhouette > svg { display: block; width: 100%; max-height: 72vh; }
+.map-silhouette > svg { color: var(--accent); --italia-svg-map-stroke: var(--surface); }
 .italy-region {
   fill: var(--surface-3); stroke: var(--ink-2); stroke-width: 1.2; cursor: pointer;
   transition: fill var(--dur-fast), stroke var(--dur-fast), opacity var(--dur-fast);

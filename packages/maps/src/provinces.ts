@@ -1,15 +1,30 @@
+import { normalizeMapKey } from './map-key.js'
 import { provinceLoaders } from './province-data/index.js'
-import { provinceAttribution } from './province-source.js'
+import { provinceMetadata } from './province-metadata.js'
+import { provinceAttribution, smallProvinceAttribution } from './province-source.js'
+import { renderMapSvg, type MapVariantOptions } from './render.js'
+import { smallProvinceData } from './small-province-data.js'
 
+export { provinceMetadata }
 export { provinceLicense, provinceSource } from './province-source.js'
 
-export interface Province {
+interface ProvinceIdentity {
   readonly id: string
   /** Three-digit ISTAT COD_PROV, including for metropolitan cities */
   readonly istatCode: string
   readonly name: string
   readonly abbreviation: string
   readonly type: string
+}
+
+export interface ProvinceMetadata extends ProvinceIdentity {
+  readonly regionCode: string
+  readonly slug: string
+  readonly capitals: readonly string[]
+  readonly aliases: readonly string[]
+}
+
+export interface Province extends ProvinceIdentity {
   readonly viewBox: string
   readonly path: string
 }
@@ -27,10 +42,24 @@ export async function loadProvinces(regionCode: string): Promise<ProvinceMap | u
   return (await provinceLoaders[regionCode as keyof typeof provinceLoaders]()).provinceMap
 }
 
-const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+/** Looks up province metadata without loading any detailed geometry. */
+export function getProvince(key: string): ProvinceMetadata | undefined {
+  const normalized = normalizeMapKey(key)
+  if (!normalized) return undefined
+  return provinceMetadata.find((p) =>
+    [p.id, p.istatCode, p.slug, p.abbreviation, p.name, ...p.capitals, ...p.aliases]
+      .some((value) => normalizeMapKey(value) === normalized),
+  )
+}
+
+const smallByCode = new Map<string, Pick<Province, 'viewBox' | 'path'>>(Object.entries(smallProvinceData))
 
 /** Static SVG of a single province, cropped to its bounding box. */
-export function provinceSvg(province: Province): string {
-  const name = escape(province.name)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${escape(province.viewBox)}" role="img" aria-label="${name}" fill="currentColor" fill-rule="evenodd" stroke="#fff" style="stroke:var(--italia-svg-map-stroke,#fff)" stroke-width="0.35" stroke-linejoin="round"><title>${name}</title><metadata>${provinceAttribution}</metadata><path id="${escape(province.id)}" data-name="${name}" data-istat-code="${escape(province.istatCode)}" d="${escape(province.path)}"/></svg>`
+export function provinceSvg(province: Province, options: MapVariantOptions = {}): string {
+  const small = options.variant === 'small' ? smallByCode.get(province.istatCode) : undefined
+  const { viewBox, path } = small ?? province
+  return renderMapSvg(
+    viewBox, province.name, [{ ...province, path }], options, !!small,
+    small ? smallProvinceAttribution : provinceAttribution,
+  )
 }

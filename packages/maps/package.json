@@ -10,6 +10,7 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./islands": { "types": "./dist/islands.d.ts", "default": "./dist/islands.js" },
     "./provinces": { "types": "./dist/provinces.d.ts", "default": "./dist/provinces.js" },
     "./municipalities": { "types": "./dist/municipalities.d.ts", "default": "./dist/municipalities.js" },
     "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },

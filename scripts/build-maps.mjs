@@ -2,8 +2,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import mapshaper from 'mapshaper'
-import { provinceAttribution, provinceSource } from '../packages/maps/src/province-source.ts'
+import { islandAttribution, smallIslandAttribution } from '../packages/maps/src/island-source.ts'
+import { normalizeMapKey } from '../packages/maps/src/map-key.ts'
+import { provinceAttribution, provinceSource, smallProvinceAttribution } from '../packages/maps/src/province-source.ts'
 import { macroAreaData, territoryByRegionCode } from '../packages/maps/src/territory.ts'
+import { islandSources } from './island-sources.mjs'
 
 const COMMIT = 'ba3347df3a53352891109f8198c597a0273684c0'
 const URL_ = `https://raw.githubusercontent.com/openpolis/geojson-italy/${COMMIT}/geojson/limits_IT_regions.geojson`
@@ -125,7 +128,7 @@ const svg = (box, name, body, small = false) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" role="img" aria-label="${title}" fill="currentColor" fill-rule="evenodd"${border}>\n<title>${title}</title>\n${body}\n</svg>\n`
 }
 const pathTag = ({ id, name, istatCode, path }) =>
-  `<path id="${id}" data-name="${escape(name)}" data-istat-code="${istatCode}"${id.startsWith('IT-') ? ` data-iso="${id}"` : ''} d="${path}"/>`
+  `<path id="${id}" data-name="${escape(name)}"${istatCode === undefined ? '' : ` data-istat-code="${istatCode}"`}${id.startsWith('IT-') ? ` data-iso="${id}"` : ''} d="${path}"/>`
 
 writeFileSync(`${out}svg/italy-regions.svg`, svg(viewBox, 'Mappa delle regioni italiane', regions.map(pathTag).join('\n')))
 for (const r of regions) writeFileSync(`${out}svg/regions/${r.slug}.svg`, svg(r.viewBox, r.name, pathTag(r)))
@@ -165,7 +168,7 @@ mkdirSync(`${out}svg/provinces`, { recursive: true })
 for (const region of regions) {
   const members = provinceFeatures.filter((f) => f.properties.COD_REG === Number(region.istatCode))
   const map = fitMap(members, WIDTH)
-  const provinces = members.map(({ properties: p, polygons }) => {
+const provinces = members.map(({ properties: p, polygons }) => {
     const istatCode = String(p.COD_PROV).padStart(3, '0')
     return {
       id: `province-${istatCode}`,
@@ -196,6 +199,46 @@ const { features: municipalityFeatures } = JSON.parse(municipalityOutput['out.ge
 if (municipalityFeatures.length !== 7896 || new Set(municipalityFeatures.map((f) => f.properties.PRO_COM_T)).size !== 7896) {
   throw new Error('Expected 7896 unique ISTAT municipality codes')
 }
+
+const capitalGroups = Map.groupBy(municipalityFeatures
+  .map(({ properties }) => properties)
+  .filter(({ CC_UTS }) => CC_UTS === 1), ({ COD_PROV }) => COD_PROV)
+const alternateProvinceNames = {
+  '007': ['Valle d’Aosta', 'Vallée d’Aoste', 'Aosta Valley', 'Val d’Aosta'],
+  '021': ['Bolzano', 'Bozen', 'Alto Adige', 'Südtirol', 'Provincia autonoma di Bolzano', 'Autonome Provinz Bozen'],
+  '030': ['Ente di decentramento regionale di Udine'],
+  '031': ['Ente di decentramento regionale di Gorizia'],
+  '032': ['Ente di decentramento regionale di Trieste'],
+  '058': ['Roma Capitale', 'Città metropolitana di Roma Capitale'],
+  '066': ["Provincia dell'Aquila"],
+  '080': ['Reggio di Calabria', 'Città metropolitana di Reggio di Calabria'],
+  '093': ['Ente di decentramento regionale di Pordenone'],
+  '103': ['Verbano Cusio Ossola', 'VCO'],
+  '108': ['Monza Brianza', 'Monza e Brianza', 'Provincia di Monza e Brianza'],
+  '110': ['BAT'],
+  '113': ['Gallura', 'Gallura-Nord Est Sardegna', 'Olbia-Tempio'],
+  '119': ['Sulcis-Iglesiente', 'Carbonia-Iglesias'],
+}
+const provinceMetadata = provinceFeatures.map(({ properties: p }) => {
+  const istatCode = String(p.COD_PROV).padStart(3, '0')
+  const regionCode = String(p.COD_REG).padStart(2, '0')
+  const name = p.DEN_UTS
+  const capitalRows = capitalGroups.get(p.COD_PROV)
+  if (!capitalRows) throw new Error(`No ISTAT capitals for province ${istatCode}`)
+  const capitals = capitalRows.map(({ COMUNE }) => COMUNE)
+  const names = [
+    p.SIGLA,
+    `${p.TIPO_UTS} di ${name}`,
+    ...(p.TIPO_UTS === 'Provincia' ? [] : [`Provincia di ${name}`]),
+    ...capitalRows.map(({ COMUNE_A }) => COMUNE_A).filter(Boolean),
+    ...(alternateProvinceNames[istatCode] ?? []),
+  ]
+  return {
+    id: `province-${istatCode}`, istatCode, regionCode, name, slug: normalizeMapKey(name),
+    abbreviation: p.SIGLA, type: p.TIPO_UTS, capitals, aliases: [...new Set(names)],
+  }
+}).sort((a, b) => a.istatCode.localeCompare(b.istatCode))
+writeFileSync(`${out}src/province-metadata.ts`, `${provinceHeader}// Capitals: ISTAT Com, CC_UTS, 1 January 2026, CC BY 4.0.\nimport type { ProvinceMetadata } from './provinces.js'\n\nexport const provinceMetadata: readonly ProvinceMetadata[] = ${JSON.stringify(provinceMetadata, null, 2)}\n`)
 
 const municipalitiesByProvince = new Map(provinceFeatures.map(({ properties: p }) => [p.COD_PROV, {
   regionCode: p.COD_REG,
@@ -255,10 +298,10 @@ for (const { properties } of tagged.features) {
   properties.macroArea = territoryByRegionCode[properties.reg_istat_code].macroArea
 }
 
-const simplify = async (commands, source) => {
+const simplify = async (commands, source, extraFiles = {}) => {
   const result = await mapshaper.applyCommands(
-    `-i in.geojson ${commands} -o out.geojson format=geojson`,
-    { 'in.geojson': source },
+    `-i in.geojson ${commands} -o out.geojson format=geojson geojson-type=FeatureCollection`,
+    { 'in.geojson': source, ...extraFiles },
   )
   return JSON.parse(result['out.geojson']).features
 }
@@ -367,6 +410,71 @@ const roundedPath = (ring) => {
   return `M${corners.map(([entry, vertex, exit]) => `${entry}Q${vertex} ${exit}`).join('L')}Z`
 }
 
+const smallViewBox = '-2 -2 104 104'
+const fitSilhouetteRings = (rings, minDimension) => {
+  const [left, top, right, bottom] = extent(rings.flat())
+  const w = right - left
+  const h = bottom - top
+  const longest = Math.max(w, h)
+  const width = Math.max(minDimension, 100 * w / longest)
+  const height = Math.max(minDimension, 100 * h / longest)
+  return rings.map((ring) => ring.map(([x, y]) => [
+    (100 - width) / 2 + (x - left) * width / w,
+    (100 - height) / 2 + (y - top) * height / h,
+  ]))
+}
+
+const compactComponent = (ring, { factor, minimumArea = 0, eastShift = 0 }) => {
+  const [left, top, right, bottom] = extent(ring)
+  const x = (left + right) / 2
+  const y = (top + bottom) / 2
+  const scale = Math.max(factor, Math.sqrt(minimumArea / ringArea(ring)))
+  const shift = x > 75 ? eastShift : 0
+  return ring.map(([px, py]) => [x + (px - x) * scale - shift, y + (py - y) * scale])
+}
+
+const compactComponents = {
+  '049': { factor: 1.8, parts: 4 },
+  '081': { factor: 1.8, parts: 2 },
+  '084': { factor: 2.3, parts: 2 },
+  'island-arcipelago-toscano': { factor: 2.5, parts: 7, minimumArea: 30 },
+  'island-isole-flegree': { factor: 1.2, parts: 3, minimumArea: 18 },
+  'island-isole-eolie': { factor: 2.4, parts: 7 },
+  'island-isole-egadi': { factor: 1.6, parts: 3 },
+  'island-isole-pelagie': { factor: 2.4, parts: 3, minimumArea: 85 },
+  'island-isole-pontine': { factor: 1.8, parts: 6, minimumArea: 24, eastShift: 38 },
+  'island-isole-tremiti': { factor: 1.25, parts: 5, minimumArea: 20, eastShift: 57 },
+}
+
+const smallSilhouettes = async (entries) => {
+  const input = entries.flatMap(({ id, rings, minDimension = 0 }, i) => {
+    const fitted = fitSilhouetteRings(rings, minDimension)
+    const compact = compactComponents[id]
+    const retained = compact
+      ? fitSilhouetteRings(fitted.slice(0, compact.parts).map((ring) => compactComponent(ring, compact)), minDimension)
+      : fitted.filter((ring, index) => index === 0 || ringArea(ring) >= 2)
+    const x = 1000 + i * 200
+    const y = 1000
+    return retained.map((ring) => ({
+      type: 'Feature',
+      properties: { id, x, y },
+      geometry: { type: 'Polygon', coordinates: [ring.map(([px, py]) => [px + x, py + y])] },
+    }))
+  })
+  const simplified = await simplify('-simplify planar dp interval=2 keep-shapes', JSON.stringify({
+    type: 'FeatureCollection',
+    features: input,
+  }))
+  const ringsById = Map.groupBy(simplified, ({ properties: { id } }) => id)
+  return new Map(entries.map(({ id }) => {
+    const paths = ringsById.get(id)?.flatMap(({ properties: { x, y }, geometry }) => (
+      geometry ? polygons(geometry).map(([ring]) => roundedPath(ring.map(([px, py]) => [px - x, py - y]))) : []
+    ))
+    if (!paths?.length) throw new Error(`No small geometry for ${id}`)
+    return [id, { viewBox: smallViewBox, path: paths.join('') }]
+  }))
+}
+
 const smallGeometry = (slug) => {
   const [w, h] = dimensionsBySlug[slug] ?? [100, 100]
   const rings = slug === 'isole'
@@ -375,9 +483,8 @@ const smallGeometry = (slug) => {
         fitRing(islandSicily, 49, 35, 51, 65),
       ]
     : [fitRing(slug === 'sud' ? southernBoot : opticalRing(slug), (100 - w) / 2, (100 - h) / 2, w, h)]
-  const viewBox = '-2 -2 104 104'
   const path = rings.map(roundedPath).join('')
-  return { viewBox, path }
+  return { viewBox: smallViewBox, path }
 }
 
 const compact = [
@@ -409,6 +516,104 @@ for (const { name, dir, entries } of compact) {
   }
   source.push('} as const')
 }
+const [italyFeature] = await simplify('-dissolve', output['out.geojson'])
+const italyRings = polygons(italyFeature.geometry).map(([ring]) => ring.map(mercator))
+  .sort((a, b) => ringArea(b) - ringArea(a)).slice(0, 3)
+const italy = { id: 'italy', name: 'Italia', rings: italyRings }
+const smallItaly = (await smallSilhouettes([italy])).get(italy.id)
+writeFileSync(`${out}svg/small/italy.svg`, svg(smallItaly.viewBox, italy.name, pathTag({ ...italy, ...smallItaly }), true))
+source.push(`export const smallItalyData = ${JSON.stringify(smallItaly)} as const`)
 writeFileSync(`${out}src/small-data.ts`, [...source, ''].join('\n'))
+
+const provinceSilhouettes = await smallSilhouettes(provinceFeatures.map(({ properties, polygons }) => ({
+  id: String(properties.COD_PROV).padStart(3, '0'),
+  rings: polygons.map(([ring]) => ring).sort((a, b) => ringArea(b) - ringArea(a)),
+  minDimension: 68,
+})))
+mkdirSync(`${out}svg/small/provinces`, { recursive: true })
+for (const p of provinceMetadata) {
+  const { path, viewBox } = provinceSilhouettes.get(p.istatCode)
+  writeFileSync(`${out}svg/small/provinces/${p.istatCode}.svg`, svg(
+    viewBox, p.name, `<metadata>${smallProvinceAttribution}</metadata>\n${pathTag({ ...p, path })}`, true,
+  ))
+}
+writeFileSync(`${out}src/small-province-data.ts`, `${provinceHeader}export const smallProvinceData = ${JSON.stringify(
+  Object.fromEntries(provinceSilhouettes), null, 2,
+)} as const\n`)
+console.log(`Wrote small silhouettes for Italy and ${provinceSilhouettes.size} provinces`)
+
+const islandMunicipalityCodes = [...new Set([
+  '063049', '119020',
+  ...islandSources.flatMap(({ members }) => members
+    .map((selector) => typeof selector === 'string' ? selector : selector[0])
+    .filter((code) => /^\d{6}$/.test(code))),
+])]
+const islandMunicipalityOutput = await mapshaper.applyCommands(
+  `-i ${municipalityLayer}.shp -filter '${JSON.stringify(islandMunicipalityCodes)}.includes(PRO_COM_T)' -proj wgs84 -o out.geojson format=geojson`,
+  municipalityFiles,
+)
+const islandMunicipalities = JSON.parse(islandMunicipalityOutput['out.geojson']).features
+const municipalityByCode = new Map(islandMunicipalities.map((feature) => [feature.properties.PRO_COM_T, feature]))
+const nisidaClip = JSON.stringify({
+  type: 'Polygon',
+  coordinates: [[[14.15, 40.787], [14.175, 40.787], [14.1648, 40.8003], [14.15, 40.8003], [14.15, 40.787]]],
+})
+const [nisida] = await simplify('-clip mask.geojson', JSON.stringify(municipalityByCode.get('063049')), { 'mask.geojson': nisidaClip })
+const [santAntioco] = await simplify('-erase mask.geojson', JSON.stringify(municipalityByCode.get('119020')), { 'mask.geojson': santAntiocoChannel })
+municipalityByCode.set('nisida', nisida)
+municipalityByCode.set('sant-antioco', santAntioco)
+
+const islandParts = islandSources.flatMap(({ slug, members }) => members.flatMap((selector) => {
+  const [code, box] = typeof selector === 'string' ? [selector] : selector
+  const source = municipalityByCode.get(code)
+  const selected = source && polygons(source.geometry).filter(([ring]) => {
+    if (!box) return true
+    const [left, bottom, right, top] = extent(ring)
+    const lon = (left + right) / 2
+    const lat = (bottom + top) / 2
+    const [west, south, east, north] = box
+    return west <= lon && lon <= east && south <= lat && lat <= north
+  })
+  if (!selected?.length) throw new Error(`No island components for ${slug}: ${code}`)
+  const { COD_REG, COD_PROV } = source.properties
+  return selected.map((coordinates) => ({
+    type: 'Feature',
+    properties: { slug, regionCode: String(COD_REG).padStart(2, '0'), provinceCode: String(COD_PROV).padStart(3, '0') },
+    geometry: { type: 'Polygon', coordinates },
+  }))
+}))
+const partsBySlug = Map.groupBy(islandParts, ({ properties }) => properties.slug)
+const islandEntries = []
+for (const { slug, name, kind, aliases } of islandSources) {
+  const id = `island-${slug}`
+  const parts = partsBySlug.get(slug)
+  const [regionCode, ...otherRegions] = new Set(parts.map(({ properties }) => properties.regionCode))
+  if (otherRegions.length) throw new Error(`Island ${slug} spans multiple regions`)
+  const provinceCodes = [...new Set(parts.map(({ properties }) => properties.provinceCode))].sort()
+  const provinceCode = parts[0].properties.provinceCode
+  const [projected] = project(await simplify('-dissolve -simplify dp interval=12m keep-shapes', JSON.stringify({
+    type: 'FeatureCollection',
+    features: parts,
+  })))
+  const map = fitMap([projected], WIDTH)
+  const rings = projected.polygons.map(([ring]) => ring).sort((a, b) => ringArea(b) - ringArea(a))
+  islandEntries.push({ id, slug, name, kind, regionCode, provinceCode, provinceCodes, aliases, ...geometry(projected.polygons, map.fit), rings })
+}
+const islandSilhouettes = await smallSilhouettes(islandEntries)
+mkdirSync(`${out}svg/islands`, { recursive: true })
+mkdirSync(`${out}svg/small/islands`, { recursive: true })
+const islandData = islandEntries.map(({ rings, ...island }) => {
+  const small = islandSilhouettes.get(island.id)
+  for (const [folder, geo, attribution] of [
+    ['islands', island, islandAttribution],
+    ['small/islands', small, smallIslandAttribution],
+  ]) {
+    writeFileSync(`${out}svg/${folder}/${island.slug}.svg`, svg(geo.viewBox, island.name,
+      `<metadata>${attribution}</metadata>\n${pathTag({ ...island, path: geo.path })}`, geo === small))
+  }
+  return { ...island, small }
+})
+writeFileSync(`${out}src/island-data.ts`, `${municipalityHeader}import type { Island } from './islands.js'\n\nexport const islandData: readonly Island[] = ${JSON.stringify(islandData, null, 2)}\n`)
+console.log(`Wrote ${islandData.length} islands and archipelagos, in detailed and small variants`)
 
 console.log(`Wrote ${regions.length} regions, viewBox ${viewBox}; ${smallRegions.length} small regions and ${smallAreas.length} small macro-areas`)

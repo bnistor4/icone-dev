@@ -2,13 +2,15 @@ import { viewBox, type Region } from '@italia-svg/maps'
 import { loadProvinces, provinceLicense, provinceSource, provinceSvg, type Province, type ProvinceMap } from '@italia-svg/maps/provinces'
 import { useMapRovingFocus } from '@italia-svg/maps/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { componentName, svgToJsx } from '../lib/jsx'
-import { CopyButton } from './CopyButton'
+import { componentName } from '../lib/jsx'
 import { ExplorerErrorBoundary } from './ExplorerErrorBoundary'
+import { MapSvgActions } from './MapSvgActions'
+import { MapVariantToggle, type MapVariant } from './MapVariantToggle'
 import { Svg } from './Svg'
 
 interface Props {
   region: Region
+  initialProvinceCode?: string
   onBack: () => void
   onFeedback: (message: string) => void
 }
@@ -16,11 +18,12 @@ interface Props {
 const provinceTypes = [['', 'Tutte'], ['Provincia', 'Province'], ['Città metropolitana', 'Città metropolitane']] as const
 type ProvinceType = (typeof provinceTypes)[number][0]
 
-export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) {
+export default function ProvinceExplorer({ region, initialProvinceCode, onBack, onFeedback }: Props) {
   const [map, setMap] = useState<ProvinceMap | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [selected, setSelected] = useState<Province | null>(null)
+  const [variant, setVariant] = useState<MapVariant>('detailed')
   const [hovered, setHovered] = useState<Province | null>(null)
   const [filter, setFilter] = useState<ProvinceType>('')
   const [showMunicipalities, setShowMunicipalities] = useState(false)
@@ -30,6 +33,7 @@ export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) 
   const provinces = map?.provinces ?? []
   const visible = filter ? provinces.filter((province) => province.type === filter) : provinces
   const canFilter = provinceTypes.slice(1).every(([type]) => provinces.some((province) => province.type === type))
+  const svg = selected && provinceSvg(selected, { variant })
   const { tabStop, setActive, moveFocus } = useMapRovingFocus(visible.map(({ id }) => id), selected?.id)
 
   useEffect(() => {
@@ -46,13 +50,15 @@ export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) 
     let active = true
     void loadProvinces(region.istatCode).then((result) => {
       if (!active) return
-      if (result) setMap(result)
-      else setFailed(true)
+      if (result) {
+        setMap(result)
+        setSelected((current) => current ?? result.provinces.find(({ istatCode }) => istatCode === initialProvinceCode) ?? null)
+      } else setFailed(true)
     }, () => {
       if (active) setFailed(true)
     })
     return () => { active = false }
-  }, [region.istatCode, attempt])
+  }, [region.istatCode, initialProvinceCode, attempt])
 
   const backToProvinces = () => {
     returningFromMunicipalities.current = true
@@ -119,16 +125,14 @@ export default function ProvinceExplorer({ region, onBack, onFeedback }: Props) 
       </div>
       <aside className="map-side">
         <section className="panel" aria-label="Provincia selezionata">
-          {selected ? (
+          {selected && svg ? (
             <>
-              <Svg key={selected.id} svg={provinceSvg(selected)} className="region-shape" />
+              <Svg key={selected.id} svg={svg} className="region-shape" />
               <h3>{selected.name}</h3>
               <p className="meta">{selected.type} · {selected.abbreviation} · ISTAT {selected.istatCode}</p>
-              <div className="actions">
-                <CopyButton key={`${selected.id}-svg`} label="SVG provincia" text={() => provinceSvg(selected)} onFeedback={onFeedback} />
-                <CopyButton key={`${selected.id}-jsx`} label="JSX provincia"
-                  text={() => svgToJsx(provinceSvg(selected), componentName(selected.id, 'Map'))} onFeedback={onFeedback} />
-              </div>
+              <MapVariantToggle value={variant} onChange={setVariant} />
+              <MapSvgActions key={`${selected.id}:${variant}`} label="provincia" svg={svg}
+                component={componentName(selected.id, 'Map')} filename={`${selected.id}${variant === 'small' ? '-small' : ''}.svg`} onFeedback={onFeedback} />
               <div className="actions">
                 <button type="button" className="button primary map-drill" ref={municipalityTrigger}
                   aria-label={`Esplora comuni: ${selected.name}`} onClick={() => {

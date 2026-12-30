@@ -2,9 +2,9 @@ import type { AssetType } from './catalog.js'
 
 const camel = (value: string) => value.replace(/[-:]([a-z0-9])/g, (_, c: string) => c.toUpperCase())
 
-export function componentName(name: string, type: AssetType): string {
+export function componentName(name: string, type: AssetType | 'italy'): string {
   const pascal = camel(`-${name}`)
-  const suffix = { icon: 'Icon', brand: 'Logo', region: 'Region', 'macro-area': 'MacroArea' }[type]
+  const suffix = { icon: 'Icon', brand: 'Logo', region: 'Region', 'macro-area': 'MacroArea', province: 'Province', island: 'Island', italy: 'Map' }[type]
   return `${/^\d/.test(pascal) ? 'Svg' : ''}${pascal}${suffix}`
 }
 
