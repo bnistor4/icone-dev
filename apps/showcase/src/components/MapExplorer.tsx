@@ -57,7 +57,6 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
   const [islandSlug, setIslandSlug] = useState<string | null>(null)
   const [previousQuery, setPreviousQuery] = useState(query)
   const [color, setColor] = useState(palette[0])
-  const [eraser, setEraser] = useState(false)
   const [exportingPng, setExportingPng] = useState(false)
   const titleId = useId()
   const provinceTrigger = useRef<HTMLButtonElement>(null)
@@ -159,10 +158,6 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
     title: area.name, svg: macroAreaSvg(area.id, options), component: componentName(area.id, 'Map'), label: 'macro-area',
   } : null
 
-  const chooseColor = (next: string) => {
-    setColor(next || palette[0])
-    setEraser(false)
-  }
   const chooseArea = (next: MacroArea | null) => {
     if (next === area) return
     onAreaChange(next)
@@ -178,7 +173,7 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
     onStateChange((previous) => {
       const fills = { ...previous.fills }
       const fill = color.toLowerCase()
-      if (eraser || fills[region.id] === fill) delete fills[region.id]
+      if (fills[region.id] === fill) delete fills[region.id]
       else fills[region.id] = fill
       return { ...previous, fills }
     })
@@ -310,20 +305,9 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
                     onStateChange((previous) => ({ ...previous, title }))
                   }} />
               </div>
-              <div className="map-paint-tools">
-                <ColorPicker color={eraser ? '' : color} presets={palette} customLabel="Personalizza"
-                  defaultColor={palette[0]} onPreviewColor={noColorPreview} onCommitColor={chooseColor} />
-                <div className="actions map-paint-actions">
-                  <button className="button" type="button" aria-pressed={eraser} onClick={() => setEraser(!eraser)}>
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 13-3.5-3.5a1.4 1.4 0 0 1 0-2l4.8-4.8a1.4 1.4 0 0 1 2 0l4 4a1.4 1.4 0 0 1 0 2L9 13m-3 0h8M5 5.5l5.5 5.5" /></svg>
-                    Gomma
-                  </button>
-                  <button className="button map-reset" type="button" onClick={() => onStateChange(blankMap)}>
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7a5.5 5.5 0 1 1 1.2 4.5M2.5 3.5V7H6" /></svg>
-                    Reimposta mappa
-                  </button>
-                </div>
-              </div>
+              <ColorPicker compact color={color} presets={palette}
+                defaultColor={palette[0]} onPreviewColor={noColorPreview} onCommitColor={setColor} />
+              <button className="button map-reset" type="button" onClick={() => onStateChange(blankMap)}>Reimposta mappa</button>
               <fieldset className="map-legend">
                 <legend>Legenda</legend>
                 {usedColors(state.fills).length === 0 && <p className="meta">Colora una regione per aggiungere una voce.</p>}

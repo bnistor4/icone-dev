@@ -3,7 +3,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 interface Props {
   color: string
   presets: readonly string[]
-  customLabel?: string
+  compact?: boolean
   defaultColor?: string
   onPreviewColor: (color: string) => void
   onCommitColor: (color: string) => void
@@ -38,7 +38,7 @@ function toHex({ hue, saturation, value }: Hsv) {
   }).join('').toUpperCase()
 }
 
-export function ColorPicker({ color, presets, customLabel, defaultColor = '', onPreviewColor, onCommitColor }: Props) {
+export function ColorPicker({ color, presets, compact = false, defaultColor = '', onPreviewColor, onCommitColor }: Props) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
@@ -61,7 +61,7 @@ export function ColorPicker({ color, presets, customLabel, defaultColor = '', on
     style?.setProperty('--picker-saturation', `${next.saturation * 100}%`)
     style?.setProperty('--picker-brightness', `${(1 - next.value) * 100}%`)
     style?.setProperty('--picker-hue-position', `${next.hue / 3.6}%`)
-    if (triggerLabel.current) triggerLabel.current.textContent = hex || (customLabel ? '—' : 'Personalizza')
+    if (triggerLabel.current) triggerLabel.current.textContent = hex || 'Personalizza'
     if (input.current && updateInput) {
       input.current.value = hex
       input.current.removeAttribute('aria-invalid')
@@ -70,7 +70,7 @@ export function ColorPicker({ color, presets, customLabel, defaultColor = '', on
     canvas.current?.setAttribute('aria-valuenow', String(saturation))
     canvas.current?.setAttribute('aria-valuetext', `${saturation}% saturazione, ${Math.round(next.value * 100)}% luminosità`)
     hueTrack.current?.setAttribute('aria-valuenow', String(Math.round(next.hue)))
-  }, [customLabel])
+  }, [])
 
   useLayoutEffect(() => {
     if (committed.current !== color) {
@@ -229,8 +229,7 @@ export function ColorPicker({ color, presets, customLabel, defaultColor = '', on
         aria-expanded={open} aria-haspopup="dialog" aria-controls={open ? id : undefined}
         onClick={() => open ? close() : setOpen(true)}>
         <span className="picker-indicator" aria-hidden="true" />
-        {customLabel && <span className="picker-custom-label">{customLabel}</span>}
-        <span className="picker-value" ref={triggerLabel} />
+        {!compact && <span ref={triggerLabel} />}
         <svg className="picker-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
       </button>
       {open && <div className="picker-popover" id={id} ref={panel} role="dialog" aria-label="Selettore colore">
