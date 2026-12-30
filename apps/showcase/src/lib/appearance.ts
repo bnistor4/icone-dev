@@ -6,7 +6,7 @@ export interface Appearance {
   color: string
 }
 
-export const defaultAppearance: Appearance = { size: 24, stroke: 2, color: '' }
+export const defaultAppearance: Appearance = { size: 40, stroke: 2, color: '' }
 
 export function assetSvg(asset: Asset, appearance: Appearance) {
   let svg = asset.svg.replace(/<svg\b[^>]*>/, (root) => {
