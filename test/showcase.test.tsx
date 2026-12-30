@@ -409,6 +409,13 @@ describe('verticals', () => {
       expect(verticalsOf(name)).not.toContain('Startup italiane')
     }
   })
+
+  it('lists raster health brands under Sanità regardless of startup status', () => {
+    const verticalsOf = (name: string) => assetVerticals(rasterAssets.find((asset) => asset.name === name)!)
+    expect(verticalsOf('teiacare')).toEqual(['Sanità', 'Startup italiane'])
+    expect(verticalsOf('mmi')).toEqual(['Sanità', 'Startup italiane'])
+    expect(verticalsOf('nouscom')).toEqual(['Sanità'])
+  })
 })
 
 describe('map sharing', () => {
