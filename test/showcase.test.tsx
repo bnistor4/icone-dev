@@ -800,10 +800,15 @@ describe('showcase', () => {
     expect((left + width) * 2.25 + Number(x)).toBeLessThanOrEqual(600)
     expect((top + height) * 2.25 + Number(y)).toBeLessThanOrEqual(780)
     fireEvent.click(screen.getByRole('button', { name: 'Indietro' }))
+    expect(screen.getByText('150%')).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
     expect(transform()).toBe(zoomed)
+    expect(document.activeElement).toBe(paths[0])
+    fireEvent.keyDown(paths[0], { key: 'Home' })
+    expect(transform()).not.toBe(zoomed)
   })
 
-  it('reveals the roving tab stop when tabbing back into a zoomed map', async () => {
+  it('reveals the roving tab stop after Back without discarding forward history', async () => {
     history.replaceState(null, '', '#maps')
     const u = user()
     render(<App />)
@@ -813,12 +818,17 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: 'Zoom in' }))
     await u.click(screen.getByRole('button', { name: 'Zoom in' }))
     const zoomed = viewport.getAttribute('transform')
-    act(() => screen.getByRole('button', { name: 'Indietro' }).focus())
+    await u.click(screen.getByRole('button', { name: 'Zoom in' }))
+    const furtherZoomed = viewport.getAttribute('transform')
+    await u.click(screen.getByRole('button', { name: 'Indietro' }))
+    expect(viewport.getAttribute('transform')).toBe(zoomed)
     await u.tab({ shift: true })
     expect(document.activeElement).toBe(firstRegion)
     expect(viewport.getAttribute('transform')).not.toBe(zoomed)
     expect(screen.getByText('225%')).toBeDefined()
     expect(firstRegion.getAttribute('aria-pressed')).toBe('false')
+    await u.click(screen.getByRole('button', { name: 'Avanti' }))
+    expect(viewport.getAttribute('transform')).toBe(furtherZoomed)
   })
 
   it('keeps viewport, level, and selection in navigable history', async () => {

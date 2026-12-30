@@ -33,10 +33,13 @@ export function useMapHistory() {
     }
     return { entries: [...entries.slice(0, index + 1), next], index: index + 1 }
   }), [])
+  const replaceViewport = useCallback((viewport: Viewport) => setHistory(({ entries, index }) => ({
+    entries: entries.map((entry, i) => i === index ? { ...entry, viewport } : entry), index,
+  })), [])
   const travel = (step: number) => setHistory(({ entries, index }) => ({
     entries, index: Math.max(0, Math.min(index + step, entries.length - 1)),
   }))
-  return { view, visit, canBack: history.index > 0, canForward: history.index < history.entries.length - 1, travel }
+  return { view, visit, replaceViewport, canBack: history.index > 0, canForward: history.index < history.entries.length - 1, travel }
 }
 
 interface Props {
@@ -82,7 +85,7 @@ function detailFor(selected: Territory | undefined, area: MacroArea | null, vari
 
 export function NationalMapExplorer({ history, visibleRegions, variant, onVariantChange, area, query,
   onClearArea, onClearSearch, onClearCollection, selection, onToggleSelection, onFeedback }: Props) {
-  const { view, visit, canBack, canForward, travel } = history
+  const { view, visit, replaceViewport, canBack, canForward, travel } = history
   const { level } = view
   const [filters, setFilters] = useState({ provinces: '', municipalities: '' })
   const { layers, failed, loading, retry } = useTerritoryLayers(level)
@@ -128,7 +131,7 @@ export function NationalMapExplorer({ history, visibleRegions, variant, onVarian
       caption={level === 'regions' && area ? area.name : `Italia · ${layerTitles[level]}`}
       canBack={canBack} canForward={canForward} canReset={view.viewport.zoom !== 1 || view.selected !== null}
       onBack={() => travel(-1)} onForward={() => travel(1)} onReset={() => visit({ ...view, viewport: fullItaly, selected: null })}
-      onSelect={(entry) => select(entry, false)} onViewport={setViewport} />
+      onSelect={(entry) => select(entry, false)} onViewport={setViewport} onFocusViewport={replaceViewport} />
     <aside className="map-side">
       <section className="panel map-details" aria-label={level === 'municipalities' ? 'Comune selezionato' : `${itemLabel[0].toUpperCase()}${itemLabel.slice(1)} selezionata`}>
         {detail && detailSvg ? <div className="map-detail-card">

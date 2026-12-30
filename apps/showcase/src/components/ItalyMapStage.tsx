@@ -67,6 +67,7 @@ interface Props {
   onReset: () => void
   onSelect: (territory: Territory) => void
   onViewport: (viewport: Viewport) => void
+  onFocusViewport: (viewport: Viewport) => void
 }
 
 function mapPoint(svg: SVGSVGElement, x: number, y: number): Point {
@@ -88,7 +89,7 @@ function pointerMeasure(points: Iterable<Point>) {
 }
 
 export function ItalyMapStage({ level, viewport, selected, territories, layers, highlighted, caption, loading,
-  canBack, canForward, canReset, onBack, onForward, onReset, onSelect, onViewport }: Props) {
+  canBack, canForward, canReset, onBack, onForward, onReset, onSelect, onViewport, onFocusViewport }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const [draft, setDraft] = useState<Viewport | null>(null)
   const [hovered, setHovered] = useState<{ name: string; level: Level } | null>(null)
@@ -210,7 +211,10 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
     const index = event.key === 'Home' ? 0 : event.key === 'End' ? paths.length - 1
       : (paths.indexOf(target) + offsets[event.key] + paths.length) % paths.length
     event.preventDefault()
-    paths[index]?.focus({ preventScroll: true })
+    const next = paths[index]
+    if (!next) return
+    if (next === next.ownerDocument.activeElement) revealFocusedTerritory(next)
+    else next.focus({ preventScroll: true })
   }
   const stopWheel = () => {
     if (wheel.current) clearTimeout(wheel.current.timer)
@@ -233,7 +237,7 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
       panY ? y + (height - viewHeight) / 2 : current.y, current.zoom)
     if (revealed.x === current.x && revealed.y === current.y) return
     stopWheel()
-    onViewport(revealed)
+    onFocusViewport(revealed)
   }
   const zoom = (factor: number, point: readonly number[] = center) => {
     stopWheel()
