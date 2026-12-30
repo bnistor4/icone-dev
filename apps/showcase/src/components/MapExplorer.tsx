@@ -62,8 +62,9 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
   const searching = !!query.trim()
   if (query !== previousQuery) {
     setPreviousQuery(query)
-    if (provinceView && !matching.some((region) => region.id === provinceView.region.id)
-      && !matchingProvinces.some(({ istatCode }) => istatCode === provinceView.code)) setProvinceView(null)
+    if (provinceView && !(provinceView.code
+      ? matchingProvinces.some(({ istatCode }) => istatCode === provinceView.code)
+      : matching.some(({ id }) => id === provinceView.region.id))) setProvinceView(null)
   }
 
   useLayoutEffect(() => {

@@ -1506,6 +1506,21 @@ describe('showcase', () => {
     expect(screen.getByRole('button', { name: mode, pressed: true })).toBeDefined()
   })
 
+  it('closes a searched province when a new search only matches another province in its region', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Bergamo' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Bergamo · BG' }))
+    expect(await screen.findByText('Provincia · BG · ISTAT 016')).toBeDefined()
+    fireEvent.change(search, { target: { value: 'BG' } })
+    expect(screen.getByRole('region', { name: 'Provincia selezionata' })).toBeDefined()
+    fireEvent.change(search, { target: { value: 'Milano' } })
+    expect(screen.queryByRole('region', { name: 'Provincia selezionata' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Milano · MI' })).toBeDefined()
+    expect(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lombardia' })).toBeDefined()
+  })
+
   it('includes province searches in Mappe and opens and exports the selected silhouette', async () => {
     history.replaceState(null, '', '#maps')
     const u = user()
