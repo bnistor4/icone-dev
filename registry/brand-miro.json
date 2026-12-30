@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-miro",
+  "type": "registry:component",
+  "title": "Miro",
+  "description": "Miro (Tech): SVG React component. CC0 1.0.",
+  "categories": [
+    "brand",
+    "Tech"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/miro-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// CC0 1.0. Miro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://miro.com\nexport function MiroLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" fill=\"currentColor\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" {...props}>\n      <title>Miro</title>\n      <path d=\"M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z\"/>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "CC0 1.0. Miro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://miro.com",
+  "meta": {
+    "license": "CC0 1.0",
+    "attribution": "Miro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://miro.com",
+    "provider": "Simple Icons",
+    "source": "https://miro.com",
+    "geometryLicense": "CC0 1.0",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}
