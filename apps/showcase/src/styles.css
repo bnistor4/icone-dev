@@ -138,8 +138,15 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .marquee-item svg { width: 24px; height: 24px; }
 .hero-marquee:is([data-paused='true'], :hover) .marquee-track,
 .marquee-window:focus-within .marquee-track { animation-play-state: paused; }
-.marquee-window:has(.marquee-item:focus-visible) { overflow: hidden; mask-image: none; }
-.marquee-track:has(.marquee-item:focus-visible) { transform: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-window:has(.marquee-item:focus-visible) { overflow: hidden; mask-image: none; }
+  .marquee-track:has(.marquee-item:focus-visible) { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee { align-items: start; }
+  .marquee-window { overflow-x: auto; mask-image: none; }
+  .marquee-item[aria-hidden='true'] { display: none; }
+}
 .marquee-item:focus-visible { outline-offset: -3px; }
 @keyframes marquee-slide { to { transform: translateX(-50%); } }
 
