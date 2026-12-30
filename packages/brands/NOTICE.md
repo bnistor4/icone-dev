@@ -22,6 +22,8 @@ The [Eni media kit](https://www.eni.com/en-IT/media/press-kit.html) lists the of
 
 Mulino Bianco and Mutti use vector paths from the owners' cited PDF reports. La7 uses the foreground vectors of its broadcast mark, without the backing graphic, extrusion or shadow.
 
+Generative Bionics uses vector paths from the primary logo in its [official brand guidelines](https://gbionics.ai/downloads/GB_Brand_Guidelines.pdf).
+
 ## Trademark owners / Titolari dei marchi
 
 Each logo and name below is a trademark, registered or not, of the listed owner or of its affiliates. The list is given for attribution and may be out of date; corrections are welcome.
@@ -53,6 +55,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Ahrefs | Ahrefs Pte. Ltd. |
 | Aindo | Aindo S.p.A. |
 | Air Dolomiti | Air Dolomiti S.p.A. |
+| Airtable | Formagrid Inc. |
 | Algida | The Magnum Ice Cream Company |
 | Almaviva | Almaviva S.p.A. |
 | Alpinestars | Alpinestars S.p.A. |
@@ -67,6 +70,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Aperol | Davide Campari-Milano N.V. |
 | Aprilia | Piaggio & C. S.p.A. |
 | Arduino | Arduino S.r.l. |
+| ArtCraft | Learning Machines, Inc. |
 | Aruba | Aruba S.p.A. |
 | Autobench | Autobench S.r.l. |
 | Avec | Nearly Extraterrestrial Technology, Inc. |
@@ -95,7 +99,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Chiesi | Chiesi Farmaceutici S.p.A. |
 | Cinelli | Gruppo S.r.l. |
 | Circeus | Shop Circle Ltd (Circeus group) |
+| Circuit Mind | Circuit Mind Limited |
 | Cirio | Conserve Italia Soc. Coop. Agricola |
+| Classiq | Classiq Technologies Ltd. |
 | Clay | Clay Labs, Inc. |
 | Colavita | Colavita S.p.A. |
 | Colnago | Colnago Ernesto & C. S.r.l. |
@@ -111,13 +117,17 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Cressi | Cressi-Sub S.p.A. |
 | Cursor | Anysphere, Inc. |
 | D-Orbit | D-Orbit S.p.A. |
+| DatAIMed | DatAIMed S.r.l. |
 | Datapizza | Datapizza S.r.l. |
 | De Rosa | De Rosa Ugo e Figli S.r.l. |
+| Dealroom | Dealroom.co B.V. |
 | Deel | Deel, Inc. |
 | Deploiable | Deploiable S.r.l. |
 | Depop | Depop Limited |
+| depthfirst | DepthFirst AI, Inc. |
 | Devin | Cognition AI, Inc. |
 | DiaSorin | DiaSorin S.p.A. |
+| Docebo | Docebo Inc. |
 | Doctronic | Doctronic, Inc. |
 | Domyn | DOMYN S.p.A. |
 | EICMA | EICMA S.p.A. |
@@ -130,6 +140,8 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Eni | Eni S.p.A. |
 | Erreà | Erreà Sport S.p.A. |
 | Esselunga | Esselunga S.p.A. |
+| Even Healthcare | Even Healthcare Private Limited |
+| Everli | Everli S.p.A. |
 | Exa | Exa Labs Inc. |
 | Exein | Exein S.p.A. |
 | Facile.it | Facile.it S.p.A. |
@@ -147,6 +159,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Galup | Galup S.r.l. |
 | Gamma | Gamma Tech, Inc. |
 | GEDI Gruppo Editoriale | GEDI Gruppo Editoriale S.p.A. |
+| Generative Bionics | Generative Bionics S.r.l. |
 | Genertel | Genertel S.p.A. |
 | Genesis Computing | Genesis Computing, Inc. |
 | Giorgio Armani | Giorgio Armani S.p.A. |
@@ -238,6 +251,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | GTT | Gruppo Torinese Trasporti S.p.A. |
 | Gucci | Guccio Gucci S.p.A. |
 | Gumloop | Gumloop, Inc. |
+| Hanover Park | Hanover Technologies, Inc. |
 | Hera | Hera S.p.A. |
 | Hercle | Hercle S.r.l. |
 | hlpy | hlpy S.p.A. |
@@ -281,6 +295,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | La7 | La7 S.p.A. |
 | LatentWorlds | LatentWorlds |
 | Leaf Space | Leaf Space S.p.A. |
+| Learnn | Learnn S.r.l. |
 | Lega Italiana Rugby | Lega Italiana Rugby |
 | Legea | Legea S.r.l. |
 | Levanto Labs | Levanto Labs, Inc. |
@@ -304,6 +319,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Mila | Latte Montagna Alto Adige |
 | Milano Linate | SEA S.p.A. |
 | Milano Malpensa | SEA S.p.A. |
+| Miro | RealtimeBoard, Inc. |
 | Miscusi | Miscusi S.r.l. Società Benefit |
 | Mistral AI | Mistral AI SAS |
 | Moneyfarm | MFM Investment Ltd |
@@ -316,7 +332,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Mutti | Mutti S.p.A. |
 | NABA | NABA - Nuova Accademia di Belle Arti |
 | Nazionale italiana di calcio | Federazione Italiana Giuoco Calcio |
+| Nebuly | Nebuly S.r.l. |
 | Netsec | Barbican SAS |
+| Niulinx | Niulinx S.p.A. |
 | Nordica | Tecnica Group S.p.A. |
 | Notion | Notion Labs, Inc. |
 | Now Vision | Now Vision S.r.l. |
@@ -364,6 +382,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Olidata | Olidata S.p.A. |
 | Olivetti | Olivetti S.p.A. |
 | Open Fiber | Open Fiber S.p.A. |
+| OpenClaw | Amantus Machina GmbH |
 | Oversonic Robotics | Oversonic Robotics S.r.l. |
 | OVS | OVS S.p.A. |
 | Parma Calcio 1913 | Parma Calcio 1913 S.r.l. |
@@ -382,13 +401,16 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Be Charge | Eni Plenitude S.p.A. |
 | Banca Popolare di Sondrio | Banca Popolare di Sondrio S.p.A. |
 | Pisa Sporting Club | Pisa Sporting Club S.r.l. |
+| Planckian | Planckian S.r.l. |
 | Planky | Friendly Score UK Ltd. |
 | Politecnico di Torino | Politecnico di Torino |
 | Poste Italiane | Poste Italiane S.p.A. |
 | Postepay | Poste Italiane S.p.A. |
+| Postpickr | Postpickr S.r.l. |
 | Prada | Prada S.p.A. |
 | PrestitiOnline | Moltiply Group S.p.A. |
 | Profound | Profound |
+| Promethence | Promethence S.r.l. |
 | ProntoPro | ProntoPro S.r.l. |
 | Prysmian | Prysmian S.p.A. |
 | Qomodo | Qomodo S.r.l. |
@@ -403,6 +425,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Rai 5 | RAI - Radiotelevisione italiana S.p.A. |
 | Rai Sport | RAI - Radiotelevisione italiana S.p.A. |
 | Ramp | Ramp Business Corporation |
+| Ratepay | Ratepay GmbH |
 | RCS MediaGroup | RCS MediaGroup S.p.A. |
 | Recordati | Recordati S.p.A. |
 | Registro .it | Consiglio Nazionale delle Ricerche |
@@ -413,8 +436,10 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Rigoni di Asiago | Rigoni di Asiago S.r.l. |
 | Roberto Cavalli | Roberto Cavalli S.p.A. |
 | Rogo | Rogo Technologies, Inc. |
+| Rotonium | Rotonium S.r.l. |
 | RougeTx | RougeTx |
 | RTL 102.5 | RTL 102.500 Hit Radio S.r.l. |
+| Rulen | One Less Thing S.r.l. |
 | Saclà | F.lli Saclà S.p.A. |
 | Saeco | Koninklijke Philips N.V. |
 | Saipem | Saipem S.p.A. |
@@ -457,6 +482,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | SSC Napoli | S.S.C. Napoli S.p.A. |
 | Stacker | Stacker Media, LLC |
 | start2impact | start2impact S.r.l. Società Benefit |
+| Starting Finance | Starting Finance S.r.l. |
 | STMicroelectronics | STMicroelectronics |
 | Stone Island | Sportswear Company S.p.A. |
 | Strade Bianche | RCS MediaGroup S.p.A. |
@@ -477,7 +503,9 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | TEP Parma | TEP S.p.A. |
 | Terna | Terna S.p.A. |
 | Testbusters | Testbusters S.r.l. |
+| Testersuite | Testersuite B.V. |
 | TextYess | TextYess S.r.l. |
+| Thinking Machines Lab | Thinking Machines Lab Inc. |
 | TicketOne | TicketOne S.p.A. |
 | TIM | TIM S.p.A. |
 | Tinexta | Tinexta S.p.A. |
@@ -486,8 +514,10 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Tiscali | Tiscali Italia S.p.A. |
 | Todis | iGES S.r.l. |
 | Tod's | Tod's S.p.A. |
+| Toolhouse | Toolhouse Technologies, Inc. |
 | Toremar | Toremar S.p.A. |
 | Translated | Translated S.r.l. |
+| TravelTribe | TravelTribe GmbH (WeRoad group) |
 | Treedom | Treedom S.r.l. Società Benefit |
 | Trenitalia | Trenitalia S.p.A. |
 | Trenord | Trenord S.r.l. |
@@ -535,8 +565,10 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | WeSchool | WeSchool Education S.r.l. |
 | Wilier Triestina | Wilier Triestina S.p.A. |
 | WindTre | Wind Tre S.p.A. |
+| WorkGroup | Workgroup S.r.l. |
 | xFarm | xFarm Technologies SA |
 | Yamamay | Inticom S.p.A. |
+| YOLO Group | YOLO Group S.p.A. |
 | Young Platform | Young Platform S.p.A. |
 | Zapier | Zapier, Inc. |
 | ZNEXT | ZNEXT S.r.l. |
