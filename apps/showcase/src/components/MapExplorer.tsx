@@ -1,6 +1,6 @@
 import { italySvg, macroAreas, macroAreaSvg, regions, regionSvg, viewBox, type MacroArea, type Region } from '@italia-svg/maps'
 import { ItalyMap } from '@italia-svg/maps/react'
-import { useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { copyText } from '../lib/clipboard'
 import { regionKey } from '../lib/bulkExport'
 import { downloadBlob, svgBlob } from '../lib/download'
@@ -97,6 +97,11 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
     setSelected(region)
   }
 
+  const selectProvince = useCallback((code: string | null) => {
+    setProvinceCode(code)
+    setFocusBack(false)
+  }, [])
+
   const options = variant === 'small' ? { variant } : undefined
   const shape = selected ? {
     title: selected.name, svg: regionSvg(selected, options), component: componentName(selected.slug, 'Map'), label: 'regione',
@@ -190,10 +195,7 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
             region: territory, provinceCode: territory.id === lastRegion.id ? provinceCode : null,
             municipalities: level === 'municipalities', focusBack, onFeedback, onBack: backToRegions,
             onRegionChange: selectTerritory,
-            onProvinceChange: (code: string | null) => {
-              setProvinceCode(code)
-              setFocusBack(false)
-            },
+            onProvinceChange: selectProvince,
             onLevelChange: (municipalities: boolean) => chooseLevel(municipalities ? 'municipalities' : 'provinces', municipalities),
           }}
           title={territory.name} backLabel="Torna alle regioni" loadingLabel="Caricamento province…" viewBox={viewBox} />

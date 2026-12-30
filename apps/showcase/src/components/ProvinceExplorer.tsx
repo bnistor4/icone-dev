@@ -67,6 +67,12 @@ export default function ProvinceExplorer({
     return () => { active = false }
   }, [region, attempt])
 
+  useEffect(() => {
+    if (!municipalities || selected || !municipalityProvince) return
+    if (filter && municipalityProvince.type !== filter) setFilter('')
+    onProvinceChange(municipalityProvince.istatCode)
+  }, [municipalities, selected, municipalityProvince, filter, onProvinceChange])
+
   const backToProvinces = () => {
     returningFromMunicipalities.current = true
     if (municipalityProvince) selectMunicipalityProvince(municipalityProvince.istatCode)

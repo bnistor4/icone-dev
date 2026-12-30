@@ -716,6 +716,11 @@ describe('showcase', () => {
     expect(await screen.findByRole('group', { name: `Comuni: ${first.name}` })).toBeDefined()
     expect(municipalityLevel.getAttribute('aria-pressed')).toBe('true')
     expect(document.activeElement).toBe(municipalityLevel)
+    await u.click(provinceLevel)
+    expect(within(screen.getByRole('group', { name: 'Province: Lazio' })).getByRole('button', { name: first.name, pressed: true })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'SVG provincia' })).toBeDefined()
+    await u.click(municipalityLevel)
+    expect(await screen.findByRole('group', { name: `Comuni: ${first.name}` })).toBeDefined()
 
     const provincePicker = screen.getByRole('button', { name: `Provincia ${first.name}` })
     await u.click(provincePicker)
