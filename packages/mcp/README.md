@@ -14,7 +14,7 @@
 | `get_italy` | Optional `variant` | Standalone national SVG and attribution |
 | `list_categories` | `type?` | Categories with counts |
 
-The server code is [MIT](./LICENSE). Brand logos are trademarks of their owners ([brands NOTICE](https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md)); ISTAT region geometry and territorial data are CC BY 4.0 ([maps NOTICE](https://github.com/bnistor4/italia-svg/blob/main/packages/maps/NOTICE.md)). Both notices ship with the corresponding dependency.
+The server code is [MIT](./LICENSE). Brand logos are trademarks of their owners ([brands NOTICE](https://github.com/bnistor4/icone-dev/blob/main/packages/brands/NOTICE.md)); ISTAT region geometry and territorial data are CC BY 4.0 ([maps NOTICE](https://github.com/bnistor4/icone-dev/blob/main/packages/maps/NOTICE.md)). Both notices ship with the corresponding dependency.
 
 ## Setup
 
@@ -51,10 +51,10 @@ To run from a clone before the package is published, run `npm ci && npm run buil
 
 ## Without MCP
 
-[`catalog.json`](https://github.com/bnistor4/italia-svg/blob/main/catalog.json) lists assets with their metadata and URLs. Each catalogued asset is also a [shadcn](https://ui.shadcn.com/docs/registry) item listed in [`registry/index.json`](https://github.com/bnistor4/italia-svg/blob/main/registry/index.json). Map tools default to `detailed` and accept `variant: "small"`; small map items in the registry end in `-small`:
+[`catalog.json`](https://github.com/bnistor4/icone-dev/blob/main/catalog.json) lists assets with their metadata and URLs. Each catalogued asset is also a [shadcn](https://ui.shadcn.com/docs/registry) item listed in [`registry/index.json`](https://github.com/bnistor4/icone-dev/blob/main/registry/index.json). Map tools default to `detailed` and accept `variant: "small"`; small map items in the registry end in `-small`:
 
 ```sh
-npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-moka.json
+npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/icon-moka.json
 ```
 
 Both are generated and committed. After changing assets, run `npm run generate:catalog`.

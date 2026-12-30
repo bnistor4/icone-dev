@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/roborank-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Roborank logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://roborank.io/public/logo-120.svg\nexport function RoborankLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/roborank.png\"} alt={\"Roborank\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Roborank logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://roborank.io/public/logo-120.svg\nexport function RoborankLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/roborank.png\"} alt={\"Roborank\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). Roborank logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://roborank.io/public/logo-120.svg",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/roborank.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/roborank.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/roborank.png"
   }
 }

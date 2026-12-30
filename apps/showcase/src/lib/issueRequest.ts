@@ -1,7 +1,7 @@
 export const CONTACT_EMAIL = 'bnistor4@gmail.com'
 export const CONTACT_LINKEDIN = 'https://www.linkedin.com/in/bnistordev/'
 
-const issuePage = 'https://github.com/bnistor4/italia-svg/issues/new'
+const issuePage = 'https://github.com/bnistor4/icone-dev/issues/new'
 const maxIssueUrlLength = 3999
 export const requestFieldLimits = { name: 120, description: 1500, examples: 500, reference: 500 } as const
 

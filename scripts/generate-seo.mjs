@@ -8,8 +8,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
 const outDir = resolve(process.argv[2] ?? join(import.meta.dirname, '..', 'apps', 'showcase', 'dist'))
-const siteUrl = `${(process.env.SITE_URL || 'https://bnistor4.github.io/italia-svg').replace(/\/+$/, '')}/`
-const repository = 'https://github.com/bnistor4/italia-svg'
+const siteUrl = `${(process.env.SITE_URL || 'https://bnistor4.github.io/icone-dev').replace(/\/+$/, '')}/`
+const repository = 'https://github.com/bnistor4/icone-dev'
 
 const brandCount = brands.length + rasterBrands.length
 const assetCount = icons.length + brandCount + regions.length
@@ -54,7 +54,7 @@ const brandSlugs = [
   'maserati', 'piaggio', 'illy',
 ]
 const regionHub = 'mappa-italia-regioni-svg'
-const registryCommand = (item) => `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${item}.json`
+const registryCommand = (item) => `npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/${item}.json`
 const trademark = {
   it: 'I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o approvazione è implicita.',
   en: 'Logos are trademarks of their owners and are not covered by the MIT license. No affiliation or endorsement is implied.',

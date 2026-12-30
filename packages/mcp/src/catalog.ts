@@ -52,7 +52,7 @@ export const rasterBrandAssets: readonly RasterGraphicAsset[] = rasterBrands.map
     license: provenance.geometryLicense,
     attribution: `${brand.title} logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: ${provenance.source}`,
     pngPath: path,
-    pngUrl: `https://raw.githubusercontent.com/bnistor4/italia-svg/main/${path}`,
+    pngUrl: `https://raw.githubusercontent.com/bnistor4/icone-dev/main/${path}`,
   }
 })
 
