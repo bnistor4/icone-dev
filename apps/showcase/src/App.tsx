@@ -522,7 +522,7 @@ export function App() {
                   disabled={visibleRegions.length === 0}
                   onClick={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}>Scarica ZIP ({visibleRegions.length})</button>
               </div>
-              <MapExplorer matching={foundRegions} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+              <MapExplorer visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}

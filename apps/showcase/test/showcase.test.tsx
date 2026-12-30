@@ -27,6 +27,35 @@ const renderColorCatalog = () => {
   return render(<App />)
 }
 
+describe('National map gestures', () => {
+  it('treats a two-finger pinch as one history entry without selecting a territory', () => {
+    const url = location.href
+    history.replaceState(null, '', '#maps')
+    onTestFinished(() => history.replaceState(null, '', url))
+    render(<App />)
+    const map = screen.getByRole('group', { name: 'Mappa delle regioni italiane' })
+    vi.spyOn(map, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 600, 780))
+    const capture = vi.spyOn(map, 'setPointerCapture').mockImplementation(() => {})
+    const path = within(map).getByRole('button', { name: 'Lazio' })
+    const touch = (pointerId: number, clientX: number) => ({ pointerId, pointerType: 'touch', clientX, clientY: 390 })
+    fireEvent.pointerDown(path, touch(1, 250))
+    fireEvent.pointerDown(path, touch(2, 350))
+    expect(capture.mock.calls).toEqual([[1], [2]])
+    fireEvent.pointerMove(path, touch(2, 450))
+    expect(screen.getByText('200%')).toBeDefined()
+    fireEvent.pointerUp(path, touch(2, 450))
+    fireEvent.pointerUp(path, touch(1, 250))
+    fireEvent.click(path)
+    expect(path.getAttribute('aria-pressed')).toBe('false')
+    const back = screen.getByRole('button', { name: 'Indietro' })
+    fireEvent.click(back)
+    expect(screen.getByText('100%')).toBeDefined()
+    expect(back).toHaveProperty('disabled', true)
+    fireEvent.click(screen.getByRole('button', { name: 'Avanti' }))
+    expect(screen.getByText('200%')).toBeDefined()
+  })
+})
+
 describe('ColorPicker', () => {
   it('selects a preset and resets to the theme default', async () => {
     const user = userEvent.setup()
