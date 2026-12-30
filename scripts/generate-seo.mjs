@@ -281,29 +281,42 @@ const topics = [
 ]
 
 const strings = {
-  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', npm: 'Installa da npm', more: 'Altre raccolte', detail: 'Scheda', install: 'Installa con shadcn' },
-  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', npm: 'Install from npm', more: 'More collections', detail: 'Details', install: 'Install with shadcn' },
+  it: { locale: 'it_IT', other: 'en', switch: 'English', open: 'Apri nel catalogo interattivo', use: 'Uso', npm: 'Installa da npm', more: 'Altre raccolte', detail: 'Scheda', install: 'Installa con shadcn', collection: 'Raccolta SVG', nav: 'Navigazione principale', theme: 'Tema scuro', copy: 'Copia', copied: 'Copiato', failed: 'Copia non riuscita' },
+  en: { locale: 'en_US', other: 'it', switch: 'Italiano', open: 'Open in the interactive catalogue', use: 'Usage', npm: 'Install from npm', more: 'More collections', detail: 'Details', install: 'Install with shadcn', collection: 'SVG collection', nav: 'Main navigation', theme: 'Dark theme', copy: 'Copy', copied: 'Copied', failed: 'Could not copy' },
 }
 
-const style = `:root{color-scheme:light}body{margin:0;background:#fff0dc;color:#07080f;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#1f4bff}h1{font-size:clamp(1.75rem,5vw,2.75rem);line-height:1.15}
-nav{display:flex;flex-wrap:wrap;gap:16px}.cta{display:inline-block;background:#1f4bff;color:#fff0dc;padding:10px 18px;text-decoration:none;font-weight:600}
-ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-ul.grid li{display:flex;flex-direction:column;background:#fff;text-align:center}ul.grid a.preview{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;color:#07080f;text-decoration:none;font-size:13px}ul.grid a.detail{padding:0 8px 8px;font-size:13px}
-ul.grid svg{width:48px;height:48px}ul.grid a[href^="../svg/brands/"] svg{width:96px;height:96px}.map svg{display:block;width:100%;max-width:420px;height:auto;margin:24px auto;fill:#1f4bff}
-figure.asset{margin:24px 0}figure.asset svg{display:block;width:100%;max-width:300px;height:auto;background:#fff}figure.logo svg{max-width:144px;padding:16px}
-pre{overflow-x:auto;background:#07080f;color:#fff0dc;padding:16px}.note{font-size:14px;color:#3c3a36}`
-
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
-const snippet = (code) => `<pre><code>${escape(code)}</code></pre>`
+const snippet = (code, { copy, copied, failed }) => `<div class="snippet"><pre><code>${escape(code)}</code></pre><button type="button" class="button copy" data-copied="${copied}" data-failed="${failed}" hidden>${copy}</button><span class="copy-status" role="status"></span></div>`
+const action = (href, label, { primary = false, download = false } = {}) => `<a class="button${primary ? ' primary' : ''}" href="${href}"${download ? ' download' : ''}>${escape(label)}</a>`
+const actions = (...links) => `<div class="actions">${links.join('')}</div>`
+const related = (heading, links) => `<section><h2>${escape(heading)}</h2>\n<nav class="actions" aria-label="${escape(heading)}">${links.join('')}</nav></section>`
+const hero = (page, { label, intro, links, preview = '' }) => `<header class="hero${preview ? ' hero-split' : ''}">
+<div class="hero-copy"><p class="eyebrow">${escape(label)}</p>
+<h1>${escape(page.heading)}</h1>
+<p class="intro">${escape(intro)}</p>
+${links}</div>
+${preview}
+</header>`
+const preview = (label, svg, kind = '') => `<figure class="asset dots${kind ? ` ${kind}` : ''}" role="img" aria-label="${escape(label)}">${kind === 'logo' ? `<span class="glyph">${svg}</span>` : svg}</figure>`
+const themeSwitch = (label) => `<button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="${label}" hidden>
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span>
+<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span>
+</button>`
 
-const document = (page, { lang, prefix, alternate = '', data, content }) => {
+const document = (page, { lang, prefix, alternate = '', navigation, data, content }) => {
   const url = `${siteUrl}${page.slug}/`
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" data-theme="porcelain" data-edges="chroma">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  try {
+    const saved = localStorage.getItem('theme')
+    document.documentElement.dataset.theme =
+      saved === 'graphite' || saved === 'dark' || saved === 'obsidian' ? 'graphite' : 'porcelain'
+  } catch {}
+</script>
 <title>${escape(page.title)}</title>
 <meta name="description" content="${escape(page.description)}">
 <link rel="canonical" href="${url}">
@@ -335,7 +348,11 @@ ${jsonLd({
     isPartOf: { '@type': 'WebSite', name: 'icone.dev', url: siteUrl },
     ...data,
   })}
-<style>${style}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${prefix}collection-pages.css">
+<script src="${prefix}collection-pages.js" defer></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.tuttocalcolato.it/js/pa-0xuvud5nUAWmckSHs3Q0o.js"></script>
 <script>
@@ -344,6 +361,10 @@ ${jsonLd({
 </script>
 </head>
 <body>
+<header class="topbar"><div class="topbar-inner">
+<a class="wordmark" href="${prefix}"><img src="${prefix}favicon.svg" width="26" height="26" alt="">icone.dev</a>
+<nav class="header-actions" aria-label="${strings[lang].nav}">${navigation}${themeSwitch(strings[lang].theme)}</nav>
+</div></header>
 <main>
 ${content}
 </main>
@@ -355,7 +376,7 @@ ${content}
 const landing = (topic, lang) => {
   const page = topic[lang]
   const text = strings[lang]
-  const card = ({ title, path, svg, detail }) => `<li><a class="preview" href="../${path}">${svg}<span>${escape(title)}</span></a>${detail ? `<a class="detail" href="../${detail}" aria-label="${text.detail}: ${escape(title)}">${text.detail}</a>` : ''}</li>`
+  const card = ({ title, path, svg, detail, package: pkg }) => `<li${pkg === 'brands' ? ' class="brand-tile"' : ''}><a class="preview" href="../${path}"><span class="glyph" aria-hidden="true">${svg}</span><span>${escape(title)}</span></a>${detail ? `<a class="button detail" href="../${detail}" aria-label="${text.detail}: ${escape(title)}">${text.detail}</a>` : ''}</li>`
   const items = page.sections.flatMap(([, list]) => list)
   const assetKeys = [...new Set(items.map((item) => item.key))].join(',')
   const packages = [...new Set(items.map((item) => item.package))]
@@ -371,31 +392,34 @@ const landing = (topic, lang) => {
     },
   }
   const code = page.code ?? topic.code
-  return document(page, { lang, prefix: '../', alternate, data, content: `
-<nav><a href="../">icone.dev</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
-<h1>${escape(page.heading)}</h1>
-<p>${escape(page.intro)}</p>
-<p><a class="cta" href="../#${topic.hash}?assets=${assetKeys}">${text.open}</a></p>
-${topic.map ? `<div class="map">${topic.map}</div>\n<p><a href="../svg/italia.svg" download>${escape(page.download)}</a></p>` : ''}
-${topic.preview ? `<figure class="asset" role="img" aria-label="${escape(page.previewLabel)}">${topic.preview.svg}</figure>\n<p><a href="../${topic.preview.path}" download>${escape(page.download)}</a></p>` : ''}
-${page.sections.map(([heading, list]) => `<h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul>`).join('\n')}
-${code ? `<h2>${text.use}</h2>\n${snippet(code)}` : ''}
-<h2>${text.npm}</h2>
-${packages.map((pkg) => snippet(npmInstall(pkg)) + (code === usage[pkg] ? '' : snippet(usage[pkg]))).join('\n')}
-${topic.registryItems ? `<h2>${text.install}</h2>\n${page.installNote ? `<p>${escape(page.installNote)}</p>\n` : ''}${topic.registryItems.map((item) => snippet(registryCommand(item))).join('\n')}` : ''}
-<p class="note">${escape(page.note)}</p>
-${page.featuredHeading ? `<h2>${escape(page.featuredHeading)}</h2>\n<nav aria-label="${escape(page.featuredHeading)}">${featuredBrandLinks.map(({ path, title }) => `<a href="../${path}">${escape(title)}</a>`).join('')}</nav>` : ''}
-<h2>${text.more}</h2>
-<nav>${topics.filter((other) => other !== topic).map((other) => `<a href="../${other[lang].slug}/">${escape(other[lang].heading)}</a>`).join('')}</nav>
+  const navigation = `<a class="button" href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a>`
+  const featured = topic.map ? { path: 'svg/italia.svg', svg: topic.map, label: page.heading, kind: 'map' }
+    : topic.preview && { ...topic.preview, label: page.previewLabel }
+  const catalogue = action(`../#${topic.hash}?assets=${assetKeys}`, text.open, { primary: true })
+  const links = featured ? actions(catalogue, action(`../${featured.path}`, page.download, { download: true })) : actions(catalogue)
+  return document(page, { lang, prefix: '../', alternate, navigation, data, content: `
+${hero(page, { label: text.collection, intro: page.intro, links, preview: featured ? preview(featured.label, featured.svg, featured.kind) : '' })}
+${page.sections.map(([heading, list]) => `<section><h2>${escape(heading)}</h2>\n<ul class="grid">\n${list.map(card).join('\n')}\n</ul></section>`).join('\n')}
+${code ? `<section><h2>${text.use}</h2>\n${snippet(code, text)}</section>` : ''}
+<section><h2>${text.npm}</h2>
+${packages.map((pkg) => snippet(npmInstall(pkg), text) + (code === usage[pkg] ? '' : snippet(usage[pkg], text))).join('\n')}
+</section>
+${topic.registryItems ? `<section><h2>${text.install}</h2>\n${page.installNote ? `<p>${escape(page.installNote)}</p>\n` : ''}${topic.registryItems.map((item) => snippet(registryCommand(item), text)).join('\n')}</section>` : ''}
+${page.featuredHeading ? related(page.featuredHeading, featuredBrandLinks.map(({ path, title }) => action(`../${path}`, title))) : ''}
+${related(text.more, topics.filter((other) => other !== topic).map((other) => action(`../${other[lang].slug}/`, other[lang].heading)))}
+<footer class="note">${escape(page.note)}</footer>
 ` })
 }
 
 const pages = topics.flatMap((topic) => ['it', 'en'].map((lang) => ({ slug: topic[lang].slug, lang, topic })))
 
 const detailPrefix = '../../'
-const detailLink = (path, text) => `<a href="${detailPrefix}${path}">${escape(text)}</a>`
-const detailNav = (section) => `<nav>${detailLink('', 'icone.dev')}${detailLink(`#${section}`, strings.it.open)}</nav>`
-const download = (path, text) => `<p><a class="cta" href="${detailPrefix}${path}" download>${escape(text)}</a></p>`
+const detailAction = (path, text, options) => action(detailPrefix + path, text, options)
+const detailNav = (section) => detailAction(`#${section}`, 'Catalogo')
+const detailActions = (path, text, section) => actions(
+  detailAction(path, text, { primary: true, download: true }),
+  detailAction(`#${section}`, strings.it.open),
+)
 const shadcnHub = 'icone-shadcn-italia'
 const collectionForBrand = (brand) => {
   if (brand.category === 'Sport') return 'loghi-serie-a-svg'
@@ -418,7 +442,7 @@ const brandPages = featuredBrands.map((brand) => {
   const collection = collectionForBrand(brand)
   const relatedCollections = [...new Set([collection, shadcnHub])].map((slug) => {
     const topic = topics.find((topic) => topic.it.slug === slug)
-    return detailLink(`${slug}/`, topic.it.heading)
+    return detailAction(`${slug}/`, topic.it.heading)
   })
   const relatedBrands = featuredBrands.filter((other) => other !== brand && other.category === category).slice(0, 5)
   const exportName = brand.name.replace(/-([a-z0-9])/g, (_, char) => char.toUpperCase())
@@ -428,26 +452,28 @@ const brandPages = featuredBrands.map((brand) => {
     '@type': 'WebPage',
     mainEntity: { '@type': 'ImageObject', name: page.heading, contentUrl: siteUrl + path, encodingFormat: 'image/svg+xml' },
   }
-  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, data, content: `
-${detailNav('brands')}
-<h1>${escape(page.heading)}</h1>
-<p>Logo vettoriale di ${escape(name)} · categoria ${escape(category)}.</p>
-<figure class="asset logo" role="img" aria-label="${escape(page.heading)}">${svg}</figure>
-${download(path, 'Scarica il logo (SVG)')}
-<p>Colore ufficiale nel catalogo: <code>${escape(hex)}</code>.</p>
-<h2>${strings.it.npm}</h2>
-${snippet(npmInstall('brands'))}
-<h2>React</h2>
-${snippet(react)}
-<h2>HTML, Vue e Svelte</h2>
-${snippet(html)}
-<h2>${strings.it.install}</h2>
-${snippet(registryCommand(`brand-${brand.name}`))}
+  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, navigation: detailNav('brands'), data, content: `
+${hero(page, {
+    label: 'Logo vettoriale',
+    intro: `Logo vettoriale di ${name} · categoria ${category}.`,
+    links: detailActions(path, 'Scarica il logo (SVG)', 'brands'),
+    preview: preview(page.heading, svg, 'logo'),
+  })}
+<p class="brand-color">Colore ufficiale nel catalogo: <span class="swatch" style="--swatch: ${escape(hex)}" aria-hidden="true"></span><code>${escape(hex)}</code></p>
+<section><h2>${strings.it.npm}</h2>
+${snippet(npmInstall('brands'), strings.it)}</section>
+<section><h2>React</h2>
+${snippet(react, strings.it)}</section>
+<section><h2>HTML, Vue e Svelte</h2>
+${snippet(html, strings.it)}</section>
+<section><h2>${strings.it.install}</h2>
+${snippet(registryCommand(`brand-${brand.name}`), strings.it)}</section>
+${related('Raccolte correlate', relatedCollections)}
+${relatedBrands.length ? related(`Altri loghi di ${category}`, relatedBrands.map((other) => detailAction(`brand/${other.name}/`, other.title))) : ''}
+<footer class="note">
 <p><a href="${escape(source)}">Fonte del logo</a>${guidelines ? ` · <a href="${escape(guidelines)}">Linee guida del titolare</a>` : ''}</p>
-<p class="note">${trademark.it} <a href="${repository}/blob/main/packages/brands/NOTICE.md">Condizioni di utilizzo dei loghi</a></p>
-<h2>Raccolte correlate</h2>
-<nav>${relatedCollections.join('')}</nav>
-${relatedBrands.length ? `<h2>Altri loghi di ${escape(category)}</h2>\n<nav>${relatedBrands.map((other) => detailLink(`brand/${other.name}/`, other.title)).join('')}</nav>` : ''}
+<p>${trademark.it} <a href="${repository}/blob/main/packages/brands/NOTICE.md">Condizioni di utilizzo dei loghi</a></p>
+</footer>
 ` }) }
 })
 
@@ -472,25 +498,25 @@ const regionPages = regions.map((region) => {
       license, creditText: attribution,
     },
   }
-  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, data, content: `
-${detailNav('maps')}
-<h1>${escape(page.heading)}</h1>
-<p>Cartina vettoriale con i confini regionali semplificati.</p>
-<figure class="asset" role="img" aria-label="${escape(page.heading)}">${svg}</figure>
-${download(path, 'Scarica la mappa (SVG)')}
-<dl>
-${capital ? `<dt>Capoluogo</dt><dd>${escape(capital.name)}</dd>` : ''}
-<dt>Codice ISTAT</dt><dd>${escape(istatCode)}</dd>
-<dt>ISO 3166-2</dt><dd>${escape(id)}</dd>
-<dt>Macro-area</dt><dd>${escape(area.name)}</dd>
+  return { ...page, render: () => document(page, { lang: 'it', prefix: detailPrefix, navigation: detailNav('maps'), data, content: `
+${hero(page, {
+    label: 'Mappa regionale',
+    intro: 'Cartina vettoriale con i confini regionali semplificati.',
+    links: detailActions(path, 'Scarica la mappa (SVG)', 'maps'),
+    preview: preview(page.heading, svg, 'map'),
+  })}
+<dl class="region-facts">
+${capital ? `<div><dt>Capoluogo</dt><dd>${escape(capital.name)}</dd></div>` : ''}
+<div><dt>Codice ISTAT</dt><dd>${escape(istatCode)}</dd></div>
+<div><dt>ISO 3166-2</dt><dd>${escape(id)}</dd></div>
+<div><dt>Macro-area</dt><dd>${escape(area.name)}</dd></div>
 </dl>
-<h2>${strings.it.npm}</h2>
-${snippet(npmInstall('maps'))}
-<h2>Evidenzia la regione con React</h2>
-${snippet(code)}
-<p class="note">Confini regionali © <a href="https://www.istat.it/">ISTAT</a>, via <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a>. Licenza <a href="${license}">CC BY 4.0</a>. Confini semplificati e riproiettati; mantieni l'attribuzione quando pubblichi la mappa.</p>
-<h2>Esplora altre mappe</h2>
-<nav><a href="../">Mappa di tutte le regioni</a>${otherRegions.map((other) => `<a href="../${other.slug}/">${escape(other.name)}</a>`).join('')}</nav>
+<section><h2>${strings.it.npm}</h2>
+${snippet(npmInstall('maps'), strings.it)}</section>
+<section><h2>Evidenzia la regione con React</h2>
+${snippet(code, strings.it)}</section>
+${related('Esplora altre mappe', [action('../', 'Mappa di tutte le regioni'), ...otherRegions.map((other) => action(`../${other.slug}/`, other.name))])}
+<footer class="note">Confini regionali © <a href="https://www.istat.it/">ISTAT</a>, via <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a>. Licenza <a href="${license}">CC BY 4.0</a>. Confini semplificati e riproiettati; mantieni l'attribuzione quando pubblichi la mappa.</footer>
 ` }) }
 })
 
@@ -596,6 +622,9 @@ ${regions.map((region) => region.slug).join(', ')}
 const indexFile = join(outDir, 'index.html')
 writeFileSync(indexFile, readFileSync(indexFile, 'utf8').replace(/__[A-Z_]+?__/g, (key) => counts[key] ?? key))
 for (const [path, content] of files) write(path, typeof content === 'string' ? `${content}\n` : content)
+const tokens = readFileSync(join(import.meta.dirname, '../apps/showcase/src/tokens.css'), 'utf8')
+write('collection-pages.css', tokens + readFileSync(join(import.meta.dirname, 'collection-pages.css'), 'utf8'))
+write('collection-pages.js', readFileSync(join(import.meta.dirname, 'collection-pages.js'), 'utf8'))
 for (const { slug, lang, topic } of pages) write(`${slug}/index.html`, landing(topic, lang))
 for (const { slug, render } of [...brandPages, ...regionPages]) write(`${slug}/index.html`, render())
 write('robots.txt', robots)

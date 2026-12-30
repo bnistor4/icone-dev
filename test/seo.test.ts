@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+
 import { brands, colored, rasterBrands } from '@icone-dev/brands'
 import { icons } from '@icone-dev/icons'
 import { macroAreas, regions, regionSvg } from '@icone-dev/maps'
@@ -5,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 const root = join(import.meta.dirname, '..')
 const site = 'https://example.test/italia/'
@@ -125,7 +127,7 @@ describe('SEO build output', () => {
     expect(html).toMatch(/<meta name="description" content="[^"]{50,}">/)
     expect(html).toContain(`<link rel="canonical" href="${site}${slug}/">`)
     expect(html).toContain('<meta property="og:site_name" content="icone.dev">')
-    expect(html).toContain('<nav><a href="../">icone.dev</a>')
+    expect(html).toContain('<a class="wordmark" href="../"><img src="../favicon.svg" width="26" height="26" alt="">icone.dev</a>')
     expect(jsonLd(html).isPartOf.name).toBe('icone.dev')
     expect(html).toContain('<link rel="manifest" href="../site.webmanifest">')
     const link = html.match(/href="\.\.\/#(all|brands|maps|icons)\?assets=([^"]+)"/)!
@@ -172,7 +174,7 @@ describe('SEO build output', () => {
       expect(html).toContain('href="../svg/icons/flag.svg"')
       expect(html).toContain('Pantone 17-6153 TCX')
       expect(html).toContain('registry/icon-flag.json')
-      expect(html).toMatch(/<p>[^<]*icon-flag[^<]*24×24[^<]*currentColor[^<]*3:2[^<]*<\/p>\s*<pre><code>npx shadcn/)
+      expect(html).toMatch(/<p>[^<]*icon-flag[^<]*24×24[^<]*currentColor[^<]*3:2[^<]*<\/p>\s*<div class="snippet"><pre><code>npx shadcn/)
     }
   })
 
@@ -259,5 +261,89 @@ describe('SEO build output', () => {
     expect(html).toMatch(/href="\.\.\/[a-z-]+\/">/)
     expect(jsonLd(html).mainEntity.contentUrl).toBe(site + assetPath)
     expect(read(assetPath)).toContain('© ISTAT via openpolis/geojson-italy, CC BY 4.0 (modified)')
+  })
+})
+
+describe('Collection page design and controls', () => {
+  it('shares the showcase tokens and controls across every generated page', () => {
+    const styles = read('collection-pages.css')
+    expect(styles.startsWith(readFileSync(join(root, 'apps/showcase/src/tokens.css'), 'utf8'))).toBe(true)
+    for (const token of ['--tile-bg', '--tile-shadow-hover', '--panel-border', '--font-mono']) {
+      expect(styles).toContain(`var(${token})`)
+    }
+    expect(styles).toContain('scrollbar-gutter: stable')
+
+    for (const path of [...slugs.map((slug) => `${slug}/`), ...detailPaths]) {
+      const page = new DOMParser().parseFromString(read(`${path}index.html`), 'text/html')
+      const prefix = slugs.includes(path.slice(0, -1)) ? '../' : '../../'
+      expect(page.documentElement.dataset.theme).toBe('porcelain')
+      expect(page.querySelector('link[href*="Manrope"][href*="Geist+Mono"]')).not.toBeNull()
+      expect(page.querySelector('link[href$="collection-pages.css"]')?.getAttribute('href')).toBe(`${prefix}collection-pages.css`)
+      expect(page.querySelector('script[src$="collection-pages.js"][defer]')?.getAttribute('src')).toBe(`${prefix}collection-pages.js`)
+      expect(page.querySelector('script')?.textContent).toContain("localStorage.getItem('theme')")
+      expect(page.querySelector('.topbar .theme-switch[role="switch"]')?.getAttribute('aria-label')).toBe(page.documentElement.lang === 'en' ? 'Dark theme' : 'Tema scuro')
+      const snippets = page.querySelectorAll('pre > code')
+      expect(snippets.length).toBeGreaterThan(0)
+      expect(page.querySelectorAll('.snippet button.copy')).toHaveLength(snippets.length)
+      for (const code of snippets) {
+        expect(code.closest('.snippet')?.querySelector('.copy')?.textContent).toBe(page.documentElement.lang === 'en' ? 'Copy' : 'Copia')
+      }
+    }
+  })
+
+  const activate = (slug: string, saved: string | null, snippets = true) => {
+    const page = new DOMParser().parseFromString(read(`${slug}/index.html`), 'text/html')
+    if (saved === null) localStorage.removeItem('theme')
+    else localStorage.setItem('theme', saved)
+    if (!snippets) for (const snippet of page.querySelectorAll('.snippet')) snippet.remove()
+
+    document.body.innerHTML = page.body.innerHTML
+    document.documentElement.dataset.theme = page.documentElement.dataset.theme
+    window.eval(page.querySelector('script')!.textContent!)
+    window.eval(read('collection-pages.js'))
+  }
+
+  it('starts in porcelain when no theme is saved, with or without snippets, and persists switches', () => {
+    activate('icone-shadcn-italia', null, false)
+    const toggle = document.querySelector<HTMLButtonElement>('.theme-switch')!
+    expect(toggle.hidden).toBe(false)
+    expect(document.documentElement.dataset.theme).toBe('porcelain')
+    expect(toggle.getAttribute('aria-checked')).toBe('false')
+    toggle.click()
+    expect(document.documentElement.dataset.theme).toBe('graphite')
+    expect(toggle.getAttribute('aria-checked')).toBe('true')
+    expect(localStorage.getItem('theme')).toBe('graphite')
+    activate('brand/ferrari', localStorage.getItem('theme'))
+    expect(document.documentElement.dataset.theme).toBe('graphite')
+    expect(document.querySelector('.theme-switch')?.getAttribute('aria-checked')).toBe('true')
+  })
+
+  it.each([
+    ['icone-shadcn-italia', 'Copia', true, 'Copiato'],
+    ['shadcn-italian-icons', 'Copy', false, 'Could not copy'],
+  ] as const)('reports clipboard results on %s and restores the button', async (slug, label, success, feedback) => {
+    vi.useFakeTimers()
+    const writeText = success ? vi.fn().mockResolvedValue(undefined) : vi.fn().mockRejectedValue(new Error('denied'))
+    const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+    try {
+      activate(slug, null)
+      const snippet = document.querySelector('.snippet')!
+      const button = snippet.querySelector<HTMLButtonElement>('.copy')!
+      expect(button.hidden).toBe(false)
+      button.click()
+      await Promise.resolve()
+      expect(writeText).toHaveBeenCalledWith(snippet.querySelector('code')!.textContent)
+      expect(button.textContent).toBe(feedback)
+      expect(snippet.querySelector('[role="status"]')?.textContent).toBe(feedback)
+      expect(button.classList.contains(success ? 'copied' : 'failed')).toBe(true)
+      vi.advanceTimersByTime(2000)
+      expect(button.textContent).toBe(label)
+      expect(snippet.querySelector('[role="status"]')?.textContent).toBe('')
+    } finally {
+      if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard)
+      else Reflect.deleteProperty(navigator, 'clipboard')
+      vi.useRealTimers()
+    }
   })
 })
