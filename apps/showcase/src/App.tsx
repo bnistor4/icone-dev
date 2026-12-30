@@ -9,7 +9,7 @@ import { Inspector } from './components/Inspector'
 import { KitsStrip } from './components/KitsStrip'
 import { MapExplorer } from './components/MapExplorer'
 import { RequestModal } from './components/RequestModal'
-import { Sidebar, type QuickLink } from './components/Sidebar'
+import { Sidebar, type CatalogView } from './components/Sidebar'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
@@ -61,6 +61,7 @@ export function App() {
   const [initialAsset] = useState(readSharedAsset)
   const [mapState, setMapState] = useState<MapState>(initialMap ?? blankMap)
   const [painting, setPainting] = useState(initialMap !== null)
+  const [mapReset, setMapReset] = useState(0)
   const [theme, setTheme] = useState(readTheme)
   const [sidebarOpen, setSidebarOpen] = useState(() => !window.matchMedia?.(mobileQuery).matches)
   const [jump, setJump] = useState<{ id: string } | null>(null)
@@ -239,12 +240,39 @@ export function App() {
     setSharedHash('')
     history.replaceState(null, '', `#${next}${nextCollection ? `?assets=${[...nextCollection].join(',')}` : ''}`)
   }
-  const jumpTo = (link: QuickLink) => {
+  const jumpTo = (view: CatalogView) => {
     if (window.matchMedia?.(mobileQuery).matches) setSidebarOpen(false)
     setQuery('')
     setVertical('')
-    select(link, { clearCollection: true })
-    setJump({ id: `${link}-title` })
+    if (view === 'all') setArea(null)
+    select(view, { clearCollection: true })
+    setJump({ id: view === 'all' ? 'results' : `${view}-title` })
+  }
+  const returnHome = () => {
+    setTab('all')
+    setQuery('')
+    setVertical('')
+    setCollection(null)
+    setArea(null)
+    setPainting(false)
+    setMapState(blankMap)
+    setMapReset((previous) => previous + 1)
+    setOpen(null)
+    setRequestName(null)
+    setSelection(new Set())
+    setSharedHash('')
+    setToast(null)
+    setJump(null)
+    setFiltersOpen(false)
+    setSidebarOpen(!window.matchMedia?.(mobileQuery).matches)
+    syncCatalogColor(defaultAppearance.color)
+    setAppearance(defaultAppearance)
+    setBrandColor(true)
+    const url = new URL(location.href)
+    url.searchParams.delete('tab')
+    url.hash = 'all'
+    history.replaceState(null, '', url)
+    window.scrollTo(0, 0)
   }
   const clearCollection = () => {
     setVertical('')
@@ -377,10 +405,10 @@ export function App() {
               <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />
             </svg>
           </button>
-          <a className="logo" href="#top" aria-label="icone.dev" onClick={(event) => {
+          <a className="logo" href="./" aria-label="icone.dev" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
-            window.scrollTo(0, 0)
+            returnHome()
           }}>
             <picture>
               <source media="(max-width: 640px)"
@@ -422,8 +450,8 @@ export function App() {
       <main className="shell" id="top" data-sidebar={sidebarOpen}>
         {sidebarOpen && <button className="sidebar-backdrop" type="button" tabIndex={-1}
           aria-label="Chiudi categorie" onClick={closeSidebar} />}
-        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts}
-          total={scopedMatches.length + (tab === 'all' || tab === 'maps' ? matchingMapCount : 0)}
+        <Sidebar open={sidebarOpen} tab={tab} vertical={vertical} counts={verticalCounts} viewCounts={counts}
+          total={scopedMatches.length + (tab === 'all' ? matchingMapCount : 0)}
           onJump={jumpTo} onSelect={selectVertical} onClose={closeSidebar} />
         <div className="workspace">
           <Hero onOpen={setOpen} />
@@ -516,7 +544,7 @@ export function App() {
               </div> : brandLoading}
             </section>}
             {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
-              <MapExplorer visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
+              <MapExplorer key={mapReset} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
                 onDownloadRegions={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
