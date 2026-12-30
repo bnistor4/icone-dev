@@ -86,6 +86,7 @@ describe('SEO build output', () => {
 
   it('describes packages, counts and categories in llms.txt', () => {
     const llms = read('llms.txt')
+    expect(llms).toMatch(/^# icone\.dev\n/)
     for (const name of ['@icone-dev/icons', '@icone-dev/brands', '@icone-dev/maps']) {
       expect(llms).toContain(`npm install ${name}`)
       expect(llms).toContain(`from '${name}${name.endsWith('/maps') ? '/react' : ''}'`)
@@ -106,7 +107,8 @@ describe('SEO build output', () => {
     expect(html).toContain('<meta property="og:site_name" content="icone.dev"')
     expect(html).toContain('<link rel="manifest" href="./site.webmanifest"')
     expect(jsonLd(html)['@graph'].map((node: { '@type': string }) => node['@type'])).toEqual(['SoftwareApplication', 'Dataset'])
-    const title = 'Italia SVG: loghi, icone e mappe vettoriali italiane open source'
+    expect(jsonLd(html)['@graph'].map((node: { name: string }) => node.name)).toEqual(['icone.dev', 'icone.dev assets'])
+    const title = 'icone.dev: loghi, icone e mappe vettoriali italiane open source'
     const description = `${icons.length} icone MIT, ${brands.length + rasterBrands.length} loghi di brand italiani e mappa SVG delle ${regions.length} regioni con dati ISTAT. Copia SVG, componenti React, registry shadcn e server MCP.`
     expect(html).toContain(`<title>${title}</title>`)
     expect(html).toContain(`<meta name="description" content="${description}"`)
@@ -114,7 +116,7 @@ describe('SEO build output', () => {
       expect(html).toContain(`${channel}:title" content="${title}"`)
       expect(html).toContain(`${channel}:description" content="${description}"`)
     }
-    expect(html).toMatch(/<div id="root">\s*<main>\s*<h1>Loghi, icone e mappe SVG italiane open source<\/h1>/)
+    expect(html).toMatch(/<div id="root">\s*<main>\s*<h1>icone\.dev: loghi, icone e mappe SVG italiane open source<\/h1>/)
   })
 
   it.each(slugs)('%s has metadata, a canonical URL and links into the showcase', (slug) => {
@@ -123,6 +125,8 @@ describe('SEO build output', () => {
     expect(html).toMatch(/<meta name="description" content="[^"]{50,}">/)
     expect(html).toContain(`<link rel="canonical" href="${site}${slug}/">`)
     expect(html).toContain('<meta property="og:site_name" content="icone.dev">')
+    expect(html).toContain('<nav><a href="../">icone.dev</a>')
+    expect(jsonLd(html).isPartOf.name).toBe('icone.dev')
     expect(html).toContain('<link rel="manifest" href="../site.webmanifest">')
     const link = html.match(/href="\.\.\/#(all|brands|maps|icons)\?assets=([^"]+)"/)!
     expect(link).not.toBeNull()
@@ -203,7 +207,7 @@ describe('SEO build output', () => {
     const url = `${site}brand/${slug}/`
     const assetPath = `svg/brands/${slug}.svg`
     const registryItem = `brand-${slug}.json`
-    expect(html).toContain(`<title>Logo ${escape(brand.title)} SVG: download vettoriale, colore e snippet React | Italia SVG</title>`)
+    expect(html).toContain(`<title>Logo ${escape(brand.title)} SVG: download vettoriale, colore e snippet React | icone.dev</title>`)
     expect(html).toContain(`<h1>Logo ${escape(brand.title)} in SVG</h1>`)
     expect(html).toContain(`<link rel="canonical" href="${url}">`)
     expect(html).toContain(`<meta property="og:url" content="${url}">`)
@@ -237,7 +241,7 @@ describe('SEO build output', () => {
     const html = read(`${regionHub}/${slug}/index.html`)
     const url = `${site}${regionHub}/${slug}/`
     const assetPath = `svg/regions/${slug}.svg`
-    expect(html).toContain(`<title>Mappa ${escape(name)} SVG: cartina vettoriale, codice ISTAT e React | Italia SVG</title>`)
+    expect(html).toContain(`<title>Mappa ${escape(name)} SVG: cartina vettoriale, codice ISTAT e React | icone.dev</title>`)
     expect(html).toContain(`<link rel="canonical" href="${url}">`)
     expect(html).toContain(`<meta property="og:url" content="${url}">`)
     expect(html).toContain('<meta name="twitter:title"')

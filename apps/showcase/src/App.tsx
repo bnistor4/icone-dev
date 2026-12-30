@@ -533,7 +533,7 @@ export function App() {
               <div className="section-head">
                 <h2 id="icons-title" tabIndex={-1}>Icone</h2><code>@icone-dev/icons</code><span className="meta">Originali, licenza MIT</span>
                 <button className="button" type="button" aria-label="Scarica ZIP icone"
-                  onClick={() => downloadZip(iconsShown, [], 'italia-svg-icone')}>Scarica ZIP</button>
+                  onClick={() => downloadZip(iconsShown, [], 'icone.dev-icone')}>Scarica ZIP</button>
               </div>
               <AssetGrid effects={effects} assets={iconsShown} getAppearance={getAppearance} featured={featured}
                 selection={selection} onToggleSelection={toggleSelection}
@@ -543,7 +543,7 @@ export function App() {
               <div className="section-head">
                 <h2 id="brands-title" tabIndex={-1}>Brand</h2><code>@icone-dev/brands</code>
                 <button className="button" type="button" aria-label="Scarica ZIP brand" disabled={!brandCatalog}
-                  onClick={() => downloadZip(brandsShown, [], 'italia-svg-brand')}>Scarica ZIP</button>
+                  onClick={() => downloadZip(brandsShown, [], 'icone.dev-brand')}>Scarica ZIP</button>
               </div>
               <p className="notice catalog-notice">
                 I loghi sono marchi dei rispettivi titolari, non coperti dalla licenza MIT. Nessuna affiliazione o
@@ -557,7 +557,7 @@ export function App() {
             </section>}
             {mapSection && <section aria-labelledby="maps-title" hidden={!showMaps}>
               <MapExplorer key={mapReset} visibleRegions={visibleRegions} matchingProvinces={visibleProvinces} matchingIslands={visibleIslands}
-                onDownloadRegions={() => downloadZip([], visibleRegions, 'italia-svg-mappe')}
+                onDownloadRegions={() => downloadZip([], visibleRegions, 'icone.dev-mappe')}
                 area={area} onAreaChange={setArea}
                 onClearSearch={() => { setQuery(''); focusSearch() }}
                 onClearCollection={collection ? clearCollection : undefined}
@@ -567,7 +567,7 @@ export function App() {
             </section>}
           </div>
           <footer className="site-footer">
-            <div><strong>Italia SVG</strong><span>Icone, brand e mappe italiane.</span></div>
+            <div><strong>icone.dev</strong><span>Icone, brand e mappe italiane.</span></div>
             <div>
               <a href="./loghi-banche-italiane/">Loghi banche</a>
               <a href="./mappa-italia-regioni-svg/">Mappa regioni</a>
@@ -589,7 +589,7 @@ export function App() {
           <span className="count" aria-live="polite">{selection.size === 1 ? '1 selezionato' : `${selection.size} selezionati`}</span>
           <button className="button primary" type="button" onClick={() => downloadZip(
             [...iconAssets, ...brands].filter((asset) => selection.has(assetKey(asset))),
-            regions.filter((region) => selection.has(regionKey(region))), 'italia-svg-selezione',
+            regions.filter((region) => selection.has(regionKey(region))), 'icone.dev-selezione',
           )}>Scarica ZIP ({selection.size})</button>
           <button className="button" type="button" onClick={() => setSelection(new Set())}>Deseleziona</button>
         </aside>

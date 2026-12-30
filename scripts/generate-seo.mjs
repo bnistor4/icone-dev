@@ -113,7 +113,7 @@ const topics = [
     code: usage.brands,
     it: {
       slug: 'loghi-banche-italiane',
-      title: 'Loghi banche italiane in SVG — download gratuito | Italia SVG',
+      title: 'Loghi banche italiane in SVG — download gratuito | icone.dev',
       description: `Loghi SVG di ${banks.length} banche italiane (Intesa Sanpaolo, UniCredit, BPER e altre) e dei principali marchi di pagamento. File vettoriali 24×24 per sviluppatori.`,
       heading: 'Loghi delle banche italiane in SVG',
       intro: `${banks.length} loghi di banche italiane e ${payments.length} marchi di pagamento, vettoriali e monocolore nel colore ufficiale, pronti per web app, checkout e fintech.`,
@@ -122,7 +122,7 @@ const topics = [
     },
     en: {
       slug: 'italian-bank-logos-svg',
-      title: 'Italian bank logos in SVG — free download | Italia SVG',
+      title: 'Italian bank logos in SVG — free download | icone.dev',
       description: `SVG logos of ${banks.length} Italian banks (Intesa Sanpaolo, UniCredit, BPER and more) and of the main payment brands. 24×24 vector files for developers.`,
       heading: 'Italian bank logos in SVG',
       intro: `${banks.length} Italian bank logos and ${payments.length} payment brands as single-colour vectors in their official colour, ready for web apps, checkouts and fintech.`,
@@ -136,7 +136,7 @@ const topics = [
     map: italySvg(),
     it: {
       slug: regionHub,
-      title: "Mappa dell'Italia in SVG con le 20 regioni | Italia SVG",
+      title: "Mappa dell'Italia in SVG con le 20 regioni | icone.dev",
       description: "Mappa SVG dell'Italia divisa in 20 regioni, con codici ISO 3166-2 e ISTAT e componente React interattivo. Confini ISTAT, CC BY 4.0.",
       heading: "Mappa SVG dell'Italia con le regioni",
       intro: `La cartina d'Italia vettoriale con ${regions.length} regioni e ${macroAreas.length} ripartizioni geografiche. Scarica la mappa intera o la singola regione, oppure usa il componente React.`,
@@ -146,7 +146,7 @@ const topics = [
     },
     en: {
       slug: 'italy-regions-svg-map',
-      title: 'Italy SVG map with all 20 regions | Italia SVG',
+      title: 'Italy SVG map with all 20 regions | icone.dev',
       description: 'SVG map of Italy split into its 20 regions, with ISO 3166-2 and ISTAT codes and an interactive React component. ISTAT boundaries, CC BY 4.0.',
       heading: 'SVG map of Italy by region',
       intro: `A vector map of Italy with ${regions.length} regions and ${macroAreas.length} geographical divisions. Download the whole map or a single region, or use the React component.`,
@@ -160,7 +160,7 @@ const topics = [
     code: usage.icons,
     it: {
       slug: 'icone-pagopa-spid',
-      title: 'Icone PagoPA, SPID, CIE e PA in SVG | Italia SVG',
+      title: 'Icone PagoPA, SPID, CIE e PA in SVG | icone.dev',
       description: 'Icone SVG per pagoPA, accesso SPID, CIE, F24, PEC e firma digitale, più i loghi di enti pubblici italiani. Per portali e servizi della PA.',
       heading: 'Icone PagoPA, SPID, CIE e Pubblica Amministrazione',
       intro: `${paIcons.length} icone originali per servizi pubblici e fintech (currentColor, licenza MIT) e ${paBrands.length} loghi di enti e identità digitale.`,
@@ -169,7 +169,7 @@ const topics = [
     },
     en: {
       slug: 'pagopa-spid-icons',
-      title: 'PagoPA, SPID, CIE and Italian PA icons in SVG | Italia SVG',
+      title: 'PagoPA, SPID, CIE and Italian PA icons in SVG | icone.dev',
       description: 'SVG icons for pagoPA, SPID login, the Italian electronic ID card, F24, PEC and digital signature, plus logos of Italian public bodies.',
       heading: 'PagoPA, SPID, CIE and public administration icons',
       intro: `${paIcons.length} original icons for public services and fintech (currentColor, MIT) and ${paBrands.length} logos of public bodies and digital identity.`,
@@ -183,7 +183,7 @@ const topics = [
     preview: { svg: flagSvg, path: flagPath },
     it: {
       slug: 'bandiera-italia-svg',
-      title: 'Bandiera Italia SVG gratis: download vettoriale e colori ufficiali',
+      title: 'Bandiera italiana in SVG gratis: download vettoriale e colori ufficiali',
       description: 'Scarica la bandiera italiana in SVG pulito e leggero. Colori ufficiali, varianti pronte per il web, snippet React e installazione via shadcn.',
       heading: 'Bandiera Italia in SVG',
       intro: 'Scarica il tricolore nel formato rettangolare 3:2, con tre bande verticali di pari larghezza. Per le interfacce trovi anche icone vettoriali monocromatiche.',
@@ -259,20 +259,20 @@ const topics = [
     registryItems: ['icon-moka', 'brand-ferrari'],
     it: {
       slug: 'icone-shadcn-italia',
-      title: 'Icone italiane e loghi SVG per shadcn | Italia SVG',
-      description: 'Aggiungi icone e loghi italiani come componenti React con il registry shadcn di Italia SVG. Anteprime SVG e comandi pronti da copiare.',
+      title: 'Icone italiane e loghi SVG per shadcn | icone.dev',
+      description: 'Aggiungi icone e loghi italiani come componenti React con il registry shadcn di icone.dev. Anteprime SVG e comandi pronti da copiare.',
       heading: 'Icone italiane e loghi SVG per shadcn',
-      intro: 'Installa solo i componenti che ti servono: shadcn copia il sorgente React nel progetto, senza installare i pacchetti Italia SVG da npm.',
+      intro: 'Installa solo i componenti che ti servono: shadcn copia il sorgente React nel progetto, senza installare i pacchetti npm.',
       sections: [['Icone originali', registryIcons], ['Loghi italiani', registryBrands]],
       featuredHeading: 'Brand in evidenza',
       note: `Le icone originali sono MIT. ${trademark.it}`,
     },
     en: {
       slug: 'shadcn-italian-icons',
-      title: 'Italian SVG Icons and Logos for shadcn | Italia SVG',
-      description: 'Add Italian icons and logos as React components with the Italia SVG shadcn registry. Browse SVG previews and copy the install commands.',
+      title: 'Italian SVG Icons and Logos for shadcn | icone.dev',
+      description: 'Add Italian icons and logos as React components with the icone.dev shadcn registry. Browse SVG previews and copy the install commands.',
       heading: 'Italian SVG icons and logos for shadcn',
-      intro: 'Install only the components you need: shadcn copies the React source into your project without installing the Italia SVG packages from npm.',
+      intro: 'Install only the components you need: shadcn copies the React source into your project without installing the npm packages.',
       sections: [['Original icons', registryIcons], ['Italian logos', registryBrands]],
       featuredHeading: 'Featured brands',
       note: `Original icons are MIT. ${trademark.en}`,
@@ -332,7 +332,7 @@ ${jsonLd({
     description: page.description,
     url,
     inLanguage: lang,
-    isPartOf: { '@type': 'WebSite', name: 'Italia SVG', url: siteUrl },
+    isPartOf: { '@type': 'WebSite', name: 'icone.dev', url: siteUrl },
     ...data,
   })}
 <style>${style}</style>
@@ -366,7 +366,7 @@ const landing = (topic, lang) => {
   }
   const code = page.code ?? topic.code
   return document(page, { lang, prefix: '../', alternate, data, content: `
-<nav><a href="../">Italia SVG</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
+<nav><a href="../">icone.dev</a><a href="../${topic[text.other].slug}/" hreflang="${text.other}" lang="${text.other}">${text.switch}</a></nav>
 <h1>${escape(page.heading)}</h1>
 <p>${escape(page.intro)}</p>
 <p><a class="cta" href="../#${topic.hash}?assets=${assetKeys}">${text.open}</a></p>
@@ -388,7 +388,7 @@ const pages = topics.flatMap((topic) => ['it', 'en'].map((lang) => ({ slug: topi
 
 const detailPrefix = '../../'
 const detailLink = (path, text) => `<a href="${detailPrefix}${path}">${escape(text)}</a>`
-const detailNav = (section) => `<nav>${detailLink('', 'Italia SVG')}${detailLink(`#${section}`, strings.it.open)}</nav>`
+const detailNav = (section) => `<nav>${detailLink('', 'icone.dev')}${detailLink(`#${section}`, strings.it.open)}</nav>`
 const download = (path, text) => `<p><a class="cta" href="${detailPrefix}${path}" download>${escape(text)}</a></p>`
 const shadcnHub = 'icone-shadcn-italia'
 const collectionForBrand = (brand) => {
@@ -406,7 +406,7 @@ const brandPages = featuredBrands.map((brand) => {
   const page = {
     slug,
     heading: `Logo ${name} in SVG`,
-    title: `Logo ${name} SVG: download vettoriale, colore e snippet React | Italia SVG`,
+    title: `Logo ${name} SVG: download vettoriale, colore e snippet React | icone.dev`,
     description: `Scarica il logo ${name} in SVG ottimizzato. Include codice colore ufficiale, snippet React/Vue/Svelte, comando shadcn${guidelines ? ' e link alle linee guida del brand' : ''}.`,
   }
   const collection = collectionForBrand(brand)
@@ -452,7 +452,7 @@ const regionPages = regions.map((region) => {
   const page = {
     slug: detail.slice(0, -1),
     heading: `Mappa SVG della regione ${name}`,
-    title: `Mappa ${name} SVG: cartina vettoriale, codice ISTAT e React | Italia SVG`,
+    title: `Mappa ${name} SVG: cartina vettoriale, codice ISTAT e React | icone.dev`,
     description: `Scarica la mappa SVG della regione ${name} (${capital ? `capoluogo ${capital.name}, ` : ''}ISO ${id}, ISTAT ${istatCode}). Confini semplificati CC BY 4.0 e componente ItalyMap.`,
   }
   const relatedRegions = regions.filter((other) => other !== region && other.macroArea === macroArea)
@@ -522,7 +522,7 @@ const categories = (list) => {
     .join('\n')
 }
 
-const llms = `# Italia SVG
+const llms = `# icone.dev
 
 > Italian-themed graphics for developers: ${assetCount} assets (${icons.length} icons, ${brandCount} brand logos, ${regions.length} regions). Loghi, icone e mappe italiane.
 
