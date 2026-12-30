@@ -320,18 +320,6 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   margin-bottom: var(--space-3);
 }
-.map-modes {
-  display: flex; flex-wrap: wrap; gap: var(--space-1);
-  border-bottom: 1px solid var(--line);
-}
-.map-modes .button {
-  min-height: 40px; border: 0; border-bottom: 2px solid transparent;
-  border-radius: var(--radius-control) var(--radius-control) 0 0; background: transparent;
-  text-align: center; white-space: normal;
-}
-.map-modes .button:hover { background: var(--hover-fill); }
-.map-modes .button[aria-pressed='true'] { border-bottom-color: var(--accent); background: var(--surface-2); }
-.map-granularity { display: grid; gap: var(--space-1); }
 .map-segment, .map-pills { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .map-segment {
   width: fit-content; max-width: 100%; padding: 3px; flex-wrap: nowrap;
@@ -347,11 +335,13 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .map-caption { color: var(--ink-2); font: 600 var(--text-xs)/1.5 var(--font-mono); }
 .map-toolbar .map-segment { min-width: 0; gap: 2px; padding: 2px; }
 .map-toolbar .button { min-height: 30px; padding: 3px var(--space-2); line-height: 1.25; white-space: normal; }
+.map-toolbar .map-segment > .button { block-size: 30px; white-space: nowrap; }
+.map-toolbar .map-levels { background: var(--surface-2); }
 .map-toolbar .map-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .map-canvas, .panel { padding: var(--space-4); }
 .map-canvas { border-inline-end: 1px solid var(--line); }
 .map-side { min-width: 0; }
-.national-map .map-canvas { background-color: var(--surface-inset); }
+.national-map .map-canvas { padding: var(--space-2); background-color: var(--surface-inset); }
 .national-map .map-side { background-color: var(--surface); }
 .national-map .map-side > .notice { overflow-wrap: anywhere; }
 .map-stage {
@@ -818,10 +808,10 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   }
   .map-toolbar .map-modes > .button:last-child { flex-grow: 1; }
   .map-toolbar :is(.map-modes, .map-pills) > .button:focus-visible { outline-offset: -3px; }
-  .map-toolbar .map-granularity { width: 100%; }
   :is(.map-segment, .map-pills, .map-details, .map-navigation, .territory-list) .button, .region-list button { min-height: 40px; }
+  .map-toolbar .map-segment > .button { block-size: 40px; }
   .map-toolbar .map-pills .button { min-height: 36px; }
-  .map-stage { height: clamp(275px, 48dvh, 460px); }
+  .map-stage { height: auto; aspect-ratio: 600 / 780; max-height: 62dvh; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .request-head, .request-content { padding: 14px; }
   .request-dialog .button, .request-form :is(input, textarea), .select-trigger, .select-options li { min-height: 44px; }

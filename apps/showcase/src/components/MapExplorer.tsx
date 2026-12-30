@@ -15,11 +15,13 @@ import { fullItaly, levels } from './territoryData'
 
 const palette = ['#1F4BFF', '#E8382C', '#FF8F2B', '#F9CE54', '#19966D', '#00A1BB', '#854FCE', '#334155']
 const noColorPreview = () => {}
+const mapTitles = { regions: 'Mappa delle regioni', provinces: 'Mappa delle province', municipalities: 'Mappa dei comuni' }
 
 interface Props {
   visibleRegions: readonly Region[]
   matchingProvinces: readonly ProvinceMetadata[]
   matchingIslands: readonly IslandMetadata[]
+  onDownloadRegions: () => void
   area: MacroArea | null
   onAreaChange: (area: MacroArea | null) => void
   onClearSearch: () => void
@@ -34,7 +36,7 @@ interface Props {
   onFeedback: (message: string) => void
 }
 
-export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
+export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands, onDownloadRegions, area, onAreaChange, onClearSearch, onClearCollection, query, selection, onToggleSelection, painting, state, onPaintingChange, onStateChange, onFeedback }: Props) {
   const [variant, setVariant] = useState<MapVariant>('detailed')
   const [hovered, setHovered] = useState<Region | null>(null)
   const [browsingIslands, setBrowsingIslands] = useState(false)
@@ -46,6 +48,7 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
   const { view, visit } = history
   const islandMode = browsingIslands && !onClearCollection && !painting
   const exploring = !painting && !islandMode
+  const title = painting ? 'Colora la tua mappa d’Italia' : islandMode ? 'Mappa delle isole e degli arcipelaghi' : mapTitles[view.level]
   const searching = !!query.trim()
 
   const chooseMode = (next: boolean) => {
@@ -109,22 +112,26 @@ export function MapExplorer({ visibleRegions, matchingProvinces, matchingIslands
 
   return (
     <>
+      <div className="section-head">
+        <h2 id="maps-title" tabIndex={-1}>{title}</h2><code>@italia-svg/maps</code><span className="meta">Componente React interattivo</span>
+        {exploring && view.level === 'regions' && (
+          <button className="button" type="button" aria-label={`Scarica ZIP mappe (${visibleRegions.length})`}
+            disabled={visibleRegions.length === 0} onClick={onDownloadRegions}>Scarica ZIP ({visibleRegions.length})</button>
+        )}
+      </div>
       <div className="map-toolbar">
-        <div className="map-modes" role="group" aria-label="Modalità mappa">
+        <div className="map-segment map-modes" role="group" aria-label="Modalità mappa">
           <button className="button" type="button" aria-pressed={!painting && !islandMode} onClick={() => chooseMode(false)}>Esplora</button>
           {!onClearCollection && <button className="button" type="button" aria-pressed={islandMode}
             onClick={() => chooseIsland(islandSlug)}>Isole e arcipelaghi</button>}
           <button className="button" type="button" aria-pressed={painting} onClick={() => chooseMode(true)}>Colora la tua mappa d’Italia</button>
         </div>
         {exploring && (
-          <div className="map-granularity">
-            <span className="map-caption">Livello territoriale</span>
-            <div className="map-segment map-levels" role="group" aria-label="Livello territoriale">
-              {levels.map(([level, label]) => (
-                <button key={level} className="button" type="button" aria-pressed={view.level === level}
-                  onClick={() => { if (level !== view.level) visit({ level, selected: null, viewport: fullItaly }) }}>{label}</button>
-              ))}
-            </div>
+          <div className="map-segment map-levels" role="group" aria-label="Livello territoriale">
+            {levels.map(([level, label]) => (
+              <button key={level} className="button" type="button" aria-pressed={view.level === level}
+                onClick={() => { if (level !== view.level) visit({ level, selected: null, viewport: fullItaly }) }}>{label}</button>
+            ))}
           </div>
         )}
         {exploring && view.level === 'regions' && (
