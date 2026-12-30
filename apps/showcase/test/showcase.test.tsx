@@ -80,6 +80,17 @@ describe('Painted map posters', () => {
     expect(doc.querySelector('text')?.children).toHaveLength(1)
     expect(doc.querySelector('text')?.textContent).toBe('La mia mappa d’Italia')
   })
+
+  it('expands the poster to preserve all four lines of a wide 80-character title', () => {
+    const title = [...['地', '図', '旅'].map((word) => word.repeat(19)), '島'.repeat(20)].join(' ')
+    const { svg, height } = paintPoster({ ...blankMap, title })
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
+    const lines = Array.from(doc.querySelectorAll('text > tspan'))
+    expect(lines).toHaveLength(4)
+    expect(lines.map((line) => line.textContent).join(' ')).toBe(title)
+    expect(Number(doc.querySelector('g > svg')?.getAttribute('y'))).toBeGreaterThan(Number(lines[3].getAttribute('y')))
+    expect(height).toBeGreaterThan(paintPoster(blankMap).height)
+  })
 })
 
 describe('National map gestures', () => {
