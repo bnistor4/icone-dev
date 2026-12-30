@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { brands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
-import { getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
+import { getRegion, italySvg, macroAreaSvg, regions, regionSvg } from '@italia-svg/maps'
 import * as municipalityMaps from '@italia-svg/maps/municipalities'
 import * as provinceMaps from '@italia-svg/maps/provinces'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -686,6 +686,80 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: 'Colora la tua mappa d’Italia' }))
     expect(screen.queryByRole('group', { name: 'Province: Sardegna' })).toBeNull()
     expect(screen.getByRole('group', { name: 'Mappa delle regioni italiane' })).toBeDefined()
+  })
+
+  it('switches territorial levels and keeps the region and province context', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const levels = within(screen.getByRole('group', { name: 'Livello territoriale' }))
+    const regionLevel = levels.getByRole('button', { name: 'Regioni', pressed: true })
+    const provinceLevel = levels.getByRole('button', { name: 'Province' })
+    const municipalityLevel = levels.getByRole('button', { name: 'Comuni' })
+    await u.click(provinceLevel)
+    expect(await screen.findByRole('group', { name: `Province: ${regions[0].name}` })).toBeDefined()
+    expect(provinceLevel.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.queryByRole('group', { name: 'Macro-area ISTAT' })).toBeNull()
+
+    const regionPicker = screen.getByRole('button', { name: `Regione ${regions[0].name}` })
+    await u.click(regionPicker)
+    await u.click(within(screen.getByRole('listbox', { name: 'Regione' })).getByRole('option', { name: 'Lazio' }))
+    expect(await screen.findByRole('group', { name: 'Province: Lazio' })).toBeDefined()
+    expect(document.activeElement).toBe(regionPicker)
+
+    await u.click(regionLevel)
+    expect(screen.getByRole('group', { name: 'Macro-area ISTAT' })).toBeDefined()
+    expect(within(screen.getByRole('list', { name: 'Regioni italiane' })).getByRole('button', { name: 'Lazio', pressed: true })).toBeDefined()
+    await u.click(municipalityLevel)
+    const lazio = await provinceMaps.loadProvinces('12')
+    const [first] = lazio!.provinces
+    expect(await screen.findByRole('group', { name: `Comuni: ${first.name}` })).toBeDefined()
+    expect(municipalityLevel.getAttribute('aria-pressed')).toBe('true')
+    expect(document.activeElement).toBe(municipalityLevel)
+
+    const provincePicker = screen.getByRole('button', { name: `Provincia ${first.name}` })
+    await u.click(provincePicker)
+    await u.click(within(screen.getByRole('listbox', { name: 'Provincia' })).getByRole('option', { name: 'Roma' }))
+    expect(await screen.findByRole('group', { name: 'Comuni: Roma' })).toBeDefined()
+    expect(document.activeElement).toBe(provincePicker)
+    await u.click(provinceLevel)
+    expect(within(screen.getByRole('group', { name: 'Province: Lazio' })).getByRole('button', { name: 'Roma', pressed: true })).toBeDefined()
+    await u.click(municipalityLevel)
+    expect(await screen.findByRole('group', { name: 'Comuni: Roma' })).toBeDefined()
+
+    await u.click(screen.getByRole('button', { name: 'Regione Lazio' }))
+    await u.click(within(screen.getByRole('listbox', { name: 'Regione' })).getByRole('option', { name: 'Lombardia' }))
+    const lombardia = await provinceMaps.loadProvinces('03')
+    const defaultProvince = lombardia!.provinces[0].name
+    expect(await screen.findByRole('group', { name: `Comuni: ${defaultProvince}` })).toBeDefined()
+    expect(screen.getByRole('button', { name: `Provincia ${defaultProvince}` })).toBeDefined()
+    expect(screen.queryByRole('group', { name: 'Comuni: Roma' })).toBeNull()
+  })
+
+  it('keeps the region picker usable when no provinces are available for Comuni', async () => {
+    vi.spyOn(provinceMaps, 'loadProvinces').mockResolvedValueOnce({ regionCode: regions[0].istatCode, viewBox: '0 0 100 100', provinces: [] })
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(within(screen.getByRole('group', { name: 'Livello territoriale' })).getByRole('button', { name: 'Comuni' }))
+    expect(await screen.findByText('Nessuna provincia disponibile')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Provincia' })).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: `Regione ${regions[0].name}` })).toHaveProperty('disabled', false)
+    expect(screen.queryByRole('group', { name: /^Comuni:/ })).toBeNull()
+  })
+
+  it('retries loading provinces when jumping straight to Comuni', async () => {
+    const region = regions[0]
+    const data = await provinceMaps.loadProvinces(region.istatCode)
+    const load = vi.spyOn(provinceMaps, 'loadProvinces').mockRejectedValueOnce(new Error('Unavailable'))
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    fireEvent.click(within(screen.getByRole('group', { name: 'Livello territoriale' })).getByRole('button', { name: 'Comuni' }))
+    const retry = await screen.findByRole('button', { name: 'Riprova' })
+    expect(screen.getByText('Impossibile caricare le province')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Provincia' })).toHaveProperty('disabled', true)
+    fireEvent.click(retry)
+    expect(await screen.findByRole('group', { name: `Comuni: ${data!.provinces[0].name}` })).toBeDefined()
+    expect(load.mock.calls).toEqual([[region.istatCode], [region.istatCode]])
   })
 
   it('keeps the map canvas sized while province geometry loads', async () => {

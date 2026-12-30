@@ -7,6 +7,7 @@ interface Props<P> {
   backLabel: string
   loadingLabel: string
   viewBox: string
+  showHeader?: boolean
 }
 
 interface State<P> {
@@ -28,15 +29,15 @@ export class ExplorerErrorBoundary<P extends { onBack: () => void }> extends Com
 
   render() {
     const { Explorer, failed } = this.state
-    const { explorerProps, title, backLabel, loadingLabel, viewBox, load } = this.props
+    const { explorerProps, title, backLabel, loadingLabel, viewBox, load, showHeader = true } = this.props
     const fallback = (
       <>
-        <div className="map-province-head">
+        {showHeader && <div className="map-province-head">
           <button className="button" type="button" onClick={explorerProps.onBack}>
             <span aria-hidden="true">←</span> {backLabel}
           </button>
           <h3>{title}</h3>
-        </div>
+        </div>}
         <div className="map-layout">
           <div className="map-canvas dots">
             <p className="map-label" role={failed ? 'alert' : 'status'}>
