@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1" y="4" width="8" height="16" rx="2" fill="#009246"/><rect x="8" y="4" width="8" height="16" fill="#f4f5f0"/><rect x="15" y="4" width="8" height="16" rx="2" fill="#ce2b37"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    .t { fill: #1B1B1C; } .d { fill: #1650E0; }
+    @media (prefers-color-scheme: dark) { .t { fill: #F4F4FA; } .d { fill: #5B93FF; } }
+  </style>
+<path d="M 6.300 2 L 13.319 2 Q 14.019 2 13.581 2.546 A 5.650 5.650 0 0 0 21.454 10.419 Q 22 9.981 22 10.681 L 22 17.700 C 22 20.366 20.366 22 17.700 22 L 6.300 22 C 3.634 22 2 20.366 2 17.700 L 2 6.300 C 2 3.634 3.634 2 6.300 2 Z" class="t"/>
+  <circle cx="18.20" cy="5.80" r="2.95" class="d"/>
+</svg>

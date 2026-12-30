@@ -1113,7 +1113,7 @@ describe('showcase', () => {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     try {
       render(<App />)
-      await user().click(screen.getByRole('link', { name: 'Italia SVG' }))
+      await user().click(screen.getByRole('link', { name: 'icone.dev' }))
       expect(scroll).toHaveBeenCalledWith(0, 0)
       expect(location.hash).toBe('#icons')
       expect(screen.getByRole('button', { name: /^Icone /, current: 'page' })).toBeDefined()
@@ -1132,7 +1132,7 @@ describe('showcase', () => {
     try {
       render(<App />)
       window.addEventListener('click', record)
-      const logo = screen.getByRole('link', { name: 'Italia SVG' })
+      const logo = screen.getByRole('link', { name: 'icone.dev' })
       for (const options of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
         fireEvent.click(logo, options)
       }
@@ -1357,6 +1357,17 @@ describe('showcase', () => {
   ])('migrates the %s theme to %s and remembers live changes', async (legacy, theme) => {
     localStorage.setItem('theme', legacy)
     render(<App />)
+    const logo = screen.getByRole('link', { name: 'icone.dev' })
+    const expectBrandTheme = (theme: string) => {
+      const dark = theme === 'graphite'
+      expect(logo.querySelector('img')?.getAttribute('src')).toBe(
+        `./brand/icone-dev-lockup-orizzontale-${dark ? 'dark' : 'colore'}.svg`,
+      )
+      expect(logo.querySelector('source')?.getAttribute('srcset')).toBe(
+        `./brand/icone-dev-simbolo-colore${dark ? '-dark' : ''}.svg`,
+      )
+    }
+    expectBrandTheme(theme)
     expect(document.documentElement.dataset.theme).toBe(theme)
     expect(localStorage.getItem('theme')).toBe(theme)
     const u = user()
@@ -1365,9 +1376,11 @@ describe('showcase', () => {
     await u.click(dark)
     expect(dark.getAttribute('aria-checked')).toBe('true')
     expect(localStorage.getItem('theme')).toBe('graphite')
+    expectBrandTheme('graphite')
     await u.click(dark)
     expect(dark.getAttribute('aria-checked')).toBe('false')
     expect(localStorage.getItem('theme')).toBe('porcelain')
+    expectBrandTheme('porcelain')
   })
 
   it('keeps themes and URL-backed effects usable if storage is blocked', async () => {
@@ -1379,6 +1392,8 @@ describe('showcase', () => {
       history.replaceState(null, '', '?fx=md#icons')
       render(<App />)
       expect(document.documentElement.dataset.theme).toBe('porcelain')
+      expect(screen.getByRole('link', { name: 'icone.dev' }).querySelector('img')?.getAttribute('src'))
+        .toBe('./brand/icone-dev-lockup-orizzontale-colore.svg')
       await u.click(screen.getByRole('switch', { name: 'Tema scuro' }))
       expect(document.documentElement.dataset.theme).toBe('graphite')
       await u.click(screen.getByText('Effetti', { selector: 'summary' }))

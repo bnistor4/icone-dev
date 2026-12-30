@@ -356,11 +356,19 @@ export function App() {
               <rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />
             </svg>
           </button>
-          <a className="logo" href="#top" aria-label="Italia SVG" onClick={(event) => {
+          <a className="logo" href="#top" aria-label="icone.dev" onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
             event.preventDefault()
             window.scrollTo(0, 0)
-          }}><img src="./favicon.svg" alt="" width="28" height="28" /><span>Italia SVG</span></a>
+          }}>
+            <picture>
+              <source media="(max-width: 640px)"
+                srcSet={theme === 'graphite' ? './brand/icone-dev-simbolo-colore-dark.svg' : './brand/icone-dev-simbolo-colore.svg'}
+                width="24" height="24" />
+              <img src={theme === 'graphite' ? './brand/icone-dev-lockup-orizzontale-dark.svg' : './brand/icone-dev-lockup-orizzontale-colore.svg'}
+                alt="" width="144" height="30" />
+            </picture>
+          </a>
           <nav className="header-nav" aria-label="Collegamenti">
             <a href="#catalog" onClick={(event) => {
               event.preventDefault()
