@@ -324,6 +324,9 @@ describe('verticals', () => {
       ['calza-befana', 'Media & Cultura'], ['pioggia', 'Territorio'],
       ['pagamento-contactless', 'Pagamenti & PA'],
       ['capsula', 'Sanità'], ['municipio', 'Pagamenti & PA'], ['autobus-urbano', 'Trasporti'],
+      ['contatore-luce', 'Territorio'], ['fascicolo-sanitario', 'Sanità'],
+      ['casco-sicurezza', 'Pagamenti & PA'], ['sedia-a-rotelle', 'Pagamenti & PA'],
+      ['ritardo-trasporto', 'Trasporti'], ['biblioteca', 'Media & Cultura'],
     ]) {
       expect(assetVertical(assets.find((asset) => asset.name === name)!)).toBe(vertical)
     }
