@@ -1573,6 +1573,19 @@ describe('showcase', () => {
     expect(within(screen.getByRole('region', { name: 'Isola selezionata' })).getByRole('heading', { name: 'Capri' })).toBeDefined()
   })
 
+  it('clears the macro-area when entering the island browser', () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const areas = within(screen.getByRole('group', { name: 'Macro-area ISTAT' }))
+    fireEvent.click(areas.getByRole('button', { name: 'Nord-Ovest' }))
+    expect(areas.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Isole e arcipelaghi' }))
+    const islands = within(screen.getByRole('list', { name: 'Isole e arcipelaghi italiani' }))
+    expect(islands.getAllByRole('button')).toHaveLength(17)
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora' }))
+    expect(screen.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
+  })
+
   it('browses all islands, searches names and aliases, and exports the selected variant', async () => {
     history.replaceState(null, '', '#maps')
     const u = user()

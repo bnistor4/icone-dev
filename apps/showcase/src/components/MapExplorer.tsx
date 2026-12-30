@@ -92,11 +92,12 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
     if (painting && regionCode && area && !area.regionCodes.includes(regionCode)) onAreaChange(null)
     onPaintingChange(false)
   }
-  const chooseIsland = (slug: string | null, regionCode?: string) => {
+  const chooseIsland = (slug: string | null) => {
     setProvinceView(null)
     setBrowsingIslands(true)
     setIslandSlug(slug)
-    inspectMap(regionCode)
+    if (area) onAreaChange(null)
+    onPaintingChange(false)
   }
 
   const options = variant === 'small' ? { variant } : undefined
@@ -204,8 +205,8 @@ export function MapExplorer({ matching, visibleRegions, matchingProvinces, match
             <>
               <h3>Isole e arcipelaghi</h3>
               <ul className="region-list" aria-label="Isole e arcipelaghi trovati">
-                {matchingIslands.map(({ id, slug, name, regionCode }) => (
-                  <li key={id}><button type="button" onClick={() => chooseIsland(slug, regionCode)}>{name}</button></li>
+                {matchingIslands.map(({ id, slug, name }) => (
+                  <li key={id}><button type="button" onClick={() => chooseIsland(slug)}>{name}</button></li>
                 ))}
               </ul>
             </>
