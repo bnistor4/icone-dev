@@ -8,7 +8,7 @@ export interface Feedback {
 const burst = [[-90, -34], [-60, -48], [-20, -54], [24, -54], [60, -47], [94, -34], [-106, -15], [104, -12]]
 
 export function Toast({ feedback }: { feedback: Feedback | null }) {
-  const copied = feedback?.message === 'Copiato negli appunti'
+  const copied = feedback?.message.startsWith('Copiato') ?? false
   return (
     <div className="toast-region" role="status" aria-live="polite" aria-atomic="true">
       {feedback && <span className="toast" key={feedback.id} data-copied={copied}>

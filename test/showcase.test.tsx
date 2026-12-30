@@ -620,18 +620,64 @@ describe('showcase', () => {
     for (const title of ['Checkout Italia', 'PA & SPID', 'Serie A', 'Regioni d’Italia']) {
       expect(section.getByRole('heading', { name: title })).toBeDefined()
     }
-    await u.click(section.getByRole('button', { name: 'Copia kit Checkout Italia' }))
+    await u.click(section.getByRole('button', { name: 'Copia sprite SVG Checkout Italia' }))
     const svg = new DOMParser().parseFromString(await navigator.clipboard.readText(), 'image/svg+xml')
     expect(svg.querySelector('parsererror')).toBeNull()
     expect(svg.querySelectorAll('symbol')).toHaveLength(8)
     expect(svg.querySelector('symbol#brand-satispay')?.hasAttribute('viewBox')).toBe(true)
-    await u.click(section.getByRole('button', { name: 'Copia kit Regioni d’Italia' }))
+    await u.click(section.getByRole('button', { name: 'Copia sprite SVG Regioni d’Italia' }))
     expect(await navigator.clipboard.readText()).toContain('<!-- Region geometry © ISTAT')
-    await u.click(section.getByRole('button', { name: 'Scarica SVG kit Regioni d’Italia' }))
+    await u.click(section.getByRole('button', { name: 'Scarica regioni-italia.svg (Regioni d’Italia)' }))
     expect(files).toEqual(['regioni-italia.svg'])
     createObjectURL.mockImplementationOnce(() => { throw new Error('Unavailable') })
-    await u.click(section.getByRole('button', { name: 'Scarica SVG kit Regioni d’Italia' }))
-    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare il kit')
+    const download = section.getByRole('button', { name: 'Scarica regioni-italia.svg (Regioni d’Italia)' })
+    await u.click(download)
+    expect(download.textContent).toBe('Errore')
+    expect(download.classList.contains('failed')).toBe(true)
+    expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare regioni-italia.svg')
+  })
+
+  it.each([
+    ['Checkout Italia', 'checkout-italia.svg', 8, 'brand-bancomat'],
+    ['PA & SPID', 'pa-spid.svg', 7, 'brand-spid'],
+    ['Serie A', 'serie-a.svg', 8, 'brand-ac-milan'],
+    ['Regioni d’Italia', 'regioni-italia.svg', 6, 'map-italia'],
+  ] as const)('explains and confirms both export actions for %s', async (title, filename, count, firstId) => {
+    const u = user()
+    const { files } = downloads()
+    vi.stubGlobal('isSecureContext', true)
+    render(<App />)
+    const section = within(screen.getByRole('region', { name: 'Kits' }))
+    const card = within(section.getByRole('heading', { name: title }).closest('article')!)
+    const toast = screen.getByRole('status')
+    const copy = card.getByRole('button', { name: `Copia sprite SVG ${title}` })
+    const download = card.getByRole('button', { name: `Scarica ${filename} (${title})` })
+
+    expect(section.getByText(/Aperto da solo appare vuoto/)).toBeDefined()
+    expect(card.getByText(`${count} simboli · ${filename}`)).toBeDefined()
+    expect(card.getByText(`<use href="#${firstId}" />`)).toBeDefined()
+    expect(copy.textContent).toBe('Copia sprite')
+    expect(download.textContent).toBe('Scarica .svg')
+    expect(toast.textContent).toBe('')
+
+    await u.click(copy)
+    const sprite = new DOMParser().parseFromString(await navigator.clipboard.readText(), 'image/svg+xml')
+    expect(sprite.querySelector('parsererror')).toBeNull()
+    expect(sprite.documentElement.localName).toBe('svg')
+    expect(sprite.querySelectorAll('svg > defs > symbol')).toHaveLength(count)
+    expect(sprite.querySelector('symbol')?.id).toBe(firstId)
+    expect(copy.textContent).toBe('Copiato ✓')
+    expect(toast.textContent).toBe(`Copiato sprite ${title} (${count} simboli)`)
+    expect(toast.querySelector('.toast')?.getAttribute('data-copied')).toBe('true')
+
+    await u.click(download)
+    expect(files).toEqual([filename])
+    expect(download.textContent).toBe('Scaricato ✓')
+    expect(download.classList.contains('copied')).toBe(true)
+    expect(toast.textContent).toBe(`Scaricato ${filename} (${count} simboli)`)
+    expect(toast.querySelector('.toast')?.getAttribute('data-copied')).toBe('false')
+
+    await waitFor(() => expect(download.textContent).toBe('Scarica .svg'), { timeout: 2000 })
   })
 
   const levelButton = (name: string) => within(screen.getByRole('group', { name: 'Livello territoriale' })).getByRole('button', { name })
