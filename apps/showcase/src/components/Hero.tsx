@@ -32,7 +32,8 @@ export function Hero({ onOpen }: { onOpen: (asset: Asset) => void }) {
             {[false, true].flatMap((duplicate) => marqueeAssets.map((asset) => (
               <button key={`${asset.name}-${duplicate}`} className="button marquee-item" type="button"
                 aria-label={duplicate ? undefined : `Apri Inspector: ${asset.title}`}
-                aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : undefined} onClick={() => onOpen(asset)}>
+                aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : undefined}
+                onMouseDown={duplicate ? (event) => event.preventDefault() : undefined} onClick={() => onOpen(asset)}>
                 <Svg svg={asset.svg} className="glyph" />
               </button>
             )))}
