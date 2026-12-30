@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { rasterBrands } from '@italia-svg/brands'
 import { getMacroArea, getRegion, italySvg, macroAreaSvg, regionSvg } from '@italia-svg/maps'
 import { getIsland, islandSvg } from '@italia-svg/maps/islands'
 import { loadProvinces, provinceSvg } from '@italia-svg/maps/provinces'
@@ -14,6 +15,7 @@ import {
   listCategories,
   macroAreaAssets,
   provinceAssets,
+  rasterBrandAssets,
   reactSnippet,
   regionAssets,
   regionLicense,
@@ -29,6 +31,7 @@ const { version } = JSON.parse(readFileSync(join(root, 'packages/mcp/package.jso
 const write = (path, data) => writeFileSync(join(out, path), `${JSON.stringify(data, null, 2)}\n`)
 
 const registryItems = []
+const darkBackedLogos = new Set(rasterBrands.filter(({ backdrop }) => backdrop === 'dark').map(({ name }) => name))
 
 const register = (asset, svg) => {
   const name = asset.type === 'italy' ? asset.name : `${asset.type}-${asset.name}`
@@ -36,11 +39,16 @@ const register = (asset, svg) => {
   const suffix = { brand: 'logo', italy: 'map' }[asset.type] ?? asset.type
   const file = `${asset.name}-${suffix}.tsx`
   const { license, attribution, provider, source, geometryLicense, trademarkNotice, guidelines, minWidth } = asset
+  const raster = asset.format === 'png'
+  const darkBackdrop = raster && darkBackedLogos.has(asset.name)
+  const content = raster
+    ? `import type { ImgHTMLAttributes } from 'react'\n\nexport function ${component}(${darkBackdrop ? '{ style, ...props }' : 'props'}: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={${JSON.stringify(asset.pngUrl)}} alt={${JSON.stringify(asset.title)}}${darkBackdrop ? ' style={{ backgroundColor: "#111827", borderRadius: "0.25rem", padding: "0.125rem", ...style }}' : ''} {...props} />\n}\n`
+    : reactSnippet(svg, component)
   const summary = {
     name,
     type: 'registry:component',
     title: asset.title,
-    description: `${asset.title} (${asset.category}): SVG React component. ${asset.license}.`,
+    description: `${asset.title} (${asset.category}): ${raster ? 'official PNG' : 'SVG'} React component. ${asset.license}.`,
     categories: [asset.type, asset.category],
   }
   registryItems.push({
@@ -53,13 +61,14 @@ const register = (asset, svg) => {
           path: `registry/italia-svg/${file}`,
           type: 'registry:component',
           // Below the import because the shadcn CLI drops comments above it
-          content: reactSnippet(svg, component).replace('\n\n', `\n\n// ${asset.license}. ${asset.attribution}\n`),
+          content: content.replace('\n\n', `\n\n// ${asset.license}. ${asset.attribution}\n`),
         },
       ],
       docs: `${asset.license}. ${asset.attribution}`,
       meta: {
         license, attribution,
         ...(asset.type === 'brand' && { provider, source, geometryLicense, trademarkNotice, guidelines, minWidth }),
+        ...(raster && { format: asset.format, pngPath: asset.pngPath, pngUrl: asset.pngUrl }),
       },
     },
   })
@@ -73,7 +82,13 @@ const graphic = (folder) => (asset) => {
 }
 
 const icons = iconAssets.map(graphic('icons'))
-const brands = brandAssets.map(graphic('brands'))
+const brands = [
+  ...brandAssets.map(graphic('brands')),
+  ...rasterBrandAssets.map((asset) => {
+    const { type, ...metadata } = asset
+    return { ...metadata, ...register(asset) }
+  }),
+]
 
 const mapVariants = (asset, folder, render, filename = asset.name, smallFilename = filename) => {
   const prefix = folder ? `${folder}/` : ''

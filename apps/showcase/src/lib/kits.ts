@@ -22,7 +22,7 @@ export function createKits(officialBrands: readonly Asset[]): readonly Kit[] {
     const catalog = kind === 'icon' ? iconAssets : officialBrands
     return names.map((name) => {
       const asset = catalog.find((entry) => entry.name === name)
-      if (!asset) throw new Error(`Missing kit asset: ${kind}/${name}`)
+      if (!asset || asset.format === 'png') throw new Error(`Missing kit SVG: ${kind}/${name}`)
       return { id: `${kind}-${name}`, svg: asset.svg }
     })
   }

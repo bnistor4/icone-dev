@@ -1,4 +1,4 @@
-import { brands, colored } from '@italia-svg/brands'
+import { brands, colored, rasterBrands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { macroAreas, regions, regionSvg } from '@italia-svg/maps'
 import { execFileSync } from 'node:child_process'
@@ -63,6 +63,7 @@ describe('SEO build output', () => {
       ...detailPaths,
       ...icons.map((icon) => `svg/icons/${icon.name}.svg`),
       ...brands.map((brand) => `svg/brands/${brand.name}.svg`),
+      ...rasterBrands.map((brand) => `png/brands/${brand.name}.png`),
       ...regions.map((region) => `svg/regions/${region.slug}.svg`),
       'svg/italy-flag.svg',
     ].map((path) => site + path)
@@ -74,14 +75,23 @@ describe('SEO build output', () => {
     }
   })
 
+  it('serves the original PNG bytes at the sitemap paths', () => {
+    for (const raster of rasterBrands) {
+      expect(readFileSync(join(out, 'png/brands', `${raster.name}.png`))).toEqual(
+        readFileSync(join(root, 'packages/brands', raster.pngPath)),
+      )
+      expect(existsSync(join(out, 'svg/brands', `${raster.name}.svg`))).toBe(false)
+    }
+  })
+
   it('describes packages, counts and categories in llms.txt', () => {
     const llms = read('llms.txt')
     for (const name of ['@italia-svg/icons', '@italia-svg/brands', '@italia-svg/maps']) {
       expect(llms).toContain(`npm install ${name}`)
       expect(llms).toContain(`from '${name}${name.endsWith('/maps') ? '/react' : ''}'`)
     }
-    expect(llms).toContain(`${icons.length} icons, ${brands.length} brand logos, ${regions.length} regions`)
-    for (const { category } of [...icons, ...brands]) expect(llms).toContain(`- ${category} (`)
+    expect(llms).toContain(`${icons.length} icons, ${brands.length + rasterBrands.length} brand logos, ${regions.length} regions`)
+    for (const { category } of [...icons, ...brands, ...rasterBrands]) expect(llms).toContain(`- ${category} (`)
     expect(llms).not.toContain('not published to npm')
     for (const path of [...slugs.map((slug) => `${slug}/`), ...detailPaths]) {
       expect(llms).toContain(`](${site}${path})`)
@@ -97,7 +107,7 @@ describe('SEO build output', () => {
     expect(html).toContain('<link rel="manifest" href="./site.webmanifest"')
     expect(jsonLd(html)['@graph'].map((node: { '@type': string }) => node['@type'])).toEqual(['SoftwareApplication', 'Dataset'])
     const title = 'Italia SVG: loghi, icone e mappe vettoriali italiane open source'
-    const description = `${icons.length} icone MIT, ${brands.length} loghi di brand italiani e mappa SVG delle ${regions.length} regioni con dati ISTAT. Copia SVG, componenti React, registry shadcn e server MCP.`
+    const description = `${icons.length} icone MIT, ${brands.length + rasterBrands.length} loghi di brand italiani e mappa SVG delle ${regions.length} regioni con dati ISTAT. Copia SVG, componenti React, registry shadcn e server MCP.`
     expect(html).toContain(`<title>${title}</title>`)
     expect(html).toContain(`<meta name="description" content="${description}"`)
     for (const channel of ['og', 'twitter']) {

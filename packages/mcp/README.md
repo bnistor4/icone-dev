@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `search_assets` | `query?`, `type?` (`icon`, `brand`, `region`, `macro-area`, `province`, `island`), `category?`, `limit?`, `offset?` | Matching assets and the total |
 | `get_svg` | `name`, `type?` (`icon`, `brand`) | 24×24 SVG, React, Vue and Svelte components, licence and attribution |
+| `get_png` | `name` | Official PNG brand asset URL, source, trademark notice and attribution |
 | `get_region` | `region` (name, slug, `IT-52` or ISTAT `09`), optional `variant` | SVG path, view box, standalone SVG, codes, macro-area, capital, attribution |
 | `get_macro_area` | `macroArea` (name, slug or ISTAT division code), optional `variant` | Standalone SVG, division code, member region codes, attribution |
 | `get_province` | `province` (name, slug, ISTAT code, abbreviation, capital or alias), optional `variant` | Standalone SVG, metadata, capitals, attribution |

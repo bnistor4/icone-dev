@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { brands } from '@italia-svg/brands'
+import { brands, rasterBrands } from '@italia-svg/brands'
 import { icons } from '@italia-svg/icons'
 import { getRegion, italySvg, macroAreaSvg, regions, regionSvg } from '@italia-svg/maps'
 import * as municipalityMaps from '@italia-svg/maps/municipalities'
@@ -14,15 +14,18 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
+import { AssetGrid } from '../apps/showcase/src/components/AssetGrid'
+import { Inspector } from '../apps/showcase/src/components/Inspector'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
 import { brandSummaries, iconAssets, loadBrandCatalog } from '../apps/showcase/src/lib/assets'
-import { brandAssets } from '../apps/showcase/src/lib/brandGeometry'
-import { buildAssetZip } from '../apps/showcase/src/lib/bulkExport'
+import { brandAssets, rasterAssets } from '../apps/showcase/src/lib/brandGeometry'
+import { buildAssetZip, loadRasterFiles } from '../apps/showcase/src/lib/bulkExport'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
 import { createKits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches, rankSearch } from '../apps/showcase/src/lib/search'
+import { defaultEffects } from '../apps/showcase/src/lib/settings'
 import { assetVertical, assetVerticals, verticals } from '../apps/showcase/src/lib/verticals'
 import { buildZip } from '../apps/showcase/src/lib/zip'
 
@@ -114,7 +117,7 @@ function blobBuffer(blob: Blob) {
   })
 }
 
-async function zipFiles(blob: Blob) {
+async function zipFiles(blob: Blob, raw = new Map<string, Uint8Array>()) {
   expect(blob.type).toBe('application/zip')
   const buffer = await blobBuffer(blob)
   const view = new DataView(buffer)
@@ -140,6 +143,7 @@ async function zipFiles(blob: Blob) {
     const data = bytes(local + 30 + u16(local + 26) + u16(local + 28), u32(local + 18))
     expect(crc32(data)).toBe(u32(central + 16))
     expect(crc32(data)).toBe(u32(local + 14))
+    raw.set(path, data)
     files.set(path, decoder.decode(data))
     central += 46 + nameLength + u16(central + 30) + u16(central + 32)
   }
@@ -150,6 +154,30 @@ async function zipFiles(blob: Blob) {
 const moka = { kind: 'icon', name: 'moka' } as const
 
 describe('asset exports', () => {
+  it('stores unmodified PNG bytes and trademark metadata beside vectors in ZIPs', async () => {
+    const asset = rasterAssets.find(({ name }) => name === 'dalfilo')!
+    const bytes = Uint8Array.from(readFileSync(join('packages', 'brands', asset.raster.pngPath)))
+    const fetchStub = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response(bytes)).mockResolvedValueOnce(new Response(null, { status: 404 }))
+    vi.stubGlobal('fetch', fetchStub)
+    try {
+      expect(await loadRasterFiles([])).toEqual(new Map())
+      const rasters = await loadRasterFiles([asset, asset])
+      expect(fetchStub).toHaveBeenCalledExactlyOnceWith(asset.pngUrl)
+      const raw = new Map<string, Uint8Array>()
+      const files = await zipFiles(buildAssetZip([asset, iconAssets[0]], [], defaultAppearance, rasters), raw)
+      expect(raw.get('brands/dalfilo.png')).toEqual(bytes)
+      expect(files.has('brands/dalfilo.svg')).toBe(false)
+      expect(JSON.parse(files.get('metadata.json')!).items[0]).toMatchObject({
+        name: 'dalfilo', format: 'png', license: 'Proprietary (no open license)',
+      })
+      expect(files.get('NOTICE.md')).toContain('Dalfilo S.r.l.')
+      expect(() => buildAssetZip([asset], [], defaultAppearance)).toThrow('Missing PNG bytes')
+      await expect(loadRasterFiles([asset])).rejects.toThrow('Unable to fetch PNG')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('writes valid STORE records, including UTF-8 and empty archives, and rejects empty names', async () => {
     expect(await zipFiles(buildZip([{ path: 'città.svg', text: '<svg>Forlì</svg>' }]))).toEqual(
       new Map([['città.svg', '<svg>Forlì</svg>']]),
@@ -220,6 +248,35 @@ describe('asset exports', () => {
       hash.replace('32', '15'), hash.replace('32', '65'), hash.replace('32', '32.5'),
       hash.replace('1.5', '0'), hash.replace('1.5', '2.75'), hash.replace('%231F4BFF', '%231F4'),
     ]) expect(decodeAssetHash(invalid)).toBeNull()
+  })
+})
+
+describe('official PNG brands in the showcase', () => {
+  it('renders both contrast backings and offers the original download without SVG or colour controls', () => {
+    const white = rasterAssets.find(({ name }) => name === 'dalfilo')!
+    const dark = rasterAssets.find(({ name }) => name === 'cyberkord')!
+    const onOpen = vi.fn()
+    const { unmount } = render(<AssetGrid assets={[white, dark]} effects={defaultEffects} getAppearance={() => defaultAppearance}
+      selection={new Set()} onToggleSelection={vi.fn()} onOpen={onOpen} onFeedback={vi.fn()} />)
+    expect(screen.getAllByText('PNG ufficiale')).toHaveLength(2)
+    expect(screen.getByRole('img', { name: white.title }).parentElement?.dataset.backing).toBe('dark')
+    expect(screen.getByRole('img', { name: dark.title }).parentElement?.dataset.backing).toBe('light')
+    expect(screen.queryByRole('button', { name: /Copia SVG|Copia JSX/i })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Anteprima Dalfilo' }))
+    expect(onOpen).toHaveBeenCalledWith(white)
+    unmount()
+    const onClose = vi.fn()
+    render(<Inspector asset={white} appearance={defaultAppearance} official toast={null} onFeedback={vi.fn()} onClose={onClose} />)
+    const inspector = within(screen.getByRole('dialog', { name: white.title }))
+    expect(inspector.getByText('PNG ufficiale')).toBeDefined()
+    expect(inspector.getByText(/Marchio protetto/)).toBeDefined()
+    expect(inspector.getByRole('img').getAttribute('src')).toBe(white.pngUrl)
+    const download = inspector.getByRole('link', { name: 'Scarica PNG' })
+    expect(download.getAttribute('href')).toBe(white.pngUrl)
+    expect(download.getAttribute('download')).toBe('dalfilo.png')
+    expect(inspector.queryByRole('button', { name: /SVG|JSX|monocromatica/i })).toBeNull()
+    fireEvent.click(inspector.getByRole('button', { name: 'Chiudi' }))
+    expect(onClose).toHaveBeenCalledOnce()
   })
 })
 
@@ -332,7 +389,7 @@ describe('verticals', () => {
   })
 
   it('lists Italian startup brands under their sector and under Startup italiane', () => {
-    const assets = [...iconAssets, ...brandAssets(true)]
+    const assets = [...iconAssets, ...brandAssets(true), ...rasterAssets]
     const verticalsOf = (name: string) => assetVerticals(assets.find((asset) => asset.name === name)!)
     expect(verticalsOf('moneyfarm')).toEqual(['Finanza', 'Startup italiane'])
     expect(verticalsOf('exein')).toEqual(['Marchi & Lifestyle', 'Startup italiane'])
@@ -346,7 +403,18 @@ describe('verticals', () => {
     for (const name of ['illimity', 'micthera', 'voismart', 'yoox']) {
       expect(verticalsOf(name)).not.toContain('Startup italiane')
     }
-    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(100)
+    expect(assets.filter((asset) => assetVerticals(asset).includes('Startup italiane'))).toHaveLength(120)
+    expect(verticalsOf('dalfilo')).toContain('Startup italiane')
+    for (const name of ['eloelo', 'glasspoint', 'palm-health', 'sava-health', 'picadvanced', 'stemdo', 'qiyang-technology', 'fannal-electronics', 'roborank']) {
+      expect(verticalsOf(name)).not.toContain('Startup italiane')
+    }
+  })
+
+  it('lists raster health brands under Sanità regardless of startup status', () => {
+    const verticalsOf = (name: string) => assetVerticals(rasterAssets.find((asset) => asset.name === name)!)
+    expect(verticalsOf('teiacare')).toEqual(['Sanità', 'Startup italiane'])
+    expect(verticalsOf('mmi')).toEqual(['Sanità', 'Startup italiane'])
+    expect(verticalsOf('nouscom')).toEqual(['Sanità'])
   })
 })
 
@@ -626,8 +694,9 @@ describe('showcase', () => {
     const u = user()
     render(<App />)
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    await u.click(categories.getByRole('button', { name: 'Startup italiane 100' }))
+    await u.click(categories.getByRole('button', { name: 'Startup italiane 120' }))
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
+    expect(screen.getByLabelText('Anteprima Dalfilo')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
     await u.click(categories.getByRole('button', { name: /^Finanza / }))
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
@@ -638,7 +707,7 @@ describe('showcase', () => {
     render(<App />)
     await u.type(screen.getByLabelText('Cerca'), 'Startup italiane')
     const categories = within(screen.getByRole('complementary', { name: 'Categorie' }))
-    expect(categories.getByRole('button', { name: 'Startup italiane 100' })).toBeDefined()
+    expect(categories.getByRole('button', { name: 'Startup italiane 120' })).toBeDefined()
     expect(screen.getByLabelText('Anteprima Moneyfarm')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Notion')).toBeNull()
   })
@@ -1106,7 +1175,7 @@ describe('showcase', () => {
     const u = user()
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Italia SVG')
-    expect(screen.getByText(`${icons.length + brands.length} asset`)).toBeDefined()
+    expect(screen.getByText(`${icons.length + brands.length + rasterBrands.length} asset`)).toBeDefined()
     expect(screen.getByRole('link', { name: /Esplora catalogo/ })).toBeDefined()
     await u.keyboard('/')
     expect(document.activeElement).toBe(screen.getByLabelText('Cerca'))
@@ -1985,9 +2054,11 @@ describe('showcase', () => {
   })
 
   it('uses the same search metadata before and after loading the brand geometry', () => {
-    expect(brandSummaries.map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
-      .toEqual([...brands].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name))
-        .map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
+    expect(brandSummaries.map(({ name, title, category, tags, aliases, format }) => ({ name, title, category, tags, aliases, format })))
+      .toEqual([...brands, ...rasterBrands].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name))
+        .map(({ name, title, category, tags, aliases, ...artwork }) => ({
+          name, title, category, tags, aliases, format: 'format' in artwork ? artwork.format : undefined,
+        })))
   })
 
   it('uses a listbox with keyboard, focus and dismissal for the request category', async () => {

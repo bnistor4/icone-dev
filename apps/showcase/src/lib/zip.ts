@@ -9,7 +9,7 @@ function crc32(bytes: Uint8Array) {
   return (crc ^ 0xffffffff) >>> 0
 }
 
-export function buildZip(files: readonly { path: string; text: string }[]): Blob {
+export function buildZip(files: readonly { path: string; text: string | Uint8Array }[]): Blob {
   if (files.length > 0xffff) throw new RangeError('Too many ZIP entries')
   const encoder = new TextEncoder()
   let directoryOffset = 0
@@ -17,7 +17,7 @@ export function buildZip(files: readonly { path: string; text: string }[]): Blob
   const entries = files.map(({ path, text }) => {
     const name = encoder.encode(path)
     if (!name.length || name.length > 0xffff) throw new RangeError('Invalid ZIP entry name length')
-    const data = encoder.encode(text)
+    const data = typeof text === 'string' ? encoder.encode(text) : text
     const offset = directoryOffset
     directoryOffset += 30 + name.length + data.length
     directorySize += 46 + name.length

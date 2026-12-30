@@ -42,8 +42,9 @@ const bySlug = new Map(Object.values(simpleIcons).map((icon) => [icon.slug, icon
 mkdirSync(`${out}svg`, { recursive: true })
 
 const current = JSON.parse(readFileSync(`${out}meta.json`, 'utf8'))
-const meta = Object.fromEntries(Object.entries(current).filter(([, entry]) => entry.license))
+const meta = Object.fromEntries(Object.entries(current).filter(([, entry]) => entry.format === 'png' || entry.license))
 for (const [slug, extra] of Object.entries(italianBrands)) {
+  if (meta[slug]?.format === 'png') continue
   const icon = bySlug.get(slug)
   if (!icon) throw new Error(`simple-icons has no "${slug}"`)
   const path = `${out}svg/${slug}.svg`
@@ -61,7 +62,8 @@ for (const [slug, extra] of Object.entries(italianBrands)) {
   }
 }
 for (const file of readdirSync(`${out}svg`)) {
-  if (!meta[file.replace(/\.svg$/, '')]) rmSync(`${out}svg/${file}`)
+  const entry = meta[file.replace(/\.svg$/, '')]
+  if (!entry || entry.format === 'png') rmSync(`${out}svg/${file}`)
 }
 const sorted = Object.fromEntries(Object.entries(meta).sort(([a], [b]) => (a < b ? -1 : 1)))
 writeFileSync(`${out}meta.json`, `${JSON.stringify(sorted, null, 2)}\n`)

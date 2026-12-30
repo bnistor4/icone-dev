@@ -15,7 +15,7 @@ import { Toast, type Feedback } from './components/Toast'
 import { defaultAppearance } from './lib/appearance'
 import { decodeAssetHash } from './lib/assetShare'
 import { assetKey, brandSummaries, iconAssets, loadBrandCatalog, readBrandCatalog, type Asset, type AssetSummary } from './lib/assets'
-import { buildAssetZip, regionKey } from './lib/bulkExport'
+import { buildAssetZip, loadRasterFiles, regionKey } from './lib/bulkExport'
 import { downloadBlob } from './lib/download'
 import { blankMap, decodeMapHash, mapHashPrefix, type MapState } from './lib/mapShare'
 import { rankSearch } from './lib/search'
@@ -299,9 +299,10 @@ export function App() {
     if (!next.delete(key)) next.add(key)
     return next
   }), [])
-  const downloadZip = (assets: readonly Asset[], mapRegions: readonly Region[], name: string) => {
+  const downloadZip = async (assets: readonly Asset[], mapRegions: readonly Region[], name: string) => {
     try {
-      downloadBlob(buildAssetZip(assets, mapRegions, appearance), `${name}.zip`)
+      const rasters = assets.some((asset) => asset.format === 'png') ? await loadRasterFiles(assets) : undefined
+      downloadBlob(buildAssetZip(assets, mapRegions, appearance, rasters), `${name}.zip`)
       feedback('Download ZIP avviato')
     } catch {
       feedback('Impossibile scaricare lo ZIP')
@@ -362,6 +363,8 @@ export function App() {
       return brand ? [brand] : []
     })
   }, [brands, matchedBrandSummaries])
+  const rasterOnly = (tab === 'brands' || (tab === 'all' && !iconsShown.length))
+    && matchedBrandSummaries.length > 0 && matchedBrandSummaries.every((asset) => asset.format === 'png')
   const mapCount = !vertical || vertical === mapVertical ? matchingMapCount : 0
   const counts = {
     all: iconsShown.length + matchedBrandSummaries.length + mapCount,
@@ -496,8 +499,8 @@ export function App() {
                   <span>{appearance[key]}px</span>
                 </label>
               ))}
-              <ColorPicker color={appearance.color} presets={palette} onPreviewColor={onPreviewColor} onCommitColor={commitColor} />
-              {(tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
+              {!rasterOnly && <ColorPicker color={appearance.color} presets={palette} onPreviewColor={onPreviewColor} onCommitColor={commitColor} />}
+              {!rasterOnly && (tab === 'all' || tab === 'brands') && <label className="ctrl-group brand-toggle">
                 <input type="checkbox" checked={brandColor} onChange={(event) => setBrandColor(event.target.checked)} />
                 Colori ufficiali
               </label>}

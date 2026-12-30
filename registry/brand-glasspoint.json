@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-glasspoint",
+  "type": "registry:component",
+  "title": "GlassPoint",
+  "description": "GlassPoint (Energia): official PNG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Energia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/glasspoint-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). GlassPoint logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://images.squarespace-cdn.com/content/v1/6a60f9797a3db65ed3e18c52/50dcf802-9613-4c3b-9c07-fa862d5a05cf/GlassPoint-Knockout-White.png?format=1500w\nexport function GlasspointLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/glasspoint.png\"} alt={\"GlassPoint\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). GlassPoint logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://images.squarespace-cdn.com/content/v1/6a60f9797a3db65ed3e18c52/50dcf802-9613-4c3b-9c07-fa862d5a05cf/GlassPoint-Knockout-White.png?format=1500w",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "GlassPoint logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://images.squarespace-cdn.com/content/v1/6a60f9797a3db65ed3e18c52/50dcf802-9613-4c3b-9c07-fa862d5a05cf/GlassPoint-Knockout-White.png?format=1500w",
+    "provider": "Official brand asset",
+    "source": "https://images.squarespace-cdn.com/content/v1/6a60f9797a3db65ed3e18c52/50dcf802-9613-4c3b-9c07-fa862d5a05cf/GlassPoint-Knockout-White.png?format=1500w",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "format": "png",
+    "pngPath": "packages/brands/png/glasspoint.png",
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/glasspoint.png"
+  }
+}

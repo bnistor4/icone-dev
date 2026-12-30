@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-suprema",
+  "type": "registry:component",
+  "title": "Suprema",
+  "description": "Suprema (Energia): official PNG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Energia"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/suprema-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Suprema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://www.nanoinnovation2026.eu/home/ABS/Scaling%20Up%20High%20Temperature%20Superconductors%20Tape%20Manufacturing%20for%20the%20Energy%20Transition.pdf\nexport function SupremaLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/suprema.png\"} alt={\"Suprema\"} {...props} />\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). Suprema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://www.nanoinnovation2026.eu/home/ABS/Scaling%20Up%20High%20Temperature%20Superconductors%20Tape%20Manufacturing%20for%20the%20Energy%20Transition.pdf",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "Suprema logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://www.nanoinnovation2026.eu/home/ABS/Scaling%20Up%20High%20Temperature%20Superconductors%20Tape%20Manufacturing%20for%20the%20Energy%20Transition.pdf",
+    "provider": "Official brand asset",
+    "source": "https://www.nanoinnovation2026.eu/home/ABS/Scaling%20Up%20High%20Temperature%20Superconductors%20Tape%20Manufacturing%20for%20the%20Energy%20Transition.pdf",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+    "format": "png",
+    "pngPath": "packages/brands/png/suprema.png",
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/suprema.png"
+  }
+}

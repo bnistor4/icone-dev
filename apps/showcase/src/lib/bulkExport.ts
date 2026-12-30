@@ -9,9 +9,27 @@ import { buildZip } from './zip'
 
 export const regionKey = (region: Region) => `map:${region.id}`
 
-export function buildAssetZip(assets: readonly Asset[], regions: readonly Region[], appearance: Appearance): Blob {
+export async function loadRasterFiles(assets: readonly Asset[]) {
+  const rasters = new Map(assets.flatMap((asset) => asset.format === 'png' ? [[asset.name, asset.pngUrl] as const] : []))
+  return new Map(await Promise.all([...rasters].map(async ([name, url]) => {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(`Unable to fetch PNG: ${name}`)
+    return [name, new Uint8Array(await response.arrayBuffer())] as const
+  })))
+}
+
+export function buildAssetZip(assets: readonly Asset[], regions: readonly Region[], appearance: Appearance, rasters?: ReadonlyMap<string, Uint8Array>): Blob {
   const assetEntries = [...new Map(assets.map((asset) => [assetKey(asset), asset])).values()].map((asset) => {
     const { kind, name, title, category, tags, brand } = asset
+    if (asset.format === 'png') {
+      const text = rasters?.get(name)
+      if (!text) throw new Error(`Missing PNG bytes: ${name}`)
+      const provenance = brandProvenance(asset.raster)
+      return {
+        path: `brands/${name}.png`, kind, name, title, category, tags, format: asset.format,
+        license: provenance.geometryLicense, ...provenance, text,
+      }
+    }
     const provenance = brand && brandProvenance(brand)
     return {
       path: `${kind}s/${name}.svg`, kind, name, title, category, tags,
