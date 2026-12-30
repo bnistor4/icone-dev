@@ -11,14 +11,15 @@ import { crc32 } from 'node:zlib'
 import { createElement, isValidElement, type FC, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
-import { afterEach, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from 'vitest'
 import { App } from '../apps/showcase/src/App'
 import { defaultAppearance } from '../apps/showcase/src/lib/appearance'
 import { decodeAssetHash, encodeAssetHash } from '../apps/showcase/src/lib/assetShare'
-import { brandAssets, iconAssets } from '../apps/showcase/src/lib/assets'
+import { brandSummaries, iconAssets, loadBrandCatalog } from '../apps/showcase/src/lib/assets'
+import { brandAssets } from '../apps/showcase/src/lib/brandGeometry'
 import { buildAssetZip } from '../apps/showcase/src/lib/bulkExport'
 import { componentName, svgToJsx } from '../apps/showcase/src/lib/jsx'
-import { kits, kitSprite } from '../apps/showcase/src/lib/kits'
+import { createKits, kitSprite } from '../apps/showcase/src/lib/kits'
 import { blankMap, decodeMapHash, encodeMapHash, paintPoster } from '../apps/showcase/src/lib/mapShare'
 import { matches, rankSearch } from '../apps/showcase/src/lib/search'
 import { assetVertical, assetVerticals, verticals } from '../apps/showcase/src/lib/verticals'
@@ -31,6 +32,7 @@ vi.mock('../apps/showcase/src/lib/settings', async (importOriginal) => ({
 }))
 
 afterEach(cleanup)
+beforeAll(async () => { await loadBrandCatalog() })
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -352,7 +354,7 @@ describe('map sharing', () => {
 
 describe('kit sprites', () => {
   it('keeps the map geometry attribution inside the Regions sprite only', () => {
-    for (const kit of kits) {
+    for (const kit of createKits(brandAssets(true))) {
       const svg = new DOMParser().parseFromString(kitSprite(kit), 'image/svg+xml')
       expect(svg.querySelector('parsererror')).toBeNull()
       const attribution = Array.from(svg.documentElement.childNodes).find((node) => node.nodeType === Node.COMMENT_NODE)
@@ -408,7 +410,7 @@ describe('showcase', () => {
     await u.click(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP' }))
     expect(within(screen.getByRole('list', { name: 'Regioni italiane' }))
       .getByRole('button', { name: 'Lazio', pressed: false })).toBeDefined()
-    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe (1)' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[2][0])).keys()]).toEqual(['maps/lazio.svg', 'metadata.json', 'NOTICE-MAPS.md'])
     await u.click(screen.getByRole('button', { name: 'Scarica ZIP (3)' }))
     expect([...(await zipFiles(createObjectURL.mock.calls[3][0])).keys()]).toEqual([
@@ -419,7 +421,7 @@ describe('showcase', () => {
     expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP', pressed: false })).toBeDefined()
     createObjectURL.mockImplementationOnce(() => { throw new Error('Failed download') })
-    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe' }))
+    await u.click(screen.getByRole('button', { name: 'Scarica ZIP mappe (1)' }))
     expect(screen.getByRole('status').textContent).toBe('Impossibile scaricare lo ZIP')
   })
 
@@ -612,6 +614,14 @@ describe('showcase', () => {
 
     const map = within(await screen.findByRole('group', { name: 'Province: Lazio' }))
     expect(map.getAllByRole('button')).toHaveLength(5)
+    const paths = map.getAllByRole('button')
+    expect(paths.filter((path) => path.getAttribute('tabindex') === '0')).toEqual([paths[0]])
+    paths[0].focus()
+    await u.keyboard('{ArrowUp}')
+    expect(document.activeElement).toBe(paths.at(-1))
+    expect(paths.filter((path) => path.getAttribute('tabindex') === '0')).toEqual([paths.at(-1)])
+    await u.keyboard('{Home}{ArrowDown}')
+    expect(document.activeElement).toBe(paths[1])
     const roma = map.getByRole('button', { name: 'Roma' })
     fireEvent.keyDown(roma, { key: 'Enter' })
     expect(roma.getAttribute('aria-pressed')).toBe('true')
@@ -628,6 +638,7 @@ describe('showcase', () => {
     expect(screen.getByText('4 province')).toBeDefined()
     await u.click(types.getByRole('button', { name: 'Città metropolitane' }))
     expect(map.getAllByRole('button')).toHaveLength(1)
+    expect(map.getByRole('button', { name: 'Roma' }).getAttribute('tabindex')).toBe('0')
     expect(within(screen.getByRole('list', { name: 'Elenco province: Lazio' })).getByRole('button', { name: 'Roma' })).toBeDefined()
     await u.click(types.getByRole('button', { name: 'Tutte' }))
     expect(map.getAllByRole('button')).toHaveLength(5)
@@ -919,7 +930,7 @@ describe('showcase', () => {
     await u.type(screen.getByLabelText('Cerca'), 'ferrari')
     expect(screen.getByLabelText('Anteprima Ferrari')).toBeDefined()
     expect(screen.queryByLabelText('Anteprima Pizza')).toBeNull()
-    expect(screen.queryByText('Mappa delle regioni')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Mappa delle regioni' })).toBeNull()
 
     await u.clear(screen.getByLabelText('Cerca'))
     await u.type(screen.getByLabelText('Cerca'), 'toscana')
@@ -1335,6 +1346,75 @@ describe('showcase', () => {
     expect(list.queryAllByRole('listitem')).toHaveLength(0)
     await u.click(filters.getByRole('button', { name: 'Tutta Italia' }))
     expect(list.getByRole('button', { name: 'Lazio' })).toBeDefined()
+  })
+
+  it('preserves the map detail through a zero-result search and exports only the visible regions', async () => {
+    const u = user()
+    const { createObjectURL } = downloads()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const explorer = screen.getByRole('region', { name: 'Mappa delle regioni' })
+    const map = within(explorer)
+    await u.click(map.getByRole('button', { name: 'Nord-Ovest' }))
+    const zip = (count: number) => map.getByRole('button', { name: `Scarica ZIP mappe (${count})` })
+    await u.click(zip(4))
+    const files = await zipFiles(createObjectURL.mock.calls[0][0])
+    expect([...files.keys()].filter((name) => name.startsWith('maps/')).sort()).toEqual([
+      'maps/liguria.svg', 'maps/lombardia.svg', 'maps/piemonte.svg', 'maps/valle-d-aosta.svg',
+    ])
+    const list = within(map.getByRole('list', { name: 'Regioni italiane' }))
+    await u.click(list.getByRole('button', { name: 'Piemonte' }))
+    await u.click(map.getByRole('button', { name: 'Silhouette piccola' }))
+    const search = screen.getByRole('searchbox', { name: 'Cerca' })
+    fireEvent.change(search, { target: { value: 'Atlantide' } })
+    expect(screen.getByRole('region', { name: 'Mappa delle regioni' })).toBe(explorer)
+    expect(map.getByRole('button', { name: 'Nord-Ovest', pressed: true })).toBeDefined()
+    expect(map.getByText('Nessuna regione corrisponde ai filtri.')).toBeDefined()
+    expect(zip(0)).toHaveProperty('disabled', true)
+    await u.click(zip(0))
+    expect(createObjectURL).toHaveBeenCalledTimes(1)
+    await u.click(map.getByRole('button', { name: 'Azzera ricerca' }))
+    expect(search).toHaveProperty('value', '')
+    expect(document.activeElement).toBe(search)
+    expect(list.getByRole('button', { name: 'Piemonte', pressed: true })).toBeDefined()
+    expect(map.getByRole('button', { name: 'Silhouette piccola', pressed: true })).toBeDefined()
+    fireEvent.change(search, { target: { value: 'lombardia' } })
+    await u.click(zip(1))
+    expect([...(await zipFiles(createObjectURL.mock.calls[1][0])).keys()]).toContain('maps/lombardia.svg')
+    fireEvent.change(search, { target: { value: 'lazio' } })
+    await u.click(map.getByRole('button', { name: 'Azzera macro-area' }))
+    expect(search).toHaveProperty('value', 'lazio')
+    expect(map.getByRole('button', { name: 'Tutta Italia', pressed: true })).toBeDefined()
+    expect(zip(1)).toHaveProperty('disabled', false)
+  })
+
+  it('tabs through the region map in one stop and navigates its shapes with the keyboard', async () => {
+    const u = user()
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const map = within(screen.getByRole('group', { name: 'Mappa delle regioni italiane' }))
+    const paths = map.getAllByRole('button')
+    const stops = () => paths.filter((path) => path.getAttribute('tabindex') === '0')
+    expect(stops()).toEqual([paths[0]])
+    screen.getByRole('button', { name: 'Isole' }).focus()
+    await u.tab()
+    expect(document.activeElement).toBe(paths[0])
+    await u.keyboard('{End}{ArrowRight}{ArrowDown}')
+    expect(document.activeElement).toBe(paths[1])
+    expect(stops()).toEqual([paths[1]])
+    expect(paths[1].getAttribute('aria-pressed')).toBe('false')
+    await u.keyboard('{ArrowLeft}{Enter}')
+    expect(paths[0].getAttribute('aria-pressed')).toBe('true')
+    await u.tab()
+    expect(paths).not.toContain(document.activeElement)
+    await u.tab({ shift: true })
+    expect(document.activeElement).toBe(paths[0])
+  })
+
+  it('uses the same search metadata before and after loading the brand geometry', () => {
+    expect(brandSummaries.map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
+      .toEqual([...brands].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name))
+        .map(({ name, title, category, tags, aliases }) => ({ name, title, category, tags, aliases })))
   })
 
   it('uses a listbox with keyboard, focus and dismissal for the request category', async () => {
