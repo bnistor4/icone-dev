@@ -108,8 +108,8 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .quick-links { display: grid; gap: 4px; margin-bottom: 18px; }
 .categories .quick-links button { border: 1px solid var(--line); background: var(--surface); font-weight: 700; }
 .categories .quick-links button:hover { background: var(--hover-fill); border-color: var(--line-strong); }
-.categories .quick-links button:first-child { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-.categories .quick-links button:first-child:hover { background: var(--accent-hover); }
+.categories .quick-links button[aria-current='page'] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.categories .quick-links button[aria-current='page']:hover { background: var(--accent-hover); }
 .categories button .glyph { flex: none; }
 .categories button .glyph > svg { width: 18px; height: 18px; }
 .categories button .count { margin-inline-start: auto; }
@@ -120,11 +120,6 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
 .categories button:hover, .tabs button:hover, .format-tabs button:not([aria-pressed='true']):hover { background: var(--hover-fill); }
 .categories button[aria-pressed='true'] { background: var(--surface-2); color: var(--ink); font-weight: 800; }
 .workspace { min-width: 0; padding: 20px 26px 0; }
-.promo {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 12px 11px;
-  background: var(--promo-bg); color: var(--promo-ink); font-size: var(--text-xs); font-weight: 800; mask: var(--scallop);
-}
-.promo .button { min-height: 26px; padding: 0 9px; border-color: currentColor; background: transparent; }
 .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; }
 .hero h1 { font-size: var(--text-3xl); }
 .hero p { margin: 6px 0 10px; color: var(--ink-2); }
@@ -589,7 +584,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   [data-fx-m]:not([data-fx-m='d']) .inspector[open]::backdrop {
     animation: showcase-fade var(--dur-base) var(--ease-out) backwards;
   }
-  html[data-boot='ready'] .workspace > :is(.promo, .hero, .marquee, .controls),
+  html[data-boot='ready'] .workspace > :is(.hero, .marquee, .controls),
   .kits-grid {
     animation: aicHeroRise var(--dur-hero) var(--ease-out) backwards;
   }
