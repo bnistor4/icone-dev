@@ -638,6 +638,7 @@ kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: var(--radi
   .workspace:has(> .catalog-content[data-tab='maps']) {
     display: flex; flex-direction: column; height: calc(100dvh - var(--header-h));
   }
+  .workspace:has(> .catalog-content[data-tab='maps']) > :is(.hero, .marquee) { display: none; }
   .workspace:has(> .catalog-content[data-tab='maps']) > .site-footer > div:nth-child(2) { flex: 1 1 16rem; }
   .catalog-content[data-tab='maps'] {
     display: flex; flex: 1 1 0; min-height: 0; margin-block-end: var(--space-3);
