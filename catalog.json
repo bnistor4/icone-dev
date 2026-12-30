@@ -6,7 +6,7 @@
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
     "icons": 289,
-    "brands": 542,
+    "brands": 562,
     "regions": 20,
     "macroAreas": 5,
     "provinces": 110,
@@ -140,18 +140,23 @@
     },
     {
       "type": "brand",
+      "category": "Motori",
+      "count": 25
+    },
+    {
+      "type": "brand",
       "category": "Sport",
-      "count": 46
+      "count": 47
     },
     {
       "type": "brand",
       "category": "Alimentari",
-      "count": 42
+      "count": 43
     },
     {
       "type": "brand",
       "category": "Tech",
-      "count": 130
+      "count": 131
     },
     {
       "type": "brand",
@@ -161,11 +166,16 @@
     {
       "type": "brand",
       "category": "Media",
-      "count": 45
+      "count": 46
     },
     {
       "type": "brand",
       "category": "Pagamenti",
+      "count": 14
+    },
+    {
+      "type": "brand",
+      "category": "Design",
       "count": 14
     },
     {
@@ -175,28 +185,18 @@
     },
     {
       "type": "brand",
-      "category": "Design",
-      "count": 10
-    },
-    {
-      "type": "brand",
       "category": "Sanità",
       "count": 19
     },
     {
       "type": "brand",
       "category": "Finanza",
-      "count": 47
-    },
-    {
-      "type": "brand",
-      "category": "Motori",
-      "count": 21
+      "count": 49
     },
     {
       "type": "brand",
       "category": "Moda",
-      "count": 41
+      "count": 45
     },
     {
       "type": "brand",
@@ -206,12 +206,12 @@
     {
       "type": "brand",
       "category": "GDO",
-      "count": 14
+      "count": 15
     },
     {
       "type": "brand",
       "category": "Università",
-      "count": 14
+      "count": 15
     },
     {
       "type": "brand",
@@ -5489,6 +5489,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-a2a.json"
     },
     {
+      "name": "abarth",
+      "title": "Abarth",
+      "category": "Motori",
+      "tags": [
+        "automobili",
+        "scorpione",
+        "stellantis"
+      ],
+      "hex": "#D52B1E",
+      "provider": "Official brand asset",
+      "source": "https://www.abarth.it/etc.clientlibs/stellantis-d2-core/clientlibs/stellantis-global-styles/resources/fonts/abarth.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Abarth logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.abarth.it/etc.clientlibs/stellantis-d2-core/clientlibs/stellantis-global-styles/resources/fonts/abarth.svg",
+      "svgPath": "packages/brands/svg/abarth.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/abarth.svg",
+      "registryName": "brand-abarth",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-abarth.json"
+    },
+    {
       "name": "ac-milan",
       "title": "AC Milan",
       "category": "Sport",
@@ -5824,6 +5845,48 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/airtable.svg",
       "registryName": "brand-airtable",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-airtable.json"
+    },
+    {
+      "name": "alessi",
+      "title": "Alessi",
+      "category": "Design",
+      "tags": [
+        "design industriale",
+        "casa",
+        "cucina"
+      ],
+      "hex": "#FE3B1F",
+      "provider": "Official brand asset",
+      "source": "https://alessi.com/cdn/shop/t/388/assets/logo-red.svg?v=60672653202144791891753285824",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Alessi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://alessi.com/cdn/shop/t/388/assets/logo-red.svg?v=60672653202144791891753285824",
+      "svgPath": "packages/brands/svg/alessi.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/alessi.svg",
+      "registryName": "brand-alessi",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-alessi.json"
+    },
+    {
+      "name": "alfa-romeo",
+      "title": "Alfa Romeo",
+      "category": "Motori",
+      "tags": [
+        "automobili",
+        "milano",
+        "stellantis"
+      ],
+      "hex": "#231F20",
+      "provider": "Official brand asset",
+      "source": "https://www.alfaromeo.com/content/dam/alfa/uk/brochure/quadrifoglio-giulia-stelvio.pdf#page=65",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Alfa Romeo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.alfaromeo.com/content/dam/alfa/uk/brochure/quadrifoglio-giulia-stelvio.pdf#page=65",
+      "svgPath": "packages/brands/svg/alfa-romeo.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/alfa-romeo.svg",
+      "registryName": "brand-alfa-romeo",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-alfa-romeo.json"
     },
     {
       "name": "algida",
@@ -6198,6 +6261,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-artcraft.json"
     },
     {
+      "name": "artemide",
+      "title": "Artemide",
+      "category": "Design",
+      "tags": [
+        "illuminazione",
+        "lampade",
+        "design industriale"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://www.artemide.com/res-2107/css/artemide-icons/fonts/artemide-icons.svg?dagr0c",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Artemide logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.artemide.com/res-2107/css/artemide-icons/fonts/artemide-icons.svg?dagr0c",
+      "svgPath": "packages/brands/svg/artemide.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/artemide.svg",
+      "registryName": "brand-artemide",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-artemide.json"
+    },
+    {
       "name": "aruba",
       "title": "Aruba",
       "category": "Tech",
@@ -6218,6 +6302,30 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/aruba.svg",
       "registryName": "brand-aruba",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-aruba.json"
+    },
+    {
+      "name": "as-roma",
+      "title": "AS Roma",
+      "category": "Sport",
+      "tags": [
+        "calcio",
+        "serie a",
+        "roma"
+      ],
+      "aliases": [
+        "Roma"
+      ],
+      "hex": "#990A2C",
+      "provider": "Official brand asset",
+      "source": "https://assets.asroma.com/prod/assets/romalogo.a3468a14c24c646533aa6388117cbbcd.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "AS Roma logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://assets.asroma.com/prod/assets/romalogo.a3468a14c24c646533aa6388117cbbcd.svg",
+      "svgPath": "packages/brands/svg/as-roma.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/as-roma.svg",
+      "registryName": "brand-as-roma",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-as-roma.json"
     },
     {
       "name": "asi",
@@ -6638,6 +6746,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-barilla.json"
     },
     {
+      "name": "bauli",
+      "title": "Bauli",
+      "category": "Alimentari",
+      "tags": [
+        "dolci",
+        "pandoro",
+        "verona"
+      ],
+      "hex": "#773DBD",
+      "provider": "Official brand asset",
+      "source": "https://www.bauli.it/it",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Bauli logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.bauli.it/it",
+      "svgPath": "packages/brands/svg/bauli.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/bauli.svg",
+      "registryName": "brand-bauli",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-bauli.json"
+    },
+    {
       "name": "beehiiv",
       "title": "beehiiv",
       "category": "Media",
@@ -6744,6 +6873,27 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/bff-bank.svg",
       "registryName": "brand-bff-bank",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-bff-bank.json"
+    },
+    {
+      "name": "bialetti",
+      "title": "Bialetti",
+      "category": "Design",
+      "tags": [
+        "moka",
+        "caffè",
+        "cucina"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://web.archive.org/web/20260627113721id_/https://www.bialetti.com/static/version1780998540/frontend/bialetti/bialetti_italia/it_IT/images/logo.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Bialetti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://web.archive.org/web/20260627113721id_/https://www.bialetti.com/static/version1780998540/frontend/bialetti/bialetti_italia/it_IT/images/logo.svg",
+      "svgPath": "packages/brands/svg/bialetti.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/bialetti.svg",
+      "registryName": "brand-bialetti",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-bialetti.json"
     },
     {
       "name": "bianchi",
@@ -7123,6 +7273,30 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/buddyfit.svg",
       "registryName": "brand-buddyfit",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-buddyfit.json"
+    },
+    {
+      "name": "bulgari",
+      "title": "Bulgari",
+      "category": "Moda",
+      "tags": [
+        "gioielli",
+        "lusso",
+        "roma"
+      ],
+      "aliases": [
+        "BVLGARI"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://web.archive.org/web/20250303234523id_/https://www.bulgari.com/en-us/",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Bulgari logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://web.archive.org/web/20250303234523id_/https://www.bulgari.com/en-us/",
+      "svgPath": "packages/brands/svg/bulgari.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/bulgari.svg",
+      "registryName": "brand-bulgari",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-bulgari.json"
     },
     {
       "name": "busitalia",
@@ -8402,6 +8576,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-diasorin.json"
     },
     {
+      "name": "diesel",
+      "title": "Diesel",
+      "category": "Moda",
+      "tags": [
+        "denim",
+        "abbigliamento",
+        "otb"
+      ],
+      "hex": "#D80019",
+      "provider": "Official brand asset",
+      "source": "https://otb-strapi-prod-assets.otb-frame.com/diesel_logo_a24e81c329.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Diesel logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://otb-strapi-prod-assets.otb-frame.com/diesel_logo_a24e81c329.svg",
+      "svgPath": "packages/brands/svg/diesel.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/diesel.svg",
+      "registryName": "brand-diesel",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-diesel.json"
+    },
+    {
       "name": "docebo",
       "title": "Docebo",
       "category": "Tech",
@@ -8442,6 +8637,30 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/doctronic.svg",
       "registryName": "brand-doctronic",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-doctronic.json"
+    },
+    {
+      "name": "dolce-gabbana",
+      "title": "Dolce & Gabbana",
+      "category": "Moda",
+      "tags": [
+        "abbigliamento",
+        "lusso",
+        "milano"
+      ],
+      "aliases": [
+        "D&G"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://assets.contentsvc.com/dolcegabbana/sha256/af1bfb9582779cf6fa3d368ae1d0882b3947887c0a217c80d390456ffc9324ed/footerlogowhite.svg?w=0&h=0",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Dolce & Gabbana logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://assets.contentsvc.com/dolcegabbana/sha256/af1bfb9582779cf6fa3d368ae1d0882b3947887c0a217c80d390456ffc9324ed/footerlogowhite.svg?w=0&h=0",
+      "svgPath": "packages/brands/svg/dolce-gabbana.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/dolce-gabbana.svg",
+      "registryName": "brand-dolce-gabbana",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-dolce-gabbana.json"
     },
     {
       "name": "dolomiti-bus",
@@ -9443,6 +9662,27 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/fiscozen.svg",
       "registryName": "brand-fiscozen",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-fiscozen.json"
+    },
+    {
+      "name": "flos",
+      "title": "Flos",
+      "category": "Design",
+      "tags": [
+        "illuminazione",
+        "lampade",
+        "design industriale"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://flos.com/it/it/",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Flos logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://flos.com/it/it/",
+      "svgPath": "packages/brands/svg/flos.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/flos.svg",
+      "registryName": "brand-flos",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-flos.json"
     },
     {
       "name": "fratelli-carli",
@@ -11689,6 +11929,48 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mediaset-infinity.json"
     },
     {
+      "name": "mediaset",
+      "title": "Mediaset",
+      "category": "Media",
+      "tags": [
+        "televisione",
+        "broadcasting",
+        "mfe"
+      ],
+      "hex": "#007AC2",
+      "provider": "Official brand asset",
+      "source": "https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Mediaset logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+      "svgPath": "packages/brands/svg/mediaset.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mediaset.svg",
+      "registryName": "brand-mediaset",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mediaset.json"
+    },
+    {
+      "name": "mediobanca",
+      "title": "Mediobanca",
+      "category": "Finanza",
+      "tags": [
+        "banca",
+        "investimenti",
+        "milano"
+      ],
+      "hex": "#173F72",
+      "provider": "Official brand asset",
+      "source": "https://www.mediobanca.com/includes/img/logo-mediobanca.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Mediobanca logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mediobanca.com/includes/img/logo-mediobanca.svg",
+      "svgPath": "packages/brands/svg/mediobanca.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mediobanca.svg",
+      "registryName": "brand-mediobanca",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mediobanca.json"
+    },
+    {
       "name": "melegatti",
       "title": "Melegatti",
       "category": "Alimentari",
@@ -12149,6 +12431,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-moschino.json"
     },
     {
+      "name": "moto-guzzi",
+      "title": "Moto Guzzi",
+      "category": "Motori",
+      "tags": [
+        "motociclette",
+        "piaggio",
+        "mandello del lario"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://web.archive.org/web/20241201113831id_/https://www.motoguzzi.com/wlassets/moto-guzzi/it/brochure/Range/IT_MG_Range/original/IT_MG_Range.pdf#page=1",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Moto Guzzi logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://web.archive.org/web/20241201113831id_/https://www.motoguzzi.com/wlassets/moto-guzzi/it/brochure/Range/IT_MG_Range/original/IT_MG_Range.pdf#page=1",
+      "svgPath": "packages/brands/svg/moto-guzzi.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/moto-guzzi.svg",
+      "registryName": "brand-moto-guzzi",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-moto-guzzi.json"
+    },
+    {
       "name": "motork",
       "title": "MotorK",
       "category": "Motori",
@@ -12169,6 +12472,32 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/motork.svg",
       "registryName": "brand-motork",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-motork.json"
+    },
+    {
+      "name": "mps",
+      "title": "MPS",
+      "category": "Finanza",
+      "tags": [
+        "banca",
+        "credito",
+        "siena"
+      ],
+      "aliases": [
+        "Monte dei Paschi",
+        "Banca MPS",
+        "Monte dei Paschi di Siena"
+      ],
+      "hex": "#8A2432",
+      "provider": "Official brand asset",
+      "source": "https://www.gruppomps.it/static/upload/dic/dichiarazione_non_finanziaria_consolidata_2018.pdf#page=1",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "MPS logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.gruppomps.it/static/upload/dic/dichiarazione_non_finanziaria_consolidata_2018.pdf#page=1",
+      "svgPath": "packages/brands/svg/mps.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/mps.svg",
+      "registryName": "brand-mps",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-mps.json"
     },
     {
       "name": "mulino-bianco",
@@ -12776,6 +13105,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-ovs.json"
     },
     {
+      "name": "pagani",
+      "title": "Pagani",
+      "category": "Motori",
+      "tags": [
+        "automobili",
+        "supercar",
+        "modena"
+      ],
+      "hex": "#66666B",
+      "provider": "Official brand asset",
+      "source": "https://www.pagani.com/app/uploads/2023/12/Code-of-Ethics-of-the-Group.pdf#page=2",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Pagani logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.pagani.com/app/uploads/2023/12/Code-of-Ethics-of-the-Group.pdf#page=2",
+      "svgPath": "packages/brands/svg/pagani.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/pagani.svg",
+      "registryName": "brand-pagani",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-pagani.json"
+    },
+    {
       "name": "parma-calcio",
       "title": "Parma Calcio 1913",
       "category": "Sport",
@@ -13128,6 +13478,30 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/plenitude-be-charge.svg",
       "registryName": "brand-plenitude-be-charge",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-plenitude-be-charge.json"
+    },
+    {
+      "name": "polimi",
+      "title": "Politecnico di Milano",
+      "category": "Università",
+      "tags": [
+        "ateneo",
+        "ingegneria",
+        "milano"
+      ],
+      "aliases": [
+        "PoliMi"
+      ],
+      "hex": "#102C53",
+      "provider": "Official brand asset",
+      "source": "https://www.polimi.it/_assets/4b51f00386267395f41e0940abbcd656/Images/logo.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Politecnico di Milano logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.polimi.it/_assets/4b51f00386267395f41e0940abbcd656/Images/logo.svg",
+      "svgPath": "packages/brands/svg/polimi.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/polimi.svg",
+      "registryName": "brand-polimi",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-polimi.json"
     },
     {
       "name": "polito",
@@ -15999,6 +16373,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-unicredit.json"
     },
     {
+      "name": "unieuro",
+      "title": "Unieuro",
+      "category": "GDO",
+      "tags": [
+        "elettronica",
+        "elettrodomestici",
+        "retail"
+      ],
+      "hex": "#F57B00",
+      "provider": "Official brand asset",
+      "source": "https://www.unieuro.it/online/assets/images/brand.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Unieuro logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.unieuro.it/online/assets/images/brand.svg",
+      "svgPath": "packages/brands/svg/unieuro.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/unieuro.svg",
+      "registryName": "brand-unieuro",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-unieuro.json"
+    },
+    {
       "name": "unipol",
       "title": "Unipol",
       "category": "Finanza",
@@ -16775,6 +17170,27 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-zapier.json"
     },
     {
+      "name": "zegna",
+      "title": "Zegna",
+      "category": "Moda",
+      "tags": [
+        "abbigliamento",
+        "lusso",
+        "tessile"
+      ],
+      "hex": "#000000",
+      "provider": "Official brand asset",
+      "source": "https://arquivo.pt/noFrame/replay/20220125185819id_/https://www.zegna.com/be-en/",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Zegna logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://arquivo.pt/noFrame/replay/20220125185819id_/https://www.zegna.com/be-en/",
+      "svgPath": "packages/brands/svg/zegna.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/zegna.svg",
+      "registryName": "brand-zegna",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-zegna.json"
+    },
+    {
       "name": "znext",
       "title": "ZNEXT",
       "category": "Tech",
@@ -16795,6 +17211,27 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/znext.svg",
       "registryName": "brand-znext",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-znext.json"
+    },
+    {
+      "name": "zucchetti",
+      "title": "Zucchetti",
+      "category": "Tech",
+      "tags": [
+        "software gestionale",
+        "risorse umane",
+        "lodi"
+      ],
+      "hex": "#0058A7",
+      "provider": "Official brand asset",
+      "source": "https://www.zucchetti.it/it/templates/zportal/blocks/img/zucchetti-logo.svg",
+      "geometryLicense": "Proprietary (no open license)",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Proprietary (no open license)",
+      "attribution": "Zucchetti logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.zucchetti.it/it/templates/zportal/blocks/img/zucchetti-logo.svg",
+      "svgPath": "packages/brands/svg/zucchetti.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/svg/zucchetti.svg",
+      "registryName": "brand-zucchetti",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/brand-zucchetti.json"
     }
   ],
   "regions": [

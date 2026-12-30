@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-mediaset",
+  "type": "registry:component",
+  "title": "Mediaset",
+  "description": "Mediaset (Media): SVG React component. Proprietary (no open license).",
+  "categories": [
+    "brand",
+    "Media"
+  ],
+  "files": [
+    {
+      "path": "registry/italia-svg/mediaset-logo.tsx",
+      "type": "registry:component",
+      "content": "import type { SVGProps } from 'react'\n\n// Proprietary (no open license). Mediaset logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1\nexport function MediasetLogo(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg width=\"24\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" role=\"img\" {...props}>\n      <title>Mediaset</title>\n      <g transform=\"translate(-63.0291764 -110.507376) scale(0.162612753)\">\n      <path transform=\"matrix(1,0,0,-1,456.9438,745.44186)\" d=\"M0 0H-2.939L-7.329-9.985-9.429 0H-12.464L-16.699-15.873H-13.914L-10.975-4.841H-10.936L-8.646-15.873H-7.329L-2.5-5.144H-2.462L-2.062-15.873H.61ZM12.405 0H4.275L2.443-15.873H11.966L12.271-13.221H5.516L5.993-9.054H10.706L11.013-6.4H6.297L6.737-2.652H12.1ZM15.364 0 13.551-15.873H20.27C23.742-15.873 26.414-12.452 26.414-7.727 26.414-4.282 24.888 0 19.695 0ZM17.824-2.652H19.161C22.023-2.652 23.551-4.889 23.551-7.681 23.551-10.427 22.291-13.221 19.22-13.221H16.623ZM32.541 0H29.772L27.941-15.873H30.708ZM41.645 .209H38.704L32.33-15.873H35.384L36.645-12.406H40.69L41.09-15.873H43.934ZM39.735-3.118H39.774L40.461-10.148H37.444ZM54.489-1.048C53.362-.232 52.026 .209 50.767 .209 48.133 .209 46.187-1.839 46.187-4.586 46.187-8.751 50.977-9.054 50.977-11.685 50.977-12.731 50.232-13.43 49.106-13.43 48.019-13.43 46.473-12.731 45.423-11.8L45.003-14.569C46.167-15.501 47.541-16.084 49.431-16.084 52.35-16.084 53.84-13.779 53.84-11.219 53.84-6.773 49.049-6.471 49.049-4.19 49.049-3.144 49.869-2.445 50.88-2.445 51.872-2.445 53.268-3.096 54.106-3.841ZM65.481 0H57.351L55.519-15.873H65.043L65.347-13.221H58.591L59.068-9.054H63.783L64.088-6.4H59.374L59.813-2.652H65.177ZM78.555 0H67.429L67.122-2.652H71.245L69.719-15.873H72.485L74.013-2.652H78.249Z\"/>\n      <path transform=\"matrix(1,0,0,-1,396.5249,754.75527)\" d=\"M0 0C1.538 0 2.788 1.249 2.788 2.786 2.788 4.322 1.538 5.573 0 5.573-1.535 5.573-2.786 4.322-2.786 2.786-2.786 1.249-1.535 0 0 0M-2.619-3.545C-2.704-3.52-2.797-3.542-2.861-3.602-3.855-4.497-5.374-4.457-6.309-3.522-7.253-2.576-7.283-1.067-6.387-.078-6.326-.012-6.305 .078-6.328 .163-6.371 .239-6.451 .288-6.541 .294-7.876 .363-8.922 1.466-8.922 2.786-8.922 4.124-7.876 5.213-6.541 5.277-6.451 5.282-6.372 5.331-6.328 5.407-6.305 5.492-6.327 5.582-6.388 5.649-7.283 6.644-7.243 8.161-6.309 9.096-5.362 10.042-3.854 10.07-2.864 9.173-2.798 9.112-2.709 9.09-2.623 9.115-2.545 9.157-2.496 9.238-2.493 9.329-2.423 10.663-1.32 11.709 0 11.709 1.338 11.709 2.427 10.662 2.491 9.329 2.496 9.239 2.543 9.159 2.621 9.117 2.705 9.093 2.797 9.115 2.863 9.176 3.855 10.07 5.375 10.03 6.31 9.096 7.256 8.15 7.286 6.642 6.387 5.651 6.328 5.585 6.305 5.495 6.329 5.412 6.371 5.334 6.452 5.285 6.543 5.279 7.877 5.211 8.923 4.107 8.923 2.786 8.923 1.449 7.877 .362 6.543 .297 6.453 .291 6.376 .245 6.332 .167 6.307 .084 6.329-.009 6.39-.075 7.284-1.068 7.244-2.588 6.31-3.522 5.364-4.469 3.855-4.497 2.866-3.601 2.799-3.54 2.709-3.518 2.624-3.542 2.548-3.584 2.499-3.665 2.494-3.756 2.425-5.09 1.323-6.136 0-6.136-1.336-6.136-2.424-5.089-2.489-3.756-2.493-3.666-2.541-3.586-2.619-3.545\"/>\n      <path transform=\"matrix(1,0,0,-1,397.0796,760.8246)\" d=\"M0 0H-.002C.477 .106 .904 .354 1.235 .696 3.69-4.045 8.643-7.293 14.338-7.293 19.457-7.293 23.972-4.671 26.618-.699L9.834-.691C9.834 3.441 13.183 6.545 17.315 6.545L36.52 6.536C36.52 2.404 33.172-.701 29.04-.701H28.287C25.478-5.486 20.277-8.709 14.338-8.709 8.114-8.709 2.699-5.168 0 0\"/>\n      <path transform=\"matrix(1,0,0,-1,405.3989,751.47207)\" d=\"M0 0H8.517L8.925 3.669H15.995C17.328 3.669 18.514 3.756 19.572 3.908 17.313 9.161 12.09 12.851 6.019 12.851 .819 12.851-3.758 10.146-6.384 6.07-6.419 6.669-6.661 7.208-7.037 7.619-4.095 11.646 .66 14.268 6.019 14.268 12.786 14.268 18.593 10.083 20.997 4.169 26.657 5.433 27.843 8.649 27.843 8.649H28.255V-1.409H8.358-.123C-.012-1.127 .049-.819 .049-.497 .049-.326 .031-.162 0 0\"/>\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "docs": "Proprietary (no open license). Mediaset logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+  "meta": {
+    "license": "Proprietary (no open license)",
+    "attribution": "Mediaset logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Geometry: https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+    "provider": "Official brand asset",
+    "source": "https://www.mfemediaforeurope.com/binary/documentRepository/48/FY2011_Annual_report_ITA_804.pdf#page=1",
+    "geometryLicense": "Proprietary (no open license)",
+    "trademarkNotice": "Protected trademark of the respective owner; nominative use only."
+  }
+}
