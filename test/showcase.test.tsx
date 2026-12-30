@@ -774,6 +774,35 @@ describe('showcase', () => {
     expect(list.getAllByRole('listitem')).toHaveLength(120)
   })
 
+  it('pans to an offscreen territory when moving keyboard focus without changing zoom or selection', () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const map = screen.getByRole('group', { name: 'Mappa delle regioni italiane' })
+    const paths = within(map).getAllByRole('button')
+    const transform = () => map.querySelector('.map-viewport')?.getAttribute('transform')
+    act(() => paths[0].focus())
+    const fullMap = transform()
+    fireEvent.keyDown(paths[0], { key: 'End' })
+    expect(transform()).toBe(fullMap)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
+    const zoomed = transform()
+    fireEvent.keyDown(paths.at(-1)!, { key: 'Home' })
+    expect(document.activeElement).toBe(paths[0])
+    expect(paths[0].getAttribute('aria-pressed')).toBe('false')
+    expect(transform()).not.toBe(zoomed)
+    expect(screen.getByText('225%')).toBeDefined()
+    const [, x, y] = transform()!.match(/^translate\(([^ ]+) ([^)]+)\)/)!
+    const [left, top, width, height] = regions[0].viewBox.split(' ').map(Number)
+    expect(left * 2.25 + Number(x)).toBeGreaterThanOrEqual(0)
+    expect(top * 2.25 + Number(y)).toBeGreaterThanOrEqual(0)
+    expect((left + width) * 2.25 + Number(x)).toBeLessThanOrEqual(600)
+    expect((top + height) * 2.25 + Number(y)).toBeLessThanOrEqual(780)
+    fireEvent.click(screen.getByRole('button', { name: 'Indietro' }))
+    expect(transform()).toBe(zoomed)
+  })
+
   it('keeps viewport, level, and selection in navigable history', async () => {
     history.replaceState(null, '', '#maps')
     render(<App />)

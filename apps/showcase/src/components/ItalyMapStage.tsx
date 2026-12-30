@@ -208,7 +208,22 @@ export function ItalyMapStage({ level, viewport, selected, territories, layers, 
     const index = event.key === 'Home' ? 0 : event.key === 'End' ? paths.length - 1
       : (paths.indexOf(target) + offsets[event.key] + paths.length) % paths.length
     event.preventDefault()
-    paths[index]?.focus()
+    const next = paths[index]
+    if (!next) return
+    next.focus({ preventScroll: true })
+    const territory = territories.get(next.dataset.id!)
+    if (!territory || current.zoom === 1) return
+    const [x, y, width, height] = territory.box
+    const viewWidth = italyBox[2] / current.zoom
+    const viewHeight = italyBox[3] / current.zoom
+    const panX = x < current.x || x + width > current.x + viewWidth
+    const panY = y < current.y || y + height > current.y + viewHeight
+    if (!panX && !panY) return
+    const revealed = boundedViewport(panX ? x + (width - viewWidth) / 2 : current.x,
+      panY ? y + (height - viewHeight) / 2 : current.y, current.zoom)
+    if (revealed.x === current.x && revealed.y === current.y) return
+    stopWheel()
+    onViewport(revealed)
   }
   const stopWheel = () => {
     if (wheel.current) clearTimeout(wheel.current.timer)
