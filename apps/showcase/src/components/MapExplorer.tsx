@@ -54,11 +54,12 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   const regionsLevel = useRef<HTMLButtonElement>(null)
   const returningFromProvinces = useRef(false)
   const filtered = visibleRegions.length < regions.length
-  const territory = selected ?? lastRegion
+  const territory = selected ?? (visibleRegions.length === 0 || visibleRegions.some(({ id }) => id === lastRegion.id)
+    ? lastRegion : visibleRegions[0] ?? regions[0])
   const drilling = !painting && level !== 'regions'
   if (query !== previousQuery) {
     setPreviousQuery(query)
-    if (drilling && !matching.some((region) => region.id === territory.id)) setLevel('regions')
+    if (drilling && !matching.some((region) => region.id === (selected ?? lastRegion).id)) setLevel('regions')
   }
 
   useLayoutEffect(() => {
@@ -69,6 +70,10 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   }, [drilling])
 
   const chooseLevel = (next: Level, fromDrill = false) => {
+    if (next !== 'regions' && territory.id !== lastRegion.id) {
+      setLastRegion(territory)
+      setProvinceCode(null)
+    }
     setLevel(next)
     setFocusBack(fromDrill)
     setHovered(null)
@@ -86,7 +91,7 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
   }
 
   const selectTerritory = (region: Region) => {
-    if (region.id !== territory.id) setProvinceCode(null)
+    if (region.id !== lastRegion.id) setProvinceCode(null)
     setFocusBack(false)
     setLastRegion(region)
     setSelected(region)
@@ -182,7 +187,8 @@ export function MapExplorer({ matching, visibleRegions, area, onAreaChange, onCl
       {drilling ? (
         <ExplorerErrorBoundary load={() => import('./ProvinceExplorer')}
           explorerProps={{
-            region: territory, provinceCode, municipalities: level === 'municipalities', focusBack, onFeedback, onBack: backToRegions,
+            region: territory, provinceCode: territory.id === lastRegion.id ? provinceCode : null,
+            municipalities: level === 'municipalities', focusBack, onFeedback, onBack: backToRegions,
             onRegionChange: selectTerritory,
             onProvinceChange: (code: string | null) => {
               setProvinceCode(code)

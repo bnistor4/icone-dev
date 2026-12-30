@@ -736,6 +736,26 @@ describe('showcase', () => {
     expect(screen.queryByRole('group', { name: 'Comuni: Roma' })).toBeNull()
   })
 
+  it('uses the filtered regions when switching levels without a region selection', async () => {
+    history.replaceState(null, '', '#maps')
+    render(<App />)
+    const levels = within(screen.getByRole('group', { name: 'Livello territoriale' }))
+    const filters = within(screen.getByRole('group', { name: 'Macro-area ISTAT' }))
+    fireEvent.click(filters.getByRole('button', { name: 'Centro' }))
+    const regionList = within(screen.getByRole('list', { name: 'Regioni italiane' }))
+    const firstVisible = regionList.getAllByRole('button', { pressed: false })[0].textContent
+    fireEvent.click(levels.getByRole('button', { name: 'Province' }))
+    expect(await screen.findByRole('group', { name: `Province: ${firstVisible}` })).toBeDefined()
+
+    fireEvent.click(levels.getByRole('button', { name: 'Regioni' }))
+    fireEvent.click(within(screen.getByRole('group', { name: 'Macro-area ISTAT' })).getByRole('button', { name: 'Tutta Italia' }))
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca' }), { target: { value: 'Lombardia' } })
+    fireEvent.click(levels.getByRole('button', { name: 'Comuni' }))
+    const lombardia = await provinceMaps.loadProvinces('03')
+    expect(await screen.findByRole('group', { name: `Comuni: ${lombardia!.provinces[0].name}` })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Regione Lombardia' })).toBeDefined()
+  })
+
   it('keeps the region picker usable when no provinces are available for Comuni', async () => {
     vi.spyOn(provinceMaps, 'loadProvinces').mockResolvedValueOnce({ regionCode: regions[0].istatCode, viewBox: '0 0 100 100', provinces: [] })
     history.replaceState(null, '', '#maps')
