@@ -12,7 +12,7 @@ export function Hero({ onOpen }: { onOpen: (asset: Asset) => void }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div>
-        <h1 id="hero-title">Italia SVG</h1>
+        <h1 id="hero-title">icone.dev</h1>
         <p>Personalizza e copia i tuoi asset in SVG, React JSX, Vue o CSS.</p>
         <div className="actions">
           <a href="#catalog" className="button primary" onClick={(event) => {

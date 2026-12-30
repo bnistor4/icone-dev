@@ -70,7 +70,7 @@ describe('showcase boot', () => {
 
   it('keeps a static fallback without JavaScript', () => {
     expect(html.documentElement.dataset.boot).toBeUndefined()
-    expect(html.querySelector('#root > main > h1')?.textContent).toBe('Loghi, icone e mappe SVG italiane open source')
+    expect(html.querySelector('#root > main > h1')?.textContent).toBe('icone.dev: loghi, icone e mappe SVG italiane open source')
     expect(html.querySelector('#root + .boot-loader')?.getAttribute('role')).toBe('status')
   })
 
@@ -553,7 +553,7 @@ describe('showcase', () => {
     expect([...(await zipFiles(createObjectURL.mock.calls[3][0])).keys()]).toEqual([
       'icons/moka.svg', 'brands/ferrari.svg', 'maps/lazio.svg', 'metadata.json', 'LICENSE', 'NOTICE.md', 'NOTICE-MAPS.md',
     ])
-    expect(files).toEqual(['italia-svg-icone.zip', 'italia-svg-brand.zip', 'italia-svg-mappe.zip', 'italia-svg-selezione.zip'])
+    expect(files).toEqual(['icone.dev-icone.zip', 'icone.dev-brand.zip', 'icone.dev-mappe.zip', 'icone.dev-selezione.zip'])
     await u.click(screen.getByRole('button', { name: 'Deseleziona' }))
     expect(screen.queryByRole('complementary', { name: 'Selezione per ZIP' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Seleziona Lazio per ZIP', pressed: false })).toBeDefined()
@@ -1174,7 +1174,7 @@ describe('showcase', () => {
   it('renders the live catalog and focuses search with the keyboard shortcut', async () => {
     const u = user()
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Italia SVG')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('icone.dev')
     expect(screen.getByText(`${icons.length + brands.length + rasterBrands.length} asset`)).toBeDefined()
     expect(screen.getByRole('link', { name: /Esplora catalogo/ })).toBeDefined()
     await u.keyboard('/')
@@ -1282,12 +1282,13 @@ describe('showcase', () => {
     const { body } = new DOMParser().parseFromString(html, 'text/html')
     const container = body.querySelector<HTMLElement>('#root')!
     document.body.append(container)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Loghi, icone e mappe SVG italiane open source')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('icone.dev: loghi, icone e mappe SVG italiane open source')
 
     render(<App />, { container })
 
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Italia SVG')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('icone.dev')
     const footer = within(container.querySelector('footer.site-footer')!)
+    expect(footer.getByText('icone.dev')).toBeDefined()
     expect(footer.getByRole('link', { name: 'Bandiera italiana' }).getAttribute('href')).toBe('./bandiera-italia-svg/')
     expect(footer.getByRole('link', { name: 'Loghi Serie A' }).getAttribute('href')).toBe('./loghi-serie-a-svg/')
     expect(footer.getByRole('link', { name: 'Loghi di moda e motori' }).getAttribute('href')).toBe('./loghi-moda-motori-italiani-svg/')
@@ -2436,7 +2437,7 @@ describe('showcase', () => {
 
   it('opens the Inspector from the hero marquee without exposing duplicate tiles', async () => {
     render(<App />)
-    const hero = screen.getByRole('region', { name: 'Italia SVG' })
+    const hero = screen.getByRole('region', { name: 'icone.dev' })
     const tiles = within(hero).getAllByRole('button', { name: /^Apri Inspector: / })
     const duplicateTiles = hero.querySelectorAll('button[aria-hidden="true"]')
     expect(tiles).toHaveLength(20)
@@ -2449,7 +2450,7 @@ describe('showcase', () => {
   it('restores focus to the previous control after opening a duplicate hero marquee tile', async () => {
     const u = user()
     render(<App />)
-    const hero = screen.getByRole('region', { name: 'Italia SVG' })
+    const hero = screen.getByRole('region', { name: 'icone.dev' })
     const pause = within(hero).getByRole('button', { name: '❚❚ Pausa' })
     const duplicate = hero.querySelector<HTMLButtonElement>('button[aria-hidden="true"]')!
     pause.focus()
