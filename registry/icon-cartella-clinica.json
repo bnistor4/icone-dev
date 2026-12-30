@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/cartella-clinica-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function CartellaClinicaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2\"/>\n      <rect x=\"8\" y=\"3\" width=\"8\" height=\"4\" rx=\"1\"/>\n      <path d=\"M10 12h4m-2-2v4m-4 3.5h2m4 0h2\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function CartellaClinicaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 17V5a2 2 0 0 1 2-2h4l2 2h7v4\"/>\n      <path d=\"M6.5 19V10a1 1 0 0 1 1-1h12a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-11a2 2 0 0 1-2-2Zm4-4h6m-3-3v6\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",

@@ -2986,24 +2986,6 @@
       "professione"
     ]
   },
-  "contratto-lavoro": {
-    "title": "Contratto di lavoro",
-    "category": "Lavoro & Previdenza",
-    "tags": [
-      "documento",
-      "firma",
-      "assunzione"
-    ]
-  },
-  "salvadanaio-previdenza": {
-    "title": "Salvadanaio previdenza",
-    "category": "Lavoro & Previdenza",
-    "tags": [
-      "tfr",
-      "risparmio",
-      "pensione"
-    ]
-  },
   "orologio-presenze": {
     "title": "Rilevazione presenze",
     "category": "Lavoro & Previdenza",
@@ -3090,17 +3072,8 @@
     "category": "Stato Trasporto Pubblico",
     "tags": [
       "cantiere",
-      "cono",
+      "segnaletica",
       "manutenzione"
-    ]
-  },
-  "tabellone-arrivi": {
-    "title": "Tabellone arrivi",
-    "category": "Stato Trasporto Pubblico",
-    "tags": [
-      "stazione",
-      "orari",
-      "display"
     ]
   },
   "affollamento-mezzo": {
@@ -3137,15 +3110,6 @@
       "geometria",
       "disegno tecnico",
       "misura"
-    ]
-  },
-  "diario-scolastico": {
-    "title": "Diario scolastico",
-    "category": "Università & Scuola",
-    "tags": [
-      "agenda",
-      "quaderno",
-      "compiti"
     ]
   },
   "libretto-universitario": {

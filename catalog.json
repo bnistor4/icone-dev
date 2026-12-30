@@ -5,7 +5,7 @@
   "notice": "Licences differ per asset. Brand logos are trademarks of their owners: https://github.com/bnistor4/italia-svg/blob/main/packages/brands/NOTICE.md",
   "registry": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/index.json",
   "counts": {
-    "icons": 302,
+    "icons": 298,
     "brands": 493,
     "regions": 20,
     "macroAreas": 5
@@ -24,7 +24,7 @@
     {
       "type": "icon",
       "category": "Stato Trasporto Pubblico",
-      "count": 5
+      "count": 4
     },
     {
       "type": "icon",
@@ -74,12 +74,12 @@
     {
       "type": "icon",
       "category": "Lavoro & Previdenza",
-      "count": 6
+      "count": 4
     },
     {
       "type": "icon",
       "category": "Università & Scuola",
-      "count": 12
+      "count": 11
     },
     {
       "type": "icon",
@@ -1690,22 +1690,6 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-contatore-luce.json"
     },
     {
-      "name": "contratto-lavoro",
-      "title": "Contratto di lavoro",
-      "category": "Lavoro & Previdenza",
-      "tags": [
-        "documento",
-        "firma",
-        "assunzione"
-      ],
-      "license": "MIT",
-      "attribution": "© Italia SVG contributors, MIT License",
-      "svgPath": "packages/icons/svg/contratto-lavoro.svg",
-      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/contratto-lavoro.svg",
-      "registryName": "icon-contratto-lavoro",
-      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-contratto-lavoro.json"
-    },
-    {
       "name": "cornetto",
       "title": "Cornetto",
       "category": "Food & DOP",
@@ -1843,22 +1827,6 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/deviazione-linea.svg",
       "registryName": "icon-deviazione-linea",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-deviazione-linea.json"
-    },
-    {
-      "name": "diario-scolastico",
-      "title": "Diario scolastico",
-      "category": "Università & Scuola",
-      "tags": [
-        "agenda",
-        "quaderno",
-        "compiti"
-      ],
-      "license": "MIT",
-      "attribution": "© Italia SVG contributors, MIT License",
-      "svgPath": "packages/icons/svg/diario-scolastico.svg",
-      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/diario-scolastico.svg",
-      "registryName": "icon-diario-scolastico",
-      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-diario-scolastico.json"
     },
     {
       "name": "divieto-sosta",
@@ -2591,7 +2559,7 @@
       "category": "Stato Trasporto Pubblico",
       "tags": [
         "cantiere",
-        "cono",
+        "segnaletica",
         "manutenzione"
       ],
       "license": "MIT",
@@ -4214,22 +4182,6 @@
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-sacca-flebo.json"
     },
     {
-      "name": "salvadanaio-previdenza",
-      "title": "Salvadanaio previdenza",
-      "category": "Lavoro & Previdenza",
-      "tags": [
-        "tfr",
-        "risparmio",
-        "pensione"
-      ],
-      "license": "MIT",
-      "attribution": "© Italia SVG contributors, MIT License",
-      "svgPath": "packages/icons/svg/salvadanaio-previdenza.svg",
-      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/salvadanaio-previdenza.svg",
-      "registryName": "icon-salvadanaio-previdenza",
-      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-salvadanaio-previdenza.json"
-    },
-    {
       "name": "san-pietro",
       "title": "Basilica di San Pietro",
       "category": "Landmarks & Architettura",
@@ -4745,22 +4697,6 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tabaccheria.svg",
       "registryName": "icon-tabaccheria",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tabaccheria.json"
-    },
-    {
-      "name": "tabellone-arrivi",
-      "title": "Tabellone arrivi",
-      "category": "Stato Trasporto Pubblico",
-      "tags": [
-        "stazione",
-        "orari",
-        "display"
-      ],
-      "license": "MIT",
-      "attribution": "© Italia SVG contributors, MIT License",
-      "svgPath": "packages/icons/svg/tabellone-arrivi.svg",
-      "svgUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/icons/svg/tabellone-arrivi.svg",
-      "registryName": "icon-tabellone-arrivi",
-      "registryUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/icon-tabellone-arrivi.json"
     },
     {
       "name": "tabellone-calcio",

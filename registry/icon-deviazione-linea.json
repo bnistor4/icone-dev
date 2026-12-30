@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/deviazione-linea-icon.tsx",
       "type": "registry:component",
-      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function DeviazioneLineaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M3 18h2a4 4 0 0 0 4-4v-4a4 4 0 0 1 4-4h8m-4-3 4 3-4 3m-3.5 6v3H21\"/>\n    </svg>\n  )\n}\n"
+      "content": "import type { SVGProps } from 'react'\n\n// MIT. © Italia SVG contributors, MIT License\nexport function DeviazioneLineaIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" {...props}>\n      <path d=\"M6.5 16.5c3 0 2-8.5 5.5-8.5s2.5 8.5 5.5 8.5m-7-1.5 3 3m0-3-3 3\"/>\n      <circle cx=\"4.75\" cy=\"16.5\" r=\"1.75\"/>\n      <circle cx=\"19.25\" cy=\"16.5\" r=\"1.75\"/>\n    </svg>\n  )\n}\n"
     }
   ],
   "docs": "MIT. © Italia SVG contributors, MIT License",

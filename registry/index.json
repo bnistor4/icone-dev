@@ -1300,22 +1300,6 @@
       ]
     },
     {
-      "name": "icon-contratto-lavoro",
-      "type": "registry:component",
-      "title": "Contratto di lavoro",
-      "description": "Contratto di lavoro (Lavoro & Previdenza): SVG React component. MIT.",
-      "categories": [
-        "icon",
-        "Lavoro & Previdenza"
-      ],
-      "files": [
-        {
-          "path": "registry/italia-svg/contratto-lavoro-icon.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "icon-cornetto",
       "type": "registry:component",
       "title": "Cornetto",
@@ -1439,22 +1423,6 @@
       "files": [
         {
           "path": "registry/italia-svg/deviazione-linea-icon.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "icon-diario-scolastico",
-      "type": "registry:component",
-      "title": "Diario scolastico",
-      "description": "Diario scolastico (Università & Scuola): SVG React component. MIT.",
-      "categories": [
-        "icon",
-        "Università & Scuola"
-      ],
-      "files": [
-        {
-          "path": "registry/italia-svg/diario-scolastico-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -3636,22 +3604,6 @@
       ]
     },
     {
-      "name": "icon-salvadanaio-previdenza",
-      "type": "registry:component",
-      "title": "Salvadanaio previdenza",
-      "description": "Salvadanaio previdenza (Lavoro & Previdenza): SVG React component. MIT.",
-      "categories": [
-        "icon",
-        "Lavoro & Previdenza"
-      ],
-      "files": [
-        {
-          "path": "registry/italia-svg/salvadanaio-previdenza-icon.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "icon-san-pietro",
       "type": "registry:component",
       "title": "Basilica di San Pietro",
@@ -4111,22 +4063,6 @@
       "files": [
         {
           "path": "registry/italia-svg/tabaccheria-icon.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "icon-tabellone-arrivi",
-      "type": "registry:component",
-      "title": "Tabellone arrivi",
-      "description": "Tabellone arrivi (Stato Trasporto Pubblico): SVG React component. MIT.",
-      "categories": [
-        "icon",
-        "Stato Trasporto Pubblico"
-      ],
-      "files": [
-        {
-          "path": "registry/italia-svg/tabellone-arrivi-icon.tsx",
           "type": "registry:component"
         }
       ]
