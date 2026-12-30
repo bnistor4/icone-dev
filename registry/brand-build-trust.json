@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/build-trust-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Build Trust logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://buildtrust.it/wp-content/uploads/2024/08/Logo_BT_253x114px.png\nexport function BuildTrustLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/build-trust.png\"} alt={\"Build Trust\"} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Build Trust logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://buildtrust.it/wp-content/uploads/2024/08/Logo_BT_253x114px.png\nexport function BuildTrustLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/build-trust.png\"} alt={\"Build Trust\"} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). Build Trust logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://buildtrust.it/wp-content/uploads/2024/08/Logo_BT_253x114px.png",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/build-trust.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/build-trust.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/build-trust.png"
   }
 }

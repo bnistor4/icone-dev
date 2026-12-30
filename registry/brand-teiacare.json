@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/teiacare-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). TeiaCare logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://teiacare.com/wp-content/uploads/2021/08/TeiaCare-logo.png\nexport function TeiacareLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/teiacare.png\"} alt={\"TeiaCare\"} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). TeiaCare logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://teiacare.com/wp-content/uploads/2021/08/TeiaCare-logo.png\nexport function TeiacareLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/teiacare.png\"} alt={\"TeiaCare\"} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). TeiaCare logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://teiacare.com/wp-content/uploads/2021/08/TeiaCare-logo.png",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/teiacare.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/teiacare.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/teiacare.png"
   }
 }

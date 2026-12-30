@@ -221,7 +221,7 @@ describe('SEO build output', () => {
     expect(html).toContain('@icone-dev/brands')
     expect(html).toContain('npm install @icone-dev/brands')
     expect(html).toContain(`&lt;img src=&quot;${site}${assetPath}&quot;`)
-    expect(html).toContain(`npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/italia-svg/main/registry/${registryItem}`)
+    expect(html).toContain(`npx shadcn@latest add https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/${registryItem}`)
     expect(existsSync(join(root, 'registry', registryItem))).toBe(true)
     expect(html).toContain('Nessuna affiliazione o approvazione è implicita.')
     expect(html).toContain(`href="${escape(brand.source)}"`)

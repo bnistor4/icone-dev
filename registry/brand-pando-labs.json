@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/pando-labs-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Pando Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://portale.siva.it/files/doc/company/pando%20-%20presentazione%20azienda.pdf\nexport function PandoLabsLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/pando-labs.png\"} alt={\"Pando Labs\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Pando Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://portale.siva.it/files/doc/company/pando%20-%20presentazione%20azienda.pdf\nexport function PandoLabsLogo({ style, ...props }: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/pando-labs.png\"} alt={\"Pando Labs\"} style={{ backgroundColor: \"#111827\", borderRadius: \"0.25rem\", padding: \"0.125rem\", ...style }} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). Pando Labs logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://portale.siva.it/files/doc/company/pando%20-%20presentazione%20azienda.pdf",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/pando-labs.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/pando-labs.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/pando-labs.png"
   }
 }

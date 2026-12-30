@@ -12,7 +12,7 @@
     {
       "path": "registry/italia-svg/argotec-logo.tsx",
       "type": "registry:component",
-      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Argotec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://argotec.s3.eu-west-3.amazonaws.com/media/version2/Filtered-argotec-assets/logo-final.webp\nexport function ArgotecLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/argotec.png\"} alt={\"Argotec\"} {...props} />\n}\n"
+      "content": "import type { ImgHTMLAttributes } from 'react'\n\n// Proprietary (no open license). Argotec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://argotec.s3.eu-west-3.amazonaws.com/media/version2/Filtered-argotec-assets/logo-final.webp\nexport function ArgotecLogo(props: ImgHTMLAttributes<HTMLImageElement>) {\n  return <img src={\"https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/argotec.png\"} alt={\"Argotec\"} {...props} />\n}\n"
     }
   ],
   "docs": "Proprietary (no open license). Argotec logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Included solely for nominative identification. Artwork: https://argotec.s3.eu-west-3.amazonaws.com/media/version2/Filtered-argotec-assets/logo-final.webp",
@@ -25,6 +25,6 @@
     "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
     "format": "png",
     "pngPath": "packages/brands/png/argotec.png",
-    "pngUrl": "https://raw.githubusercontent.com/bnistor4/italia-svg/main/packages/brands/png/argotec.png"
+    "pngUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/png/argotec.png"
   }
 }

@@ -34,7 +34,7 @@ const readCatalog = () => {
 }
 const palette = ['#1F4BFF', '#FF8F2B', '#E8382C', '#07080F']
 const catalogColorRule = '.catalog-content .card .glyph, [data-theme="graphite"] .catalog-content .official .card .glyph {}'
-const repository = 'https://github.com/bnistor4/italia-svg'
+const repository = 'https://github.com/bnistor4/icone-dev'
 const noBrands: readonly Asset[] = []
 const featured = heroAssets.slice(0, 2)
 const catalogMapCount = regions.length + provinceAssets.length + islandAssets.length

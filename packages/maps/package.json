@@ -22,9 +22,9 @@
   },
   "peerDependencies": { "react": ">=18" },
   "peerDependenciesMeta": { "react": { "optional": true } },
-  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/italia-svg.git", "directory": "packages/maps" },
-  "homepage": "https://github.com/bnistor4/italia-svg/tree/main/packages/maps#readme",
-  "bugs": { "url": "https://github.com/bnistor4/italia-svg/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/bnistor4/icone-dev.git", "directory": "packages/maps" },
+  "homepage": "https://github.com/bnistor4/icone-dev/tree/main/packages/maps#readme",
+  "bugs": { "url": "https://github.com/bnistor4/icone-dev/issues" },
   "keywords": ["svg", "maps", "italy", "istat", "react"],
   "publishConfig": { "access": "public" }
 }
