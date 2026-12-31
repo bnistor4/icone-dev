@@ -6,7 +6,7 @@
   "registry": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/index.json",
   "counts": {
     "icons": 289,
-    "brands": 603,
+    "brands": 604,
     "regions": 20,
     "macroAreas": 5,
     "provinces": 110,
@@ -161,7 +161,7 @@
     {
       "type": "brand",
       "category": "Trasporti",
-      "count": 36
+      "count": 37
     },
     {
       "type": "brand",
@@ -11043,6 +11043,28 @@
       "svgUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/svg/italia1.svg",
       "registryName": "brand-italia1",
       "registryUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/brand-italia1.json"
+    },
+    {
+      "name": "italo-treno",
+      "title": "Italo",
+      "category": "Trasporti",
+      "tags": [
+        "treni",
+        "alta velocita",
+        "frecce",
+        "ntv"
+      ],
+      "hex": "#AA1136",
+      "provider": "Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Italo_Treno_Logo.svg",
+      "geometryLicense": "Public domain",
+      "trademarkNotice": "Protected trademark of the respective owner; nominative use only.",
+      "license": "Public domain",
+      "attribution": "Italo logo is a trademark of its owner; no right to use it is granted and no endorsement is implied. Geometry: https://commons.wikimedia.org/wiki/File:Italo_Treno_Logo.svg",
+      "svgPath": "packages/brands/svg/italo-treno.svg",
+      "svgUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/packages/brands/svg/italo-treno.svg",
+      "registryName": "brand-italo-treno",
+      "registryUrl": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/brand-italo-treno.json"
     },
     {
       "name": "italo",

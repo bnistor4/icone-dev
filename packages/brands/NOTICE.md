@@ -379,6 +379,7 @@ Each logo and name below is a trademark, registered or not, of the listed owner 
 | Nouscom | Nouscom AG |
 | Now Vision | Now Vision S.r.l. |
 | NTV - Italo | Italo - Nuovo Trasporto Viaggiatori S.p.A. |
+| Italo | Italo - Nuovo Trasporto Viaggiatori S.p.A. |
 | IVECO | Iveco Group N.V. |
 | Kappa | BasicNet S.p.A. |
 | Kartell | Kartell S.p.A. |
