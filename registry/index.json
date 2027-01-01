@@ -8852,6 +8852,22 @@
       ]
     },
     {
+      "name": "brand-italo-treno",
+      "type": "registry:component",
+      "title": "Italo",
+      "description": "Italo (Trasporti): SVG React component. Public domain.",
+      "categories": [
+        "brand",
+        "Trasporti"
+      ],
+      "files": [
+        {
+          "path": "registry/italia-svg/italo-treno-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "brand-italo",
       "type": "registry:component",
       "title": "NTV - Italo",

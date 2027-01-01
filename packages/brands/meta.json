@@ -3286,6 +3286,19 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nuovo_Trasporto_Viaggiatori_(NTV)_logo.svg",
     "license": "Public domain"
   },
+  "italo-treno": {
+    "title": "Italo",
+    "category": "Trasporti",
+    "tags": [
+      "treni",
+      "alta velocita",
+      "frecce",
+      "ntv"
+    ],
+    "hex": "#AA1136",
+    "source": "https://commons.wikimedia.org/wiki/File:Italo_Treno_Logo.svg",
+    "license": "Public domain"
+  },
   "iveco": {
     "title": "IVECO",
     "category": "Motori",
