@@ -1,6 +1,6 @@
 {
   "name": "italia-svg",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "homepage": "https://github.com/bnistor4/icone-dev",
   "notice": "Licences differ per asset. Brand logos are trademarks of their owners: https://github.com/bnistor4/icone-dev/blob/main/packages/brands/NOTICE.md",
   "registry": "https://raw.githubusercontent.com/bnistor4/icone-dev/main/registry/index.json",
@@ -11051,7 +11051,6 @@
       "tags": [
         "treni",
         "alta velocita",
-        "frecce",
         "ntv"
       ],
       "hex": "#AA1136",
