@@ -1,6 +1,6 @@
 {
   "name": "@icone-dev/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server that gives AI agents the Italia SVG icons, brand logos and region maps",
   "license": "MIT",
   "type": "module",
@@ -17,9 +17,9 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@icone-dev/brands": "0.1.0",
-    "@icone-dev/icons": "0.1.0",
-    "@icone-dev/maps": "0.1.0"
+    "@icone-dev/brands": "0.1.1",
+    "@icone-dev/icons": "0.1.1",
+    "@icone-dev/maps": "0.1.1"
   },
   "engines": { "node": ">=22.12" },
   "repository": { "type": "git", "url": "git+https://github.com/bnistor4/icone-dev.git", "directory": "packages/mcp" },
